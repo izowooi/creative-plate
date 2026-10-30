@@ -4,3 +4,7 @@ time	tag	engine	effort	result	duration
 2026-10-30 22:40	prog-phase1	sol	high	exit=0	-
 2026-10-30 23:20	plan-phase2	sol	high	stopped(비전 반영 재시작)	-
 2026-10-30 23:30	plan-phase2	sol	high	running	-
+2026-10-30 23:47	review-gemini-gdd	gemini	high	exit=2	0s
+2026-10-30 23:56	tech-phase1b	sol	high	exit=0	1174s
+2026-10-31 00:02	design-art-phase3	sol	medium	exit=0	879s
+2026-10-31 00:02	review-gemini-gdd	gemini	high	exit=0	864s
