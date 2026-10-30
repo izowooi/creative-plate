@@ -220,26 +220,26 @@
     "levels": [
       {
         "add": {
-          "recovery": 0.15
+          "recovery": 0.25
         }
       },
       {
         "add": {
-          "recovery": 0.3
+          "recovery": 0.5
         }
       },
       {
         "add": {
-          "recovery": 0.45
+          "recovery": 0.75
         }
       },
       {
         "add": {
-          "recovery": 0.6
+          "recovery": 1
         }
       }
     ],
-    "description": "초당 회복 +0.15/0.30/0.45/0.60 HP"
+    "description": "초당 회복 +0.25/0.50/0.75/1.00 HP"
   },
   {
     "id": "shoes",
@@ -276,26 +276,26 @@
     "levels": [
       {
         "add": {
-          "luck": 0.12
+          "luck": 0.2
         }
       },
       {
         "add": {
-          "luck": 0.24
+          "luck": 0.4
         }
       },
       {
         "add": {
-          "luck": 0.36
+          "luck": 0.6
         }
       },
       {
         "add": {
-          "luck": 0.48
+          "luck": 0.8
         }
       }
     ],
-    "description": "행운 +12/24/36/48%"
+    "description": "행운 +20/40/60/80%: 네 번째 선택지·추가 픽업·여러 칸 상자 확률 증가"
   },
   {
     "id": "basket",

@@ -32,13 +32,13 @@
       "stopNormalSpawnsAtSeconds": 900,
       "clearExistingNormalsOnBoss": true,
       "baseResources": {
-        "reroll": 1,
+        "reroll": 2,
         "skip": 1,
-        "banish": 0
+        "banish": 1
       },
       "invulnerabilitySeconds": 0.7,
       "reviveInvulnerabilitySeconds": 3,
-      "evolutionMinSeconds": 420,
+      "evolutionMinSeconds": 300,
       "eventStatsMode": "absolute",
       "difficultyOptions": [
         {
@@ -47,8 +47,9 @@
           "enemyHpMultiplier": 0.8,
           "enemyDamageMultiplier": 0.65,
           "enemySpeedMultiplier": 0.85,
-          "spawnMultiplier": 0.8,
-          "bonusRevivals": 1
+          "spawnMultiplier": 0.9,
+          "bonusRevivals": 1,
+          "xpMultiplier": 1.25
         },
         {
           "id": "normal",
@@ -85,22 +86,27 @@
           9,
           12
         ],
-        "fourthCardChancePerLuckBonus": 0.25,
-        "fourthCardChanceCap": 0.2,
+        "fourthCardChancePerLuckBonus": 0.35,
+        "fourthCardChanceCap": 0.35,
         "skipXpFraction": 0.2,
         "fallbackCoinReward": 5
       },
       "chest": {
-        "coinReward": 20,
+        "coinReward": 55,
         "fallbackHealFraction": 0.25,
         "eligibleEvolutionGuaranteed": true,
         "selection": "playerChoice",
         "normalReward": "oneOwnedLevel",
         "preserveUntilCollected": true,
-        "storageSlots": 1
+        "storageSlots": 1,
+        "rewardCountWeights": {
+          "one": 80,
+          "two": 18,
+          "three": 2
+        }
       },
       "pickups": {
-        "healFraction": 0.35,
+        "healFraction": 0.25,
         "bombDamage": 150,
         "bombRadius": 420,
         "bombBossDamage": 150,
@@ -111,7 +117,7 @@
           "magnet": 6,
           "bomb": 4
         },
-        "luckDropChanceCap": 0.04,
+        "luckDropChanceCap": 0.06,
         "healGuaranteeSeconds": 90,
         "lowHpThreshold": 0.35,
         "lowHpHealCooldownSeconds": 45
@@ -159,10 +165,10 @@
         }
       ],
       "economy": {
-        "coinValue": 1,
-        "coinsPerActiveMinute": 10,
-        "popsPerCoin": 30,
-        "clearBonus": 80,
+        "coinValue": 3,
+        "coinsPerActiveMinute": 16,
+        "popsPerCoin": 25,
+        "clearBonus": 150,
         "greedAppliesTo": "pickupCoinsOnly",
         "refundFraction": 1
       },

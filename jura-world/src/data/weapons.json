@@ -82,8 +82,8 @@
       "passiveId": "sprout",
       "pattern": "chain",
       "stats": {
-        "damage": 46,
-        "cooldown": 0.85,
+        "damage": 50,
+        "cooldown": 0.72,
         "speed": 0,
         "duration": 0.3,
         "amount": 6,
@@ -91,14 +91,21 @@
         "range": 420,
         "pierce": 1
       },
-      "description": "꽃단추가 꽃도장으로 바뀌어 가까운 여섯 친구에게 차례로 팡!",
-      "minSeconds": 420,
+      "description": "꽃도장이 가까운 친구들을 잇는다. 혼자인 대장에게는 남은 도장이 60% 세기로 다시 팡! 탄속 보너스는 피해로 이어진다.",
+      "minSeconds": 300,
       "scaling": {
         "amount": true,
         "area": false,
         "duration": false,
         "projectileSpeed": false,
         "cooldown": true
+      },
+      "soloRepeat": {
+        "maxRepeats": 9,
+        "damageFraction": 0.6
+      },
+      "bonusDamageScaling": {
+        "projectileSpeed": 0.25
       }
     }
   },
@@ -185,7 +192,7 @@
       "passiveId": "knot",
       "pattern": "area_drop",
       "stats": {
-        "damage": 28,
+        "damage": 44,
         "cooldown": 1.5,
         "speed": 0,
         "duration": 3.8,
@@ -194,14 +201,18 @@
         "range": 300,
         "pierce": 99
       },
-      "description": "돌아온 요요가 세 곳의 도토리 돗자리로 펼쳐진다.",
-      "minSeconds": 420,
+      "description": "세 곳의 도토리 돗자리. 개수는 판 수와 피해를, 탄속 보너스는 피해를 늘리며 지속 보너스도 유지한다.",
+      "minSeconds": 300,
       "scaling": {
-        "amount": false,
+        "amount": true,
         "area": true,
         "duration": true,
         "projectileSpeed": false,
         "cooldown": true
+      },
+      "bonusDamageScaling": {
+        "amount": 0.55,
+        "projectileSpeed": 0.25
       }
     }
   },
@@ -288,23 +299,28 @@
       "passiveId": "pad",
       "pattern": "aura",
       "stats": {
-        "damage": 18,
-        "cooldown": 0.9,
+        "damage": 64,
+        "cooldown": 0.65,
         "speed": 0,
         "duration": 1.0,
         "amount": 1,
-        "radius": 24,
-        "range": 115,
+        "radius": 32,
+        "range": 160,
         "pierce": 99
       },
-      "description": "튕기던 방울이 몸 주변의 포근한 동그라미로 모인다.",
-      "minSeconds": 420,
+      "description": "몸 주변 160px를 안아 주는 원. 개수·지속·탄속 보너스는 원의 피해로 이어지며 원거리 공격은 다른 놀이로 보완한다.",
+      "minSeconds": 300,
       "scaling": {
         "amount": false,
         "area": true,
         "duration": false,
         "projectileSpeed": false,
         "cooldown": true
+      },
+      "bonusDamageScaling": {
+        "amount": 0.5,
+        "duration": 0.25,
+        "projectileSpeed": 0.25
       }
     }
   },
@@ -391,19 +407,19 @@
       "passiveId": "picnic",
       "pattern": "orbit",
       "stats": {
-        "damage": 27,
-        "cooldown": 1.0,
+        "damage": 42,
+        "cooldown": 0.7,
         "speed": 1.8,
-        "duration": 2.0,
+        "duration": 3,
         "amount": 4,
         "radius": 25,
         "range": 105,
         "pierce": 99
       },
       "description": "점프판이 별 모양 젤리 네 개가 되어 주위를 돈다.",
-      "minSeconds": 420,
+      "minSeconds": 300,
       "scaling": {
-        "amount": false,
+        "amount": true,
         "area": true,
         "duration": true,
         "projectileSpeed": true,
@@ -494,21 +510,21 @@
       "passiveId": "pinwheel",
       "pattern": "projectile",
       "stats": {
-        "damage": 42,
-        "cooldown": 0.65,
+        "damage": 28,
+        "cooldown": 0.8,
         "speed": 380,
         "duration": 1.8,
-        "amount": 5,
+        "amount": 4,
         "radius": 14,
         "range": 600,
         "pierce": 3
       },
-      "description": "구름이 접힌 편지가 되어 가까운 친구에게 다섯 갈래로 간다.",
-      "minSeconds": 420,
+      "description": "구름이 네 갈래 편지가 된다. 기존 면적은 편지 폭·사거리로, 지속은 비행 수명으로, 탄속은 비행 속도로 이어진다.",
+      "minSeconds": 300,
       "scaling": {
         "amount": true,
-        "area": false,
-        "duration": false,
+        "area": true,
+        "duration": true,
         "projectileSpeed": true,
         "cooldown": true
       }
@@ -582,7 +598,7 @@
         "pierce": 1
       }
     ],
-    "description": "반짝 실이 가까운 서로 다른 친구들을 차례로 잇는다.",
+    "description": "가까운 서로 다른 친구를 잇고, 혼자인 대장에게는 남은 실이 50% 세기로 다시 팡!",
     "scaling": {
       "amount": true,
       "area": false,
@@ -607,7 +623,7 @@
         "pierce": 6
       },
       "description": "실을 접은 리본 세 개가 나갔다 돌아오며 넓은 길을 만든다.",
-      "minSeconds": 420,
+      "minSeconds": 300,
       "scaling": {
         "amount": true,
         "area": false,
@@ -615,6 +631,10 @@
         "projectileSpeed": true,
         "cooldown": true
       }
+    },
+    "soloRepeat": {
+      "maxRepeats": 9,
+      "damageFraction": 0.5
     }
   },
   {
@@ -625,7 +645,7 @@
     "pattern": "melee_arc",
     "levels": [
       {
-        "damage": 26.0,
+        "damage": 26,
         "cooldown": 1.1,
         "speed": 0.0,
         "duration": 0.45,
@@ -635,7 +655,7 @@
         "pierce": 8
       },
       {
-        "damage": 32.0,
+        "damage": 30,
         "cooldown": 1.05,
         "speed": 0.0,
         "duration": 0.45,
@@ -645,7 +665,7 @@
         "pierce": 8
       },
       {
-        "damage": 38.0,
+        "damage": 34,
         "cooldown": 1.0,
         "speed": 0.0,
         "duration": 0.45,
@@ -655,7 +675,7 @@
         "pierce": 9
       },
       {
-        "damage": 44.0,
+        "damage": 38,
         "cooldown": 0.95,
         "speed": 0.0,
         "duration": 0.45,
@@ -665,7 +685,7 @@
         "pierce": 10
       },
       {
-        "damage": 50.0,
+        "damage": 42,
         "cooldown": 0.9,
         "speed": 0.0,
         "duration": 0.45,
@@ -675,19 +695,19 @@
         "pierce": 11
       },
       {
-        "damage": 56.0,
+        "damage": 46,
         "cooldown": 0.85,
         "speed": 0.0,
         "duration": 0.45,
-        "amount": 2,
+        "amount": 1,
         "radius": 36.0,
         "range": 80.0,
         "pierce": 12
       }
     ],
-    "description": "마지막 이동 방향 앞에서 대나무 장난감 손이 짝!",
+    "description": "움직인 방향 앞에서 대나무 손이 짝! 추가 개수만큼 손이 늘어나며 뒤쪽은 다른 놀이로 지켜 주세요.",
     "scaling": {
-      "amount": false,
+      "amount": true,
       "area": true,
       "duration": false,
       "projectileSpeed": false,
@@ -700,7 +720,7 @@
       "passiveId": "pocket",
       "pattern": "area_drop",
       "stats": {
-        "damage": 33,
+        "damage": 64,
         "cooldown": 1.3,
         "speed": 0,
         "duration": 3.2,
@@ -709,14 +729,17 @@
         "range": 260,
         "pierce": 99
       },
-      "description": "박수 손이 네 곳에 둥근 대나무 놀이매트를 펼친다.",
-      "minSeconds": 420,
+      "description": "네 곳의 놀이매트가 펼쳐진다. 추가 개수는 매트 수와 박수 세기를 함께 늘리되 겹친 판은 피해를 중복하지 않는다.",
+      "minSeconds": 300,
       "scaling": {
-        "amount": false,
+        "amount": true,
         "area": true,
         "duration": true,
         "projectileSpeed": false,
         "cooldown": true
+      },
+      "bonusDamageScaling": {
+        "amount": 0.5
       }
     }
   },
@@ -728,67 +751,67 @@
     "pattern": "aura",
     "levels": [
       {
-        "damage": 5.0,
+        "damage": 10,
         "cooldown": 1.1,
         "speed": 0.0,
         "duration": 1.2,
         "amount": 1,
         "radius": 18.0,
-        "range": 62.0,
+        "range": 75,
         "pierce": 99
       },
       {
-        "damage": 6.6,
+        "damage": 13,
         "cooldown": 1.06,
         "speed": 0.0,
         "duration": 1.26,
         "amount": 1,
         "radius": 18.8,
-        "range": 67.6,
+        "range": 82,
         "pierce": 99
       },
       {
-        "damage": 8.2,
+        "damage": 16,
         "cooldown": 1.02,
         "speed": 0.0,
         "duration": 1.32,
         "amount": 1,
         "radius": 19.6,
-        "range": 73.2,
+        "range": 89,
         "pierce": 99
       },
       {
-        "damage": 9.8,
+        "damage": 19,
         "cooldown": 0.98,
         "speed": 0.0,
         "duration": 1.38,
         "amount": 1,
         "radius": 20.4,
-        "range": 78.8,
+        "range": 96,
         "pierce": 99
       },
       {
-        "damage": 11.4,
+        "damage": 22,
         "cooldown": 0.94,
         "speed": 0.0,
         "duration": 1.44,
         "amount": 1,
         "radius": 21.2,
-        "range": 84.4,
+        "range": 103,
         "pierce": 99
       },
       {
-        "damage": 13.0,
+        "damage": 25,
         "cooldown": 0.9,
         "speed": 0.0,
         "duration": 1.5,
         "amount": 1,
         "radius": 22.0,
-        "range": 90.0,
+        "range": 110,
         "pierce": 99
       }
     ],
-    "description": "담요 무늬 파동이 몸 주변의 친구를 살살 밀어낸다.",
+    "description": "몸 주변의 친구에게 포근한 파동을 준다. 가까운 무리를 정리하는 보조 놀이.",
     "scaling": {
       "amount": false,
       "area": true,
@@ -866,7 +889,7 @@
         "pierce": 5
       }
     ],
-    "description": "마지막 이동 방향으로 잎사귀 종이비행기를 펼친다.",
+    "description": "움직인 방향으로 잎사귀 비행기를 펼친다. 뒤쪽 무리는 다른 놀이로 지켜 주세요.",
     "scaling": {
       "amount": true,
       "area": false,
@@ -884,8 +907,8 @@
     "pattern": "projectile",
     "levels": [
       {
-        "damage": 13.0,
-        "cooldown": 0.65,
+        "damage": 10,
+        "cooldown": 0.8,
         "speed": 300.0,
         "duration": 1.3,
         "amount": 2,
@@ -894,8 +917,8 @@
         "pierce": 1
       },
       {
-        "damage": 15.8,
-        "cooldown": 0.62,
+        "damage": 12,
+        "cooldown": 0.76,
         "speed": 310.0,
         "duration": 1.34,
         "amount": 2,
@@ -904,8 +927,8 @@
         "pierce": 1
       },
       {
-        "damage": 18.6,
-        "cooldown": 0.59,
+        "damage": 14,
+        "cooldown": 0.72,
         "speed": 320.0,
         "duration": 1.38,
         "amount": 2,
@@ -914,8 +937,8 @@
         "pierce": 1
       },
       {
-        "damage": 21.4,
-        "cooldown": 0.56,
+        "damage": 16,
+        "cooldown": 0.68,
         "speed": 330.0,
         "duration": 1.42,
         "amount": 3,
@@ -924,8 +947,8 @@
         "pierce": 1
       },
       {
-        "damage": 24.2,
-        "cooldown": 0.53,
+        "damage": 18,
+        "cooldown": 0.64,
         "speed": 340.0,
         "duration": 1.46,
         "amount": 3,
@@ -934,11 +957,11 @@
         "pierce": 1
       },
       {
-        "damage": 27.0,
-        "cooldown": 0.5,
+        "damage": 20,
+        "cooldown": 0.6,
         "speed": 350.0,
         "duration": 1.5,
-        "amount": 4,
+        "amount": 3,
         "radius": 13.0,
         "range": 500.0,
         "pierce": 2
