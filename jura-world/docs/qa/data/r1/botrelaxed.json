@@ -1,0 +1,308 @@
+{
+ "rows": [
+  {
+   "min": 0,
+   "time": 0,
+   "real": 0,
+   "level": 1,
+   "kills": 0,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 11,
+   "fps": 51,
+   "weapons": "petal:L1",
+   "passives": "{}",
+   "coins": 0,
+   "rawXp": {
+    "dropped": 0,
+    "collected": 0,
+    "modified": 0,
+    "onGround": 0
+   },
+   "gems": 0,
+   "proj": 0,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "min": 1,
+   "time": 60.1,
+   "real": 61,
+   "level": 3,
+   "kills": 65,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 24,
+   "fps": 60,
+   "weapons": "petal:L2",
+   "passives": "{\"sprout\":1}",
+   "coins": 18,
+   "rawXp": {
+    "dropped": 65,
+    "collected": 23,
+    "modified": 29.650000000000013,
+    "onGround": 42
+   },
+   "gems": 25,
+   "proj": 1,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "min": 2,
+   "time": 120.1,
+   "real": 121,
+   "level": 5,
+   "kills": 140,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 45,
+   "fps": 60,
+   "weapons": "petal:L3 ribbon_wheel:L1",
+   "passives": "{\"sprout\":1}",
+   "coins": 37,
+   "rawXp": {
+    "dropped": 149,
+    "collected": 47,
+    "modified": 62.05000000000005,
+    "onGround": 102
+   },
+   "gems": 56,
+   "proj": 3,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "min": 3,
+   "time": 180,
+   "real": 182,
+   "level": 11,
+   "kills": 277,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 29,
+   "fps": 48,
+   "weapons": "petal:L6 ribbon_wheel:L3",
+   "passives": "{\"sprout\":2}",
+   "coins": 59,
+   "rawXp": {
+    "dropped": 353,
+    "collected": 248,
+    "modified": 340.4999999999992,
+    "onGround": 105
+   },
+   "gems": 36,
+   "proj": 11,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "min": 4,
+   "time": 240,
+   "real": 242,
+   "level": 14,
+   "kills": 401,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 22,
+   "fps": 50,
+   "weapons": "petal:L6 ribbon_wheel:L4 hoop:L1",
+   "passives": "{\"sprout\":2,\"metronome\":1}",
+   "coins": 80,
+   "rawXp": {
+    "dropped": 576,
+    "collected": 337,
+    "modified": 469.5499999999983,
+    "onGround": 239
+   },
+   "gems": 62,
+   "proj": 9,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "min": 5,
+   "time": 300,
+   "real": 302,
+   "level": 16,
+   "kills": 575,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 37,
+   "fps": 61,
+   "weapons": "petal:L6 ribbon_wheel:L5 hoop:L1",
+   "passives": "{\"sprout\":2,\"metronome\":1,\"picnic\":1}",
+   "coins": 103,
+   "rawXp": {
+    "dropped": 872,
+    "collected": 471,
+    "modified": 663.8499999999979,
+    "onGround": 401
+   },
+   "gems": 106,
+   "proj": 14,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "min": 6,
+   "time": 360.1,
+   "real": 363,
+   "level": 21,
+   "kills": 739,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 53,
+   "fps": 60,
+   "weapons": "petal:L6* ribbon_wheel:L6 hoop:L4",
+   "passives": "{\"sprout\":2,\"metronome\":1,\"picnic\":1,\"basket\":1}",
+   "coins": 183,
+   "rawXp": {
+    "dropped": 1207,
+    "collected": 769,
+    "modified": 1095.9499999999978,
+    "onGround": 438
+   },
+   "gems": 100,
+   "proj": 5,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "min": 7,
+   "time": 420.1,
+   "real": 424,
+   "level": 29,
+   "kills": 989,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 56,
+   "fps": 60,
+   "weapons": "petal:L6* ribbon_wheel:L6 hoop:L6 cloud_nest:L1 pudding:L2",
+   "passives": "{\"sprout\":2,\"metronome\":1,\"picnic\":2,\"basket\":1,\"pinwheel\":2}",
+   "coins": 215,
+   "rawXp": {
+    "dropped": 1700,
+    "collected": 1497,
+    "modified": 2151.549999999999,
+    "onGround": 203
+   },
+   "gems": 66,
+   "proj": 10,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  }
+ ],
+ "events": [
+  "LV2 t=12 cards=[\"시작 무기 추천 / 꽃단추 팡팡 Lv.2 / 가까운 친구를 향해 꽃단추를 펼쳐 쏜다. / 피해 16 → 19.6 · 간격 0.81초 · 기본 1개\",\"사뿐 운동화 Lv.1 / 이동속도 +12/24/36/48 px/s / 이동 +12\",\"반짝 실뜨기 Lv.1 / 가까운 서로 다른 친구를 잇고, 혼자인 대장에게는 남은 실이 50% 세기로 다시 팡! · 대상이 하나면 남은 연쇄를 50% 피해로 반복 / 피해 15 · 간격 1.5초 · 기본 3개\"]",
+  "LV3 t=40 cards=[\"진화 재료 / 새싹 수첩 Lv.1 / 블록 경험치 +8/16/24/32% / 성장 +0.08\",\"마시멜로 행진 Lv.1 / 느린 마시멜로 행렬이 바깥 원을 넓게 지킨다. / 피해 8 · 간격 1.6초 · 기본 3개\",\"폭신 무릎패드 Lv.1 / 접촉 피해 -1/2/3/4 / 방어 +1\"]",
+  "LV4 t=65 cards=[\"리본 바람개비 Lv.1 / 두 갈래 리본이 부드럽게 돌아와 뒤쪽까지 훑는다. / 피해 17 · 간격 1.8초 · 기본 2개\",\"마시멜로 행진 Lv.1 / 느린 마시멜로 행렬이 바깥 원을 넓게 지킨다. / 피해 8 · 간격 1.6초 · 기본 3개\",\"하트 방석 Lv.1 / 최대 HP +15/30/45/60 / 최대 HP +15\"]",
+  "LV5 t=105 cards=[\"시작 무기 추천 / 꽃단추 팡팡 Lv.3 / 가까운 친구를 향해 꽃단추를 펼쳐 쏜다. / 피해 19.6 → 23.2 · 간격 0.77초 · 기본 1개\",\"사뿐 운동화 Lv.1 / 이동속도 +12/24/36/48 px/s / 이동 +12\",\"보유 무기 강화 / 리본 바람개비 Lv.2 / 두 갈래 리본이 부드럽게 돌아와 뒤쪽까지 훑는다. / 피해 17 → 20.8 · 간격 1.72초 · 기본 2개\"]",
+  "LV6 t=139 cards=[\"젤리 점프판 Lv.1 / 가까운 친구 아래 말랑한 젤리 판을 펼친다. / 피해 9 · 간격 2.2초 · 기본 1개\",\"보유 무기 강화 / 꽃단추 팡팡 Lv.4 / 가까운 친구를 향해 꽃단추를 펼쳐 쏜다. / 피해 23.2 → 26.8 · 간격 0.73초 · 기본 2개\",\"새싹 수첩 Lv.2 / 블록 경험치 +8/16/24/32% / 성장 +0.08 → 성장 +0.16\"]",
+  "LV7 t=151 cards=[\"보유 무기 강화 / 리본 바람개비 Lv.2 / 두 갈래 리본이 부드럽게 돌아와 뒤쪽까지 훑는다. / 피해 17 → 20.8 · 간격 1.72초 · 기본 2개\",\"느긋한 매듭 Lv.1 / 지속시간 +12/24/36/48% / 지속 계수 +0.12\",\"새싹 종이비행기 Lv.1 / 움직인 방향으로 잎사귀 비행기를 펼친다. 뒤쪽 무리는 다른 놀이로 지켜 주세요. / 피해 22 · 간격 1.2초 · 기본 2개\"]",
+  "LV8 t=151 cards=[\"시작 무기 추천 / 꽃단추 팡팡 Lv.5 / 가까운 친구를 향해 꽃단추를 펼쳐 쏜다. / 피해 26.8 → 30.4 · 간격 0.69초 · 기본 2개\",\"바람개비 핀 Lv.1 / 투사체·궤도 속도 +12/24/36/48% / 탄속 계수 +0.12\",\"마시멜로 행진 Lv.1 / 느린 마시멜로 행렬이 바깥 원을 넓게 지킨다. / 피해 8 · 간격 1.6초 · 기본 3개\"]",
+  "CHEST modal t=313.6",
+  "chest options [\"진화 준비 완료 / 꽃수첩 퍼레이드 / 꽃도장이 가까운 친구들을 잇는다. 혼자인 대장에게는 남은 도장이 60% 세기로 다시 팡! 탄속 보너스는 피해로 이어진다.\"]",
+  "FIRST EVO t=313.6 petal"
+ ],
+ "logs": [
+  "WARNING [.WebGL-0x1340043a800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "WARNING [.WebGL-0x13400436000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "WARNING [.WebGL-0x13400436000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "WARNING [.WebGL-0x13400436000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+ ],
+ "firstChest": 313.5500000000435,
+ "firstEvo": 313.63333333337675,
+ "levelsPicked": 35,
+ "recAccepted": 23,
+ "final": {
+  "scene": "Game",
+  "time": 476.1166666665623,
+  "level": 33,
+  "kills": 1218,
+  "save": {
+   "version": 2,
+   "bestSeconds": 450.01666666658605,
+   "bestKills": 1090,
+   "bestLevel": 32,
+   "coins": 219,
+   "lifetimeKills": 1090,
+   "unlocked": [
+    "anni",
+    "blue",
+    "mongi",
+    "lucy",
+    "ari"
+   ],
+   "upgrades": {},
+   "discovered": [
+    "petal",
+    "raccoon",
+    "sprout",
+    "mole",
+    "ribbon_wheel",
+    "crow",
+    "elite_raccoon",
+    "metronome",
+    "hoop",
+    "bee",
+    "picnic",
+    "hedgehog",
+    "bloom_parade",
+    "basket",
+    "boar",
+    "cloud_nest",
+    "pudding",
+    "pinwheel",
+    "elite_hedgehog",
+    "cushion"
+   ],
+   "evolutions": [
+    "petal"
+   ],
+   "difficulty": "relaxed",
+   "settings": {
+    "master": 0.8,
+    "bgm": 0.5,
+    "sfx": 0.55,
+    "muted": false,
+    "reducedMotion": false,
+    "shake": true,
+    "flashes": true,
+    "damageNumbers": true,
+    "lowSpec": false
+   },
+   "ledger": {
+    "eec67744-a28a-4066-9ec4-4635d84efda5": {
+     "coins": 219,
+     "kills": 1090,
+     "finished": false
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,2275 @@
+{
+ "rows": [
+  {
+   "elites": "",
+   "boss": false,
+   "min": 0,
+   "time": 0,
+   "real": 0,
+   "level": 1,
+   "kills": 0,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 0,
+   "fps": 51,
+   "weapons": "petal:L1",
+   "passives": "{}",
+   "coins": 0,
+   "rawXp": {
+    "dropped": 0,
+    "collected": 0,
+    "modified": 0,
+    "onGround": 0
+   },
+   "gems": 0,
+   "proj": 0,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "",
+   "boss": false,
+   "min": 1,
+   "time": 60,
+   "real": 20,
+   "level": 2,
+   "kills": 24,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 66,
+   "fps": 55,
+   "weapons": "petal:L2",
+   "passives": "{}",
+   "coins": 16,
+   "rawXp": {
+    "dropped": 24,
+    "collected": 6,
+    "modified": 6,
+    "onGround": 18
+   },
+   "gems": 18,
+   "proj": 2,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "",
+   "boss": false,
+   "min": 2,
+   "time": 120,
+   "real": 41,
+   "level": 3,
+   "kills": 76,
+   "hp": 108,
+   "maxHp": 115,
+   "enemies": 110,
+   "fps": 60,
+   "weapons": "petal:L2",
+   "passives": "{\"sprout\":1}",
+   "coins": 35,
+   "rawXp": {
+    "dropped": 86,
+    "collected": 30,
+    "modified": 31.03999999999999,
+    "onGround": 56
+   },
+   "gems": 36,
+   "proj": 1,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "elite_raccoon:500",
+   "boss": false,
+   "min": 3,
+   "time": 180.1,
+   "real": 61,
+   "level": 4,
+   "kills": 121,
+   "hp": 114,
+   "maxHp": 115,
+   "enemies": 186,
+   "fps": 61,
+   "weapons": "petal:L2 bamboo_clap:L1",
+   "passives": "{\"sprout\":1}",
+   "coins": 52,
+   "rawXp": {
+    "dropped": 148,
+    "collected": 43,
+    "modified": 45.07999999999997,
+    "onGround": 105
+   },
+   "gems": 67,
+   "proj": 0,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "elite_raccoon:500",
+   "boss": false,
+   "min": 4,
+   "time": 240,
+   "real": 81,
+   "level": 6,
+   "kills": 187,
+   "hp": 55,
+   "maxHp": 115,
+   "enemies": 237,
+   "fps": 60,
+   "weapons": "petal:L3 bamboo_clap:L2",
+   "passives": "{\"sprout\":1}",
+   "coins": 71,
+   "rawXp": {
+    "dropped": 241,
+    "collected": 101,
+    "modified": 107.71999999999987,
+    "onGround": 140
+   },
+   "gems": 87,
+   "proj": 2,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "elite_raccoon:477,elite_raccoon:500",
+   "boss": false,
+   "min": 5,
+   "time": 300.2,
+   "real": 101,
+   "level": 10,
+   "kills": 319,
+   "hp": 16,
+   "maxHp": 115,
+   "enemies": 199,
+   "fps": 58,
+   "weapons": "petal:L5 bamboo_clap:L3 puddle:L1",
+   "passives": "{\"sprout\":1}",
+   "coins": 95,
+   "rawXp": {
+    "dropped": 442,
+    "collected": 225,
+    "modified": 241.63999999999987,
+    "onGround": 217
+   },
+   "gems": 114,
+   "proj": 4,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "elite_raccoon:459,elite_raccoon:500",
+   "boss": false,
+   "min": 6,
+   "time": 360.7,
+   "real": 121,
+   "level": 12,
+   "kills": 499,
+   "hp": 56,
+   "maxHp": 115,
+   "enemies": 180,
+   "fps": 58,
+   "weapons": "petal:L6 bamboo_clap:L3 puddle:L2",
+   "passives": "{\"sprout\":1}",
+   "coins": 118,
+   "rawXp": {
+    "dropped": 737,
+    "collected": 319,
+    "modified": 343.15999999999997,
+    "onGround": 418
+   },
+   "gems": 173,
+   "proj": 11,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "elite_raccoon:357,elite_hedgehog:1100,elite_raccoon:466",
+   "boss": false,
+   "min": 7,
+   "time": 420.1,
+   "real": 141,
+   "level": 13,
+   "kills": 695,
+   "hp": 52,
+   "maxHp": 115,
+   "enemies": 221,
+   "fps": 60,
+   "weapons": "petal:L6 bamboo_clap:L3 puddle:L2 hoop:L1",
+   "passives": "{\"sprout\":1}",
+   "coins": 142,
+   "rawXp": {
+    "dropped": 1092,
+    "collected": 403,
+    "modified": 433.88000000000005,
+    "onGround": 689
+   },
+   "gems": 223,
+   "proj": 11,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "elite_raccoon:49,elite_hedgehog:1100,elite_raccoon:112",
+   "boss": false,
+   "min": 8,
+   "time": 480.1,
+   "real": 161,
+   "level": 15,
+   "kills": 951,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 192,
+   "fps": 60,
+   "weapons": "petal:L6 bamboo_clap:L3 puddle:L3 hoop:L2",
+   "passives": "{\"sprout\":1}",
+   "coins": 172,
+   "rawXp": {
+    "dropped": 1554,
+    "collected": 540,
+    "modified": 581.8400000000009,
+    "onGround": 1014
+   },
+   "gems": 269,
+   "proj": 7,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "elite_hedgehog:640",
+   "boss": false,
+   "min": 9,
+   "time": 540.2,
+   "real": 181,
+   "level": 16,
+   "kills": 1046,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 240,
+   "fps": 61,
+   "weapons": "petal:L6 bamboo_clap:L3 puddle:L3 hoop:L2",
+   "passives": "{\"sprout\":1,\"picnic\":1}",
+   "coins": 194,
+   "rawXp": {
+    "dropped": 1828,
+    "collected": 594,
+    "modified": 640.1600000000014,
+    "onGround": 1234
+   },
+   "gems": 312,
+   "proj": 12,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "elite_hedgehog:640",
+   "boss": false,
+   "min": 10,
+   "time": 600.4,
+   "real": 203,
+   "level": 29,
+   "kills": 1196,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 154,
+   "fps": 50,
+   "weapons": "petal:L6 bamboo_clap:L6 puddle:L3 hoop:L5 bubble_ball:L2 popcorn:L1",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 216,
+   "rawXp": {
+    "dropped": 2168,
+    "collected": 1933,
+    "modified": 2086.280000000001,
+    "onGround": 235
+   },
+   "gems": 125,
+   "proj": 4,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "elite_otter:1800,elite_hedgehog:133",
+   "boss": false,
+   "min": 11,
+   "time": 660.3,
+   "real": 224,
+   "level": 33,
+   "kills": 1459,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 240,
+   "fps": 60,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L5 hoop:L5 bubble_ball:L4 popcorn:L1",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 301,
+   "rawXp": {
+    "dropped": 2817,
+    "collected": 2629,
+    "modified": 2837.9599999999964,
+    "onGround": 188
+   },
+   "gems": 36,
+   "proj": 9,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "elite_otter:1474,elite_hedgehog:133",
+   "boss": false,
+   "min": 12,
+   "time": 720.1,
+   "real": 244,
+   "level": 34,
+   "kills": 1493,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 239,
+   "fps": 60,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L5 hoop:L6 bubble_ball:L4 popcorn:L1",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 321,
+   "rawXp": {
+    "dropped": 2910,
+    "collected": 2665,
+    "modified": 2876.839999999996,
+    "onGround": 245
+   },
+   "gems": 54,
+   "proj": 7,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "elite_otter:1474,elite_hedgehog:133",
+   "boss": false,
+   "min": 13,
+   "time": 780.2,
+   "real": 264,
+   "level": 34,
+   "kills": 1504,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 240,
+   "fps": 61,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L5 hoop:L6 bubble_ball:L4 popcorn:L1",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 341,
+   "rawXp": {
+    "dropped": 2940,
+    "collected": 2675,
+    "modified": 2887.639999999996,
+    "onGround": 265
+   },
+   "gems": 60,
+   "proj": 2,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "elite_otter:1442,elite_hedgehog:133,elite_otter:701",
+   "boss": false,
+   "min": 14,
+   "time": 840.2,
+   "real": 284,
+   "level": 37,
+   "kills": 1725,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 203,
+   "fps": 57,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6 hoop:L6 bubble_ball:L6 popcorn:L1",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 369,
+   "rawXp": {
+    "dropped": 3485,
+    "collected": 3206,
+    "modified": 3461.119999999991,
+    "onGround": 279
+   },
+   "gems": 35,
+   "proj": 17,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:16000",
+   "boss": true,
+   "min": 15,
+   "time": 900,
+   "real": 304,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 59,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6 hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 396,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3469,
+    "modified": 3745.159999999989,
+    "onGround": 675
+   },
+   "gems": 129,
+   "proj": 17,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:15493",
+   "boss": true,
+   "min": 16,
+   "time": 900,
+   "real": 311,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 60,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6 hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 399,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3497,
+    "modified": 3775.3999999999887,
+    "onGround": 647
+   },
+   "gems": 93,
+   "proj": 4,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:15493",
+   "boss": true,
+   "min": 17,
+   "time": 900,
+   "real": 318,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 53,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6* hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 454,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3497,
+    "modified": 3775.3999999999887,
+    "onGround": 647
+   },
+   "gems": 93,
+   "proj": 5,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:15493",
+   "boss": true,
+   "min": 18,
+   "time": 900,
+   "real": 325,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 59,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6* hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 454,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3506,
+    "modified": 3785.1199999999885,
+    "onGround": 638
+   },
+   "gems": 88,
+   "proj": 0,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:15493",
+   "boss": true,
+   "min": 19,
+   "time": 900,
+   "real": 331,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 60,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6* hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 454,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3506,
+    "modified": 3785.1199999999885,
+    "onGround": 638
+   },
+   "gems": 88,
+   "proj": 5,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:14735",
+   "boss": true,
+   "min": 20,
+   "time": 900,
+   "real": 338,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 60,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6* hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 454,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3511,
+    "modified": 3790.5199999999886,
+    "onGround": 633
+   },
+   "gems": 87,
+   "proj": 6,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:14735",
+   "boss": true,
+   "min": 21,
+   "time": 900,
+   "real": 345,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 61,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6* hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 454,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3519,
+    "modified": 3799.1599999999885,
+    "onGround": 625
+   },
+   "gems": 85,
+   "proj": 5,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:14735",
+   "boss": true,
+   "min": 22,
+   "time": 900,
+   "real": 351,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 60,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6* hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 454,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3521,
+    "modified": 3801.3199999999883,
+    "onGround": 623
+   },
+   "gems": 84,
+   "proj": 4,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:14735",
+   "boss": true,
+   "min": 23,
+   "time": 900,
+   "real": 358,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 60,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6* hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 454,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3522,
+    "modified": 3802.3999999999883,
+    "onGround": 622
+   },
+   "gems": 83,
+   "proj": 5,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:14735",
+   "boss": true,
+   "min": 24,
+   "time": 900,
+   "real": 365,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 61,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6* hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 454,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3522,
+    "modified": 3802.3999999999883,
+    "onGround": 622
+   },
+   "gems": 83,
+   "proj": 4,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:14735",
+   "boss": true,
+   "min": 25,
+   "time": 900,
+   "real": 371,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 60,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6* hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 454,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3522,
+    "modified": 3802.3999999999883,
+    "onGround": 622
+   },
+   "gems": 83,
+   "proj": 5,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:14735",
+   "boss": true,
+   "min": 26,
+   "time": 900,
+   "real": 378,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 60,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6* hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 454,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3522,
+    "modified": 3802.3999999999883,
+    "onGround": 622
+   },
+   "gems": 83,
+   "proj": 4,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:14735",
+   "boss": true,
+   "min": 27,
+   "time": 900,
+   "real": 385,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 60,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6* hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 454,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3522,
+    "modified": 3802.3999999999883,
+    "onGround": 622
+   },
+   "gems": 83,
+   "proj": 5,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:14735",
+   "boss": true,
+   "min": 28,
+   "time": 900,
+   "real": 391,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 61,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6* hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 454,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3522,
+    "modified": 3802.3999999999883,
+    "onGround": 622
+   },
+   "gems": 83,
+   "proj": 4,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:14735",
+   "boss": true,
+   "min": 29,
+   "time": 900,
+   "real": 398,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 61,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6* hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 454,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3522,
+    "modified": 3802.3999999999883,
+    "onGround": 622
+   },
+   "gems": 83,
+   "proj": 1,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:14735",
+   "boss": true,
+   "min": 30,
+   "time": 900,
+   "real": 405,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 61,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6* hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 454,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3522,
+    "modified": 3802.3999999999883,
+    "onGround": 622
+   },
+   "gems": 83,
+   "proj": 0,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:14735",
+   "boss": true,
+   "min": 31,
+   "time": 900,
+   "real": 411,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 60,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6* hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 454,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3522,
+    "modified": 3802.3999999999883,
+    "onGround": 622
+   },
+   "gems": 83,
+   "proj": 5,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:14735",
+   "boss": true,
+   "min": 32,
+   "time": 900,
+   "real": 418,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 61,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6* hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 454,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3522,
+    "modified": 3802.3999999999883,
+    "onGround": 622
+   },
+   "gems": 83,
+   "proj": 4,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:14735",
+   "boss": true,
+   "min": 33,
+   "time": 900,
+   "real": 425,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 61,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6* hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 454,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3522,
+    "modified": 3802.3999999999883,
+    "onGround": 622
+   },
+   "gems": 83,
+   "proj": 5,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:14735",
+   "boss": true,
+   "min": 34,
+   "time": 900,
+   "real": 431,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 61,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6* hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 454,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3522,
+    "modified": 3802.3999999999883,
+    "onGround": 622
+   },
+   "gems": 83,
+   "proj": 5,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:14735",
+   "boss": true,
+   "min": 35,
+   "time": 900,
+   "real": 438,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 61,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6* hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 454,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3522,
+    "modified": 3802.3999999999883,
+    "onGround": 622
+   },
+   "gems": 83,
+   "proj": 4,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:14735",
+   "boss": true,
+   "min": 36,
+   "time": 900,
+   "real": 445,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 61,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6* hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 454,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3522,
+    "modified": 3802.3999999999883,
+    "onGround": 622
+   },
+   "gems": 83,
+   "proj": 5,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:14735",
+   "boss": true,
+   "min": 37,
+   "time": 900,
+   "real": 451,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 61,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6* hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 454,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3522,
+    "modified": 3802.3999999999883,
+    "onGround": 622
+   },
+   "gems": 83,
+   "proj": 4,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:14735",
+   "boss": true,
+   "min": 38,
+   "time": 900,
+   "real": 458,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 60,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6* hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 454,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3522,
+    "modified": 3802.3999999999883,
+    "onGround": 622
+   },
+   "gems": 83,
+   "proj": 5,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:14735",
+   "boss": true,
+   "min": 39,
+   "time": 900,
+   "real": 465,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 60,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6* hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 454,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3522,
+    "modified": 3802.3999999999883,
+    "onGround": 622
+   },
+   "gems": 83,
+   "proj": 4,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:14735",
+   "boss": true,
+   "min": 40,
+   "time": 900,
+   "real": 471,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 61,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6* hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 454,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3522,
+    "modified": 3802.3999999999883,
+    "onGround": 622
+   },
+   "gems": 83,
+   "proj": 5,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:14735",
+   "boss": true,
+   "min": 41,
+   "time": 900,
+   "real": 478,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 61,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6* hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 454,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3522,
+    "modified": 3802.3999999999883,
+    "onGround": 622
+   },
+   "gems": 83,
+   "proj": 4,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:14735",
+   "boss": true,
+   "min": 42,
+   "time": 900,
+   "real": 485,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 60,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6* hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 454,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3522,
+    "modified": 3802.3999999999883,
+    "onGround": 622
+   },
+   "gems": 83,
+   "proj": 1,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:14735",
+   "boss": true,
+   "min": 43,
+   "time": 900,
+   "real": 491,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 61,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6* hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 454,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3522,
+    "modified": 3802.3999999999883,
+    "onGround": 622
+   },
+   "gems": 83,
+   "proj": 0,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:14735",
+   "boss": true,
+   "min": 44,
+   "time": 900,
+   "real": 498,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 61,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6* hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 454,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3522,
+    "modified": 3802.3999999999883,
+    "onGround": 622
+   },
+   "gems": 83,
+   "proj": 5,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:14735",
+   "boss": true,
+   "min": 45,
+   "time": 900,
+   "real": 505,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 61,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6* hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 454,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3522,
+    "modified": 3802.3999999999883,
+    "onGround": 622
+   },
+   "gems": 83,
+   "proj": 5,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:14735",
+   "boss": true,
+   "min": 46,
+   "time": 900,
+   "real": 511,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 61,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6* hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 454,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3522,
+    "modified": 3802.3999999999883,
+    "onGround": 622
+   },
+   "gems": 83,
+   "proj": 4,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:14735",
+   "boss": true,
+   "min": 47,
+   "time": 900,
+   "real": 518,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 60,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6* hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 454,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3522,
+    "modified": 3802.3999999999883,
+    "onGround": 622
+   },
+   "gems": 83,
+   "proj": 5,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:14735",
+   "boss": true,
+   "min": 48,
+   "time": 900,
+   "real": 525,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 61,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6* hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 454,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3522,
+    "modified": 3802.3999999999883,
+    "onGround": 622
+   },
+   "gems": 83,
+   "proj": 4,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:14735",
+   "boss": true,
+   "min": 49,
+   "time": 900,
+   "real": 531,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 60,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6* hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 454,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3522,
+    "modified": 3802.3999999999883,
+    "onGround": 622
+   },
+   "gems": 83,
+   "proj": 5,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:14735",
+   "boss": true,
+   "min": 50,
+   "time": 900,
+   "real": 538,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 61,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6* hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 454,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3522,
+    "modified": 3802.3999999999883,
+    "onGround": 622
+   },
+   "gems": 83,
+   "proj": 4,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:14735",
+   "boss": true,
+   "min": 51,
+   "time": 900,
+   "real": 545,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 61,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6* hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 454,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3522,
+    "modified": 3802.3999999999883,
+    "onGround": 622
+   },
+   "gems": 83,
+   "proj": 5,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:14735",
+   "boss": true,
+   "min": 52,
+   "time": 900,
+   "real": 551,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 60,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6* hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 454,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3522,
+    "modified": 3802.3999999999883,
+    "onGround": 622
+   },
+   "gems": 83,
+   "proj": 4,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:14735",
+   "boss": true,
+   "min": 53,
+   "time": 900,
+   "real": 558,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 60,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6* hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 454,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3522,
+    "modified": 3802.3999999999883,
+    "onGround": 622
+   },
+   "gems": 83,
+   "proj": 5,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:14735",
+   "boss": true,
+   "min": 54,
+   "time": 900,
+   "real": 565,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 61,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6* hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 454,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3522,
+    "modified": 3802.3999999999883,
+    "onGround": 622
+   },
+   "gems": 83,
+   "proj": 0,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:14735",
+   "boss": true,
+   "min": 55,
+   "time": 900,
+   "real": 571,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 61,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6* hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 454,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3522,
+    "modified": 3802.3999999999883,
+    "onGround": 622
+   },
+   "gems": 83,
+   "proj": 1,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:14735",
+   "boss": true,
+   "min": 56,
+   "time": 900,
+   "real": 578,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 60,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6* hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 454,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3522,
+    "modified": 3802.3999999999883,
+    "onGround": 622
+   },
+   "gems": 83,
+   "proj": 1,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:14735",
+   "boss": true,
+   "min": 57,
+   "time": 900,
+   "real": 585,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 61,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6* hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 454,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3522,
+    "modified": 3802.3999999999883,
+    "onGround": 622
+   },
+   "gems": 83,
+   "proj": 4,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:14735",
+   "boss": true,
+   "min": 58,
+   "time": 900,
+   "real": 591,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 61,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6* hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 454,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3523,
+    "modified": 3803.479999999988,
+    "onGround": 621
+   },
+   "gems": 82,
+   "proj": 5,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:14735",
+   "boss": true,
+   "min": 59,
+   "time": 900,
+   "real": 598,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 61,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6* hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 454,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3523,
+    "modified": 3803.479999999988,
+    "onGround": 621
+   },
+   "gems": 82,
+   "proj": 4,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:14735",
+   "boss": true,
+   "min": 60,
+   "time": 900,
+   "real": 605,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 61,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6* hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 454,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3523,
+    "modified": 3803.479999999988,
+    "onGround": 621
+   },
+   "gems": 82,
+   "proj": 5,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:14735",
+   "boss": true,
+   "min": 61,
+   "time": 900,
+   "real": 611,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 61,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6* hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 454,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3523,
+    "modified": 3803.479999999988,
+    "onGround": 621
+   },
+   "gems": 82,
+   "proj": 4,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:14735",
+   "boss": true,
+   "min": 62,
+   "time": 900,
+   "real": 618,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 60,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6* hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 454,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3524,
+    "modified": 3804.559999999988,
+    "onGround": 620
+   },
+   "gems": 81,
+   "proj": 4,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:14735",
+   "boss": true,
+   "min": 63,
+   "time": 900,
+   "real": 625,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 61,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6* hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 454,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3524,
+    "modified": 3804.559999999988,
+    "onGround": 620
+   },
+   "gems": 81,
+   "proj": 5,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:14735",
+   "boss": true,
+   "min": 64,
+   "time": 900,
+   "real": 631,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 60,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6* hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 454,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3524,
+    "modified": 3804.559999999988,
+    "onGround": 620
+   },
+   "gems": 81,
+   "proj": 4,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:14735",
+   "boss": true,
+   "min": 65,
+   "time": 900,
+   "real": 638,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 60,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6* hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 454,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3524,
+    "modified": 3804.559999999988,
+    "onGround": 620
+   },
+   "gems": 81,
+   "proj": 4,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:14735",
+   "boss": true,
+   "min": 66,
+   "time": 900,
+   "real": 645,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 61,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6* hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 454,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3524,
+    "modified": 3804.559999999988,
+    "onGround": 620
+   },
+   "gems": 81,
+   "proj": 1,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:14735",
+   "boss": true,
+   "min": 67,
+   "time": 900,
+   "real": 651,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 60,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6* hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 454,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3524,
+    "modified": 3804.559999999988,
+    "onGround": 620
+   },
+   "gems": 81,
+   "proj": 0,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:14735",
+   "boss": true,
+   "min": 68,
+   "time": 900,
+   "real": 658,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 60,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6* hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 454,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3524,
+    "modified": 3804.559999999988,
+    "onGround": 620
+   },
+   "gems": 81,
+   "proj": 5,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:14735",
+   "boss": true,
+   "min": 69,
+   "time": 900,
+   "real": 665,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 61,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6* hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 457,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3534,
+    "modified": 3815.3599999999883,
+    "onGround": 610
+   },
+   "gems": 79,
+   "proj": 4,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:14735",
+   "boss": true,
+   "min": 70,
+   "time": 900,
+   "real": 671,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 60,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6* hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 457,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3534,
+    "modified": 3815.3599999999883,
+    "onGround": 610
+   },
+   "gems": 79,
+   "proj": 5,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:14735",
+   "boss": true,
+   "min": 71,
+   "time": 900,
+   "real": 678,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 60,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6* hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 457,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3534,
+    "modified": 3815.3599999999883,
+    "onGround": 610
+   },
+   "gems": 79,
+   "proj": 4,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:14735",
+   "boss": true,
+   "min": 72,
+   "time": 900,
+   "real": 685,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 60,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6* hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 457,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3534,
+    "modified": 3815.3599999999883,
+    "onGround": 610
+   },
+   "gems": 79,
+   "proj": 5,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:14735",
+   "boss": true,
+   "min": 73,
+   "time": 900,
+   "real": 691,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 60,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6* hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 457,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3534,
+    "modified": 3815.3599999999883,
+    "onGround": 610
+   },
+   "gems": 79,
+   "proj": 4,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  },
+  {
+   "elites": "boss_capybara:14735",
+   "boss": true,
+   "min": 74,
+   "time": 900,
+   "real": 698,
+   "level": 39,
+   "kills": 1936,
+   "hp": 115,
+   "maxHp": 115,
+   "enemies": 1,
+   "fps": 60,
+   "weapons": "petal:L6* bamboo_clap:L6 puddle:L6* hoop:L6 bubble_ball:L6 popcorn:L3",
+   "passives": "{\"sprout\":1,\"picnic\":2,\"tea\":1,\"knot\":1,\"pad\":1}",
+   "coins": 457,
+   "rawXp": {
+    "dropped": 4144,
+    "collected": 3534,
+    "modified": 3815.3599999999883,
+    "onGround": 610
+   },
+   "gems": 79,
+   "proj": 5,
+   "res": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+   }
+  }
+ ],
+ "events": [
+  "LV2 t=55 cards=[\"시작 무기 추천 / 꽃단추 팡팡 Lv.2 / 가까운 친구를 향해 꽃단추를 펼쳐 쏜다. / 피해 16 → 19.6 · 간격 0.81초 · 기본 1개\",\"방울 비치볼 Lv.1 / 크고 느린 줄무늬 공이 넓게 튕기며 무리를 헤친다. / 피해 27 · 간격 2초 · 기본 1개\",\"옥수수 팝콘 Lv.1 / 짧은 간격으로 따뜻한 팝콘을 가까운 친구에게 나눈다. / 피해 10 · 간격 0.8초 · 기본 2개\"]",
+  "LV2 t=55 cards=[\"시작 무기 추천 / 꽃단추 팡팡 Lv.2 / 가까운 친구를 향해 꽃단추를 펼쳐 쏜다. / 피해 16 → 19.6 · 간격 0.81초 · 기본 1개\",\"방울 비치볼 Lv.1 / 크고 느린 줄무늬 공이 넓게 튕기며 무리를 헤친다. / 피해 27 · 간격 2초 · 기본 1개\",\"옥수수 팝콘 Lv.1 / 짧은 간격으로 따뜻한 팝콘을 가까운 친구에게 나눈다. / 피해 10 · 간격 0.8초 · 기본 2개\"]",
+  "LV2 t=55 cards=[\"시작 무기 추천 / 꽃단추 팡팡 Lv.2 / 가까운 친구를 향해 꽃단추를 펼쳐 쏜다. / 피해 16 → 19.6 · 간격 0.81초 · 기본 1개\",\"방울 비치볼 Lv.1 / 크고 느린 줄무늬 공이 넓게 튕기며 무리를 헤친다. / 피해 27 · 간격 2초 · 기본 1개\",\"옥수수 팝콘 Lv.1 / 짧은 간격으로 따뜻한 팝콘을 가까운 친구에게 나눈다. / 피해 10 · 간격 0.8초 · 기본 2개\"]",
+  "LV3 t=93 cards=[\"진화 재료 / 새싹 수첩 Lv.1 / 블록 경험치 +8/16/24/32% / 성장 +0.08\",\"도토리 요요 Lv.1 / 도토리 장난감이 나갔다가 돌아오며 길을 연다. / 피해 20 · 간격 1.6초 · 기본 1개\",\"소풍 보자기 Lv.1 / 면적 +15/30/45/60% / 면적 계수 +0.15\"]",
+  "LV5 t=204 cards=[\"시작 무기 추천 / 꽃단추 팡팡 Lv.3 / 가까운 친구를 향해 꽃단추를 펼쳐 쏜다. / 피해 19.6 → 23.2 · 간격 0.77초 · 기본 1개\",\"사뿐 운동화 Lv.1 / 이동속도 +12/24/36/48 px/s / 이동 +12\",\"새싹 수첩 Lv.2 / 블록 경험치 +8/16/24/32% / 성장 +0.08 → 성장 +0.16\"]",
+  "LV6 t=217 cards=[\"리본 바람개비 Lv.1 / 두 갈래 리본이 부드럽게 돌아와 뒤쪽까지 훑는다. / 피해 17 · 간격 1.8초 · 기본 2개\",\"새싹 수첩 Lv.2 / 블록 경험치 +8/16/24/32% / 성장 +0.08 → 성장 +0.16\",\"보유 무기 강화 / 대나무 박수 Lv.2 / 움직인 방향 앞에서 대나무 손이 짝! 추가 개수만큼 손이 늘어나며 뒤쪽은 다른 놀이로 지켜 주세요. / 피해 26 → 30 · 간격 1.05초 · 기본 1개\"]",
+  "CHEST modal t=600.5",
+  "chest options [\"진화 준비 완료 / 꽃수첩 퍼레이드 / 꽃도장이 가까운 친구들을 잇는다. 혼자인 대장에게는 남은 도장이 60% 세기로 다시 팡! 탄속 보너스는 피해로 이어진다.\"]",
+  "FIRST EVO t=600.8 petal",
+  "CHEST modal t=900.0",
+  "chest options [\"진화 준비 완료 / 젤리 별자리 / 점프판이 별 모양 젤리 네 개가 되어 주위를 돈다.\",\"진화 준비 완료 / 도토리 소풍길 / 세 곳의 도토리 돗자리. 개수는 판 수와 피해를, 탄속 보너스는 피해를 늘리며 지속 보너스도 유지한다.\",\"진화 준비 완료 / 방울 안아주기 / 몸 주변 160px를 안아 주는 원. 개수·지속·탄속 보너스는 원의 피해로 이어지며 원거리 공격은 다른 놀이로 보완한다.\"]"
+ ],
+ "logs": [
+  "WARNING [.WebGL-0x11c0043b400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "WARNING [.WebGL-0x11c00436000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "WARNING [.WebGL-0x11c00436000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "WARNING [.WebGL-0x11c00436000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+ ],
+ "firstChest": 600.4833333331159,
+ "firstEvo": 600.8499999997822,
+ "levelsPicked": 40,
+ "recAccepted": 33,
+ "final": {
+  "scene": "Game",
+  "time": 900,
+  "level": 39,
+  "kills": 1936,
+  "save": {
+   "version": 2,
+   "bestSeconds": 900,
+   "bestKills": 1936,
+   "bestLevel": 39,
+   "coins": 457,
+   "lifetimeKills": 1936,
+   "unlocked": [
+    "anni",
+    "mongi",
+    "blue",
+    "ari",
+    "lucy"
+   ],
+   "upgrades": {},
+   "discovered": [
+    "petal",
+    "raccoon",
+    "mole",
+    "sprout",
+    "crow",
+    "bamboo_clap",
+    "elite_raccoon",
+    "bee",
+    "puddle",
+    "hedgehog",
+    "boar",
+    "hoop",
+    "elite_hedgehog",
+    "lamb",
+    "picnic",
+    "tea",
+    "knot",
+    "bubble_ball",
+    "pad",
+    "popcorn",
+    "bloom_parade",
+    "squirrel",
+    "elite_otter",
+    "otter",
+    "boss_capybara",
+    "jelly_constellation"
+   ],
+   "evolutions": [
+    "petal",
+    "puddle"
+   ],
+   "difficulty": "normal",
+   "settings": {
+    "master": 0.8,
+    "bgm": 0.5,
+    "sfx": 0.55,
+    "muted": false,
+    "reducedMotion": false,
+    "shake": true,
+    "flashes": true,
+    "damageNumbers": true,
+    "lowSpec": false
+   },
+   "ledger": {
+    "5421929e-807a-41bd-a1e1-ba91b8173fb0": {
+     "coins": 457,
+     "kills": 1936,
+     "finished": false
+    }
+   }
+  }
+ }
+}
