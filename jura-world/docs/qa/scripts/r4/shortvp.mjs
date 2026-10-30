@@ -1,0 +1,20 @@
+// 낮은 창(노트북 브라우저 ≈ 1366×650) 도달성: 각 모달의 닫기/진행 버튼이 마우스로 닿는지. 휠 스크롤·Esc도 확인.
+import {launch,shot,st,toGame,URL} from './lib.mjs';
+const H=Number(process.argv[2]||650);
+const {browser,page,logs}=await launch({width:1366,height:H});
+const reach=(sel)=>page.evaluate((sel)=>{const e=document.querySelector(sel)||[...document.querySelectorAll('button')].find(b=>b.textContent.trim()===sel);if(!e)return 'missing';const r=e.getBoundingClientRect();if(r.bottom<=0||r.top>=innerHeight)return `offscreen top=${Math.round(r.top)}`;const hit=document.elementFromPoint(r.left+r.width/2,Math.min(Math.max(r.top+r.height/2,0),innerHeight-1));const ok=!!hit&&(hit===e||e.contains(hit));return (ok?'ok':'blocked')+` top=${Math.round(r.top)} bottom=${Math.round(r.bottom)}`;},sel);
+const wheelTest=async(sel)=>{await page.mouse.move(683,300);await page.mouse.wheel(0,500);await page.waitForTimeout(200);return reach(sel);};
+await page.goto(URL);await page.waitForTimeout(1200);
+await page.getByRole('button',{name:'설정',exact:true}).click();await page.waitForTimeout(300);
+console.log('title→설정 닫기',await reach('설정 닫기'),'| after wheel:',await wheelTest('설정 닫기'));await page.keyboard.press('Tab');
+await page.keyboard.press('Escape');await page.waitForTimeout(200);console.log('  Esc closes:',(await page.getByRole('button',{name:'설정 닫기'}).count())===0);
+await page.reload();await page.waitForTimeout(1000);
+await page.getByRole('button',{name:'도감',exact:true}).click();await page.waitForTimeout(300);console.log('도감 [data-close]',await reach('[data-close]'));await page.locator('[data-close]').click().catch(()=>{});
+await toGame(page,{difficulty:'normal'});const D=(f,...a)=>page.evaluate(([f,a])=>window.__ANI_DEBUG__[f](...a),[f,a]);await D('setInvincible',true);
+await D('levelUp',1);await page.waitForTimeout(400);console.log('levelup 3장 reroll',await reach('[data-reroll]'),'skip',await reach('[data-skip]'));await D('chooseUpgrade',0);await page.waitForTimeout(200);
+await page.keyboard.press('Escape');await page.waitForTimeout(400);
+await D('resetBuild');
+const pr=await page.evaluate(()=>{const m=document.querySelector('.modal-card');const r=m.getBoundingClientRect();return {top:Math.round(r.top),bottom:Math.round(r.bottom)}});console.log('pause modal',JSON.stringify(pr),'계속',await reach('계속'));
+await shot(page,`d-pause-h${H}`);
+console.log('LOGS',logs.filter(l=>!l.includes('GPU stall')));
+await browser.close();

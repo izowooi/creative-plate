@@ -1,0 +1,1034 @@
+{
+ "out": {
+  "v": "m",
+  "diff": "normal",
+  "sampleCount": 124,
+  "fpsMin": 56,
+  "fpsMed": 60.5,
+  "fpsMax": 60.9,
+  "lowSpecEver": false,
+  "peakEnemies": 112,
+  "peakProj": 87,
+  "rows": [
+   {
+    "min": 11,
+    "dur": 60,
+    "fpsAvg": 60,
+    "p95ms": 16.7,
+    "peakAlive": 115,
+    "peakProj": 75
+   },
+   {
+    "min": 12,
+    "dur": 60,
+    "fpsAvg": 60,
+    "p95ms": 16.7,
+    "peakAlive": 102,
+    "peakProj": 95
+   },
+   {
+    "min": 13,
+    "dur": 3,
+    "fpsAvg": 60,
+    "p95ms": 16.7,
+    "peakAlive": 69,
+    "peakProj": 92
+   }
+  ],
+  "logs": []
+ },
+ "samples": [
+  {
+   "t": 603.6,
+   "fps": 56,
+   "enemies": 102,
+   "proj": 45,
+   "gems": 134,
+   "low": false
+  },
+  {
+   "t": 604.6,
+   "fps": 57.2,
+   "enemies": 111,
+   "proj": 47,
+   "gems": 135,
+   "low": false
+  },
+  {
+   "t": 605.7,
+   "fps": 58.2,
+   "enemies": 106,
+   "proj": 41,
+   "gems": 141,
+   "low": false
+  },
+  {
+   "t": 606.7,
+   "fps": 58.6,
+   "enemies": 107,
+   "proj": 38,
+   "gems": 153,
+   "low": false
+  },
+  {
+   "t": 606.9,
+   "fps": 59.2,
+   "enemies": 96,
+   "proj": 40,
+   "gems": 162,
+   "low": false
+  },
+  {
+   "t": 607.9,
+   "fps": 59.4,
+   "enemies": 106,
+   "proj": 49,
+   "gems": 155,
+   "low": false
+  },
+  {
+   "t": 608.9,
+   "fps": 59.8,
+   "enemies": 103,
+   "proj": 53,
+   "gems": 154,
+   "low": false
+  },
+  {
+   "t": 609.9,
+   "fps": 59.9,
+   "enemies": 101,
+   "proj": 52,
+   "gems": 156,
+   "low": false
+  },
+  {
+   "t": 610.9,
+   "fps": 59.9,
+   "enemies": 106,
+   "proj": 47,
+   "gems": 158,
+   "low": false
+  },
+  {
+   "t": 611.9,
+   "fps": 59.9,
+   "enemies": 103,
+   "proj": 49,
+   "gems": 152,
+   "low": false
+  },
+  {
+   "t": 613,
+   "fps": 60.2,
+   "enemies": 109,
+   "proj": 50,
+   "gems": 144,
+   "low": false
+  },
+  {
+   "t": 614,
+   "fps": 60.4,
+   "enemies": 110,
+   "proj": 47,
+   "gems": 142,
+   "low": false
+  },
+  {
+   "t": 615,
+   "fps": 60.5,
+   "enemies": 108,
+   "proj": 46,
+   "gems": 140,
+   "low": false
+  },
+  {
+   "t": 616,
+   "fps": 60.7,
+   "enemies": 109,
+   "proj": 52,
+   "gems": 138,
+   "low": false
+  },
+  {
+   "t": 617,
+   "fps": 60.5,
+   "enemies": 101,
+   "proj": 47,
+   "gems": 149,
+   "low": false
+  },
+  {
+   "t": 618,
+   "fps": 60.4,
+   "enemies": 104,
+   "proj": 50,
+   "gems": 136,
+   "low": false
+  },
+  {
+   "t": 619,
+   "fps": 60.5,
+   "enemies": 101,
+   "proj": 52,
+   "gems": 146,
+   "low": false
+  },
+  {
+   "t": 620,
+   "fps": 60.6,
+   "enemies": 110,
+   "proj": 44,
+   "gems": 147,
+   "low": false
+  },
+  {
+   "t": 621,
+   "fps": 60.7,
+   "enemies": 107,
+   "proj": 55,
+   "gems": 152,
+   "low": false
+  },
+  {
+   "t": 622,
+   "fps": 60.8,
+   "enemies": 102,
+   "proj": 48,
+   "gems": 153,
+   "low": false
+  },
+  {
+   "t": 623,
+   "fps": 60.9,
+   "enemies": 101,
+   "proj": 51,
+   "gems": 158,
+   "low": false
+  },
+  {
+   "t": 624,
+   "fps": 60.6,
+   "enemies": 109,
+   "proj": 46,
+   "gems": 157,
+   "low": false
+  },
+  {
+   "t": 625,
+   "fps": 60.7,
+   "enemies": 104,
+   "proj": 50,
+   "gems": 163,
+   "low": false
+  },
+  {
+   "t": 626,
+   "fps": 60.5,
+   "enemies": 108,
+   "proj": 46,
+   "gems": 164,
+   "low": false
+  },
+  {
+   "t": 627,
+   "fps": 60.7,
+   "enemies": 104,
+   "proj": 45,
+   "gems": 181,
+   "low": false
+  },
+  {
+   "t": 628.1,
+   "fps": 60.7,
+   "enemies": 102,
+   "proj": 44,
+   "gems": 182,
+   "low": false
+  },
+  {
+   "t": 629.1,
+   "fps": 60.6,
+   "enemies": 105,
+   "proj": 43,
+   "gems": 178,
+   "low": false
+  },
+  {
+   "t": 630.1,
+   "fps": 60.7,
+   "enemies": 109,
+   "proj": 49,
+   "gems": 173,
+   "low": false
+  },
+  {
+   "t": 630.2,
+   "fps": 60.5,
+   "enemies": 109,
+   "proj": 49,
+   "gems": 172,
+   "low": false
+  },
+  {
+   "t": 631,
+   "fps": 60.4,
+   "enemies": 109,
+   "proj": 50,
+   "gems": 114,
+   "low": false
+  },
+  {
+   "t": 631.2,
+   "fps": 60.5,
+   "enemies": 108,
+   "proj": 50,
+   "gems": 72,
+   "low": false
+  },
+  {
+   "t": 632.2,
+   "fps": 60.6,
+   "enemies": 107,
+   "proj": 50,
+   "gems": 13,
+   "low": false
+  },
+  {
+   "t": 633.2,
+   "fps": 60.5,
+   "enemies": 106,
+   "proj": 55,
+   "gems": 15,
+   "low": false
+  },
+  {
+   "t": 633.3,
+   "fps": 60.4,
+   "enemies": 103,
+   "proj": 55,
+   "gems": 17,
+   "low": false
+  },
+  {
+   "t": 634.3,
+   "fps": 60.5,
+   "enemies": 103,
+   "proj": 57,
+   "gems": 24,
+   "low": false
+  },
+  {
+   "t": 635.4,
+   "fps": 60.4,
+   "enemies": 98,
+   "proj": 62,
+   "gems": 32,
+   "low": false
+  },
+  {
+   "t": 636.4,
+   "fps": 60.5,
+   "enemies": 90,
+   "proj": 49,
+   "gems": 48,
+   "low": false
+  },
+  {
+   "t": 637.4,
+   "fps": 60.7,
+   "enemies": 92,
+   "proj": 61,
+   "gems": 49,
+   "low": false
+  },
+  {
+   "t": 638.4,
+   "fps": 60.5,
+   "enemies": 86,
+   "proj": 53,
+   "gems": 66,
+   "low": false
+  },
+  {
+   "t": 638.7,
+   "fps": 60.6,
+   "enemies": 100,
+   "proj": 54,
+   "gems": 72,
+   "low": false
+  },
+  {
+   "t": 639.7,
+   "fps": 60.5,
+   "enemies": 100,
+   "proj": 61,
+   "gems": 78,
+   "low": false
+  },
+  {
+   "t": 640.7,
+   "fps": 60.3,
+   "enemies": 109,
+   "proj": 51,
+   "gems": 77,
+   "low": false
+  },
+  {
+   "t": 641.7,
+   "fps": 60.3,
+   "enemies": 102,
+   "proj": 58,
+   "gems": 83,
+   "low": false
+  },
+  {
+   "t": 642.7,
+   "fps": 60.4,
+   "enemies": 109,
+   "proj": 58,
+   "gems": 81,
+   "low": false
+  },
+  {
+   "t": 643.7,
+   "fps": 60.3,
+   "enemies": 110,
+   "proj": 63,
+   "gems": 85,
+   "low": false
+  },
+  {
+   "t": 644.7,
+   "fps": 60.5,
+   "enemies": 111,
+   "proj": 67,
+   "gems": 69,
+   "low": false
+  },
+  {
+   "t": 645.7,
+   "fps": 60.6,
+   "enemies": 107,
+   "proj": 61,
+   "gems": 77,
+   "low": false
+  },
+  {
+   "t": 646.7,
+   "fps": 60.5,
+   "enemies": 101,
+   "proj": 54,
+   "gems": 73,
+   "low": false
+  },
+  {
+   "t": 647.8,
+   "fps": 60.6,
+   "enemies": 109,
+   "proj": 65,
+   "gems": 68,
+   "low": false
+  },
+  {
+   "t": 648.8,
+   "fps": 60.5,
+   "enemies": 112,
+   "proj": 61,
+   "gems": 68,
+   "low": false
+  },
+  {
+   "t": 649.8,
+   "fps": 60.6,
+   "enemies": 111,
+   "proj": 66,
+   "gems": 63,
+   "low": false
+  },
+  {
+   "t": 650.8,
+   "fps": 60.4,
+   "enemies": 109,
+   "proj": 56,
+   "gems": 64,
+   "low": false
+  },
+  {
+   "t": 651.8,
+   "fps": 60.6,
+   "enemies": 109,
+   "proj": 63,
+   "gems": 63,
+   "low": false
+  },
+  {
+   "t": 652.8,
+   "fps": 60.4,
+   "enemies": 102,
+   "proj": 58,
+   "gems": 75,
+   "low": false
+  },
+  {
+   "t": 653.8,
+   "fps": 60.3,
+   "enemies": 107,
+   "proj": 54,
+   "gems": 88,
+   "low": false
+  },
+  {
+   "t": 654.8,
+   "fps": 60.5,
+   "enemies": 112,
+   "proj": 55,
+   "gems": 87,
+   "low": false
+  },
+  {
+   "t": 655.8,
+   "fps": 60.4,
+   "enemies": 107,
+   "proj": 58,
+   "gems": 95,
+   "low": false
+  },
+  {
+   "t": 656.8,
+   "fps": 60.5,
+   "enemies": 110,
+   "proj": 53,
+   "gems": 96,
+   "low": false
+  },
+  {
+   "t": 657.8,
+   "fps": 60.4,
+   "enemies": 103,
+   "proj": 51,
+   "gems": 104,
+   "low": false
+  },
+  {
+   "t": 658.8,
+   "fps": 60.5,
+   "enemies": 98,
+   "proj": 58,
+   "gems": 113,
+   "low": false
+  },
+  {
+   "t": 659.8,
+   "fps": 60.4,
+   "enemies": 104,
+   "proj": 57,
+   "gems": 120,
+   "low": false
+  },
+  {
+   "t": 660.9,
+   "fps": 60.7,
+   "enemies": 97,
+   "proj": 62,
+   "gems": 107,
+   "low": false
+  },
+  {
+   "t": 661.9,
+   "fps": 60.8,
+   "enemies": 75,
+   "proj": 61,
+   "gems": 115,
+   "low": false
+  },
+  {
+   "t": 662.9,
+   "fps": 60.6,
+   "enemies": 71,
+   "proj": 69,
+   "gems": 105,
+   "low": false
+  },
+  {
+   "t": 663.9,
+   "fps": 60.7,
+   "enemies": 62,
+   "proj": 72,
+   "gems": 109,
+   "low": false
+  },
+  {
+   "t": 664.9,
+   "fps": 60.8,
+   "enemies": 50,
+   "proj": 63,
+   "gems": 114,
+   "low": false
+  },
+  {
+   "t": 665.9,
+   "fps": 60.6,
+   "enemies": 31,
+   "proj": 71,
+   "gems": 114,
+   "low": false
+  },
+  {
+   "t": 666.9,
+   "fps": 60.7,
+   "enemies": 47,
+   "proj": 64,
+   "gems": 99,
+   "low": false
+  },
+  {
+   "t": 667.9,
+   "fps": 60.5,
+   "enemies": 41,
+   "proj": 65,
+   "gems": 98,
+   "low": false
+  },
+  {
+   "t": 668.9,
+   "fps": 60.4,
+   "enemies": 43,
+   "proj": 68,
+   "gems": 96,
+   "low": false
+  },
+  {
+   "t": 669.6,
+   "fps": 60.5,
+   "enemies": 48,
+   "proj": 62,
+   "gems": 90,
+   "low": false
+  },
+  {
+   "t": 670.6,
+   "fps": 60.7,
+   "enemies": 43,
+   "proj": 62,
+   "gems": 94,
+   "low": false
+  },
+  {
+   "t": 671.6,
+   "fps": 60.5,
+   "enemies": 46,
+   "proj": 74,
+   "gems": 95,
+   "low": false
+  },
+  {
+   "t": 672.6,
+   "fps": 60.4,
+   "enemies": 47,
+   "proj": 67,
+   "gems": 87,
+   "low": false
+  },
+  {
+   "t": 673.7,
+   "fps": 60.3,
+   "enemies": 36,
+   "proj": 64,
+   "gems": 94,
+   "low": false
+  },
+  {
+   "t": 674.7,
+   "fps": 60.5,
+   "enemies": 47,
+   "proj": 55,
+   "gems": 82,
+   "low": false
+  },
+  {
+   "t": 675.7,
+   "fps": 60.6,
+   "enemies": 44,
+   "proj": 55,
+   "gems": 81,
+   "low": false
+  },
+  {
+   "t": 676.7,
+   "fps": 60.4,
+   "enemies": 48,
+   "proj": 63,
+   "gems": 80,
+   "low": false
+  },
+  {
+   "t": 677.7,
+   "fps": 60.6,
+   "enemies": 48,
+   "proj": 65,
+   "gems": 83,
+   "low": false
+  },
+  {
+   "t": 678.7,
+   "fps": 60.4,
+   "enemies": 48,
+   "proj": 64,
+   "gems": 86,
+   "low": false
+  },
+  {
+   "t": 679.7,
+   "fps": 60.6,
+   "enemies": 48,
+   "proj": 61,
+   "gems": 86,
+   "low": false
+  },
+  {
+   "t": 680.7,
+   "fps": 60.4,
+   "enemies": 49,
+   "proj": 48,
+   "gems": 87,
+   "low": false
+  },
+  {
+   "t": 681.7,
+   "fps": 60.6,
+   "enemies": 49,
+   "proj": 38,
+   "gems": 92,
+   "low": false
+  },
+  {
+   "t": 682.7,
+   "fps": 60.4,
+   "enemies": 47,
+   "proj": 59,
+   "gems": 91,
+   "low": false
+  },
+  {
+   "t": 683.7,
+   "fps": 60.3,
+   "enemies": 48,
+   "proj": 54,
+   "gems": 90,
+   "low": false
+  },
+  {
+   "t": 684.7,
+   "fps": 60.5,
+   "enemies": 48,
+   "proj": 66,
+   "gems": 96,
+   "low": false
+  },
+  {
+   "t": 685.7,
+   "fps": 60.4,
+   "enemies": 39,
+   "proj": 51,
+   "gems": 97,
+   "low": false
+  },
+  {
+   "t": 686.7,
+   "fps": 60.3,
+   "enemies": 41,
+   "proj": 48,
+   "gems": 94,
+   "low": false
+  },
+  {
+   "t": 687.7,
+   "fps": 60.5,
+   "enemies": 36,
+   "proj": 46,
+   "gems": 100,
+   "low": false
+  },
+  {
+   "t": 688.7,
+   "fps": 60.6,
+   "enemies": 47,
+   "proj": 41,
+   "gems": 92,
+   "low": false
+  },
+  {
+   "t": 689.7,
+   "fps": 60.4,
+   "enemies": 45,
+   "proj": 49,
+   "gems": 98,
+   "low": false
+  },
+  {
+   "t": 690.7,
+   "fps": 60.4,
+   "enemies": 35,
+   "proj": 49,
+   "gems": 119,
+   "low": false
+  },
+  {
+   "t": 691.7,
+   "fps": 60.7,
+   "enemies": 44,
+   "proj": 64,
+   "gems": 110,
+   "low": false
+  },
+  {
+   "t": 692.3,
+   "fps": 60.5,
+   "enemies": 40,
+   "proj": 66,
+   "gems": 56,
+   "low": false
+  },
+  {
+   "t": 693.3,
+   "fps": 60.6,
+   "enemies": 35,
+   "proj": 60,
+   "gems": 18,
+   "low": false
+  },
+  {
+   "t": 694.3,
+   "fps": 60.5,
+   "enemies": 36,
+   "proj": 53,
+   "gems": 25,
+   "low": false
+  },
+  {
+   "t": 695.3,
+   "fps": 60.6,
+   "enemies": 44,
+   "proj": 67,
+   "gems": 23,
+   "low": false
+  },
+  {
+   "t": 696.3,
+   "fps": 60.5,
+   "enemies": 44,
+   "proj": 72,
+   "gems": 28,
+   "low": false
+  },
+  {
+   "t": 697.3,
+   "fps": 60.6,
+   "enemies": 44,
+   "proj": 78,
+   "gems": 33,
+   "low": false
+  },
+  {
+   "t": 697.9,
+   "fps": 60.7,
+   "enemies": 48,
+   "proj": 82,
+   "gems": 38,
+   "low": false
+  },
+  {
+   "t": 698.9,
+   "fps": 60.8,
+   "enemies": 41,
+   "proj": 85,
+   "gems": 38,
+   "low": false
+  },
+  {
+   "t": 699.9,
+   "fps": 60.6,
+   "enemies": 40,
+   "proj": 82,
+   "gems": 36,
+   "low": false
+  },
+  {
+   "t": 700.9,
+   "fps": 60.7,
+   "enemies": 41,
+   "proj": 70,
+   "gems": 42,
+   "low": false
+  },
+  {
+   "t": 701.9,
+   "fps": 60.8,
+   "enemies": 41,
+   "proj": 70,
+   "gems": 41,
+   "low": false
+  },
+  {
+   "t": 702.9,
+   "fps": 60.8,
+   "enemies": 42,
+   "proj": 81,
+   "gems": 46,
+   "low": false
+  },
+  {
+   "t": 703.9,
+   "fps": 60.9,
+   "enemies": 41,
+   "proj": 78,
+   "gems": 52,
+   "low": false
+  },
+  {
+   "t": 704.9,
+   "fps": 60.9,
+   "enemies": 43,
+   "proj": 78,
+   "gems": 56,
+   "low": false
+  },
+  {
+   "t": 706,
+   "fps": 60.7,
+   "enemies": 42,
+   "proj": 76,
+   "gems": 64,
+   "low": false
+  },
+  {
+   "t": 707,
+   "fps": 60.8,
+   "enemies": 41,
+   "proj": 83,
+   "gems": 78,
+   "low": false
+  },
+  {
+   "t": 708,
+   "fps": 60.6,
+   "enemies": 43,
+   "proj": 87,
+   "gems": 76,
+   "low": false
+  },
+  {
+   "t": 709,
+   "fps": 60.7,
+   "enemies": 47,
+   "proj": 81,
+   "gems": 76,
+   "low": false
+  },
+  {
+   "t": 710,
+   "fps": 60.5,
+   "enemies": 28,
+   "proj": 86,
+   "gems": 89,
+   "low": false
+  },
+  {
+   "t": 711,
+   "fps": 60.6,
+   "enemies": 28,
+   "proj": 84,
+   "gems": 92,
+   "low": false
+  },
+  {
+   "t": 712,
+   "fps": 60.7,
+   "enemies": 41,
+   "proj": 82,
+   "gems": 91,
+   "low": false
+  },
+  {
+   "t": 713,
+   "fps": 60.5,
+   "enemies": 39,
+   "proj": 76,
+   "gems": 92,
+   "low": false
+  },
+  {
+   "t": 714,
+   "fps": 60.7,
+   "enemies": 34,
+   "proj": 80,
+   "gems": 94,
+   "low": false
+  },
+  {
+   "t": 715,
+   "fps": 60.7,
+   "enemies": 35,
+   "proj": 71,
+   "gems": 98,
+   "low": false
+  },
+  {
+   "t": 716,
+   "fps": 60.8,
+   "enemies": 39,
+   "proj": 77,
+   "gems": 100,
+   "low": false
+  },
+  {
+   "t": 717,
+   "fps": 60.6,
+   "enemies": 41,
+   "proj": 82,
+   "gems": 105,
+   "low": false
+  },
+  {
+   "t": 718,
+   "fps": 60.5,
+   "enemies": 46,
+   "proj": 81,
+   "gems": 109,
+   "low": false
+  },
+  {
+   "t": 719,
+   "fps": 60.6,
+   "enemies": 38,
+   "proj": 83,
+   "gems": 113,
+   "low": false
+  },
+  {
+   "t": 720,
+   "fps": 60.7,
+   "enemies": 40,
+   "proj": 82,
+   "gems": 114,
+   "low": false
+  },
+  {
+   "t": 721,
+   "fps": 60.8,
+   "enemies": 53,
+   "proj": 80,
+   "gems": 110,
+   "low": false
+  },
+  {
+   "t": 722.1,
+   "fps": 60.8,
+   "enemies": 62,
+   "proj": 76,
+   "gems": 111,
+   "low": false
+  }
+ ]
+}
