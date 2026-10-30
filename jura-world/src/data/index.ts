@@ -79,7 +79,7 @@ export function validateData(d: GameData): GameData {
     const rewardCountWeights=s.rules.chest?.rewardCountWeights;
     const r = s.rules = withDefaults(stages[0].rules, s.rules) as StageRules;
     r.chest.rewardCountWeights=rewardCountWeights;
-    r.difficultyOptions=r.difficultyOptions.map(d=>({...d,xpMultiplier:d.xpMultiplier ?? 1}));
+    r.difficultyOptions=r.difficultyOptions.map(d=>({...d,xpMultiplier:d.xpMultiplier ?? 1,threatGrowthStartSeconds:d.threatGrowthStartSeconds ?? 180,normalHpGrowthPerMinute:d.normalHpGrowthPerMinute ?? 0,normalSpeedGrowthPerMinute:d.normalSpeedGrowthPerMinute ?? 0}));
     typedLike(stages[0].rules,r,'stage rules');
     for (const key of Object.keys(r)) if (!(key in stages[0].rules)) console.debug('Game data: unsupported stage rule',key);
     check(r.schemaVersion===1 && r.endCondition==='bossDefeated' && r.bossClockMode==='freezeAtDuration' && r.bossTimeoutSeconds===null && r.eventStatsMode==='absolute', 'stage contract');
@@ -88,7 +88,12 @@ export function validateData(d: GameData): GameData {
     if(r.chest.rewardCountWeights)check(Object.values(r.chest.rewardCountWeights).every(n=>finite(n)) && Object.values(r.chest.rewardCountWeights).reduce((a,b)=>a+b,0)>0,'chest reward weights');
     check(r.chest.storageSlots===1 && r.chest.selection==='playerChoice' && r.chest.normalReward==='oneOwnedLevel', 'chest rules');
     check(r.difficultyOptions.some(v=>v.id===r.defaultDifficultyId) && new Set(r.difficultyOptions.map(v=>v.id)).size===r.difficultyOptions.length, 'difficulty ids');
-    for (const v of r.difficultyOptions) { for (const k of ['enemyHpMultiplier','enemySpeedMultiplier','enemyDamageMultiplier','spawnMultiplier'] as const) check(finite(v[k],0.01), 'difficulty multiplier'); check(Number.isInteger(v.bonusRevivals), 'revivals'); if(v.xpMultiplier!==undefined)check(finite(v.xpMultiplier,.01),'difficulty XP'); }
+    for (const v of r.difficultyOptions) {
+      for (const k of ['enemyHpMultiplier','enemySpeedMultiplier','enemyDamageMultiplier','spawnMultiplier'] as const) check(finite(v[k],0.01), 'difficulty multiplier');
+      check(Number.isInteger(v.bonusRevivals), 'revivals'); if(v.xpMultiplier!==undefined)check(finite(v.xpMultiplier,.01),'difficulty XP');
+      if(v.bossHpMultiplier!==undefined)check(finite(v.bossHpMultiplier) && v.bossHpMultiplier>0,'difficulty boss HP');
+      for(const k of ['threatGrowthStartSeconds','normalHpGrowthPerMinute','normalSpeedGrowthPerMinute'] as const)check(finite(v[k]),`difficulty ${k}`);
+    }
     for (const n of Object.values(r.baseResources)) check(Number.isInteger(n), 'base resources');
     for (const event of r.scheduledPickups) check(finite(event.at) && event.at<=s.durationMinutes*60 && ['heal','magnet'].includes(event.kind), 'scheduled pickup');
     for (const n of [r.pickups.healFraction,r.pickups.normalDropChance,r.pickups.luckDropChanceCap,r.pickups.lowHpThreshold,r.selection.fourthCardChanceCap,r.selection.skipXpFraction,r.chest.fallbackHealFraction]) check(finite(n) && n<=1, 'rule fraction');
@@ -108,7 +113,7 @@ function typedLike(template: unknown, value: unknown, path: string): void {
   if(typeof template==='number'){check(finite(value),path);return;}
   if(template===null){check(value===null,path);return;}
   if(Array.isArray(template)){check(Array.isArray(value),path);if(template.length)for(const row of value)typedLike(template[0],row,path+'[]');return;}
-  if(typeof template==='object'){check(value && typeof value==='object' && !Array.isArray(value),path);for(const [key,expected]of Object.entries(template!)){if(path==='stage rules.chest' && key==='rewardCountWeights' && (value as Record<string,unknown>)[key]===undefined)continue;typedLike(expected,(value as Record<string,unknown>)[key],path+'.'+key);}return;}
+  if(typeof template==='object'){check(value && typeof value==='object' && !Array.isArray(value),path);for(const [key,expected]of Object.entries(template!)){if((path==='stage rules.chest' && key==='rewardCountWeights' || path==='stage rules.difficultyOptions[]' && key==='bossHpMultiplier') && (value as Record<string,unknown>)[key]===undefined)continue;typedLike(expected,(value as Record<string,unknown>)[key],path+'.'+key);}return;}
   check(typeof value===typeof template,path);
 }
 export const data = validateData({ characters, weapons, passives, enemies, waves, config, upgrades, stages } as GameData);

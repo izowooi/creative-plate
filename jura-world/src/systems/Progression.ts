@@ -49,7 +49,7 @@ export class Progression {
       if (this.banished.has(w.id)) continue; const owned=this.weapons.find(o=>o.data.id===w.id);
       if (owned ? !owned.evolved && owned.level<w.levels.length : !ownedOnly && this.weapons.length<this.data.config.maxWeapons) {
         const next=w.levels[owned?.level ?? 0], previous=owned ? w.levels[owned.level-1] : undefined;
-        options.push({kind:'weapon',id:w.id,name:w.name,icon:w.icon,level:(owned?.level ?? 0)+1,description:`${w.description ?? ''}${w.soloRepeat?` · 대상이 하나면 남은 연쇄를 ${w.soloRepeat.damageFraction*100}% 피해로 반복`:''}\n피해 ${previous ? previous.damage+' → ' : ''}${next.damage} · 간격 ${next.cooldown}초 · 기본 ${next.amount}개`,recommended:owned ? '보유 무기 강화' : undefined});
+        options.push({kind:'weapon',id:w.id,name:w.name,icon:w.icon,level:(owned?.level ?? 0)+1,description:`${w.description ?? ''}\n피해 ${previous ? previous.damage+' → ' : ''}${next.damage} · 간격 ${next.cooldown}초 · 기본 ${next.amount}개`,recommended:owned ? '보유 무기 강화' : undefined});
       }
     }
     for (const p of this.data.passives) {

@@ -21,7 +21,7 @@ export interface BehaviorParams { moveSeconds?: number; restSeconds?: number; am
 export interface Resources { reroll: number; skip: number; banish: number }
 export interface UpgradeLevel { modifier: Modifier; greedBonus?: number; resources?: Resources }
 export interface MetaUpgrade { id: string; name: string; costs: number[]; levels: UpgradeLevel[] }
-export interface Difficulty { id: string; name: string; enemyHpMultiplier: number; enemyDamageMultiplier: number; enemySpeedMultiplier: number; spawnMultiplier: number; bonusRevivals: number; xpMultiplier?: number }
+export interface Difficulty { id: string; name: string; enemyHpMultiplier: number; enemyDamageMultiplier: number; enemySpeedMultiplier: number; spawnMultiplier: number; bonusRevivals: number; xpMultiplier?: number; bossHpMultiplier?: number; threatGrowthStartSeconds?: number; normalHpGrowthPerMinute?: number; normalSpeedGrowthPerMinute?: number }
 export interface StatCaps { armor: number; minCooldown: number; area: number; duration: number; amount: number }
 export interface StageRules {
   schemaVersion: number; defaultDifficultyId: string; difficultyOptions: Difficulty[];

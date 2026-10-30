@@ -1,4 +1,11 @@
-import { statKeys, type Modifier, type Stats } from '../data/schema';
+import { statKeys, type Difficulty, type EnemyData, type Modifier, type Stats } from '../data/schema';
+export function enemySpawnStats(enemy: EnemyData, difficulty: Difficulty, stageSeconds: number) {
+  const minutes=(enemy.role ?? 'normal')==='normal'?Math.max(0,Math.min(stageSeconds,900)-(difficulty.threatGrowthStartSeconds ?? 180))/60:0;
+  const hpMultiplier=enemy.role==='boss'?(difficulty.bossHpMultiplier ?? difficulty.enemyHpMultiplier):difficulty.enemyHpMultiplier;
+  const hp=enemy.hp*hpMultiplier*(1+minutes*(difficulty.normalHpGrowthPerMinute ?? 0));
+  const speedMultiplier=difficulty.enemySpeedMultiplier*(1+minutes*(difficulty.normalSpeedGrowthPerMinute ?? 0));
+  return {hp,maxHp:hp,speed:enemy.speed*speedMultiplier,speedMultiplier};
+}
 export function calculateStats(base: Stats, modifiers: Modifier[]): Stats {
   const result = { ...base };
   for (const key of statKeys) {

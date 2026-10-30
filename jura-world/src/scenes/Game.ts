@@ -34,9 +34,9 @@ export class GameScene extends Phaser.Scene {
     for(let i=0;i<28;i++){const key=texture(this,[this.stage.decorationIds[i%this.stage.decorationIds.length]],'');if(key)this.decorations.push(this.add.image((i%7-3)*320+(i%3)*38,(Math.floor(i/7)-2)*340,key).setDisplaySize(70,70).setDepth(-5));}
     this.progression=new Progression(data,character,r,[...meta.modifiers,{add:{revival:this.difficulty.bonusRevivals}}],this.random.next);this.player=createPlayer(this,character,this.progression.stats());this.lastHp=this.player.hp;save.discover(character.weapon);
     this.shadow=this.add.ellipse(0,17,36,12,0x15352d,.25).setDepth(0);
-    this.enemies=new Enemies(this,data.config.maxEnemies,this.difficulty,this.random.next);this.effects=new Effects(this);this.effects.lowSpec=save.value.settings.lowSpec;
+    this.enemies=new Enemies(this,data.config.maxEnemies,this.difficulty,this.random.next,()=>this.elapsed);this.effects=new Effects(this);this.effects.lowSpec=save.value.settings.lowSpec;
     this.gems=new Gems(this,data.config.maxGems,(xp,batch)=>{this.progression.gain(xp,batch);audio.sfx(xp>=10?'block_high':xp>=3?'block_mid':'block_low');},this.difficulty.xpMultiplier ?? 1,batch=>this.progression.endBatch(batch));
-    this.pickups=new Pickups(this,(kind,value)=>this.collectPickup(kind,value));this.combat=new Combat(this.enemies,this.gems,this.effects,e=>this.onPop(e),r.invulnerabilitySeconds);
+    this.pickups=new Pickups(this,(kind,value)=>this.collectPickup(kind,value));this.combat=new Combat(this.enemies,this.gems,this.effects,e=>this.onPop(e),r.invulnerabilitySeconds,r.economy.popsPerCoin);
     this.weapons=new Weapons(this,data.config.maxProjectiles,this.enemies,this.combat.damage,this.random.next);this.spawner=new Spawner(data,this.enemies,this.difficulty,this.random.next);this.movement=new MovementInput(this);
     this.telemetry=new Telemetry(this);for(const system of [this.progression,this.enemies,this.gems,this.pickups,this.combat,this.weapons,this.spawner])system.telemetry=this.telemetry;
     this.cameras.main.startFollow(this.player.sprite,true,1,1);audio.music(this.stage.bgmIds.stage);

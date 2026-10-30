@@ -7,12 +7,12 @@ export interface DamageStats { damage: number; pops: number; base: number; evolv
 export class Combat {
   telemetry?:Telemetry;
   kills=0; invincible=false; readonly statistics: Record<string,DamageStats>={};
-  constructor(private enemies: Enemies,private gems: Gems,private effects: Effects,private onPop: (e: Enemy)=>void,private invulnerability=.7) {}
+  constructor(private enemies: Enemies,private gems: Gems,private effects: Effects,private onPop: (e: Enemy)=>void,private invulnerability: number,private popsPerCoin: number) {}
   damage=(enemy: Enemy,amount: number,source='pickup',evolved=false,soloRepeat=false): void=>{
     if(!enemy.active)return;const effective=Math.min(enemy.hp,Math.max(0,amount));
     const stat=this.statistics[source] ??= {damage:0,pops:0,base:0,evolved:0};stat.damage+=effective;stat[evolved?'evolved':'base']+=effective;
     this.telemetry?.damage(enemy,effective,source,evolved,soloRepeat);enemy.hp-=effective;enemy.flash=enemy.elite?.06:.1;this.effects.damage(enemy.x,enemy.y,effective);audio.sfx('hit');
-    if(enemy.hp>0)return;stat.pops++;this.kills++;this.telemetry?.inc('pops.total');this.telemetry?.inc(`pops.byEnemyId.${enemy.data.id}`);this.telemetry?.inc(`pops.byRole.${enemy.data.role ?? 'normal'}`);if(this.kills%25===0)this.telemetry?.coin('popMilestones',1);if(enemy.elite)this.telemetry?.event(enemy.data.role==='boss'?'bossDefeat':'elitePop',{enemyId:enemy.data.id});this.effects.pop(enemy.x,enemy.y);audio.sfx('pop');
+    if(enemy.hp>0)return;stat.pops++;this.kills++;this.telemetry?.inc('pops.total');this.telemetry?.inc(`pops.byEnemyId.${enemy.data.id}`);this.telemetry?.inc(`pops.byRole.${enemy.data.role ?? 'normal'}`);if(this.kills%this.popsPerCoin===0)this.telemetry?.coin('popMilestones',1);if(enemy.elite)this.telemetry?.event(enemy.data.role==='boss'?'bossDefeat':'elitePop',{enemyId:enemy.data.id});this.effects.pop(enemy.x,enemy.y);audio.sfx('pop');
     if(enemy.data.role!=='boss')this.gems.drop(enemy.x,enemy.y,enemy.xp,enemy.elite?'elite':'normal');
     this.enemies.pool.release(enemy);this.onPop(enemy);
   };
