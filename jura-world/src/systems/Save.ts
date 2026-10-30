@@ -66,7 +66,7 @@ export class SaveSystem {
   }
   unlockText(c: CharacterData): string {
     const u=c.unlock; if (!u || u.kind==='default' || this.isUnlocked(c.id)) return '함께 출발할 수 있어요';
-    if (u.kind==='purchase') return `금화 ${u.coins}로 초대`;
+    if (u.kind==='purchase') return `금화 ${u.coins}개로 초대`;
     if (u.event==='surviveSeconds') return `한 판 ${u.threshold/60}분 생존 (최고 ${Math.floor(this.value.bestSeconds/60)}분)`;
     if (u.event==='enemiesPopped') return `누적 ${u.threshold}퐁 (${this.value.lifetimeKills}/${u.threshold})`;
     if (u.event==='reachLevel') return `한 판 레벨 ${u.threshold} (최고 ${this.value.bestLevel})`;
