@@ -133,3 +133,16 @@ PORT=4180 SEED=101 PREFIX=final- MOVE=1 node docs/design/r2-validation/weapons.m
 | difficulty.relaxed.bossHpMultiplier | 0.35 | 0.6 (보스 HP 4,725 → 8,100) |
 | difficulty.relaxed.minAliveBoost | 없음 | fromSeconds: 180, untilSeconds: 900, multiplier: 1.25; 기존 spawnMultiplier 0.9 유지 |
 | difficulty.relaxed.normalSpeedGrowthPerMinute | 0 | 0 유지 |
+
+## 수정 라운드 4 PD 결정
+
+| 항목 | 결정 |
+| --- | --- |
+| B-26 블록 드리프트 | `config.earlyGemDrift={untilSeconds:360,radius:420,speed:45}`. 첫 360초 미만, 플레이어 반경 420px 안의 미흡수 블록을 오래된 순서로 초속 45px 이동한다. 기존 자석 흡수·수집 보너스와 별도이며 360초부터 드리프트를 종료한다. |
+| B-26 새 무기 카드 | Lv2 이후 보유 무기 **3개 미만**이고 빈 칸·선택 가능한 새 무기가 있으면 최소 1장 보장한다. 리롤·봉인에도 적용하고 기존 추천 우선순위를 유지한다. |
+| B-26 난이도별 상한 | `earlySoftCap.maxAlive={default:160,challenge:130}`. 일반 적만 세며 엘리트·이벤트는 제외한다. 기존 숫자 형식도 지원한다. |
+| B-37 점진 해제 | `earlySoftCap.releaseUntilSeconds=480`. 360초의 초반 상한부터 480초의 기본 상한 240까지 선형 증가하며 소수점은 내린다. 도전 360/390/420/450/480초 상한은 130/157/185/212/240, 다른 난이도는 160/180/200/220/240. |
+| B-35 보스 | 도전 `bossHpMultiplier` 2.5 → 3.0, 실제 HP 33,750 → 40,500. 보통 보스 시간 목표는 **표본 중앙값 45~120초**로 넓힌다. 개별 전투 시간 분산은 빌드 차이로 수용한다. |
+| B-36 성장 | 수용. 적을 더 많이 상대하는 난이도에서 성장이 빠른 것은 위험 대비 보상이다. XP·피해·스폰 배율을 추가 조정하지 않는다. |
+
+B-38의 구름 둥지 설명은 모든 캐릭터가 쓸 수 있도록 특정 캐릭터 이름을 일반 표현으로 바꾼다. 방어·보조 무기 B-33의 피해 수치는 유지한다.

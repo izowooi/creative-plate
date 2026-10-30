@@ -25,10 +25,19 @@
   },
   "earlySoftCap": {
     "untilSeconds": 360,
-    "maxAlive": 160
+    "releaseUntilSeconds": 480,
+    "maxAlive": {
+      "default": 160,
+      "challenge": 130
+    }
   },
   "earlyCollectionBonus": {
     "untilSeconds": 300,
     "baseRadiusFraction": 0.5
+  },
+  "earlyGemDrift": {
+    "untilSeconds": 360,
+    "radius": 420,
+    "speed": 45
   }
 }

@@ -70,7 +70,14 @@ export function validateData(d: GameData): GameData {
   for (const key of ['maxEnemies','maxProjectiles','maxGems','maxWeapons','maxPassives','upgradeChoices'] as const) check(Number.isInteger(d.config[key]), `config integer ${key}`);
   for (const key of statKeys) check(finite(d.config.baseStats[key]), `base stat ${key}`);
   const cap=d.config.earlySoftCap,collection=d.config.earlyCollectionBonus;
-  if(cap)check(finite(cap.untilSeconds) && Number.isInteger(cap.maxAlive) && cap.maxAlive>0 && cap.maxAlive<=d.config.maxEnemies,'early soft cap');
+  if(cap){
+    const limits=typeof cap.maxAlive==='number'?[cap.maxAlive]:Object.values(cap.maxAlive);
+    check(finite(cap.untilSeconds) && limits.length>0 && limits.every(n=>Number.isInteger(n) && n>0 && n<=d.config.maxEnemies),'early soft cap');
+    if(typeof cap.maxAlive!=='number')check('default' in cap.maxAlive && Object.keys(cap.maxAlive).every(id=>id==='default' || d.stages.some(s=>s.rules.difficultyOptions.some(v=>v.id===id))),'early soft cap difficulty');
+    if(cap.releaseUntilSeconds!==undefined)check(finite(cap.releaseUntilSeconds) && cap.releaseUntilSeconds>cap.untilSeconds,'early soft cap release');
+  }
+  const drift=d.config.earlyGemDrift;
+  if(drift)check(finite(drift.untilSeconds) && finite(drift.radius,0.01) && finite(drift.speed,0.01),'early gem drift');
   if(collection)check(finite(collection.untilSeconds) && finite(collection.baseRadiusFraction),'early collection bonus');
   check([3, 4].includes(d.config.upgradeChoices), 'upgrade choices must be 3 or 4');
   for (const u of d.upgrades) {

@@ -6,7 +6,7 @@ import { RunRandom } from '../src/systems/Random';
 async function start(page:Page) {
   await page.route('**/assets/index-*.js',async route=>{
     const response=await route.fetch();
-    const body=(await response.text()).replace(/\(window\.__ANI_DEBUG__=(\w+)\((\w+)\)\)/,'(window.__ANI_DEBUG__=$1($2),window.__GAME=$2)');
+    const body=(await response.text()).replace(/\(window\.__ANI_DEBUG__=([$\w]+)\(([$\w]+)\)\)/,'(window.__ANI_DEBUG__=$1($2),window.__GAME=$2)');
     await route.fulfill({response,body});
   });
   await page.goto('/?debug=1&seed=101');
@@ -36,7 +36,7 @@ test('R3 B26: new weapon guaranteed from L2 on initial offers and rerolls, with 
     p.banished.add('popcorn');expect(p.candidates().some(c=>c.id==='popcorn')).toBe(false);
     for(const w of data.weapons)if(w.id!=='petal')p.banished.add(w.id);
     expect(p.candidates().some(c=>c.recommended==='새 무기 추천')).toBe(false);
-    p.banished.clear();p.giveWeapon('popcorn');expect(p.candidates().some(c=>c.recommended==='새 무기 추천')).toBe(false);
+    p.banished.clear();p.giveWeapon('popcorn');p.giveWeapon('cloud_nest');expect(p.candidates().some(c=>c.recommended==='새 무기 추천')).toBe(false);
     const limited=structuredClone(data);limited.config.maxWeapons=1;
     const single=new Progression(limited,limited.characters[0]);single.level=2;
     expect(single.candidates().filter(c=>c.kind==='weapon').every(c=>c.id==='petal')).toBe(true);
@@ -61,7 +61,7 @@ test('R3 B26/B30: timed collection bonus, exact normal cap, event exemption, rel
     const count=()=>g.enemies.pool.items.filter((e:any)=>e.active && (e.data.role??'normal')==='normal').length;
     const capped=count();g.spawner.update(10,180,g.player,1280,720);const held=count();
     const elite=g.enemies.pool.items.filter((e:any)=>e.active && e.data.role==='elite').length;
-    g.spawner.update(10,360,g.player,1280,720);const released=count();
+    g.spawner.update(10,480,g.player,1280,720);const released=count();
     const difficulty=g.stage.rules.difficultyOptions.find((d:any)=>d.id==='relaxed');
     g.spawner.difficulty=difficulty;g.spawner.fired=new Set(g.progression.data.waves.flatMap((w:any)=>(w.events??[]).map((_:any,i:number)=>`${w.minute}:${i}`)));
     const minimum=[179.99,180,899.99,900].map(t=>{
@@ -91,7 +91,7 @@ for(const viewport of [{width:1280,height:650},{width:1280,height:720},{width:39
     }
     await expect(page.locator('[data-upgrade]')).toHaveCount(4);
     for(const control of await page.locator('[data-upgrade],[data-reroll],[data-skip],[data-banish]').all())await reachable(control);
-    if(viewport.height===650)await page.screenshot({path:'docs/qa/shots/fix-r3/four-cards-1280x650.png'});
+    if(viewport.height===650)await page.screenshot({path:'test-results/fix-r3/four-cards-1280x650.png'});
     await page.locator('[data-reroll]').click();await expect(page.locator('[data-reroll]')).toContainText('(1)');
     await page.locator('[data-skip]').click();await expect(page.locator('[data-scene="LevelUp"]')).toHaveCount(0);
   });
@@ -101,7 +101,7 @@ for(const viewport of [{width:1280,height:650},{width:1280,height:720},{width:39
     for(const menu of ['settings','codex'])for(const method of ['click','escape']){
       await page.locator(`[data-${menu}]`).click();const close=page.locator('[data-close]');await reachable(close);
       const panel=page.locator(`.${menu} .modal-card`);await panel.evaluate(e=>e.scrollTop=e.scrollHeight);await reachable(close);
-      if(menu==='settings' && method==='click' && viewport.height===650)await page.screenshot({path:'docs/qa/shots/fix-r3/settings-1280x650.png'});
+      if(menu==='settings' && method==='click' && viewport.height===650)await page.screenshot({path:'test-results/fix-r3/settings-1280x650.png'});
       if(method==='click')await close.click();else await page.keyboard.press('Escape');
       await expect(page.locator('[data-close]')).toHaveCount(0);await expect(page.getByTestId('start')).toBeVisible();
     }

@@ -142,7 +142,7 @@ export class GameScene extends Phaser.Scene {
     const p=this.player,w=this.scale.width,h=this.scale.height;p.x+=this.movement.direction.x*p.stats.moveSpeed*dt;p.y+=this.movement.direction.y*p.stats.moveSpeed*dt;
     this.spawner.update(dt,this.elapsed,p,w,h);this.enemies.update(dt,p,Math.hypot(w,h)/2+150);this.weapons.update(dt,p,this.progression.weapons,this.movement.facing,w,h);
     if(this.bossDefeated){this.finish(true);return;}
-    this.progression.update(dt);this.gems.update(dt,p,w,h,this.collectionRadius); this.pickups.update(p);this.effects.update(dt);
+    this.progression.update(dt);this.gems.update(dt,p,w,h,this.collectionRadius,data.config.earlyGemDrift && this.elapsed<data.config.earlyGemDrift.untilSeconds?data.config.earlyGemDrift:undefined); this.pickups.update(p);this.effects.update(dt);
     for(const [i,event]of this.stage.rules.scheduledPickups.entries())if(!this.scheduled.has(i) && this.elapsed>=event.at){this.scheduled.add(i);this.pickups.drop(event.kind,p.x+this.movement.facing.x*70,p.y+this.movement.facing.y*70);}
     if(this.modal)return;
     const state=this.combat.update(dt,p);if(state==='over'){this.finish(false);return;}if(state==='revive'){this.openModal('Revive');return;}

@@ -13,7 +13,7 @@ async function start(page: Page, difficulty='normal') {
   await page.evaluate(()=>{window.__ANI_DEBUG__.setInvincible();window.__ANI_DEBUG__.resetBuild();});
 }
 
-for (const [id, hp, speedRate] of [['relaxed',8100,0],['normal',20250,.005],['challenge',33750,.0075]] as const) {
+for (const [id, hp, speedRate] of [['relaxed',8100,0],['normal',20250,.005],['challenge',40500,.0075]] as const) {
   const difficulty=data.stages[0].rules.difficultyOptions.find(d=>d.id===id)!;
 
   test(`R2b B20 e2e: ${id} boss hp/maxHp replace the normal multiplier`, async({page})=>{
@@ -153,7 +153,7 @@ test('R2b B18: nonzero HP/speed growth is linear, capped at 900s and excludes ev
   const difficulty={...data.stages[0].rules.difficultyOptions[2],normalHpGrowthPerMinute:.02,normalSpeedGrowthPerMinute:.01};
   for(const enemy of data.enemies)for(const seconds of [0,60,179.99,180,240,600,900,1200]){
     const actual=enemySpawnStats(enemy,difficulty,seconds),minutes=enemy.role==='normal'?Math.max(0,Math.min(seconds,900)-180)/60:0;
-    const hp=enemy.hp*(enemy.role==='boss'?2.5:1.2)*(1+minutes*.02);
+    const hp=enemy.hp*(enemy.role==='boss'?3:1.2)*(1+minutes*.02);
     expect(actual.hp).toBeCloseTo(hp);expect(actual.maxHp).toBeCloseTo(hp);
     expect(actual.speed).toBeCloseTo(enemy.speed*difficulty.enemySpeedMultiplier*(1+minutes*.01));
   }
