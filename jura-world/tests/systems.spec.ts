@@ -46,3 +46,17 @@ test('pattern scaling keeps area square-root, amount and duration roles distinct
   for(const w of data.weapons){const base=w.levels[5],s=scaledLevel(base,w.scaling!,{stats});expect(s.amount).toBe(base.amount+(w.scaling!.amount?4:0));expect(s.radius).toBeCloseTo(base.radius*(w.scaling!.area?1.5:1));expect(s.duration).toBeCloseTo(base.duration*(w.scaling!.duration?2:1));expect(s.speed).toBeCloseTo(base.speed*(w.scaling!.projectileSpeed?1.48:1));expect(s.cooldown).toBeCloseTo(base.cooldown*.6);}
   const bad=structuredClone(data);(bad.stages[0].rules.chest as unknown as {coinReward:string}).coinReward='20';expect(()=>validateData(bad)).toThrow('stage rules.chest.coinReward');
 });
+
+test('2b damage conversion uses capped bonus stats once; validates both evolution contracts',async()=>{
+  const {scaledLevel}=await import('../src/systems/WeaponStats');
+  const bubble=data.weapons.find(w=>w.id==='bubble_ball')!.evolution!,stats={...data.config.baseStats,amount:4,duration:1.48,projectileSpeed:1.72};
+  expect(scaledLevel(bubble.stats,bubble.scaling!,{stats},bubble.bonusDamageScaling).damage).toBeCloseTo(211.2);
+  const acorn=data.weapons.find(w=>w.id==='hoop')!.evolution!;
+  const s=scaledLevel(acorn.stats,acorn.scaling!,{stats:{...stats,projectileSpeed:1}},acorn.bonusDamageScaling);expect(s.damage).toBeCloseTo(140.8);expect(s.amount).toBe(7);
+  for(const mutate of [(d:typeof data)=>{d.weapons[0].evolution!.soloRepeat={maxRepeats:10,damageFraction:.6};},(d:typeof data)=>{d.weapons[0].evolution!.bonusDamageScaling={amount:-1};},(d:typeof data)=>{d.weapons[0].soloRepeat={maxRepeats:1,damageFraction:Infinity};}]){const bad=structuredClone(data);mutate(bad);expect(()=>validateData(bad)).toThrow();}
+});
+
+test('2b optional fields default to no conversion, no repeats and a one-slot chest',()=>{
+  const copy=structuredClone(data);delete copy.stages[0].rules.chest.rewardCountWeights;for(const d of copy.stages[0].rules.difficultyOptions)delete d.xpMultiplier;
+  validateData(copy);expect(copy.stages[0].rules.chest.rewardCountWeights).toBeUndefined();expect(copy.stages[0].rules.difficultyOptions.every(d=>d.xpMultiplier===1)).toBe(true);
+});

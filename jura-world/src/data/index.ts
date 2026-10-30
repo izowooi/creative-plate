@@ -40,7 +40,11 @@ export function validateData(d: GameData): GameData {
   const evoIds = new Set<string>();
   for (const w of d.weapons) {
     check(patterns.includes(w.pattern) && w.levels.length, `weapon ${w.id}`); w.levels.forEach(level); scaling(w.scaling);
-    if(w.soloRepeat)check(Number.isInteger(w.soloRepeat.maxRepeats) && w.soloRepeat.maxRepeats>0 && finite(w.soloRepeat.damageFraction) && w.soloRepeat.damageFraction<=1,'solo repeat');
+    for(const definition of [w,w.evolution])if(definition){
+      const repeat=definition.soloRepeat;
+      if(repeat)check(Number.isInteger(repeat.maxRepeats) && repeat.maxRepeats>=0 && repeat.maxRepeats<=9 && finite(repeat.damageFraction) && repeat.damageFraction<=1,'solo repeat');
+      for(const [key,value]of Object.entries(definition.bonusDamageScaling ?? {}))check(['amount','duration','projectileSpeed'].includes(key) && finite(value),'bonus damage scaling');
+    }
     if (w.hitIntervalSeconds !== undefined) check(finite(w.hitIntervalSeconds, 0.001), 'hit interval');
     if (w.evolution) { scaling(w.evolution.scaling); if (w.evolution.minSeconds !== undefined) check(finite(w.evolution.minSeconds), 'evolution time'); if (w.evolution.id) { check(!evoIds.has(w.evolution.id) && !d.weapons.some(x=>x.id===w.evolution!.id), 'evolution id'); evoIds.add(w.evolution.id); } }
     if (w.evolution) { check(d.passives.some(p => p.id === w.evolution!.passiveId) && patterns.includes(w.evolution.pattern), `evolution ${w.id}`); level(w.evolution.stats); }
@@ -72,7 +76,9 @@ export function validateData(d: GameData): GameData {
   }
   for (const s of d.stages) {
     check(s.wavesFile === 'waves.json' && d.enemies.some(e=>e.id===s.bossId && e.role==='boss') && finite(s.durationMinutes,1), 'stage reference'); unlock(s.unlock);
+    const rewardCountWeights=s.rules.chest?.rewardCountWeights;
     const r = s.rules = withDefaults(stages[0].rules, s.rules) as StageRules;
+    r.chest.rewardCountWeights=rewardCountWeights;
     r.difficultyOptions=r.difficultyOptions.map(d=>({...d,xpMultiplier:d.xpMultiplier ?? 1}));
     typedLike(stages[0].rules,r,'stage rules');
     for (const key of Object.keys(r)) if (!(key in stages[0].rules)) console.debug('Game data: unsupported stage rule',key);
@@ -102,7 +108,7 @@ function typedLike(template: unknown, value: unknown, path: string): void {
   if(typeof template==='number'){check(finite(value),path);return;}
   if(template===null){check(value===null,path);return;}
   if(Array.isArray(template)){check(Array.isArray(value),path);if(template.length)for(const row of value)typedLike(template[0],row,path+'[]');return;}
-  if(typeof template==='object'){check(value && typeof value==='object' && !Array.isArray(value),path);for(const [key,expected]of Object.entries(template!))typedLike(expected,(value as Record<string,unknown>)[key],path+'.'+key);return;}
+  if(typeof template==='object'){check(value && typeof value==='object' && !Array.isArray(value),path);for(const [key,expected]of Object.entries(template!)){if(path==='stage rules.chest' && key==='rewardCountWeights' && (value as Record<string,unknown>)[key]===undefined)continue;typedLike(expected,(value as Record<string,unknown>)[key],path+'.'+key);}return;}
   check(typeof value===typeof template,path);
 }
 export const data = validateData({ characters, weapons, passives, enemies, waves, config, upgrades, stages } as GameData);

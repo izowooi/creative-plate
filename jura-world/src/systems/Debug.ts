@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { save } from '../store';
 import { data } from '../data';
+import { telemetryCapabilities } from './Telemetry';
 import { assetEntries } from './Assets';
 import { patterns, type Pattern } from '../data/schema';
 import type { GameScene } from '../scenes/Game';
@@ -11,10 +12,17 @@ export function installDebug(game: Phaser.Game) {
     const scene = game.scene.getScene('Game') as GameScene | null;
     return scene?.player && !scene.ended && (game.scene.isActive('Game') || game.scene.isPaused('Game')) ? scene : undefined;
   };
-  return {
+  const api = {
+    getTelemetry: () => (game.scene.getScene('Game') as GameScene | null)?.telemetry?.snapshot() ?? null,
+    telemetry: () => (game.scene.getScene('Game') as GameScene | null)?.telemetry?.snapshot().minutes ?? [],
+    getTelemetryCapabilities: () => ({...telemetryCapabilities}),
+    autopilot: (value=true):void => {const g=current();if(g)g.autopilotEnabled=Boolean(value);},
+    advance: (seconds:number):void => {const g=current();if(g && Number.isFinite(seconds))g.debugAdvance(Math.max(0,Math.min(60,seconds)));},
+    movePlayer: (x:number,y:number):void => {const g=current();if(g && Number.isFinite(x) && Number.isFinite(y)){g.player.x=x;g.player.y=y;}},
     getState: () => {
       const g = current();
       return {
+        autopilot:g?.autopilotEnabled ?? false,damageNumbers:g?.effects.debugNumbers() ?? [],display:g?{player:g.player.sprite.displayHeight,enemies:g.enemies.pool.items.filter(e=>e.active).map(e=>({role:e.data.role,size:e.sprite.displayHeight})),gems:g.gems.pool.items.filter(e=>e.active).map(e=>({value:e.value,size:e.sprite.displayHeight})),pickups:g.pickups.pool.items.filter(e=>e.active).map(e=>({kind:e.kind,size:e.sprite.displayHeight})),decorations:g.children.list.filter(e=>e instanceof Phaser.GameObjects.Image && e.depth===-5).map(e=>({x:(e as Phaser.GameObjects.Image).x,y:(e as Phaser.GameObjects.Image).y}))}:null,
         scene: game.scene.getScenes(true).map(s => s.scene.key).filter(key => key !== 'HUD').at(-1) ?? 'Boot',
         characterId:g?.progression.character.id, difficulty:g?.difficulty.id, bossStarted:g?.bossStarted ?? false,bossElapsedSeconds:g?.bossElapsedSeconds ?? 0,modal:g?.modal,storedChest:g?.storedChest ?? false, coins:g?.coins() ?? 0, resources:g?{reroll:g.rerolls,skip:g.skips,banish:g.banishes}:null,lowSpec:g?.effects.lowSpec ?? false, hazards:g?.enemies.hazards.count ?? 0,
         enemyDetails:g?.enemies.pool.items.filter(e=>e.active).sort((a,b)=>(b.elite?1:0)-(a.elite?1:0)).slice(0,20).map(e=>({id:e.data.id,generation:e.id,hp:e.hp,maxHp:e.maxHp,damage:e.damage,speed:e.speed,role:e.data.role,state:e.state,heading:e.heading,x:e.x,y:e.y})) ?? [],
@@ -32,7 +40,7 @@ export function installDebug(game: Phaser.Game) {
     setTimeScale: (value: number): void => { const g = current(); if (g && Number.isFinite(value)) g.timeScale = Phaser.Math.Clamp(value, 0.1, 30); },
     levelUp: (count = 1): void => {
       const g = current(); if (!g || !Number.isFinite(count)) return;
-      for (let i = 0; i < Math.min(100, Math.max(1, Math.floor(count))); i++) g.progression.gain(g.progression.requiredXp - g.progression.xp);
+      for (let i = 0; i < Math.min(100, Math.max(1, Math.floor(count))); i++) {const xp=g.progression.requiredXp-g.progression.xp;g.telemetry.inc('xp.debugGranted',xp);g.progression.gain(xp);}
       g.openLevelUp();
     },
     chooseUpgrade: (index = 0): boolean => game.scene.isActive('LevelUp') && (game.scene.getScene('LevelUp') as LevelUp).choose(index),
@@ -60,16 +68,20 @@ export function installDebug(game: Phaser.Game) {
     unlockAll: ():void=>{save.value.unlocked=data.characters.map(c=>c.id);save.persist();},
     getSave: ()=>structuredClone(save.value),
     setCoins: (coins:number):void=>{if(Number.isFinite(coins)){save.value.coins=Math.max(0,Math.floor(coins));save.persist();}},
-    setElapsed: (seconds:number):void=>{const g=current();if(g && Number.isFinite(seconds)){g.elapsed=Math.min(g.duration,Math.max(0,seconds));g.simulationTime=g.elapsed;}},
-    damagePlayer: (amount:number):void=>{const g=current();if(g && Number.isFinite(amount))g.player.hp-=Math.max(0,amount);},
+    setElapsed: (seconds:number):void=>{const g=current();if(g && Number.isFinite(seconds)){g.telemetry.close();g.elapsed=Math.min(g.duration,Math.max(0,seconds));g.telemetry.stageSeconds=g.elapsed;}},
+    damagePlayer: (amount:number):void=>{const g=current();if(g && Number.isFinite(amount))g.player.hp=Math.max(0,g.player.hp-Math.max(0,amount));},
     damageEnemies: (amount:number,role?:string):void=>{const g=current();if(g && Number.isFinite(amount))for(const e of g.enemies.pool.items)if(e.active && (!role || e.data.role===role))g.combat.damage(e,Math.max(0,amount),'debug');},
-    trainingTarget: (hp=100000):void=>{const g=current();if(!g || !Number.isFinite(hp) || hp<=0)return;g.enemies.pool.clear();g.spawner.stopped=true;g.enemies.spawn({...data.enemies[0],id:'training_target',hp,speed:0,xp:0,damage:0},g.player.x,g.player.y);},
+    trainingTarget: (hp=100000,role:'normal'|'elite'|'boss'='normal',x=0,y=0):void=>{const g=current();if(!g || !Number.isFinite(hp) || hp<=0)return;for(const e of g.enemies.pool.items)if(e.active)g.telemetry.inc('despawns.other');g.enemies.pool.clear();g.spawner.stopped=true;g.enemies.spawn({...data.enemies.find(e=>(e.role ?? 'normal')===role)!,id:'training_target',hp,role,behavior:'chase',speed:0,xp:0,damage:0},g.player.x+x,g.player.y+y);},
     spawnEnemy: (id:string,x=100,y=0):boolean=>{const g=current(),e=data.enemies.find(e=>e.id===id);return !!(g && e && g.enemies.spawn(e,g.player.x+x,g.player.y+y));},
     checkpoint: ():void=>current()?.checkpoint(),
     resetBuild: ():void=>{const g=current();if(!g)return;g.progression.weapons.length=0;g.progression.passives.clear();for(const p of g.weapons.pool.items)if(p.active)g.weapons.pool.release(p);g.refreshStats();},
     evolve: (id?:string):boolean=>{const g=current();return !!g?.progression.evolve(g.elapsed,id);},
     setDuration: (seconds: number): void => { const g = current(); if (g && Number.isFinite(seconds)) g.duration = Phaser.Math.Clamp(seconds, 1, 1800); },
   };
+  const readOnly=new Set(['getState','getTelemetry','telemetry','getTelemetryCapabilities','getSave']);
+  return new Proxy(api,{get(target,key,receiver){const value=Reflect.get(target,key,receiver);if(typeof value!=='function'||readOnly.has(String(key)))return value;
+    return (...args:unknown[])=>{current()?.telemetry.debug(String(key),key==='setTimeScale' && typeof args[0]==='number'?args[0]:undefined);return Reflect.apply(value,target,args);};
+  }});
 }
 export type AniDebug = ReturnType<typeof installDebug>;
 declare global { interface Window { __ANI_DEBUG__: AniDebug } }

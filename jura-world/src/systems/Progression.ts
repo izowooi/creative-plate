@@ -1,13 +1,15 @@
+import type { Telemetry } from './Telemetry';
 import type { CharacterData, GameData, Modifier, StageRules, Stats, WeaponData } from '../data/schema';
 import { calculateStats } from './Stats';
 export interface OwnedWeapon { data: WeaponData; level: number; evolved: boolean; clock: number; phase: number; activeSeconds: number; revision: number }
 export interface Upgrade { kind: 'weapon' | 'passive' | 'heal' | 'coin' | 'evolution'; id: string; name: string; icon: string; description: string; recommended?: string; level?: number }
 export class Progression {
+  telemetry?:Telemetry;
   level = 1; xp = 0; pending = 0;
   readonly weapons: OwnedWeapon[] = []; readonly passives = new Map<string, number>(); readonly banished = new Set<string>(); readonly evolutions: string[]=[];
   constructor(readonly data: GameData, readonly character: CharacterData, readonly rules: StageRules=data.stages[0].rules, private meta: Modifier[]=[]) { this.giveWeapon(character.weapon); }
   get requiredXp(): number { return this.data.config.baseXp + (this.level - 1) * this.data.config.xpStep; }
-  gain(xp: number): void { if (!Number.isFinite(xp) || xp<0) return; this.xp += xp; while (this.xp >= this.requiredXp) { this.xp -= this.requiredXp; this.level++; this.pending++; } }
+  gain(xp: number): void { if (!Number.isFinite(xp) || xp<0) return; this.xp += xp; while (this.xp >= this.requiredXp) { this.xp -= this.requiredXp; this.level++; this.pending++;this.telemetry?.inc('levels.gained');this.telemetry?.event('firstLevelUp',{},true); } }
   stats(): Stats {
     const s=calculateStats(this.data.config.baseStats,[this.character.modifier,...this.meta,...Array.from(this.passives,([id,l])=>this.data.passives.find(p=>p.id===id)!.levels[l-1])]), c=this.rules.statCaps;
     s.armor=Math.min(c.armor,s.armor); s.cooldown=Math.max(c.minCooldown,s.cooldown); s.area=Math.min(c.area,s.area); s.duration=Math.min(c.duration,s.duration); s.amount=Math.min(c.amount,s.amount); return s;
@@ -37,17 +39,20 @@ export class Progression {
     let options=this.available(), chosen:Upgrade[]=[]; const r=this.rules.selection, selectionLevel=this.level-this.pending+1;
     if (previous.length) { const fresh=options.filter(o=>!previous.includes(o.id)); if (fresh.length>=Math.min(3,options.length)) options=fresh; }
     else {
-      const id=r.startingWeaponOfferLevels.includes(selectionLevel) ? this.character.weapon : r.materialOfferLevels.includes(selectionLevel) && !this.passives.has(this.weapons[0].data.evolution?.passiveId ?? '') ? this.weapons[0].data.evolution?.passiveId:undefined;
-      const reserved=options.find(o=>o.id===id); if (reserved) {chosen.push({...reserved,recommended:reserved.kind==='weapon' ? '시작 무기 추천':'진화 재료'}); options=options.filter(o=>o!==reserved);}
+      const id=r.startingWeaponOfferLevels.includes(selectionLevel) ? this.character.weapon : r.materialOfferLevels.includes(selectionLevel) && !this.passives.has(this.weapons[0]?.data.evolution?.passiveId ?? '') ? this.weapons[0]?.data.evolution?.passiveId:undefined;
+      const reserved=options.find(o=>o.id===id); if (reserved) {this.telemetry?.event('reservedOffer',{id:reserved.id,level:selectionLevel});chosen.push({...reserved,recommended:reserved.kind==='weapon' ? '시작 무기 추천':'진화 재료'}); options=options.filter(o=>o!==reserved);}
     }
-    const count=this.data.config.upgradeChoices+(Math.random()<Math.min(r.fourthCardChanceCap,Math.max(0,this.stats().luck-1)*r.fourthCardChancePerLuckBonus) ? 1:0);
+    const probability=Math.min(r.fourthCardChanceCap,Math.max(0,this.stats().luck-1)*r.fourthCardChancePerLuckBonus),eligible=options.length+chosen.length>=4 && probability>0;
+    const fourth=eligible && Math.random()<probability;
+    if(eligible)this.telemetry?.inc('choices.fourthCardRolls');if(fourth)this.telemetry?.inc('choices.fourthCardHits');
+    const count=this.data.config.upgradeChoices+(fourth?1:0);
     while (chosen.length<count && options.length) {
       const weight=(o:Upgrade)=>this.weapons.some(w=>w.data.id===o.id)||this.passives.has(o.id) ? r.ownedWeight:r.newWeight;
       let roll=Math.random()*options.reduce((s,o)=>s+weight(o),0), index=options.findIndex(o=>(roll-=weight(o))<0); if (index<0) index=options.length-1;
       chosen.push(options.splice(index,1)[0]);
     }
     while (chosen.length<count) chosen.push({kind:hurt?'heal':'coin',id:`rest-${chosen.length}`,name:hurt?'잠깐의 간식':`금화 ${r.fallbackCoinReward}`,icon:hurt?'♥':'✿',description:hurt?'최대 HP의 25% 회복':`금화 ${r.fallbackCoinReward} 획득`});
-    return chosen;
+    this.telemetry?.inc('choices.presented');if(chosen.length===4)this.telemetry?.inc('choices.fourthCardDisplayed');return chosen;
   }
   choose(upgrade: Upgrade, consume=true): void {
     if (upgrade.kind==='weapon') this.giveWeapon(upgrade.id);
@@ -57,8 +62,10 @@ export class Progression {
   evolutionCandidates(seconds: number): OwnedWeapon[] { return this.weapons.filter(w=>!w.evolved && w.level===w.data.levels.length && w.data.evolution && this.passives.has(w.data.evolution.passiveId) && seconds>=Math.max(this.rules.evolutionMinSeconds,w.data.evolution.minSeconds ?? 0)); }
   evolve(seconds: number, id?: string): string | undefined {
     const w=this.evolutionCandidates(seconds).find(w=>!id || w.data.id===id); if (!w) return;
-    w.evolved=true; w.clock=0; w.revision++; this.evolutions.push(w.data.id); return w.data.evolution!.name;
+    this.telemetry?.event('evolution',{id:w.data.id});w.evolved=true; w.clock=0; w.revision++; this.evolutions.push(w.data.id); return w.data.evolution!.name;
   }
 }
 export function modifierText(m: Modifier): string { return [m.add ? Object.entries(m.add).map(([k,v])=>`${statNames[k] ?? k} ${v>=0?'+':''}${Number(v.toFixed(3))}`).join(' · '):'',m.multiply ? Object.entries(m.multiply).map(([k,v])=>`${statNames[k] ?? k} ×${v}`).join(' · '):''].filter(Boolean).join(' · '); }
 const statNames:Record<string,string>={maxHp:'최대 HP',recovery:'초당 회복',armor:'방어',moveSpeed:'이동',area:'면적 계수',projectileSpeed:'탄속 계수',duration:'지속 계수',amount:'추가 개수',cooldown:'간격 계수',luck:'행운',growth:'성장',magnet:'수집 반경',revival:'부활'};
+
+export function statsText(stats: Stats): string { return Object.entries(stats).map(([k,v])=>`${statNames[k] ?? k} ${Number(v.toFixed(3))}`).join(' · '); }

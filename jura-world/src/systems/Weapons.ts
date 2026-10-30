@@ -1,3 +1,4 @@
+import type { Telemetry } from './Telemetry';
 import Phaser from 'phaser';
 import type { Pattern, WeaponLevel } from '../data/schema';
 import type { Enemy, Enemies, Player } from './Entities';
@@ -9,19 +10,20 @@ import { Pool } from './Pool';
 interface Projectile {
   active: boolean; sprite: Phaser.GameObjects.Image; pattern: Pattern; x: number; y: number; vx: number; vy: number;
   age: number; life: number; damage: number; radius: number; range: number; pierce: number; speed: number; angle: number; phase: number;
-  hits: Map<number, number>; bounces: number; slot: string; evolved: boolean; revision: number; hitInterval: number;
+  hits: Map<number, number>; bounces: number; slot: string; evolved: boolean; revision: number; hitInterval: number; arcWidth:number;
 }
 export class Weapons {
+  telemetry?:Telemetry;
   private clock=0; private prune=0; private locks=new Map<string,Map<number,number>>(); private links: {x:number;y:number;tx:number;ty:number;life:number}[]=[]; private lines: Phaser.GameObjects.Graphics;
   readonly pool: Pool<Projectile>;
-  constructor(private scene: Phaser.Scene, capacity: number, private enemies: Enemies, private damage: (enemy: Enemy, damage: number, source: string, evolved: boolean) => void) {
+  constructor(private scene: Phaser.Scene, capacity: number, private enemies: Enemies, private damage: (enemy: Enemy, damage: number, source: string, evolved: boolean, soloRepeat?: boolean) => void) {
     this.lines=scene.add.graphics().setDepth(4);
-    this.pool = new Pool<Projectile>(capacity, () => ({ active: false, sprite: scene.add.image(0, 0, 'orb').setDepth(4).setVisible(false), pattern: 'projectile', x: 0, y: 0, vx: 0, vy: 0, age: 0, life: 0, damage: 0, radius: 0, range: 0, pierce: 0, speed: 0, angle: 0, phase: 0, hits: new Map(), bounces: 0, slot:'', evolved:false, revision:0, hitInterval:.4 }), p => p.sprite.setVisible(false));
+    this.pool = new Pool<Projectile>(capacity, () => ({ active: false, sprite: scene.add.image(0, 0, 'orb').setDepth(4).setVisible(false), pattern: 'projectile', x: 0, y: 0, vx: 0, vy: 0, age: 0, life: 0, damage: 0, radius: 0, range: 0, pierce: 0, speed: 0, angle: 0, phase: 0, hits: new Map(), bounces: 0, slot:'', evolved:false, revision:0, hitInterval:.4,arcWidth:2.4 }), p => p.sprite.setVisible(false));
   }
-  private emit(pattern: Pattern, s: WeaponLevel, player: Player, angle: number, phase: number, color: number, cooldown: number, owned: OwnedWeapon): void {
-    const p = this.pool.acquire(); if (!p) return;
+  private emit(pattern: Pattern, s: WeaponLevel, player: Player, angle: number, phase: number, color: number, cooldown: number, owned: OwnedWeapon, arcWidth=2.4): void {
+    const p = this.pool.acquire(); if (!p) return;this.telemetry?.inc(`weapons.${owned.data.id}.emissions`);this.telemetry?.inc(`weapons.${owned.data.id}.${owned.evolved?'evolved':'base'}.emissions`);
     const radius = s.radius;
-    Object.assign(p, { pattern, x: player.x, y: player.y, vx: Math.cos(angle) * s.speed, vy: Math.sin(angle) * s.speed, age: 0, life: s.duration, damage: s.damage, radius, range: s.range, pierce: s.pierce, speed: s.speed, angle, phase, bounces: 4, slot:owned.data.id, evolved:owned.evolved, revision:owned.revision, hitInterval:owned.data.hitIntervalSeconds ?? .4 });
+    Object.assign(p, { arcWidth,pattern, x: player.x, y: player.y, vx: Math.cos(angle) * s.speed, vy: Math.sin(angle) * s.speed, age: 0, life: s.duration, damage: s.damage, radius, range: s.range, pierce: s.pierce, speed: s.speed, angle, phase, bounces: 4, slot:owned.data.id, evolved:owned.evolved, revision:owned.revision, hitInterval:owned.data.hitIntervalSeconds ?? .4 });
     p.hits.clear();
     if (pattern === 'aura') { p.life = cooldown + 1/60; p.radius = s.range; }
     if (pattern === 'area_drop') {
@@ -32,15 +34,15 @@ export class Weapons {
     }
     if (pattern === 'melee_arc') { p.life = Math.min(0.45, cooldown); p.radius = Math.max(20, radius); }
     bindTexture(this.scene,p.sprite,texture(this.scene,[`${owned.evolved?'evolution':'weapon'}_${owned.evolved ? owned.data.evolution?.id : owned.data.id}`,`projectile_${owned.evolved ? owned.data.evolution?.id : owned.data.id}`,`weapon_${owned.evolved ? owned.data.evolution?.id : owned.data.id}`],'orb'));
-    p.sprite.setPosition(p.x, p.y).setDisplaySize(p.radius * 2, p.radius * 2).setTint(p.sprite.texture.key==='orb'?color:0xffffff).setAlpha(['aura', 'area_drop'].includes(pattern) ? 0.24 : 0.9).setVisible(true);
+    p.sprite.setPosition(p.x, p.y).setDisplaySize((['aura','area_drop'].includes(pattern)?p.radius*2:Math.max(20,Math.min(40,p.radius*2))), (['aura','area_drop'].includes(pattern)?p.radius*2:Math.max(20,Math.min(40,p.radius*2)))).setTint(p.sprite.texture.key==='orb'?color:0xffffff).setAlpha(['aura', 'area_drop'].includes(pattern) ? 0.24 : 0.9).setVisible(true);
   }
   private chain(player: Player, s: WeaponLevel, amount: number, owned: OwnedWeapon): void {
     const hit = new Set<number>(); let first:Enemy|undefined; let x = player.x, y = player.y;
     for (let i = 0; i < amount; i++) {
       const target = this.enemies.grid.nearest(x, y, i ? Math.max(140, s.range * 0.4) : s.range, hit);
       if (!target) {
-        const repeat=!owned.evolved?owned.data.soloRepeat:undefined;
-        if(hit.size===1 && first?.active && repeat)for(let n=0;n<Math.min(amount-i,repeat.maxRepeats) && first.active;n++)this.damage(first,s.damage*repeat.damageFraction,owned.data.id,false);
+        const repeat=(owned.evolved?owned.data.evolution:owned.data)?.soloRepeat;
+        if(hit.size===1 && first?.active && repeat)for(let n=0;n<Math.min(amount-i,repeat.maxRepeats) && first.active;n++)this.damage(first,s.damage*repeat.damageFraction,owned.data.id,owned.evolved,true);
         break;
       }
       first ??= target;
@@ -58,23 +60,23 @@ export class Weapons {
       const evolution = w.evolved ? w.data.evolution : undefined;
       const pattern = evolution?.pattern ?? w.data.pattern, base = evolution?.stats ?? w.data.levels[w.level - 1];
       const flags = evolution?.scaling ?? w.data.scaling ?? inferScaling(pattern);
-      const s=scaledLevel(base,flags,player); 
+      const s=scaledLevel(base,flags,player,(evolution ?? w.data).bonusDamageScaling); 
       const cooldown = Math.max(0.06, s.cooldown);
       w.clock = cooldown + (pattern==='orbit' ? s.duration:0);
       if(pattern==='aura')for(const p of this.pool.items)if(p.active && p.slot===w.data.id)this.pool.release(p);
       const count = Math.min(32, Math.max(1, s.amount));
-      if (pattern === 'chain') { this.chain(player, s, count,w); continue; }
+      if (pattern === 'chain') { this.telemetry?.inc(`weapons.${w.data.id}.emissions`);this.telemetry?.inc(`weapons.${w.data.id}.${w.evolved?'evolved':'base'}.emissions`);this.chain(player, s, count,w); continue; }
       const target = this.enemies.grid.nearest(player.x, player.y, s.range);
       if (['projectile', 'boomerang', 'bounce'].includes(pattern) && !target) continue;
       const aim = pattern === 'directional' || pattern === 'melee_arc' || !target ? Math.atan2(facing.y, facing.x) : Math.atan2(target.y - player.y, target.x - player.x);
-      for (let i = 0; i < count; i++) this.emit(pattern, s, player, aim + (i - (count - 1) / 2) * 0.16, w.phase + i / count * Math.PI * 2, w.data.color, cooldown,w);
+      for (let i = 0; i < count; i++) this.emit(pattern, s, player, aim + (i - (count - 1) / 2) * (pattern==='melee_arc'?2.4/count:0.16), w.phase + i / count * Math.PI * 2, w.data.color, cooldown,w,2.4/count);
     }
     for (const p of this.pool.items) if (p.active) {
       if(!owned.some(w=>w.data.id===p.slot && w.revision===p.revision)){this.pool.release(p);continue;}
       p.age += dt; if (p.age >= p.life) { this.pool.release(p); continue; }
       const oldX = p.x, oldY = p.y;
       if (p.pattern === 'orbit' || p.pattern === 'melee_arc') {
-        const angle = p.pattern === 'orbit' ? p.phase + p.age * p.speed : p.angle - 1.2 + p.age / p.life * 2.4;
+        const angle = p.pattern === 'orbit' ? p.phase + p.age * p.speed : p.angle - p.arcWidth/2 + p.age / p.life * p.arcWidth;
         p.x = player.x + Math.cos(angle) * p.range; p.y = player.y + Math.sin(angle) * p.range;
       } else if (p.pattern === 'aura') { p.x = player.x; p.y = player.y; }
       else if (p.pattern !== 'area_drop') {

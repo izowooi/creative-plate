@@ -1,3 +1,4 @@
+import type { Telemetry } from './Telemetry';
 import Phaser from 'phaser';
 import type { CharacterData, Difficulty, EnemyData, Stats } from '../data/schema';
 import { Pool } from './Pool';
@@ -12,23 +13,24 @@ interface Hazard { active: boolean; x: number; y: number; vx: number; vy: number
 export const normalDifficulty: Difficulty={id:'normal',name:'보통',enemyHpMultiplier:1,enemyDamageMultiplier:1,enemySpeedMultiplier:1,spawnMultiplier:1,bonusRevivals:0};
 export function createPlayer(scene: Phaser.Scene, character: CharacterData, stats: Stats): Player {
   const key=texture(scene,[`character_${character.id}_base`,`character_${character.id}_sprite`],'friend');
-  const sprite=scene.add.image(0,0,key).setDepth(5), h=key==='friend'?42:72;
+  const sprite=scene.add.image(0,0,key).setDepth(5), h=64;
   sprite.setDisplaySize(h*sprite.width/sprite.height,h); if (key==='friend') sprite.setTint(character.color);
   return {x:0,y:0,radius:16,hp:stats.maxHp,stats,sprite,invulnerability:0,revivalsUsed:0};
 }
 export class Enemies {
+  telemetry?:Telemetry;
   readonly pool: Pool<Enemy>; readonly hazards: Pool<Hazard>; readonly grid=new SpatialGrid<Enemy>(64); private nextId=0; private guides: Phaser.GameObjects.Graphics;
   constructor(private scene: Phaser.Scene, capacity: number, readonly difficulty: Difficulty=normalDifficulty) {
     this.guides=scene.add.graphics().setDepth(2);
     this.pool=new Pool<Enemy>(capacity,()=>({active:false,id:0,x:0,y:0,radius:0,hp:0,maxHp:0,speed:0,damage:0,xp:0,flash:0,color:0,elite:false,data:{} as EnemyData,age:0,centerX:0,centerY:0,offsetX:0,offsetY:0,state:'chase',stateClock:0,heading:0,cycle:0,ring:false,telegraphId:0,sprite:scene.add.image(0,0,'friend').setVisible(false).setDepth(3)}),e=>e.sprite.setVisible(false));
     this.hazards=new Pool<Hazard>(80,()=>({active:false,x:0,y:0,vx:0,vy:0,radius:0,life:0,damage:0,sprite:scene.add.image(0,0,texture(scene,['boss_ring_projectile','projectile_boss_bubble'],'orb')).setDepth(4).setVisible(false)}),h=>h.sprite.setVisible(false));
   }
-  spawn(data: EnemyData,x: number,y: number): Enemy | undefined {
+  spawn(data: EnemyData,x: number,y: number,reason='debug'): Enemy | undefined {
     if (data.role==='boss' && this.pool.count>=this.pool.capacity) {const normal=this.pool.items.find(e=>e.active && !e.elite);if(normal)this.pool.release(normal);}
-    const e=this.pool.acquire();if(!e)return;
+    const e=this.pool.acquire();this.telemetry?.spawn(data.id,data.role ?? 'normal',reason,!!e);if(!e)return;
     Object.assign(e,{id:++this.nextId,data,x,y,centerX:x,centerY:y,offsetX:0,offsetY:0,radius:data.radius,hp:data.hp*this.difficulty.enemyHpMultiplier,maxHp:data.hp*this.difficulty.enemyHpMultiplier,speed:data.speed*this.difficulty.enemySpeedMultiplier,damage:data.damage*this.difficulty.enemyDamageMultiplier,xp:data.xp,flash:0,color:data.color,elite:!!data.role && data.role!=='normal',age:0,state:'chase',stateClock:2+(this.nextId%17)/10,heading:0,cycle:0,ring:false,telegraphId:0});
     const key=texture(this.scene,[`enemy_${data.id}`,`boss_${data.id}`,data.id],'friend');
-    bindTexture(this.scene,e.sprite,key).setPosition(x,y).setDisplaySize(e.radius*2,e.radius*2).setAlpha(1).setVisible(true).setRotation(0).setFlipX(false).clearTint();if(key==='friend')e.sprite.setTint(e.color);
+    bindTexture(this.scene,e.sprite,key).setPosition(x,y).setDisplaySize(data.role==='boss'?180:e.elite?72:Math.max(44,Math.min(56,e.radius*3)),data.role==='boss'?180:e.elite?72:Math.max(44,Math.min(56,e.radius*3))).setAlpha(1).setVisible(true).setRotation(0).setFlipX(false).clearTint();if(key==='friend')e.sprite.setTint(e.color);
     save.discover(data.id);return e;
   }
   private ring(e: Enemy): void {
@@ -74,9 +76,10 @@ export class Enemies {
       if(e.elite){this.guides.lineStyle(2,e.data.role==='boss'?0xffb499:0xffe59c,.8);this.guides.strokeCircle(e.x,e.y,e.radius+6);}
       if(e.state==='telegraph'){
         const p=e.data.behaviorParams ?? {},length=(p.dashSpeed ?? 135)*(p.dashSeconds ?? .6), spread=(p.ringGapDegrees ?? 100)*Math.PI/360;
-        this.guides.lineStyle(4,0xffd575,.85);
+        this.guides.lineStyle(10,0xffd575,.9);
         if(e.ring){this.guides.beginPath();this.guides.arc(e.x,e.y,100,e.heading+spread,e.heading+Math.PI*2-spread);this.guides.strokePath();}
-        else {this.guides.lineBetween(e.x,e.y,e.x+Math.cos(e.heading)*length,e.y+Math.sin(e.heading)*length);this.guides.strokeCircle(e.x+Math.cos(e.heading)*length,e.y+Math.sin(e.heading)*length,12);}
+        else {const x=e.x+Math.cos(e.heading)*length,y=e.y+Math.sin(e.heading)*length;
+          this.guides.lineBetween(e.x,e.y,x,y);this.guides.fillStyle(0xffd575,.95);this.guides.fillTriangle(x,y,x-Math.cos(e.heading-.5)*38,y-Math.sin(e.heading-.5)*38,x-Math.cos(e.heading+.5)*38,y-Math.sin(e.heading+.5)*38);}
       }
     }
   }
