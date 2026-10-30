@@ -50,10 +50,15 @@
           "spawnMultiplier": 0.9,
           "bonusRevivals": 1,
           "xpMultiplier": 1.25,
-          "bossHpMultiplier": 0.35,
+          "bossHpMultiplier": 0.6,
           "threatGrowthStartSeconds": 180,
           "normalHpGrowthPerMinute": 0,
-          "normalSpeedGrowthPerMinute": 0
+          "normalSpeedGrowthPerMinute": 0,
+          "minAliveBoost": {
+            "fromSeconds": 180,
+            "untilSeconds": 900,
+            "multiplier": 1.25
+          }
         },
         {
           "id": "normal",

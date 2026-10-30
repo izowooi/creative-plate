@@ -27,11 +27,11 @@ export class Gems {
     const batch=++this.nextBatch;this.batches.add(batch);
     for (const g of this.pool.items) if (g.active) { g.attracted=true;g.batch ??=batch; }
   }
-  update(dt: number, p: Player, width: number, height: number): void {
+  update(dt: number, p: Player, width: number, height: number, collectionRadius=p.stats.magnet): void {
     const collected=new Map<number|undefined,number>();
     for (const g of this.pool.items) if (g.active) {
       const dx = p.x - g.x, dy = p.y - g.y, distance = Math.hypot(dx, dy);
-      if (distance <= p.stats.magnet && !g.attracted) {
+      if (distance <= collectionRadius && !g.attracted) {
         this.localBatch ??=++this.nextBatch;this.batches.add(this.localBatch);
         g.attracted=true;g.batch=this.localBatch;
       }

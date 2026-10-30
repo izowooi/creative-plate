@@ -16,3 +16,20 @@
 .boss-direction .danger-arrow{display:block;width:40px;height:40px;background:#ffb499;clip-path:polygon(0 32%,58% 32%,58% 0,100% 50%,58% 100%,58% 68%,0 68%)}
 .boss-direction small{font-size:14px;font-weight:800;color:#ffe29a;background:none}
 @media(max-width:650px){.levelup .modal-card:has(.upgrade-card:nth-child(4)){gap:8px;padding:12px}.levelup .upgrades:has(.upgrade-card:nth-child(4)) .upgrade-card>button{padding:8px;gap:3px}.levelup .upgrades:has(.upgrade-card:nth-child(4)) .upgrade-card small{font-size:12px;line-height:1.35}.levelup .modal-card:has(.upgrade-card:nth-child(4)) .banish-row{gap:4px}.levelup .modal-card:has(.upgrade-card:nth-child(4)) .banish-row button{min-height:32px}.levelup .modal-card:has(.upgrade-card:nth-child(4)) .actions{gap:6px}}
+
+/* Keep all upgrade actions reachable, including four-card offers on short windows. */
+.levelup .modal-card,.settings .modal-card,.codex .modal-card{max-height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.levelup .modal-card>* ,.settings .modal-card>* ,.codex .modal-card>*{flex-shrink:0}
+.modal-header{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:-28px;z-index:2;background:#1c3c42;padding:8px 0}
+.modal-header [data-close]{flex-shrink:0;min-width:48px;padding:8px}
+.run-row{background:#163237}
+@media(min-width:651px){
+  .levelup .modal-card:has(.upgrade-card:nth-child(4)){gap:10px;padding:18px}
+  .levelup .upgrades:has(.upgrade-card:nth-child(4)){gap:8px}
+  .levelup .upgrades:has(.upgrade-card:nth-child(4)) .upgrade-card>button{display:grid;grid-template-columns:48px 1fr;gap:4px 10px;padding:10px;text-align:left}
+  .levelup .upgrades:has(.upgrade-card:nth-child(4)) .upgrade-icon{width:48px;height:48px;grid-row:span 3}
+  .levelup .upgrades:has(.upgrade-card:nth-child(4)) :is(small,strong,.badge){grid-column:2}
+  .levelup .upgrades:has(.upgrade-card:nth-child(4)) small{font-size:14px;line-height:1.4}
+  .levelup .modal-card:has(.upgrade-card:nth-child(4)) .banish-row button{min-height:36px;padding:6px 10px}
+}
+@media(max-width:650px){.modal-header{top:-22px}}

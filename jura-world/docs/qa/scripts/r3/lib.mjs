@@ -1,7 +1,7 @@
 import { chromium } from '../../../../node_modules/playwright-core/index.mjs';
 import {fileURLToPath} from 'url';
-export const SHOTS=fileURLToPath(new globalThis.URL('../../shots/r3',import.meta.url));
-export const DATA=fileURLToPath(new globalThis.URL('../../data/r3',import.meta.url));
+export const SHOTS=fileURLToPath(new globalThis.URL(`../../shots/${process.env.QA_OUTPUT || 'r3'}`,import.meta.url));
+export const DATA=fileURLToPath(new globalThis.URL(`../../data/${process.env.QA_OUTPUT || 'r3'}`,import.meta.url));
 export const URL=`http://127.0.0.1:${process.env.PORT||4173}/?debug=1${process.env.SEED?`&seed=${process.env.SEED}`:''}`;
 export const VP={desktop:{width:1280,height:720},mobile:{width:390,height:844}};
 export async function launch(vp={width:1280,height:720}){

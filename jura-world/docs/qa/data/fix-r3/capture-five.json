@@ -1,0 +1,11 @@
+{
+  "time": 300.0500000000558,
+  "level": 16,
+  "seed": 101,
+  "logs": [
+    "WARNING [.WebGL-0x13c0043a800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "WARNING [.WebGL-0x13c0043ea00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "WARNING [.WebGL-0x13c0043ea00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "WARNING [.WebGL-0x13c0043ea00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+  ]
+}

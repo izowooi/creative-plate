@@ -11,7 +11,7 @@ export interface WeaponData extends WeaponBonuses { id: string; name: string; ic
 export interface PassiveData { id: string; name: string; icon: string; description?: string; levels: Modifier[] }
 export interface EnemyData { id: string; name: string; hp: number; speed: number; damage: number; radius: number; xp: number; color: number; appearance?: string; role?: 'normal' | 'elite' | 'boss'; firstAppearsSeconds?: number; behavior?: Behavior; behaviorParams?: BehaviorParams }
 export interface Wave { minute: number; weights: Record<string, number>; minAlive: number; interval: number; batch: number; stopNormalSpawns?: boolean; events?: { at: number; enemyId: string; kind: 'elite' | 'boss' }[] }
-export interface Config { durationMinutes: number; maxEnemies: number; maxProjectiles: number; maxGems: number; maxWeapons: number; maxPassives: number; upgradeChoices: number; baseXp: number; xpStep: number; baseStats: Stats }
+export interface Config { durationMinutes: number; maxEnemies: number; maxProjectiles: number; maxGems: number; maxWeapons: number; maxPassives: number; upgradeChoices: number; baseXp: number; xpStep: number; baseStats: Stats; earlySoftCap?: { untilSeconds: number; maxAlive: number }; earlyCollectionBonus?: { untilSeconds: number; baseRadiusFraction: number } }
 export interface GameData { characters: CharacterData[]; weapons: WeaponData[]; passives: PassiveData[]; enemies: EnemyData[]; waves: Wave[]; config: Config; upgrades: MetaUpgrade[]; stages: StageData[] }
 
 export type UnlockCondition = { kind: 'default' } | { kind: 'purchase'; coins: number } | { kind: 'achievement'; event: 'surviveSeconds' | 'enemiesPopped' | 'reachLevel' | 'evolveWeapon'; scope: 'run' | 'lifetime'; threshold: number; targetId?: string };
@@ -21,7 +21,7 @@ export interface BehaviorParams { moveSeconds?: number; restSeconds?: number; am
 export interface Resources { reroll: number; skip: number; banish: number }
 export interface UpgradeLevel { modifier: Modifier; greedBonus?: number; resources?: Resources }
 export interface MetaUpgrade { id: string; name: string; costs: number[]; levels: UpgradeLevel[] }
-export interface Difficulty { id: string; name: string; enemyHpMultiplier: number; enemyDamageMultiplier: number; enemySpeedMultiplier: number; spawnMultiplier: number; bonusRevivals: number; xpMultiplier?: number; bossHpMultiplier?: number; threatGrowthStartSeconds?: number; normalHpGrowthPerMinute?: number; normalSpeedGrowthPerMinute?: number }
+export interface Difficulty { id: string; name: string; enemyHpMultiplier: number; enemyDamageMultiplier: number; enemySpeedMultiplier: number; spawnMultiplier: number; bonusRevivals: number; xpMultiplier?: number; bossHpMultiplier?: number; threatGrowthStartSeconds?: number; normalHpGrowthPerMinute?: number; normalSpeedGrowthPerMinute?: number; minAliveBoost?: { fromSeconds: number; untilSeconds: number; multiplier: number } }
 export interface StatCaps { armor: number; minCooldown: number; area: number; duration: number; amount: number }
 export interface StageRules {
   schemaVersion: number; defaultDifficultyId: string; difficultyOptions: Difficulty[];

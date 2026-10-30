@@ -50,6 +50,9 @@ export class HUD extends Phaser.Scene {
       directionHtml+=`<span class="pickup-direction" style="left:${pos.x}px;top:${pos.y}px">${d.kind==='chest'?'▣':d.kind==='heal'?'♥':d.kind==='magnet'?'U':'✦'} <i style="display:inline-block;transform:rotate(${d.angle}rad)">➜</i></span>`;
     }
     if(directionHtml!==this.directionsHtml){this.directionsHtml=directionHtml;directions.innerHTML=directionHtml;}
+    const toast=this.ui.querySelector<HTMLElement>('.toast')!;toast.style.top='';
+    const badge=directions.querySelector('.boss-direction')?.getBoundingClientRect(),notice=toast.getBoundingClientRect();
+    if(badge && notice.width && badge.left<notice.right && badge.right>notice.left && badge.top<notice.bottom && badge.bottom>notice.top)toast.style.top=`${badge.bottom+12}px`;
     const debug=this.ui.querySelector('.debug');if(debug)debug.textContent=`${Math.round(this.game.loop.actualFps)} FPS · ${g.enemies.pool.count} friends\nx${g.timeScale} · blocks ${g.gems.pool.count} · shots ${g.weapons.pool.count}\n${g.effects.lowSpec?'저사양':'기본'} · ${g.difficulty.name}`;
   }
   update(_time:number,delta:number):void{this.clock+=delta;if(this.clock>=100){this.clock=0;this.refresh();}}

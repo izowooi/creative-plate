@@ -65,6 +65,12 @@ export class Progression {
       const id=r.startingWeaponOfferLevels.includes(selectionLevel) ? this.character.weapon : r.materialOfferLevels.includes(selectionLevel) && !this.passives.has(this.weapons[0]?.data.evolution?.passiveId ?? '') ? this.weapons[0]?.data.evolution?.passiveId:undefined;
       const reserved=options.find(o=>o.id===id); if (reserved) {this.telemetry?.event('reservedOffer',{id:reserved.id,level:selectionLevel});chosen.push({...reserved,recommended:reserved.kind==='weapon' ? '시작 무기 추천':'진화 재료'}); options=options.filter(o=>o!==reserved);}
     }
+    if(selectionLevel>=2 && this.weapons.length<Math.min(2,this.data.config.maxWeapons)){
+      let fresh=options.filter(o=>o.kind==='weapon' && !this.weapons.some(w=>w.data.id===o.id));
+      if(!fresh.length)fresh=this.available().filter(o=>o.kind==='weapon' && !this.weapons.some(w=>w.data.id===o.id));
+      const weapon=fresh[Math.floor(this.random()*fresh.length)];
+      if(weapon){chosen.push({...weapon,recommended:'새 무기 추천'});options=options.filter(o=>o!==weapon);}
+    }
     const probability=Math.min(r.fourthCardChanceCap,Math.max(0,this.stats().luck-1)*r.fourthCardChancePerLuckBonus),eligible=options.length+chosen.length>=4 && probability>0;
     const fourth=eligible && this.random()<probability;
     if(eligible)this.telemetry?.inc('choices.fourthCardRolls');if(fourth)this.telemetry?.inc('choices.fourthCardHits');

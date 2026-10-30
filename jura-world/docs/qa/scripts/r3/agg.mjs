@@ -11,7 +11,7 @@ for(const f of files){
   const boss=ev('bossDefeat')[0];const bs=ev('bossSpawn')[0];
   const sm=d.samples.filter(s=>s.t>=180&&s.t<600&&!s.boss);
   const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:NaN;
-  const mh=Math.min(...t.minutes.map(m=>m.endState.minHpThisMinute/m.endState.maxHp));
+  const mh=Math.min(...t.minutes.map(m=>(m.endState.minHpFractionThisMinute ?? m.endState.minHpThisMinute/m.endState.maxHp)));
   const hits3=stage.filter(m=>m.minute>=3).reduce((a,m)=>a+m.counters.player.hitsTaken,0);
   const hits0=stage.filter(m=>m.minute<3).reduce((a,m)=>a+m.counters.player.hitsTaken,0);
   const evos=ev('evolution').map(e=>`${e.id}@${e.activeSeconds.toFixed(0)}`);

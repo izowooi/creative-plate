@@ -69,6 +69,9 @@ export function validateData(d: GameData): GameData {
   for (const key of ['durationMinutes','maxEnemies','maxProjectiles','maxGems','maxWeapons','maxPassives','upgradeChoices','baseXp','xpStep'] as const) check(finite(d.config[key],1), `config ${key}`);
   for (const key of ['maxEnemies','maxProjectiles','maxGems','maxWeapons','maxPassives','upgradeChoices'] as const) check(Number.isInteger(d.config[key]), `config integer ${key}`);
   for (const key of statKeys) check(finite(d.config.baseStats[key]), `base stat ${key}`);
+  const cap=d.config.earlySoftCap,collection=d.config.earlyCollectionBonus;
+  if(cap)check(finite(cap.untilSeconds) && Number.isInteger(cap.maxAlive) && cap.maxAlive>0 && cap.maxAlive<=d.config.maxEnemies,'early soft cap');
+  if(collection)check(finite(collection.untilSeconds) && finite(collection.baseRadiusFraction),'early collection bonus');
   check([3, 4].includes(d.config.upgradeChoices), 'upgrade choices must be 3 or 4');
   for (const u of d.upgrades) {
     check(u.costs.length > 0 && u.costs.length === u.levels.length && u.costs.every(c=>finite(c,1) && Number.isInteger(c)), 'upgrade costs');
@@ -91,6 +94,7 @@ export function validateData(d: GameData): GameData {
     for (const v of r.difficultyOptions) {
       for (const k of ['enemyHpMultiplier','enemySpeedMultiplier','enemyDamageMultiplier','spawnMultiplier'] as const) check(finite(v[k],0.01), 'difficulty multiplier');
       check(Number.isInteger(v.bonusRevivals), 'revivals'); if(v.xpMultiplier!==undefined)check(finite(v.xpMultiplier,.01),'difficulty XP');
+      if(v.minAliveBoost){const b=v.minAliveBoost;check(finite(b.fromSeconds) && finite(b.untilSeconds,b.fromSeconds) && finite(b.multiplier,1),'difficulty minAlive boost');}
       if(v.bossHpMultiplier!==undefined)check(finite(v.bossHpMultiplier) && v.bossHpMultiplier>0,'difficulty boss HP');
       for(const k of ['threatGrowthStartSeconds','normalHpGrowthPerMinute','normalSpeedGrowthPerMinute'] as const)check(finite(v[k]),`difficulty ${k}`);
     }
@@ -113,7 +117,7 @@ function typedLike(template: unknown, value: unknown, path: string): void {
   if(typeof template==='number'){check(finite(value),path);return;}
   if(template===null){check(value===null,path);return;}
   if(Array.isArray(template)){check(Array.isArray(value),path);if(template.length)for(const row of value)typedLike(template[0],row,path+'[]');return;}
-  if(typeof template==='object'){check(value && typeof value==='object' && !Array.isArray(value),path);for(const [key,expected]of Object.entries(template!)){if((path==='stage rules.chest' && key==='rewardCountWeights' || path==='stage rules.difficultyOptions[]' && key==='bossHpMultiplier') && (value as Record<string,unknown>)[key]===undefined)continue;typedLike(expected,(value as Record<string,unknown>)[key],path+'.'+key);}return;}
+  if(typeof template==='object'){check(value && typeof value==='object' && !Array.isArray(value),path);for(const [key,expected]of Object.entries(template!)){if((path==='stage rules.chest' && key==='rewardCountWeights' || path==='stage rules.difficultyOptions[]' && ['bossHpMultiplier','minAliveBoost'].includes(key)) && (value as Record<string,unknown>)[key]===undefined)continue;typedLike(expected,(value as Record<string,unknown>)[key],path+'.'+key);}return;}
   check(typeof value===typeof template,path);
 }
 export const data = validateData({ characters, weapons, passives, enemies, waves, config, upgrades, stages } as GameData);

@@ -27,7 +27,7 @@ export class Telemetry {
   readonly debugActions:{action:string;activeSeconds:number;timeScale?:number}[]=[];
   assisted=false;eventsTruncated=false;activeSeconds=0;stageSeconds=0;bossActiveSeconds=0;phase:'stage'|'boss'|'result'='stage';
   result:{won:boolean;awardedThisRun:number}|null=null;
-  private row?:Minute;private minimumHp=Infinity;private lowHpSeconds=0;private peakEnemies=0;private peakProjectiles=0;private frames:number[]=[];
+  private row?:Minute;private minimumHp=Infinity;private minimumHpFraction=1;private lowHpSeconds=0;private peakEnemies=0;private peakProjectiles=0;private frames:number[]=[];
   private first=new Set<string>();readonly metaUpgradeLevels:Record<string,number>;
   constructor(private g:GameScene){this.metaUpgradeLevels={...save.value.upgrades};}
   private ensure():Minute {
@@ -58,7 +58,7 @@ export class Telemetry {
   // Fixed steps are split at the boundary by GameScene before entering combat.
   tick(dt:number):void {
     const row=this.ensure();row.durationSeconds+=dt;this.activeSeconds+=dt;if(this.phase==='boss')this.bossActiveSeconds+=dt;else this.stageSeconds=Math.min(900,this.stageSeconds+dt);
-    const g=this.g,p=g.player;this.minimumHp=Math.min(this.minimumHp,p.hp);if(p.hp<p.stats.maxHp*.35)this.lowHpSeconds+=dt;
+    const g=this.g,p=g.player;this.minimumHp=Math.min(this.minimumHp,p.hp);this.minimumHpFraction=Math.min(this.minimumHpFraction,p.hp/p.stats.maxHp);if(p.hp<p.stats.maxHp*.35)this.lowHpSeconds+=dt;
     this.peakEnemies=Math.max(this.peakEnemies,g.enemies.pool.count);this.peakProjectiles=Math.max(this.peakProjectiles,g.weapons.pool.count);
     for(const w of g.progression.weapons){this.inc(`weapons.${w.data.id}.activeSeconds`,dt);this.inc(`weapons.${w.data.id}.${w.evolved?'evolved':'base'}.activeSeconds`,dt);if(this.phase==='boss')this.inc(`weapons.${w.data.id}.bossActiveSeconds`,dt);}
   }
@@ -66,15 +66,15 @@ export class Telemetry {
     const row=this.row,time=this.phase==='boss'?this.bossActiveSeconds:this.stageSeconds;if(!row || row.durationSeconds<=0 || Math.abs(time/60-Math.round(time/60))>1e-7)return;
     row.complete=Math.abs(row.durationSeconds-60)<1e-7;if(row.complete)row.durationSeconds=60;this.close();
   }
-  close():void{if(!this.row)return;this.row.endState=this.state();this.minutes.push(this.row);this.row=undefined;this.minimumHp=Infinity;this.lowHpSeconds=0;this.peakEnemies=0;this.peakProjectiles=0;this.frames=[];}
+  close():void{if(!this.row)return;this.row.endState=this.state();this.minutes.push(this.row);this.row=undefined;this.minimumHp=Infinity;this.minimumHpFraction=1;this.lowHpSeconds=0;this.peakEnemies=0;this.peakProjectiles=0;this.frames=[];}
   boss():void{this.close();this.phase='boss';this.bossActiveSeconds=0;}
   finish(won:boolean):void{this.event('result',{won});this.close();this.result={won,awardedThisRun:save.value.ledger[this.g.runId]?.coins ?? 0};this.phase='result';}
   state(){
     const g=this.g,p=g.player,pr=g.progression;
-    return {level:pr.level,xpInLevel:pr.xp,deferredXp:pr.deferredXp,requiredXp:pr.requiredXp,pendingChoices:pr.pending,hp:p.hp,maxHp:p.stats.maxHp,minHpThisMinute:Math.min(this.minimumHp,p.hp),secondsBelow35Percent:this.lowHpSeconds,
+    return {level:pr.level,xpInLevel:pr.xp,deferredXp:pr.deferredXp,requiredXp:pr.requiredXp,pendingChoices:pr.pending,hp:p.hp,maxHp:p.stats.maxHp,minHpThisMinute:Math.min(this.minimumHp,p.hp),minHpFractionThisMinute:Math.min(this.minimumHpFraction,p.hp/p.stats.maxHp),secondsBelow35Percent:this.lowHpSeconds,
       coinsEarnedSoFar:g.coins(g.bossDefeated),weapons:pr.weapons.map(w=>({id:w.data.id,level:w.level,evolved:w.evolved})),passives:Object.fromEntries(pr.passives),stats:{...p.stats},enemyAlive:g.enemies?.pool.count ?? 0,peakAlive:this.peakEnemies,projectilesAlive:g.weapons?.pool.count ?? 0,peakProjectilesAlive:this.peakProjectiles,
       rawXpOnGround:g.gems?.pool.items.reduce((s,e)=>s+(e.active?e.value:0),0) ?? 0,rawXpPendingSpawn:0,pickupCoinsOnGround:(g.pickups?.pool.items.reduce((s,e)=>s+(e.active && e.kind==='coin'?e.value:0),0) ?? 0)+(g.pickups?.pending.reduce((s,e)=>s+(e.kind==='coin'?e.value:0),0) ?? 0),chestStored:g.storedChest?1:0,chestOnGround:(g.pickups?.pool.items.filter(e=>e.active && e.kind==='chest').length ?? 0)+(g.pickups?.pending.filter(e=>e.kind==='chest').length ?? 0),poolMiss:null,
       fpsAverage:this.frames.length?1000/(this.frames.reduce((a,b)=>a+b,0)/this.frames.length):null,frameMsP95:this.frames.length?[...this.frames].sort((a,b)=>a-b)[Math.min(this.frames.length-1,Math.floor(this.frames.length*.95))]:null};
   }
-  snapshot(){return structuredClone({version:1,balanceRevision:'2b',seed:this.g.random.seed,characterId:this.g.progression.character.id,difficultyId:this.g.difficulty.id,stageId:this.g.stage.id,metaUpgradeLevels:this.metaUpgradeLevels,assisted:this.assisted,timeScale:this.g.timeScale,phase:this.phase,activeSeconds:this.activeSeconds,stageSeconds:this.stageSeconds,bossActiveSeconds:this.bossActiveSeconds,capabilities:telemetryCapabilities,minutes:[...this.minutes,...(this.row?[{...this.row,endState:this.state()}]:[])],totals:this.totals,events:this.events,eventsTruncated:this.eventsTruncated,debugActions:this.debugActions,result:this.result});}
+  snapshot(){return structuredClone({version:1,balanceRevision:'3',seed:this.g.random.seed,characterId:this.g.progression.character.id,difficultyId:this.g.difficulty.id,stageId:this.g.stage.id,metaUpgradeLevels:this.metaUpgradeLevels,assisted:this.assisted,timeScale:this.g.timeScale,phase:this.phase,activeSeconds:this.activeSeconds,stageSeconds:this.stageSeconds,bossActiveSeconds:this.bossActiveSeconds,capabilities:telemetryCapabilities,minutes:[...this.minutes,...(this.row?[{...this.row,endState:this.state()}]:[])],totals:this.totals,events:this.events,eventsTruncated:this.eventsTruncated,debugActions:this.debugActions,result:this.result});}
 }

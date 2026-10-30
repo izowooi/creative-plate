@@ -117,20 +117,30 @@ export class Settings extends Phaser.Scene {
   constructor(){super('Settings');}
   create(payload:{returnTo:string}):void{
     const s=save.value.settings,labels={master:'전체 음량',bgm:'배경음',sfx:'효과음'},checks={muted:'음소거',reducedMotion:'동작 줄이기',shake:'작은 화면 흔들림',flashes:'피격 플래시',damageNumbers:'피해 숫자',lowSpec:'저사양 모드'};
-    const ui=mount(this,'modal settings',`<div class="modal-card"><h1>소풍 설정</h1>${Object.entries(labels).map(([k,label])=>`<label>${label}<input type="range" min="0" max="1" step="0.05" data-volume="${k}" value="${s[k as keyof typeof labels]}" aria-label="${label}"></label>`).join('')}${Object.entries(checks).map(([k,label])=>`<label><input type="checkbox" data-setting="${k}" ${s[k as keyof typeof checks]?'checked':''}>${label}</label>`).join('')}<button class="primary" data-close>설정 닫기</button></div>`);
+    const ui=mount(this,'modal settings',`<div class="modal-card"><header class="modal-header"><h1>소풍 설정</h1><button data-close aria-label="설정 닫기">✕</button></header>${Object.entries(labels).map(([k,label])=>`<label>${label}<input type="range" min="0" max="1" step="0.05" data-volume="${k}" value="${s[k as keyof typeof labels]}" aria-label="${label}"></label>`).join('')}${Object.entries(checks).map(([k,label])=>`<label><input type="checkbox" data-setting="${k}" ${s[k as keyof typeof checks]?'checked':''}>${label}</label>`).join('')}</div>`);
     ui.querySelectorAll<HTMLInputElement>('[data-volume]').forEach(input=>input.addEventListener('input',()=>{s[input.dataset.volume as keyof typeof labels]=Number(input.value);save.persist();audio.sync();}));
     ui.querySelectorAll<HTMLInputElement>('[data-setting]').forEach(input=>input.addEventListener('change',()=>{s[input.dataset.setting as keyof typeof checks]=input.checked;save.persist();audio.sync();const g=this.scene.get('Game') as GameScene;if(g.effects)g.effects.lowSpec=s.lowSpec;}));
-    ui.querySelector('[data-close]')!.addEventListener('click',()=>{this.scene.stop();this.scene.resume(payload.returnTo);});
+    bindUtilityClose(this,ui,()=>{this.scene.stop();this.scene.resume(payload.returnTo);});
   }
 }
 export class Codex extends Phaser.Scene {
   private ui?:HTMLElement;private tab='weapons';private returnTo='Title';
-  constructor(){super('Codex');}create(payload:{returnTo:string}):void{this.returnTo=payload.returnTo;this.tab='weapons';this.draw();}
+  constructor(){super('Codex');}create(payload:{returnTo:string}):void{this.returnTo=payload.returnTo;this.tab='weapons';this.draw();bindUtilityEscape(this,()=>this.close());}
+  private close():void{this.scene.stop();this.scene.resume(this.returnTo);}
   private draw():void{
     this.ui?.remove();let content='';const discovered=(id:string)=>save.value.discovered.includes(id);
     if(this.tab==='recipes')content=data.weapons.filter(w=>w.evolution).map(w=>`<article class="codex-row"><h2>${E(w.evolution!.name)}</h2><p>${E(w.name)} L${w.levels.length} + ${E(data.passives.find(p=>p.id===w.evolution!.passiveId)!.name)} L1 + ${Math.max(data.stages[0].rules.evolutionMinSeconds,w.evolution!.minSeconds ?? 0)/60}분 이후 상자</p><p>${E(w.evolution!.description ?? '')}</p></article>`).join('');
     else {const rows=this.tab==='weapons'?data.weapons:this.tab==='passives'?data.passives:data.enemies;content=rows.map(row=>`<article class="codex-row ${discovered(row.id)?'':'undiscovered'}">${imageMarkup([`icon_${this.tab==='weapons'?'weapon':'passive'}_${row.id}`,row.id],'◇','codex-art')}<h2>${discovered(row.id)?E(row.name):'◇ 미발견'}</h2><p>${E('description' in row ? row.description ?? '':'appearance' in row ? row.appearance ?? '':'')}</p>${'hp' in row?`<p>기운 ${row.hp} · 이동 ${row.speed} · 접촉 ${row.damage} · XP ${row.xp} · 첫 등장 ${clock(row.firstAppearsSeconds ?? 0)}</p>`:''}</article>`).join('');}
-    const ui=this.ui=mount(this,'modal codex',`<div class="modal-card"><h1>소풍 도감</h1><div class="actions">${Object.entries({weapons:'무기 14',passives:'패시브 12',recipes:'진화 7',enemies:'친구 13'}).map(([id,label])=>`<button data-tab="${id}" aria-pressed="${this.tab===id}">${label}</button>`).join('')}</div><div class="codex-list">${content}</div><button data-close>도감 닫기</button></div>`);
-    ui.querySelectorAll<HTMLButtonElement>('[data-tab]').forEach(b=>b.addEventListener('click',()=>{this.tab=b.dataset.tab!;this.draw();}));ui.querySelector('[data-close]')!.addEventListener('click',()=>{this.scene.stop();this.scene.resume(this.returnTo);});
+    const ui=this.ui=mount(this,'modal codex',`<div class="modal-card"><header class="modal-header"><h1>소풍 도감</h1><button data-close aria-label="도감 닫기">✕</button></header><div class="actions">${Object.entries({weapons:'무기 14',passives:'패시브 12',recipes:'진화 7',enemies:'친구 13'}).map(([id,label])=>`<button data-tab="${id}" aria-pressed="${this.tab===id}">${label}</button>`).join('')}</div><div class="codex-list">${content}</div></div>`);
+    ui.querySelectorAll<HTMLButtonElement>('[data-tab]').forEach(b=>b.addEventListener('click',()=>{this.tab=b.dataset.tab!;this.draw();}));ui.querySelector('[data-close]')!.addEventListener('click',()=>this.close());
   }
+}
+
+function bindUtilityEscape(scene:Phaser.Scene,close:()=>void):void {
+  const escape=(event:KeyboardEvent)=>{if(event.key==='Escape' && scene.scene.isActive()){event.preventDefault();event.stopImmediatePropagation();close();}};
+  document.addEventListener('keydown',escape,true);
+  scene.events.once('shutdown',()=>document.removeEventListener('keydown',escape,true));
+}
+function bindUtilityClose(scene:Phaser.Scene,ui:HTMLElement,close:()=>void):void {
+  ui.querySelector('[data-close]')!.addEventListener('click',close);bindUtilityEscape(scene,close);
 }

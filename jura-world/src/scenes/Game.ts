@@ -54,9 +54,13 @@ export class GameScene extends Phaser.Scene {
   pauseGame():void{this.openModal('Pause');}
   openLevelUp():void{if(this.progression.pending>0 && this.openModal('LevelUp'))audio.sfx('levelup');}
   openChest():void{if(this.storedChest)this.openModal('Chest');}
+  get collectionRadius():number{
+    const bonus=data.config.earlyCollectionBonus;
+    return this.player.stats.magnet+(bonus && this.elapsed<bonus.untilSeconds?data.config.baseStats.magnet*bonus.baseRadiusFraction:0);
+  }
   refreshStats():void{const old=this.player.stats.maxHp;this.player.stats=this.progression.stats();this.player.hp=Math.min(this.player.hp,this.player.stats.maxHp);this.telemetry?.heal('levelChoice',Math.max(0,this.player.stats.maxHp-old));}
   applyUpgrade(upgrade?:Upgrade,consume=true):void{
-    if(upgrade){this.progression.choose(upgrade,consume);if(consume){this.telemetry.inc('choices.accepted');if(upgrade.recommended==='시작 무기 추천'||upgrade.recommended==='진화 재료')this.telemetry.event('reservedAccept',{id:upgrade.id});}if(upgrade.kind==='heal')this.telemetry.heal('levelChoice',this.player.stats.maxHp*.25);if(upgrade.kind==='coin'){this.cardCoins+=this.stage.rules.selection.fallbackCoinReward;this.telemetry.coin('levelChoice',this.stage.rules.selection.fallbackCoinReward);}save.discover(upgrade.id);}
+    if(upgrade){this.progression.choose(upgrade,consume);if(consume){this.telemetry.inc('choices.accepted');if(upgrade.recommended==='새 무기 추천'||upgrade.recommended==='시작 무기 추천'||upgrade.recommended==='진화 재료')this.telemetry.event('reservedAccept',{id:upgrade.id});}if(upgrade.kind==='heal')this.telemetry.heal('levelChoice',this.player.stats.maxHp*.25);if(upgrade.kind==='coin'){this.cardCoins+=this.stage.rules.selection.fallbackCoinReward;this.telemetry.coin('levelChoice',this.stage.rules.selection.fallbackCoinReward);}save.discover(upgrade.id);}
     else if(consume){if(this.skips<=0)return;this.skips--;this.telemetry.inc('choices.skipped');this.telemetry.inc('xp.skipGranted',this.progression.requiredXp*this.stage.rules.selection.skipXpFraction);this.progression.pending=Math.max(0,this.progression.pending-1);this.progression.gain(this.progression.requiredXp*this.stage.rules.selection.skipXpFraction);}
     this.refreshStats();for(const w of this.progression.weapons)if(!w.evolved && w.data.evolution && w.level===w.data.levels.length && this.progression.passives.has(w.data.evolution.passiveId))this.telemetry.event('materialReady',{id:w.data.id},true);this.maybeUnlock();
   }
@@ -138,7 +142,7 @@ export class GameScene extends Phaser.Scene {
     const p=this.player,w=this.scale.width,h=this.scale.height;p.x+=this.movement.direction.x*p.stats.moveSpeed*dt;p.y+=this.movement.direction.y*p.stats.moveSpeed*dt;
     this.spawner.update(dt,this.elapsed,p,w,h);this.enemies.update(dt,p,Math.hypot(w,h)/2+150);this.weapons.update(dt,p,this.progression.weapons,this.movement.facing,w,h);
     if(this.bossDefeated){this.finish(true);return;}
-    this.progression.update(dt);this.gems.update(dt,p,w,h);this.pickups.update(p);this.effects.update(dt);
+    this.progression.update(dt);this.gems.update(dt,p,w,h,this.collectionRadius); this.pickups.update(p);this.effects.update(dt);
     for(const [i,event]of this.stage.rules.scheduledPickups.entries())if(!this.scheduled.has(i) && this.elapsed>=event.at){this.scheduled.add(i);this.pickups.drop(event.kind,p.x+this.movement.facing.x*70,p.y+this.movement.facing.y*70);}
     if(this.modal)return;
     const state=this.combat.update(dt,p);if(state==='over'){this.finish(false);return;}if(state==='revive'){this.openModal('Revive');return;}

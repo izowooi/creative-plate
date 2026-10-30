@@ -22,5 +22,13 @@
     "growth": 1,
     "magnet": 85,
     "revival": 0
+  },
+  "earlySoftCap": {
+    "untilSeconds": 360,
+    "maxAlive": 160
+  },
+  "earlyCollectionBonus": {
+    "untilSeconds": 300,
+    "baseRadiusFraction": 0.5
   }
 }

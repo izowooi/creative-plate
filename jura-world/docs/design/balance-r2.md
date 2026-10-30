@@ -122,3 +122,14 @@ PORT=4180 SEED=101 PREFIX=final- MOVE=1 node docs/design/r2-validation/weapons.m
 최종 검증 기록은 `balance-r2-data.json`. 재현 스크립트는 `/tmp`로만 출력하고 QA 원본 데이터·화면을 덮어쓰지 않는다. 원본 실험·실측과 계약 시험은 파일 접두어로 구분한다. 서버 종료 확인: preview 프로세스 종료 후 loopback4180 연결 거부 확인. 실행 중인 이 검증의 sim 프로세스도 없다.
 
 검증 정합성 확인: 실제6판·임시계약6판 모두 완주·정산식 일치·원장 차이는25/45 경계 차이와 일치했다. 계약 시험 전3분 레벨은 같은 시드 실제판과 동일했고, 느긋하게는15분 레벨 전체가 동일했다. 계약 시험 6판의5/10/15분 레벨은모두 허용오차 안이며 보스 중간값 순서·보통 목표를 충족했다. 개별 보스 시간(느긋4.3~61.0·보통42.5~53.7·도전44.7~118.7초)은 여전히 겹치므로 모든 판의 난이도 순서/45~75초를 보장하지 않는다.
+
+## 수정 라운드 3 PD 결정
+
+| 항목 | 변경 전 | 변경값 |
+| --- | --- | --- |
+| Lv2 이후 새 무기 카드 | 무작위 | 보유 무기 2개 미만·빈 칸·선택 가능한 새 무기 존재 시 최소 1장 보장(리롤 포함), 새 무기 추천 표시; 기존 시작 무기·진화 재료 추천 유지 |
+| config.earlyCollectionBonus | 없음 | untilSeconds: 300, baseRadiusFraction: 0.5; 기존 수집 반경에 기본 반경 ×0.5를 더함(기본 85 → 127.5, 자석 보너스와 합산) |
+| config.earlySoftCap | 없음 | untilSeconds: 360, maxAlive: 160; 일반 적만 집계, 배치도 잔여 한도 내 생성, 이벤트·엘리트 제외 |
+| difficulty.relaxed.bossHpMultiplier | 0.35 | 0.6 (보스 HP 4,725 → 8,100) |
+| difficulty.relaxed.minAliveBoost | 없음 | fromSeconds: 180, untilSeconds: 900, multiplier: 1.25; 기존 spawnMultiplier 0.9 유지 |
+| difficulty.relaxed.normalSpeedGrowthPerMinute | 0 | 0 유지 |

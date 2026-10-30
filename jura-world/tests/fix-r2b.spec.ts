@@ -13,7 +13,7 @@ async function start(page: Page, difficulty='normal') {
   await page.evaluate(()=>{window.__ANI_DEBUG__.setInvincible();window.__ANI_DEBUG__.resetBuild();});
 }
 
-for (const [id, hp, speedRate] of [['relaxed',4725,0],['normal',20250,.005],['challenge',33750,.0075]] as const) {
+for (const [id, hp, speedRate] of [['relaxed',8100,0],['normal',20250,.005],['challenge',33750,.0075]] as const) {
   const difficulty=data.stages[0].rules.difficultyOptions.find(d=>d.id===id)!;
 
   test(`R2b B20 e2e: ${id} boss hp/maxHp replace the normal multiplier`, async({page})=>{

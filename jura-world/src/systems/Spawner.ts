@@ -11,10 +11,14 @@ export class Spawner {
   }
   update(dt: number,time: number,player: Player,width: number,height: number): void {
     const wave=[...this.data.waves].reverse().find(w=>w.minute*60<=time) ?? this.data.waves[0];this.clock-=dt;
-    if(!this.stopped && !wave.stopNormalSpawns && this.clock<=0){
-      this.clock=wave.interval;const deficit=Math.max(0,Math.round(wave.minAlive*this.difficulty.spawnMultiplier)-this.enemies.pool.count),count=Math.min(24,Math.max(1,Math.round(wave.batch*this.difficulty.spawnMultiplier),deficit));
-      const entries=Object.entries(wave.weights).filter(([id,n])=>n>0 && this.data.enemies.find(e=>e.id===id)?.role!=='boss'),total=entries.reduce((s,[,n])=>s+n,0);
-      if(total>0)for(let i=0;i<count;i++){let roll=this.random()*total,id=entries[0][0];for(const [key,weight]of entries){roll-=weight;if(roll<0){id=key;break;}}this.spawn(player,width,height,id,i<Math.round(wave.batch*this.difficulty.spawnMultiplier)?'timer':'minimumTopUp');}
+    const cap=this.data.config.earlySoftCap,early=cap && time<cap.untilSeconds;
+    const normalAlive=early?this.enemies.pool.items.filter(e=>e.active && (e.data.role ?? 'normal')==='normal').length:0;
+    const boost=this.difficulty.minAliveBoost,minAliveScale=boost && time>=boost.fromSeconds && time<boost.untilSeconds?boost.multiplier:1;
+    if(!this.stopped && !wave.stopNormalSpawns && (!early || normalAlive<cap.maxAlive) && this.clock<=0){
+      this.clock=wave.interval;const deficit=Math.max(0,Math.round(wave.minAlive*minAliveScale*this.difficulty.spawnMultiplier)-this.enemies.pool.count),count=Math.min(24,Math.max(1,Math.round(wave.batch*this.difficulty.spawnMultiplier),deficit));
+      const budget=early?Math.min(count,cap.maxAlive-normalAlive):count;
+      const entries=Object.entries(wave.weights).filter(([id,n])=>n>0 && this.data.enemies.find(e=>e.id===id)?.role!=='boss' && this.data.enemies.find(e=>e.id===id)?.role!=='elite'),total=entries.reduce((s,[,n])=>s+n,0);
+      if(total>0)for(let i=0;i<budget;i++){let roll=this.random()*total,id=entries[0][0];for(const [key,weight]of entries){roll-=weight;if(roll<0){id=key;break;}}this.spawn(player,width,height,id,i<Math.round(wave.batch*this.difficulty.spawnMultiplier)?'timer':'minimumTopUp');}
     }
     for(const w of this.data.waves)for(const [index,event]of(w.events ?? []).entries()){
       const key=`${w.minute}:${index}`;if(event.kind==='boss')continue;

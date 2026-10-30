@@ -1,0 +1,4557 @@
+{
+ "difficulty": "challenge",
+ "seed": 104,
+ "level5": 16,
+ "tel": {
+  "version": 1,
+  "balanceRevision": "3",
+  "seed": 104,
+  "characterId": "anni",
+  "difficultyId": "challenge",
+  "stageId": "pang_meadow",
+  "metaUpgradeLevels": {},
+  "assisted": true,
+  "timeScale": 1,
+  "phase": "stage",
+  "activeSeconds": 311.30000000004554,
+  "stageSeconds": 311.30000000004554,
+  "bossActiveSeconds": 0,
+  "capabilities": {
+   "version": 1,
+   "minuteCounters": true,
+   "deferredXp": true,
+   "seed": true,
+   "xpMultiplier": true,
+   "soloRepeat": true,
+   "bonusDamageScaling": true,
+   "chestRewardCounts": true
+  },
+  "minutes": [
+   {
+    "phase": "stage",
+    "minute": 0,
+    "startSeconds": 0,
+    "durationSeconds": 60,
+    "complete": true,
+    "counters": {
+     "spawn": {
+      "attempted": 91,
+      "actual": 91,
+      "blocked": 0,
+      "byReason": {
+       "timer": {
+        "actual": 80
+       },
+       "minimumTopUp": {
+        "actual": 11
+       }
+      },
+      "byEnemyId": {
+       "raccoon": 91
+      },
+      "byRole": {
+       "normal": 91
+      }
+     },
+     "pops": {
+      "total": 67,
+      "byEnemyId": {
+       "raccoon": 67
+      },
+      "byRole": {
+       "normal": 67
+      }
+     },
+     "despawns": {
+      "bossTransition": 0,
+      "offscreen": 0,
+      "other": 0,
+      "transitionReward": 0
+     },
+     "xp": {
+      "rawGenerated": 67,
+      "rawAbsorbed": 60,
+      "modifiedAbsorbed": 63.35999999999993,
+      "skipGranted": 0,
+      "debugGranted": 0,
+      "explicitRawXpLost": 0,
+      "bySource": {
+       "normal": 67,
+       "elite": 0,
+       "transition": 0,
+       "bossResultOnly": 0
+      }
+     },
+     "levels": {
+      "gained": 3
+     },
+     "choices": {
+      "presented": 3,
+      "accepted": 3,
+      "rerolled": 0,
+      "skipped": 0,
+      "banished": 0,
+      "fourthCardRolls": 0,
+      "fourthCardHits": 0,
+      "fourthCardDisplayed": 0
+     },
+     "coins": {
+      "earned": 17,
+      "pickupBase": 0,
+      "pickupGreedBonus": 0,
+      "activeMinutes": 16,
+      "popMilestones": 1,
+      "chest": 0,
+      "levelChoice": 0,
+      "clear": 0,
+      "pickupRounding": 0,
+      "persistedDelta": 0
+     },
+     "weapons": {
+      "petal": {
+       "activeSeconds": 59.999999999997875,
+       "base": {
+        "activeSeconds": 59.999999999997875,
+        "emissions": 70,
+        "effectiveDamage": 1339.1999999999994,
+        "hits": 69,
+        "byRole": {
+         "normal": {
+          "effectiveDamage": 1339.1999999999994,
+          "hits": 69,
+          "pops": 62
+         }
+        },
+        "pops": 62
+       },
+       "emissions": 70,
+       "effectiveDamage": 1339.1999999999994,
+       "hits": 69,
+       "byRole": {
+        "normal": {
+         "effectiveDamage": 1339.1999999999994,
+         "hits": 69,
+         "pops": 62
+        }
+       },
+       "pops": 62
+      },
+      "paper_glider": {
+       "activeSeconds": 15.783333333333697,
+       "base": {
+        "activeSeconds": 15.783333333333697,
+        "emissions": 28,
+        "effectiveDamage": 107.99999999999999,
+        "hits": 5,
+        "pops": 5,
+        "byRole": {
+         "normal": {
+          "effectiveDamage": 107.99999999999999,
+          "hits": 5,
+          "pops": 5
+         }
+        }
+       },
+       "emissions": 28,
+       "effectiveDamage": 107.99999999999999,
+       "hits": 5,
+       "pops": 5,
+       "byRole": {
+        "normal": {
+         "effectiveDamage": 107.99999999999999,
+         "hits": 5,
+         "pops": 5
+        }
+       }
+      }
+     },
+     "damage": {
+      "effectiveDamage": 1447.199999999999,
+      "hits": 74,
+      "soloRepeatHits": 0,
+      "bySource": {
+       "petal": 1339.1999999999994,
+       "paper_glider": 107.99999999999999
+      }
+     },
+     "player": {
+      "hitsTaken": 0,
+      "damageTaken": 0,
+      "contactAttempts": 0,
+      "invulnerabilityBlocked": 0,
+      "revivals": 0
+     },
+     "healing": {
+      "regen": 0,
+      "pickup": 0,
+      "chest": 0,
+      "levelChoice": 0,
+      "revive": 0,
+      "overheal": 6.000000000000124
+     },
+     "chests": {
+      "spawned": 0,
+      "collected": 0,
+      "opened": 0,
+      "rewardCounts": {
+       "one": 0,
+       "two": 0,
+       "three": 0
+      },
+      "evolutions": 0
+     }
+    },
+    "endState": {
+     "level": 4,
+     "xpInLevel": 21.359999999999985,
+     "deferredXp": 0,
+     "requiredXp": 34,
+     "pendingChoices": 0,
+     "hp": 115,
+     "maxHp": 115,
+     "minHpThisMinute": 115,
+     "minHpFractionThisMinute": 1,
+     "secondsBelow35Percent": 0,
+     "coinsEarnedSoFar": 17,
+     "weapons": [
+      {
+       "id": "petal",
+       "level": 2,
+       "evolved": false
+      },
+      {
+       "id": "paper_glider",
+       "level": 1,
+       "evolved": false
+      }
+     ],
+     "passives": {
+      "sprout": 1
+     },
+     "stats": {
+      "maxHp": 115,
+      "recovery": 0.1,
+      "armor": 0,
+      "moveSpeed": 190,
+      "area": 1,
+      "projectileSpeed": 1,
+      "duration": 1,
+      "amount": 0,
+      "cooldown": 1,
+      "luck": 1,
+      "growth": 1.08,
+      "magnet": 85,
+      "revival": 0
+     },
+     "enemyAlive": 24,
+     "peakAlive": 29,
+     "projectilesAlive": 4,
+     "peakProjectilesAlive": 5,
+     "rawXpOnGround": 7,
+     "rawXpPendingSpawn": 0,
+     "pickupCoinsOnGround": 2,
+     "chestStored": 0,
+     "chestOnGround": 0,
+     "poolMiss": null,
+     "fpsAverage": null,
+     "frameMsP95": null
+    }
+   },
+   {
+    "phase": "stage",
+    "minute": 1,
+    "startSeconds": 59.999999999997875,
+    "durationSeconds": 60,
+    "complete": true,
+    "counters": {
+     "spawn": {
+      "attempted": 97,
+      "actual": 97,
+      "blocked": 0,
+      "byReason": {
+       "timer": {
+        "actual": 96
+       },
+       "minimumTopUp": {
+        "actual": 1
+       }
+      },
+      "byEnemyId": {
+       "raccoon": 70,
+       "mole": 27
+      },
+      "byRole": {
+       "normal": 97
+      }
+     },
+     "pops": {
+      "total": 102,
+      "byEnemyId": {
+       "raccoon": 80,
+       "mole": 22
+      },
+      "byRole": {
+       "normal": 102
+      }
+     },
+     "despawns": {
+      "bossTransition": 0,
+      "offscreen": 0,
+      "other": 0,
+      "transitionReward": 0
+     },
+     "xp": {
+      "rawGenerated": 124,
+      "rawAbsorbed": 122,
+      "modifiedAbsorbed": 131.75999999999985,
+      "skipGranted": 0,
+      "debugGranted": 0,
+      "explicitRawXpLost": 0,
+      "bySource": {
+       "normal": 124,
+       "elite": 0,
+       "transition": 0,
+       "bossResultOnly": 0
+      }
+     },
+     "levels": {
+      "gained": 3
+     },
+     "choices": {
+      "presented": 3,
+      "accepted": 3,
+      "rerolled": 0,
+      "skipped": 0,
+      "banished": 0,
+      "fourthCardRolls": 0,
+      "fourthCardHits": 0,
+      "fourthCardDisplayed": 0
+     },
+     "coins": {
+      "earned": 18,
+      "pickupBase": 0,
+      "pickupGreedBonus": 0,
+      "activeMinutes": 16,
+      "popMilestones": 2,
+      "chest": 0,
+      "levelChoice": 0,
+      "clear": 0,
+      "pickupRounding": 0,
+      "persistedDelta": 18
+     },
+     "weapons": {
+      "petal": {
+       "activeSeconds": 59.999999999997875,
+       "base": {
+        "activeSeconds": 59.999999999997875,
+        "emissions": 117,
+        "effectiveDamage": 1915.6999999999985,
+        "hits": 98,
+        "pops": 79,
+        "byRole": {
+         "normal": {
+          "effectiveDamage": 1915.6999999999985,
+          "hits": 98,
+          "pops": 79
+         }
+        }
+       },
+       "emissions": 117,
+       "effectiveDamage": 1915.6999999999985,
+       "hits": 98,
+       "pops": 79,
+       "byRole": {
+        "normal": {
+         "effectiveDamage": 1915.6999999999985,
+         "hits": 98,
+         "pops": 79
+        }
+       }
+      },
+      "paper_glider": {
+       "activeSeconds": 59.999999999997875,
+       "base": {
+        "activeSeconds": 59.999999999997875,
+        "emissions": 100,
+        "effectiveDamage": 498.00000000000017,
+        "hits": 23,
+        "pops": 20,
+        "byRole": {
+         "normal": {
+          "effectiveDamage": 498.00000000000017,
+          "hits": 23,
+          "pops": 20
+         }
+        }
+       },
+       "emissions": 100,
+       "effectiveDamage": 498.00000000000017,
+       "hits": 23,
+       "pops": 20,
+       "byRole": {
+        "normal": {
+         "effectiveDamage": 498.00000000000017,
+         "hits": 23,
+         "pops": 20
+        }
+       }
+      },
+      "glitter_string": {
+       "activeSeconds": 7.98333333333331,
+       "base": {
+        "activeSeconds": 7.98333333333331,
+        "emissions": 6,
+        "effectiveDamage": 132.7,
+        "hits": 11,
+        "byRole": {
+         "normal": {
+          "effectiveDamage": 132.7,
+          "hits": 11,
+          "soloRepeatHits": 2,
+          "pops": 3
+         }
+        },
+        "soloRepeatHits": 2,
+        "pops": 3
+       },
+       "emissions": 6,
+       "effectiveDamage": 132.7,
+       "hits": 11,
+       "byRole": {
+        "normal": {
+         "effectiveDamage": 132.7,
+         "hits": 11,
+         "soloRepeatHits": 2,
+         "pops": 3
+        }
+       },
+       "soloRepeatHits": 2,
+       "pops": 3
+      }
+     },
+     "damage": {
+      "effectiveDamage": 2546.399999999998,
+      "hits": 132,
+      "soloRepeatHits": 2,
+      "bySource": {
+       "petal": 1915.6999999999985,
+       "paper_glider": 498.00000000000017,
+       "glitter_string": 132.7
+      }
+     },
+     "player": {
+      "hitsTaken": 0,
+      "damageTaken": 0,
+      "contactAttempts": 0,
+      "invulnerabilityBlocked": 0,
+      "revivals": 0
+     },
+     "healing": {
+      "regen": 0,
+      "pickup": 0,
+      "chest": 0,
+      "levelChoice": 0,
+      "revive": 0,
+      "overheal": 34.749999999994564
+     },
+     "chests": {
+      "spawned": 0,
+      "collected": 0,
+      "opened": 0,
+      "rewardCounts": {
+       "one": 0,
+       "two": 0,
+       "three": 0
+      },
+      "evolutions": 0
+     }
+    },
+    "endState": {
+     "level": 7,
+     "xpInLevel": 21.119999999999912,
+     "deferredXp": 0,
+     "requiredXp": 64,
+     "pendingChoices": 0,
+     "hp": 115,
+     "maxHp": 115,
+     "minHpThisMinute": 115,
+     "minHpFractionThisMinute": 1,
+     "secondsBelow35Percent": 0,
+     "coinsEarnedSoFar": 35,
+     "weapons": [
+      {
+       "id": "petal",
+       "level": 4,
+       "evolved": false
+      },
+      {
+       "id": "paper_glider",
+       "level": 1,
+       "evolved": false
+      },
+      {
+       "id": "glitter_string",
+       "level": 1,
+       "evolved": false
+      }
+     ],
+     "passives": {
+      "sprout": 1
+     },
+     "stats": {
+      "maxHp": 115,
+      "recovery": 0.1,
+      "armor": 0,
+      "moveSpeed": 190,
+      "area": 1,
+      "projectileSpeed": 1,
+      "duration": 1,
+      "amount": 0,
+      "cooldown": 1,
+      "luck": 1,
+      "growth": 1.08,
+      "magnet": 85,
+      "revival": 0
+     },
+     "enemyAlive": 19,
+     "peakAlive": 34,
+     "projectilesAlive": 6,
+     "peakProjectilesAlive": 10,
+     "rawXpOnGround": 9,
+     "rawXpPendingSpawn": 0,
+     "pickupCoinsOnGround": 3,
+     "chestStored": 0,
+     "chestOnGround": 0,
+     "poolMiss": null,
+     "fpsAverage": null,
+     "frameMsP95": null
+    }
+   },
+   {
+    "phase": "stage",
+    "minute": 2,
+    "startSeconds": 119.99999999999447,
+    "durationSeconds": 60,
+    "complete": true,
+    "counters": {
+     "spawn": {
+      "attempted": 188,
+      "actual": 188,
+      "blocked": 0,
+      "byReason": {
+       "timer": {
+        "actual": 120
+       },
+       "minimumTopUp": {
+        "actual": 67
+       },
+       "event": {
+        "actual": 1
+       }
+      },
+      "byEnemyId": {
+       "raccoon": 99,
+       "mole": 50,
+       "crow": 38,
+       "elite_raccoon": 1
+      },
+      "byRole": {
+       "normal": 187,
+       "elite": 1
+      }
+     },
+     "pops": {
+      "total": 167,
+      "byEnemyId": {
+       "raccoon": 93,
+       "mole": 43,
+       "crow": 31
+      },
+      "byRole": {
+       "normal": 167
+      }
+     },
+     "despawns": {
+      "bossTransition": 0,
+      "offscreen": 0,
+      "other": 0,
+      "transitionReward": 0
+     },
+     "xp": {
+      "rawGenerated": 241,
+      "rawAbsorbed": 238,
+      "modifiedAbsorbed": 257.0400000000003,
+      "skipGranted": 0,
+      "debugGranted": 0,
+      "explicitRawXpLost": 0,
+      "bySource": {
+       "normal": 241,
+       "elite": 0,
+       "transition": 0,
+       "bossResultOnly": 0
+      }
+     },
+     "levels": {
+      "gained": 3
+     },
+     "choices": {
+      "presented": 3,
+      "accepted": 3,
+      "rerolled": 0,
+      "skipped": 0,
+      "banished": 0,
+      "fourthCardRolls": 0,
+      "fourthCardHits": 0,
+      "fourthCardDisplayed": 0
+     },
+     "coins": {
+      "earned": 20,
+      "pickupBase": 0,
+      "pickupGreedBonus": 0,
+      "activeMinutes": 16,
+      "popMilestones": 4,
+      "chest": 0,
+      "levelChoice": 0,
+      "clear": 0,
+      "pickupRounding": 0,
+      "persistedDelta": 37
+     },
+     "weapons": {
+      "petal": {
+       "activeSeconds": 59.999999999997875,
+       "base": {
+        "activeSeconds": 59.999999999997875,
+        "emissions": 170,
+        "effectiveDamage": 2113.599999999998,
+        "hits": 114,
+        "pops": 99,
+        "byRole": {
+         "normal": {
+          "effectiveDamage": 2113.599999999998,
+          "hits": 114,
+          "pops": 99
+         }
+        }
+       },
+       "emissions": 170,
+       "effectiveDamage": 2113.599999999998,
+       "hits": 114,
+       "pops": 99,
+       "byRole": {
+        "normal": {
+         "effectiveDamage": 2113.599999999998,
+         "hits": 114,
+         "pops": 99
+        }
+       }
+      },
+      "paper_glider": {
+       "activeSeconds": 59.999999999997875,
+       "base": {
+        "activeSeconds": 59.999999999997875,
+        "emissions": 100,
+        "effectiveDamage": 968.8000000000003,
+        "hits": 51,
+        "pops": 32,
+        "byRole": {
+         "normal": {
+          "effectiveDamage": 968.8000000000003,
+          "hits": 51,
+          "pops": 32
+         }
+        }
+       },
+       "emissions": 100,
+       "effectiveDamage": 968.8000000000003,
+       "hits": 51,
+       "pops": 32,
+       "byRole": {
+        "normal": {
+         "effectiveDamage": 968.8000000000003,
+         "hits": 51,
+         "pops": 32
+        }
+       }
+      },
+      "glitter_string": {
+       "activeSeconds": 59.999999999997875,
+       "base": {
+        "activeSeconds": 59.999999999997875,
+        "emissions": 39,
+        "effectiveDamage": 1029.1999999999998,
+        "hits": 89,
+        "byRole": {
+         "normal": {
+          "effectiveDamage": 1029.1999999999998,
+          "hits": 89,
+          "soloRepeatHits": 16,
+          "pops": 22
+         }
+        },
+        "soloRepeatHits": 16,
+        "pops": 22
+       },
+       "emissions": 39,
+       "effectiveDamage": 1029.1999999999998,
+       "hits": 89,
+       "byRole": {
+        "normal": {
+         "effectiveDamage": 1029.1999999999998,
+         "hits": 89,
+         "soloRepeatHits": 16,
+         "pops": 22
+        }
+       },
+       "soloRepeatHits": 16,
+       "pops": 22
+      },
+      "popcorn": {
+       "activeSeconds": 29.149999999999626,
+       "base": {
+        "activeSeconds": 29.149999999999626,
+        "emissions": 74,
+        "effectiveDamage": 343.00000000000006,
+        "hits": 40,
+        "byRole": {
+         "normal": {
+          "effectiveDamage": 343.00000000000006,
+          "hits": 40,
+          "pops": 11
+         }
+        },
+        "pops": 11
+       },
+       "emissions": 74,
+       "effectiveDamage": 343.00000000000006,
+       "hits": 40,
+       "byRole": {
+        "normal": {
+         "effectiveDamage": 343.00000000000006,
+         "hits": 40,
+         "pops": 11
+        }
+       },
+       "pops": 11
+      },
+      "bubble_ball": {
+       "activeSeconds": 8.683333333333344,
+       "base": {
+        "activeSeconds": 8.683333333333344,
+        "emissions": 7,
+        "effectiveDamage": 57.199999999999996,
+        "hits": 5,
+        "pops": 3,
+        "byRole": {
+         "normal": {
+          "effectiveDamage": 57.199999999999996,
+          "hits": 5,
+          "pops": 3
+         }
+        }
+       },
+       "emissions": 7,
+       "effectiveDamage": 57.199999999999996,
+       "hits": 5,
+       "pops": 3,
+       "byRole": {
+        "normal": {
+         "effectiveDamage": 57.199999999999996,
+         "hits": 5,
+         "pops": 3
+        }
+       }
+      }
+     },
+     "damage": {
+      "effectiveDamage": 4511.800000000001,
+      "hits": 299,
+      "soloRepeatHits": 16,
+      "bySource": {
+       "petal": 2113.599999999998,
+       "glitter_string": 1029.1999999999998,
+       "paper_glider": 968.8000000000003,
+       "popcorn": 343.00000000000006,
+       "bubble_ball": 57.199999999999996
+      }
+     },
+     "player": {
+      "hitsTaken": 0,
+      "damageTaken": 0,
+      "contactAttempts": 0,
+      "invulnerabilityBlocked": 0,
+      "revivals": 0
+     },
+     "healing": {
+      "regen": 0,
+      "pickup": 0,
+      "chest": 0,
+      "levelChoice": 0,
+      "revive": 0,
+      "overheal": 34.74999999999856
+     },
+     "chests": {
+      "spawned": 0,
+      "collected": 0,
+      "opened": 0,
+      "rewardCounts": {
+       "one": 0,
+       "two": 0,
+       "three": 0
+      },
+      "evolutions": 0
+     }
+    },
+    "endState": {
+     "level": 10,
+     "xpInLevel": 56.15999999999971,
+     "deferredXp": 0,
+     "requiredXp": 94,
+     "pendingChoices": 0,
+     "hp": 115,
+     "maxHp": 115,
+     "minHpThisMinute": 115,
+     "minHpFractionThisMinute": 1,
+     "secondsBelow35Percent": 0,
+     "coinsEarnedSoFar": 55,
+     "weapons": [
+      {
+       "id": "petal",
+       "level": 5,
+       "evolved": false
+      },
+      {
+       "id": "paper_glider",
+       "level": 1,
+       "evolved": false
+      },
+      {
+       "id": "glitter_string",
+       "level": 1,
+       "evolved": false
+      },
+      {
+       "id": "popcorn",
+       "level": 1,
+       "evolved": false
+      },
+      {
+       "id": "bubble_ball",
+       "level": 1,
+       "evolved": false
+      }
+     ],
+     "passives": {
+      "sprout": 1
+     },
+     "stats": {
+      "maxHp": 115,
+      "recovery": 0.1,
+      "armor": 0,
+      "moveSpeed": 190,
+      "area": 1,
+      "projectileSpeed": 1,
+      "duration": 1,
+      "amount": 0,
+      "cooldown": 1,
+      "luck": 1,
+      "growth": 1.08,
+      "magnet": 85,
+      "revival": 0
+     },
+     "enemyAlive": 40,
+     "peakAlive": 43,
+     "projectilesAlive": 12,
+     "peakProjectilesAlive": 13,
+     "rawXpOnGround": 12,
+     "rawXpPendingSpawn": 0,
+     "pickupCoinsOnGround": 6,
+     "chestStored": 0,
+     "chestOnGround": 0,
+     "poolMiss": null,
+     "fpsAverage": null,
+     "frameMsP95": null
+    }
+   },
+   {
+    "phase": "stage",
+    "minute": 3,
+    "startSeconds": 180.00000000003539,
+    "durationSeconds": 60,
+    "complete": true,
+    "counters": {
+     "spawn": {
+      "attempted": 140,
+      "actual": 140,
+      "blocked": 0,
+      "byReason": {
+       "timer": {
+        "actual": 117
+       },
+       "minimumTopUp": {
+        "actual": 23
+       }
+      },
+      "byEnemyId": {
+       "raccoon": 58,
+       "mole": 41,
+       "crow": 41
+      },
+      "byRole": {
+       "normal": 140
+      }
+     },
+     "pops": {
+      "total": 154,
+      "byEnemyId": {
+       "raccoon": 69,
+       "crow": 41,
+       "mole": 43,
+       "elite_raccoon": 1
+      },
+      "byRole": {
+       "normal": 153,
+       "elite": 1
+      }
+     },
+     "despawns": {
+      "bossTransition": 0,
+      "offscreen": 0,
+      "other": 0,
+      "transitionReward": 0
+     },
+     "xp": {
+      "rawGenerated": 267,
+      "rawAbsorbed": 244,
+      "modifiedAbsorbed": 263.52000000000004,
+      "skipGranted": 0,
+      "debugGranted": 0,
+      "explicitRawXpLost": 0,
+      "bySource": {
+       "normal": 237,
+       "elite": 30,
+       "transition": 0,
+       "bossResultOnly": 0
+      }
+     },
+     "levels": {
+      "gained": 3
+     },
+     "choices": {
+      "presented": 3,
+      "accepted": 3,
+      "rerolled": 0,
+      "skipped": 0,
+      "banished": 0,
+      "fourthCardRolls": 0,
+      "fourthCardHits": 0,
+      "fourthCardDisplayed": 0
+     },
+     "coins": {
+      "earned": 65,
+      "pickupBase": 6,
+      "pickupGreedBonus": 0,
+      "activeMinutes": 16,
+      "popMilestones": 3,
+      "chest": 40,
+      "levelChoice": 0,
+      "clear": 0,
+      "pickupRounding": 0,
+      "persistedDelta": 65
+     },
+     "weapons": {
+      "petal": {
+       "activeSeconds": 59.999999999997875,
+       "base": {
+        "activeSeconds": 59.999999999997875,
+        "emissions": 262,
+        "effectiveDamage": 3309.1999999999966,
+        "hits": 147,
+        "pops": 113,
+        "byRole": {
+         "normal": {
+          "effectiveDamage": 2901.1999999999975,
+          "hits": 135,
+          "pops": 113
+         },
+         "elite": {
+          "effectiveDamage": 408,
+          "hits": 12
+         }
+        }
+       },
+       "emissions": 262,
+       "effectiveDamage": 3309.1999999999966,
+       "hits": 147,
+       "pops": 113,
+       "byRole": {
+        "normal": {
+         "effectiveDamage": 2901.1999999999975,
+         "hits": 135,
+         "pops": 113
+        },
+        "elite": {
+         "effectiveDamage": 408,
+         "hits": 12
+        }
+       }
+      },
+      "paper_glider": {
+       "activeSeconds": 59.999999999997875,
+       "base": {
+        "activeSeconds": 59.999999999997875,
+        "emissions": 100,
+        "effectiveDamage": 335,
+        "hits": 18,
+        "byRole": {
+         "normal": {
+          "effectiveDamage": 313,
+          "hits": 17,
+          "pops": 9
+         },
+         "elite": {
+          "effectiveDamage": 22,
+          "hits": 1
+         }
+        },
+        "pops": 9
+       },
+       "emissions": 100,
+       "effectiveDamage": 335,
+       "hits": 18,
+       "byRole": {
+        "normal": {
+         "effectiveDamage": 313,
+         "hits": 17,
+         "pops": 9
+        },
+        "elite": {
+         "effectiveDamage": 22,
+         "hits": 1
+        }
+       },
+       "pops": 9
+      },
+      "glitter_string": {
+       "activeSeconds": 59.999999999997875,
+       "base": {
+        "activeSeconds": 59.999999999997875,
+        "emissions": 40,
+        "effectiveDamage": 832.2,
+        "hits": 74,
+        "pops": 18,
+        "byRole": {
+         "normal": {
+          "effectiveDamage": 802.1999999999999,
+          "hits": 71,
+          "pops": 18,
+          "soloRepeatHits": 18
+         },
+         "elite": {
+          "effectiveDamage": 30,
+          "hits": 3,
+          "soloRepeatHits": 2
+         }
+        },
+        "soloRepeatHits": 20
+       },
+       "emissions": 40,
+       "effectiveDamage": 832.2,
+       "hits": 74,
+       "pops": 18,
+       "byRole": {
+        "normal": {
+         "effectiveDamage": 802.1999999999999,
+         "hits": 71,
+         "pops": 18,
+         "soloRepeatHits": 18
+        },
+        "elite": {
+         "effectiveDamage": 30,
+         "hits": 3,
+         "soloRepeatHits": 2
+        }
+       },
+       "soloRepeatHits": 20
+      },
+      "popcorn": {
+       "activeSeconds": 59.999999999997875,
+       "base": {
+        "activeSeconds": 59.999999999997875,
+        "emissions": 142,
+        "effectiveDamage": 270.2,
+        "hits": 33,
+        "byRole": {
+         "normal": {
+          "effectiveDamage": 190.2,
+          "hits": 25,
+          "pops": 10
+         },
+         "elite": {
+          "effectiveDamage": 80,
+          "hits": 8
+         }
+        },
+        "pops": 10
+       },
+       "emissions": 142,
+       "effectiveDamage": 270.2,
+       "hits": 33,
+       "byRole": {
+        "normal": {
+         "effectiveDamage": 190.2,
+         "hits": 25,
+         "pops": 10
+        },
+        "elite": {
+         "effectiveDamage": 80,
+         "hits": 8
+        }
+       },
+       "pops": 10
+      },
+      "bubble_ball": {
+       "activeSeconds": 59.999999999997875,
+       "base": {
+        "activeSeconds": 59.999999999997875,
+        "emissions": 50,
+        "effectiveDamage": 148.4,
+        "hits": 12,
+        "byRole": {
+         "normal": {
+          "effectiveDamage": 88.4,
+          "hits": 8,
+          "pops": 3
+         },
+         "elite": {
+          "effectiveDamage": 60,
+          "hits": 4,
+          "pops": 1
+         }
+        },
+        "pops": 4
+       },
+       "emissions": 50,
+       "effectiveDamage": 148.4,
+       "hits": 12,
+       "byRole": {
+        "normal": {
+         "effectiveDamage": 88.4,
+         "hits": 8,
+         "pops": 3
+        },
+        "elite": {
+         "effectiveDamage": 60,
+         "hits": 4,
+         "pops": 1
+        }
+       },
+       "pops": 4
+      }
+     },
+     "damage": {
+      "effectiveDamage": 4895.000000000004,
+      "hits": 284,
+      "soloRepeatHits": 20,
+      "bySource": {
+       "glitter_string": 832.2,
+       "petal": 3309.1999999999966,
+       "popcorn": 270.2,
+       "paper_glider": 335,
+       "bubble_ball": 148.4
+      }
+     },
+     "player": {
+      "hitsTaken": 0,
+      "damageTaken": 0,
+      "contactAttempts": 0,
+      "invulnerabilityBlocked": 0,
+      "revivals": 0
+     },
+     "healing": {
+      "regen": 0,
+      "pickup": 0,
+      "chest": 0,
+      "levelChoice": 0,
+      "revive": 0,
+      "overheal": 34.74833333332969
+     },
+     "chests": {
+      "spawned": 1,
+      "collected": 1,
+      "opened": 1,
+      "rewardCounts": {
+       "one": 1,
+       "two": 0,
+       "three": 0
+      },
+      "evolutions": 0
+     }
+    },
+    "endState": {
+     "level": 13,
+     "xpInLevel": 7.6799999999994775,
+     "deferredXp": 0,
+     "requiredXp": 124,
+     "pendingChoices": 0,
+     "hp": 115,
+     "maxHp": 115,
+     "minHpThisMinute": 115,
+     "minHpFractionThisMinute": 1,
+     "secondsBelow35Percent": 0,
+     "coinsEarnedSoFar": 120,
+     "weapons": [
+      {
+       "id": "petal",
+       "level": 6,
+       "evolved": false
+      },
+      {
+       "id": "paper_glider",
+       "level": 1,
+       "evolved": false
+      },
+      {
+       "id": "glitter_string",
+       "level": 1,
+       "evolved": false
+      },
+      {
+       "id": "popcorn",
+       "level": 1,
+       "evolved": false
+      },
+      {
+       "id": "bubble_ball",
+       "level": 2,
+       "evolved": false
+      }
+     ],
+     "passives": {
+      "sprout": 1,
+      "basket": 1,
+      "pad": 1
+     },
+     "stats": {
+      "maxHp": 115,
+      "recovery": 0.1,
+      "armor": 1,
+      "moveSpeed": 190,
+      "area": 1,
+      "projectileSpeed": 1,
+      "duration": 1,
+      "amount": 0,
+      "cooldown": 1,
+      "luck": 1,
+      "growth": 1.08,
+      "magnet": 105,
+      "revival": 0
+     },
+     "enemyAlive": 26,
+     "peakAlive": 41,
+     "projectilesAlive": 16,
+     "peakProjectilesAlive": 19,
+     "rawXpOnGround": 35,
+     "rawXpPendingSpawn": 0,
+     "pickupCoinsOnGround": 8,
+     "chestStored": 0,
+     "chestOnGround": 0,
+     "poolMiss": null,
+     "fpsAverage": null,
+     "frameMsP95": null
+    }
+   },
+   {
+    "phase": "stage",
+    "minute": 4,
+    "startSeconds": 240.00000000008313,
+    "durationSeconds": 60,
+    "complete": true,
+    "counters": {
+     "spawn": {
+      "attempted": 318,
+      "actual": 318,
+      "blocked": 0,
+      "byReason": {
+       "timer": {
+        "actual": 180
+       },
+       "minimumTopUp": {
+        "actual": 137
+       },
+       "event": {
+        "actual": 1
+       }
+      },
+      "byEnemyId": {
+       "crow": 101,
+       "raccoon": 103,
+       "bee": 113,
+       "elite_raccoon": 1
+      },
+      "byRole": {
+       "normal": 317,
+       "elite": 1
+      }
+     },
+     "pops": {
+      "total": 286,
+      "byEnemyId": {
+       "mole": 10,
+       "crow": 97,
+       "raccoon": 87,
+       "bee": 92
+      },
+      "byRole": {
+       "normal": 286
+      }
+     },
+     "despawns": {
+      "bossTransition": 0,
+      "offscreen": 0,
+      "other": 0,
+      "transitionReward": 0
+     },
+     "xp": {
+      "rawGenerated": 485,
+      "rawAbsorbed": 384,
+      "modifiedAbsorbed": 414.7200000000008,
+      "skipGranted": 0,
+      "debugGranted": 0,
+      "explicitRawXpLost": 0,
+      "bySource": {
+       "normal": 485,
+       "elite": 0,
+       "transition": 0,
+       "bossResultOnly": 0
+      }
+     },
+     "levels": {
+      "gained": 3
+     },
+     "choices": {
+      "presented": 3,
+      "accepted": 3,
+      "rerolled": 0,
+      "skipped": 0,
+      "banished": 0,
+      "fourthCardRolls": 0,
+      "fourthCardHits": 0,
+      "fourthCardDisplayed": 0
+     },
+     "coins": {
+      "earned": 29,
+      "pickupBase": 6,
+      "pickupGreedBonus": 0,
+      "activeMinutes": 16,
+      "popMilestones": 7,
+      "chest": 0,
+      "levelChoice": 0,
+      "clear": 0,
+      "pickupRounding": 0,
+      "persistedDelta": 29
+     },
+     "weapons": {
+      "petal": {
+       "activeSeconds": 59.999999999997875,
+       "base": {
+        "activeSeconds": 59.999999999997875,
+        "emissions": 288,
+        "effectiveDamage": 5058.496,
+        "hits": 231,
+        "pops": 227,
+        "byRole": {
+         "normal": {
+          "effectiveDamage": 5058.496,
+          "hits": 231,
+          "pops": 227
+         }
+        }
+       },
+       "emissions": 288,
+       "effectiveDamage": 5058.496,
+       "hits": 231,
+       "pops": 227,
+       "byRole": {
+        "normal": {
+         "effectiveDamage": 5058.496,
+         "hits": 231,
+         "pops": 227
+        }
+       }
+      },
+      "paper_glider": {
+       "activeSeconds": 59.999999999997875,
+       "base": {
+        "activeSeconds": 59.999999999997875,
+        "effectiveDamage": 747.7120000000002,
+        "hits": 37,
+        "pops": 18,
+        "byRole": {
+         "normal": {
+          "effectiveDamage": 747.7120000000002,
+          "hits": 37,
+          "pops": 18
+         }
+        },
+        "emissions": 104
+       },
+       "effectiveDamage": 747.7120000000002,
+       "hits": 37,
+       "pops": 18,
+       "byRole": {
+        "normal": {
+         "effectiveDamage": 747.7120000000002,
+         "hits": 37,
+         "pops": 18
+        }
+       },
+       "emissions": 104
+      },
+      "glitter_string": {
+       "activeSeconds": 59.999999999997875,
+       "base": {
+        "activeSeconds": 59.999999999997875,
+        "emissions": 42,
+        "effectiveDamage": 1156.0800000000006,
+        "hits": 95,
+        "byRole": {
+         "normal": {
+          "effectiveDamage": 1156.0800000000006,
+          "hits": 95,
+          "soloRepeatHits": 26,
+          "pops": 26
+         }
+        },
+        "soloRepeatHits": 26,
+        "pops": 26
+       },
+       "emissions": 42,
+       "effectiveDamage": 1156.0800000000006,
+       "hits": 95,
+       "byRole": {
+        "normal": {
+         "effectiveDamage": 1156.0800000000006,
+         "hits": 95,
+         "soloRepeatHits": 26,
+         "pops": 26
+        }
+       },
+       "soloRepeatHits": 26,
+       "pops": 26
+      },
+      "popcorn": {
+       "activeSeconds": 59.999999999997875,
+       "base": {
+        "activeSeconds": 59.999999999997875,
+        "emissions": 152,
+        "effectiveDamage": 350.11199999999997,
+        "hits": 39,
+        "pops": 9,
+        "byRole": {
+         "normal": {
+          "effectiveDamage": 350.11199999999997,
+          "hits": 39,
+          "pops": 9
+         }
+        }
+       },
+       "emissions": 152,
+       "effectiveDamage": 350.11199999999997,
+       "hits": 39,
+       "pops": 9,
+       "byRole": {
+        "normal": {
+         "effectiveDamage": 350.11199999999997,
+         "hits": 39,
+         "pops": 9
+        }
+       }
+      },
+      "bubble_ball": {
+       "activeSeconds": 59.999999999997875,
+       "base": {
+        "activeSeconds": 59.999999999997875,
+        "emissions": 52,
+        "effectiveDamage": 260,
+        "hits": 18,
+        "byRole": {
+         "normal": {
+          "effectiveDamage": 260,
+          "hits": 18,
+          "pops": 6
+         }
+        },
+        "pops": 6
+       },
+       "emissions": 52,
+       "effectiveDamage": 260,
+       "hits": 18,
+       "byRole": {
+        "normal": {
+         "effectiveDamage": 260,
+         "hits": 18,
+         "pops": 6
+        }
+       },
+       "pops": 6
+      }
+     },
+     "damage": {
+      "effectiveDamage": 7572.399999999989,
+      "hits": 420,
+      "soloRepeatHits": 26,
+      "bySource": {
+       "petal": 5058.496,
+       "glitter_string": 1156.0800000000006,
+       "paper_glider": 747.7120000000002,
+       "popcorn": 350.11199999999997,
+       "bubble_ball": 260
+      }
+     },
+     "player": {
+      "hitsTaken": 0,
+      "damageTaken": 0,
+      "contactAttempts": 0,
+      "invulnerabilityBlocked": 0,
+      "revivals": 0
+     },
+     "healing": {
+      "regen": 0,
+      "pickup": 0,
+      "chest": 0,
+      "levelChoice": 0,
+      "revive": 0,
+      "overheal": 63.49999999999456
+     },
+     "chests": {
+      "spawned": 0,
+      "collected": 0,
+      "opened": 0,
+      "rewardCounts": {
+       "one": 0,
+       "two": 0,
+       "three": 0
+      },
+      "evolutions": 0
+     }
+    },
+    "endState": {
+     "level": 16,
+     "xpInLevel": 20.399999999999213,
+     "deferredXp": 0,
+     "requiredXp": 154,
+     "pendingChoices": 0,
+     "hp": 115,
+     "maxHp": 115,
+     "minHpThisMinute": 115,
+     "minHpFractionThisMinute": 1,
+     "secondsBelow35Percent": 0,
+     "coinsEarnedSoFar": 149,
+     "weapons": [
+      {
+       "id": "petal",
+       "level": 6,
+       "evolved": false
+      },
+      {
+       "id": "paper_glider",
+       "level": 1,
+       "evolved": false
+      },
+      {
+       "id": "glitter_string",
+       "level": 2,
+       "evolved": false
+      },
+      {
+       "id": "popcorn",
+       "level": 1,
+       "evolved": false
+      },
+      {
+       "id": "bubble_ball",
+       "level": 2,
+       "evolved": false
+      }
+     ],
+     "passives": {
+      "sprout": 1,
+      "basket": 1,
+      "pad": 1,
+      "metronome": 1,
+      "knot": 1
+     },
+     "stats": {
+      "maxHp": 115,
+      "recovery": 0.1,
+      "armor": 1,
+      "moveSpeed": 190,
+      "area": 1,
+      "projectileSpeed": 1,
+      "duration": 1.12,
+      "amount": 0,
+      "cooldown": 0.94,
+      "luck": 1,
+      "growth": 1.08,
+      "magnet": 105,
+      "revival": 0
+     },
+     "enemyAlive": 58,
+     "peakAlive": 59,
+     "projectilesAlive": 20,
+     "peakProjectilesAlive": 20,
+     "rawXpOnGround": 136,
+     "rawXpPendingSpawn": 0,
+     "pickupCoinsOnGround": 10,
+     "chestStored": 0,
+     "chestOnGround": 0,
+     "poolMiss": null,
+     "fpsAverage": null,
+     "frameMsP95": null
+    }
+   },
+   {
+    "phase": "stage",
+    "minute": 5,
+    "startSeconds": 300.0000000000558,
+    "durationSeconds": 11.300000000000141,
+    "complete": false,
+    "counters": {
+     "spawn": {
+      "attempted": 40,
+      "actual": 40,
+      "blocked": 0,
+      "byReason": {
+       "timer": {
+        "actual": 33
+       },
+       "minimumTopUp": {
+        "actual": 7
+       }
+      },
+      "byEnemyId": {
+       "bee": 11,
+       "raccoon": 12,
+       "hedgehog": 17
+      },
+      "byRole": {
+       "normal": 40
+      }
+     },
+     "pops": {
+      "total": 55,
+      "byEnemyId": {
+       "bee": 22,
+       "crow": 9,
+       "raccoon": 23,
+       "hedgehog": 1
+      },
+      "byRole": {
+       "normal": 55
+      }
+     },
+     "despawns": {
+      "bossTransition": 0,
+      "offscreen": 0,
+      "other": 0,
+      "transitionReward": 0
+     },
+     "xp": {
+      "rawGenerated": 89,
+      "rawAbsorbed": 73,
+      "modifiedAbsorbed": 78.83999999999995,
+      "skipGranted": 0,
+      "debugGranted": 0,
+      "explicitRawXpLost": 0,
+      "bySource": {
+       "normal": 89,
+       "elite": 0,
+       "transition": 0,
+       "bossResultOnly": 0
+      }
+     },
+     "levels": {
+      "gained": 0
+     },
+     "choices": {
+      "presented": 0,
+      "accepted": 0,
+      "rerolled": 0,
+      "skipped": 0,
+      "banished": 0,
+      "fourthCardRolls": 0,
+      "fourthCardHits": 0,
+      "fourthCardDisplayed": 0
+     },
+     "coins": {
+      "earned": 4,
+      "pickupBase": 3,
+      "pickupGreedBonus": 0,
+      "activeMinutes": 0,
+      "popMilestones": 1,
+      "chest": 0,
+      "levelChoice": 0,
+      "clear": 0,
+      "pickupRounding": 0,
+      "persistedDelta": 0
+     },
+     "weapons": {
+      "petal": {
+       "activeSeconds": 11.300000000000141,
+       "base": {
+        "activeSeconds": 11.300000000000141,
+        "effectiveDamage": 1059.136,
+        "hits": 47,
+        "pops": 42,
+        "byRole": {
+         "normal": {
+          "effectiveDamage": 1059.136,
+          "hits": 47,
+          "pops": 42
+         }
+        },
+        "emissions": 54
+       },
+       "effectiveDamage": 1059.136,
+       "hits": 47,
+       "pops": 42,
+       "byRole": {
+        "normal": {
+         "effectiveDamage": 1059.136,
+         "hits": 47,
+         "pops": 42
+        }
+       },
+       "emissions": 54
+      },
+      "paper_glider": {
+       "activeSeconds": 11.300000000000141,
+       "base": {
+        "activeSeconds": 11.300000000000141,
+        "effectiveDamage": 125.19999999999999,
+        "hits": 6,
+        "pops": 4,
+        "byRole": {
+         "normal": {
+          "effectiveDamage": 125.19999999999999,
+          "hits": 6,
+          "pops": 4
+         }
+        },
+        "emissions": 20
+       },
+       "effectiveDamage": 125.19999999999999,
+       "hits": 6,
+       "pops": 4,
+       "byRole": {
+        "normal": {
+         "effectiveDamage": 125.19999999999999,
+         "hits": 6,
+         "pops": 4
+        }
+       },
+       "emissions": 20
+      },
+      "glitter_string": {
+       "activeSeconds": 11.300000000000141,
+       "base": {
+        "activeSeconds": 11.300000000000141,
+        "emissions": 8,
+        "effectiveDamage": 225.86399999999998,
+        "hits": 18,
+        "byRole": {
+         "normal": {
+          "effectiveDamage": 225.86399999999998,
+          "hits": 18,
+          "soloRepeatHits": 5,
+          "pops": 6
+         }
+        },
+        "soloRepeatHits": 5,
+        "pops": 6
+       },
+       "emissions": 8,
+       "effectiveDamage": 225.86399999999998,
+       "hits": 18,
+       "byRole": {
+        "normal": {
+         "effectiveDamage": 225.86399999999998,
+         "hits": 18,
+         "soloRepeatHits": 5,
+         "pops": 6
+        }
+       },
+       "soloRepeatHits": 5,
+       "pops": 6
+      },
+      "popcorn": {
+       "activeSeconds": 11.300000000000141,
+       "base": {
+        "activeSeconds": 11.300000000000141,
+        "emissions": 28,
+        "effectiveDamage": 29.4,
+        "hits": 4,
+        "pops": 3,
+        "byRole": {
+         "normal": {
+          "effectiveDamage": 29.4,
+          "hits": 4,
+          "pops": 3
+         }
+        }
+       },
+       "emissions": 28,
+       "effectiveDamage": 29.4,
+       "hits": 4,
+       "pops": 3,
+       "byRole": {
+        "normal": {
+         "effectiveDamage": 29.4,
+         "hits": 4,
+         "pops": 3
+        }
+       }
+      },
+      "bubble_ball": {
+       "activeSeconds": 11.300000000000141,
+       "base": {
+        "activeSeconds": 11.300000000000141,
+        "emissions": 10,
+        "effectiveDamage": 92,
+        "hits": 5,
+        "byRole": {
+         "normal": {
+          "effectiveDamage": 92,
+          "hits": 5
+         }
+        }
+       },
+       "emissions": 10,
+       "effectiveDamage": 92,
+       "hits": 5,
+       "byRole": {
+        "normal": {
+         "effectiveDamage": 92,
+         "hits": 5
+        }
+       }
+      }
+     },
+     "damage": {
+      "effectiveDamage": 1531.6000000000006,
+      "hits": 80,
+      "soloRepeatHits": 5,
+      "bySource": {
+       "petal": 1059.136,
+       "popcorn": 29.4,
+       "paper_glider": 125.19999999999999,
+       "glitter_string": 225.86399999999998,
+       "bubble_ball": 92
+      }
+     },
+     "player": {
+      "hitsTaken": 0,
+      "damageTaken": 0,
+      "contactAttempts": 0,
+      "invulnerabilityBlocked": 0,
+      "revivals": 0
+     },
+     "healing": {
+      "regen": 0,
+      "pickup": 0,
+      "chest": 0,
+      "levelChoice": 0,
+      "revive": 0,
+      "overheal": 1.1300000000000125
+     },
+     "chests": {
+      "spawned": 0,
+      "collected": 0,
+      "opened": 0,
+      "rewardCounts": {
+       "one": 0,
+       "two": 0,
+       "three": 0
+      },
+      "evolutions": 0
+     }
+    },
+    "endState": {
+     "level": 16,
+     "xpInLevel": 99.23999999999913,
+     "deferredXp": 0,
+     "requiredXp": 154,
+     "pendingChoices": 0,
+     "hp": 115,
+     "maxHp": 115,
+     "minHpThisMinute": 115,
+     "minHpFractionThisMinute": 1,
+     "secondsBelow35Percent": 0,
+     "coinsEarnedSoFar": 153,
+     "weapons": [
+      {
+       "id": "petal",
+       "level": 6,
+       "evolved": false
+      },
+      {
+       "id": "paper_glider",
+       "level": 1,
+       "evolved": false
+      },
+      {
+       "id": "glitter_string",
+       "level": 2,
+       "evolved": false
+      },
+      {
+       "id": "popcorn",
+       "level": 1,
+       "evolved": false
+      },
+      {
+       "id": "bubble_ball",
+       "level": 2,
+       "evolved": false
+      }
+     ],
+     "passives": {
+      "sprout": 1,
+      "basket": 1,
+      "pad": 1,
+      "metronome": 1,
+      "knot": 1
+     },
+     "stats": {
+      "maxHp": 115,
+      "recovery": 0.1,
+      "armor": 1,
+      "moveSpeed": 190,
+      "area": 1,
+      "projectileSpeed": 1,
+      "duration": 1.12,
+      "amount": 0,
+      "cooldown": 0.94,
+      "luck": 1,
+      "growth": 1.08,
+      "magnet": 105,
+      "revival": 0
+     },
+     "enemyAlive": 43,
+     "peakAlive": 58,
+     "projectilesAlive": 19,
+     "peakProjectilesAlive": 20,
+     "rawXpOnGround": 152,
+     "rawXpPendingSpawn": 0,
+     "pickupCoinsOnGround": 11,
+     "chestStored": 0,
+     "chestOnGround": 0,
+     "poolMiss": null,
+     "fpsAverage": null,
+     "frameMsP95": null
+    }
+   }
+  ],
+  "totals": {
+   "spawn": {
+    "attempted": 874,
+    "actual": 874,
+    "blocked": 0,
+    "byReason": {
+     "timer": {
+      "actual": 626
+     },
+     "minimumTopUp": {
+      "actual": 246
+     },
+     "event": {
+      "actual": 2
+     }
+    },
+    "byEnemyId": {
+     "raccoon": 433,
+     "mole": 118,
+     "crow": 180,
+     "elite_raccoon": 2,
+     "bee": 124,
+     "hedgehog": 17
+    },
+    "byRole": {
+     "normal": 872,
+     "elite": 2
+    }
+   },
+   "pops": {
+    "total": 831,
+    "byEnemyId": {
+     "raccoon": 419,
+     "mole": 118,
+     "crow": 178,
+     "elite_raccoon": 1,
+     "bee": 114,
+     "hedgehog": 1
+    },
+    "byRole": {
+     "normal": 830,
+     "elite": 1
+    }
+   },
+   "despawns": {
+    "bossTransition": 0,
+    "offscreen": 0,
+    "other": 0,
+    "transitionReward": 0
+   },
+   "xp": {
+    "rawGenerated": 1273,
+    "rawAbsorbed": 1121,
+    "modifiedAbsorbed": 1209.2400000000016,
+    "skipGranted": 0,
+    "debugGranted": 0,
+    "explicitRawXpLost": 0,
+    "bySource": {
+     "normal": 1243,
+     "elite": 30,
+     "transition": 0,
+     "bossResultOnly": 0
+    }
+   },
+   "levels": {
+    "gained": 15
+   },
+   "choices": {
+    "presented": 15,
+    "accepted": 15,
+    "rerolled": 0,
+    "skipped": 0,
+    "banished": 0,
+    "fourthCardRolls": 0,
+    "fourthCardHits": 0,
+    "fourthCardDisplayed": 0
+   },
+   "coins": {
+    "earned": 153,
+    "pickupBase": 15,
+    "pickupGreedBonus": 0,
+    "activeMinutes": 80,
+    "popMilestones": 18,
+    "chest": 40,
+    "levelChoice": 0,
+    "clear": 0,
+    "pickupRounding": 0,
+    "persistedDelta": 149
+   },
+   "weapons": {
+    "petal": {
+     "activeSeconds": 311.30000000004554,
+     "base": {
+      "activeSeconds": 311.30000000004554,
+      "emissions": 961,
+      "effectiveDamage": 14795.332000000011,
+      "hits": 706,
+      "byRole": {
+       "normal": {
+        "effectiveDamage": 14387.33200000001,
+        "hits": 694,
+        "pops": 622
+       },
+       "elite": {
+        "effectiveDamage": 408,
+        "hits": 12
+       }
+      },
+      "pops": 622
+     },
+     "emissions": 961,
+     "effectiveDamage": 14795.332000000011,
+     "hits": 706,
+     "byRole": {
+      "normal": {
+       "effectiveDamage": 14387.33200000001,
+       "hits": 694,
+       "pops": 622
+      },
+      "elite": {
+       "effectiveDamage": 408,
+       "hits": 12
+      }
+     },
+     "pops": 622
+    },
+    "paper_glider": {
+     "activeSeconds": 267.0833333334191,
+     "base": {
+      "activeSeconds": 267.0833333334191,
+      "emissions": 452,
+      "effectiveDamage": 2782.7119999999977,
+      "hits": 140,
+      "pops": 88,
+      "byRole": {
+       "normal": {
+        "effectiveDamage": 2760.7119999999977,
+        "hits": 139,
+        "pops": 88
+       },
+       "elite": {
+        "effectiveDamage": 22,
+        "hits": 1
+       }
+      }
+     },
+     "emissions": 452,
+     "effectiveDamage": 2782.7119999999977,
+     "hits": 140,
+     "pops": 88,
+     "byRole": {
+      "normal": {
+       "effectiveDamage": 2760.7119999999977,
+       "hits": 139,
+       "pops": 88
+      },
+      "elite": {
+       "effectiveDamage": 22,
+       "hits": 1
+      }
+     }
+    },
+    "glitter_string": {
+     "activeSeconds": 199.28333333338406,
+     "base": {
+      "activeSeconds": 199.28333333338406,
+      "emissions": 135,
+      "effectiveDamage": 3376.0439999999953,
+      "hits": 287,
+      "byRole": {
+       "normal": {
+        "effectiveDamage": 3346.043999999996,
+        "hits": 284,
+        "soloRepeatHits": 67,
+        "pops": 75
+       },
+       "elite": {
+        "effectiveDamage": 30,
+        "hits": 3,
+        "soloRepeatHits": 2
+       }
+      },
+      "soloRepeatHits": 69,
+      "pops": 75
+     },
+     "emissions": 135,
+     "effectiveDamage": 3376.0439999999953,
+     "hits": 287,
+     "byRole": {
+      "normal": {
+       "effectiveDamage": 3346.043999999996,
+       "hits": 284,
+       "soloRepeatHits": 67,
+       "pops": 75
+      },
+      "elite": {
+       "effectiveDamage": 30,
+       "hits": 3,
+       "soloRepeatHits": 2
+      }
+     },
+     "soloRepeatHits": 69,
+     "pops": 75
+    },
+    "popcorn": {
+     "activeSeconds": 160.45000000001983,
+     "base": {
+      "activeSeconds": 160.45000000001983,
+      "emissions": 396,
+      "effectiveDamage": 992.7120000000002,
+      "hits": 116,
+      "byRole": {
+       "normal": {
+        "effectiveDamage": 912.7120000000001,
+        "hits": 108,
+        "pops": 33
+       },
+       "elite": {
+        "effectiveDamage": 80,
+        "hits": 8
+       }
+      },
+      "pops": 33
+     },
+     "emissions": 396,
+     "effectiveDamage": 992.7120000000002,
+     "hits": 116,
+     "byRole": {
+      "normal": {
+       "effectiveDamage": 912.7120000000001,
+       "hits": 108,
+       "pops": 33
+      },
+      "elite": {
+       "effectiveDamage": 80,
+       "hits": 8
+      }
+     },
+     "pops": 33
+    },
+    "bubble_ball": {
+     "activeSeconds": 139.98333333333687,
+     "base": {
+      "activeSeconds": 139.98333333333687,
+      "emissions": 119,
+      "effectiveDamage": 557.5999999999997,
+      "hits": 40,
+      "pops": 13,
+      "byRole": {
+       "normal": {
+        "effectiveDamage": 497.5999999999998,
+        "hits": 36,
+        "pops": 12
+       },
+       "elite": {
+        "effectiveDamage": 60,
+        "hits": 4,
+        "pops": 1
+       }
+      }
+     },
+     "emissions": 119,
+     "effectiveDamage": 557.5999999999997,
+     "hits": 40,
+     "pops": 13,
+     "byRole": {
+      "normal": {
+       "effectiveDamage": 497.5999999999998,
+       "hits": 36,
+       "pops": 12
+      },
+      "elite": {
+       "effectiveDamage": 60,
+       "hits": 4,
+       "pops": 1
+      }
+     }
+    }
+   },
+   "damage": {
+    "effectiveDamage": 22504.40000000009,
+    "hits": 1289,
+    "soloRepeatHits": 69,
+    "bySource": {
+     "petal": 14795.332000000011,
+     "paper_glider": 2782.7119999999977,
+     "glitter_string": 3376.0439999999953,
+     "popcorn": 992.7120000000002,
+     "bubble_ball": 557.5999999999997
+    }
+   },
+   "player": {
+    "hitsTaken": 0,
+    "damageTaken": 0,
+    "contactAttempts": 0,
+    "invulnerabilityBlocked": 0,
+    "revivals": 0
+   },
+   "healing": {
+    "regen": 0,
+    "pickup": 0,
+    "chest": 0,
+    "levelChoice": 0,
+    "revive": 0,
+    "overheal": 174.87833333331062
+   },
+   "chests": {
+    "spawned": 1,
+    "collected": 1,
+    "opened": 1,
+    "rewardCounts": {
+     "one": 1,
+     "two": 0,
+     "three": 0
+    },
+    "evolutions": 0
+   }
+  },
+  "events": [
+   {
+    "type": "firstXp",
+    "activeSeconds": 3.7999999999999914,
+    "stageSeconds": 3.7999999999999914,
+    "bossActiveSeconds": 0
+   },
+   {
+    "type": "firstLevelUp",
+    "activeSeconds": 13.1666666666669,
+    "stageSeconds": 13.1666666666669,
+    "bossActiveSeconds": 0
+   },
+   {
+    "type": "reservedOffer",
+    "activeSeconds": 13.1666666666669,
+    "stageSeconds": 13.1666666666669,
+    "bossActiveSeconds": 0,
+    "id": "petal",
+    "level": 2
+   },
+   {
+    "type": "reservedAccept",
+    "activeSeconds": 13.1666666666669,
+    "stageSeconds": 13.1666666666669,
+    "bossActiveSeconds": 0,
+    "id": "petal"
+   },
+   {
+    "type": "reservedOffer",
+    "activeSeconds": 24.249999999999904,
+    "stageSeconds": 24.249999999999904,
+    "bossActiveSeconds": 0,
+    "id": "sprout",
+    "level": 3
+   },
+   {
+    "type": "reservedAccept",
+    "activeSeconds": 24.249999999999904,
+    "stageSeconds": 24.249999999999904,
+    "bossActiveSeconds": 0,
+    "id": "sprout"
+   },
+   {
+    "type": "checkpoint",
+    "activeSeconds": 30.016666666666243,
+    "stageSeconds": 30.016666666666243,
+    "bossActiveSeconds": 0,
+    "finished": false,
+    "awarded": 0
+   },
+   {
+    "type": "reservedAccept",
+    "activeSeconds": 44.21666666666544,
+    "stageSeconds": 44.21666666666544,
+    "bossActiveSeconds": 0,
+    "id": "paper_glider"
+   },
+   {
+    "type": "checkpoint",
+    "activeSeconds": 60.01666666666454,
+    "stageSeconds": 60.01666666666454,
+    "bossActiveSeconds": 0,
+    "finished": false,
+    "awarded": 17
+   },
+   {
+    "type": "reservedOffer",
+    "activeSeconds": 65.66666666666423,
+    "stageSeconds": 65.66666666666423,
+    "bossActiveSeconds": 0,
+    "id": "petal",
+    "level": 5
+   },
+   {
+    "type": "reservedAccept",
+    "activeSeconds": 65.66666666666423,
+    "stageSeconds": 65.66666666666423,
+    "bossActiveSeconds": 0,
+    "id": "petal"
+   },
+   {
+    "type": "checkpoint",
+    "activeSeconds": 85.0333333333298,
+    "stageSeconds": 85.0333333333298,
+    "bossActiveSeconds": 0,
+    "finished": false,
+    "awarded": 1
+   },
+   {
+    "type": "checkpoint",
+    "activeSeconds": 90.01666666666284,
+    "stageSeconds": 90.01666666666284,
+    "bossActiveSeconds": 0,
+    "finished": false,
+    "awarded": 0
+   },
+   {
+    "type": "checkpoint",
+    "activeSeconds": 120.01666666666114,
+    "stageSeconds": 120.01666666666114,
+    "bossActiveSeconds": 0,
+    "finished": false,
+    "awarded": 17
+   },
+   {
+    "type": "checkpoint",
+    "activeSeconds": 120.01666666666114,
+    "stageSeconds": 120.01666666666114,
+    "bossActiveSeconds": 0,
+    "finished": false,
+    "awarded": 0
+   },
+   {
+    "type": "reservedOffer",
+    "activeSeconds": 131.2333333333299,
+    "stageSeconds": 131.2333333333299,
+    "bossActiveSeconds": 0,
+    "id": "petal",
+    "level": 8
+   },
+   {
+    "type": "reservedAccept",
+    "activeSeconds": 131.2333333333299,
+    "stageSeconds": 131.2333333333299,
+    "bossActiveSeconds": 0,
+    "id": "petal"
+   },
+   {
+    "type": "checkpoint",
+    "activeSeconds": 150.0000000000115,
+    "stageSeconds": 150.0000000000115,
+    "bossActiveSeconds": 0,
+    "finished": false,
+    "awarded": 2
+   },
+   {
+    "type": "eliteSpawn",
+    "activeSeconds": 180.00000000003539,
+    "stageSeconds": 180.00000000003539,
+    "bossActiveSeconds": 0,
+    "enemyId": "elite_raccoon"
+   },
+   {
+    "type": "checkpoint",
+    "activeSeconds": 180.00000000003539,
+    "stageSeconds": 180.00000000003539,
+    "bossActiveSeconds": 0,
+    "finished": false,
+    "awarded": 18
+   },
+   {
+    "type": "reservedOffer",
+    "activeSeconds": 187.76666666670823,
+    "stageSeconds": 187.76666666670823,
+    "bossActiveSeconds": 0,
+    "id": "petal",
+    "level": 11
+   },
+   {
+    "type": "reservedAccept",
+    "activeSeconds": 187.76666666670823,
+    "stageSeconds": 187.76666666670823,
+    "bossActiveSeconds": 0,
+    "id": "petal"
+   },
+   {
+    "type": "materialReady",
+    "activeSeconds": 187.76666666670823,
+    "stageSeconds": 187.76666666670823,
+    "bossActiveSeconds": 0,
+    "id": "petal"
+   },
+   {
+    "type": "elitePop",
+    "activeSeconds": 199.0833333333839,
+    "stageSeconds": 199.0833333333839,
+    "bossActiveSeconds": 0,
+    "enemyId": "elite_raccoon"
+   },
+   {
+    "type": "chestSpawn",
+    "activeSeconds": 199.0833333333839,
+    "stageSeconds": 199.0833333333839,
+    "bossActiveSeconds": 0
+   },
+   {
+    "type": "chestCollect",
+    "activeSeconds": 199.60000000005098,
+    "stageSeconds": 199.60000000005098,
+    "bossActiveSeconds": 0
+   },
+   {
+    "type": "chestRewardRoll",
+    "activeSeconds": 199.60000000005098,
+    "stageSeconds": 199.60000000005098,
+    "bossActiveSeconds": 0,
+    "luck": 1,
+    "probabilities": [
+     0.8,
+     0.18,
+     0.02
+    ],
+    "rewardCount": 1
+   },
+   {
+    "type": "chestOpen",
+    "activeSeconds": 199.60000000005098,
+    "stageSeconds": 199.60000000005098,
+    "bossActiveSeconds": 0
+   },
+   {
+    "type": "checkpoint",
+    "activeSeconds": 210.00000000005926,
+    "stageSeconds": 210.00000000005926,
+    "bossActiveSeconds": 0,
+    "finished": false,
+    "awarded": 45
+   },
+   {
+    "type": "reservedAccept",
+    "activeSeconds": 236.83333333341395,
+    "stageSeconds": 236.83333333341395,
+    "bossActiveSeconds": 0,
+    "id": "pad"
+   },
+   {
+    "type": "checkpoint",
+    "activeSeconds": 240.00000000008313,
+    "stageSeconds": 240.00000000008313,
+    "bossActiveSeconds": 0,
+    "finished": false,
+    "awarded": 20
+   },
+   {
+    "type": "reservedAccept",
+    "activeSeconds": 259.26666666675953,
+    "stageSeconds": 259.26666666675953,
+    "bossActiveSeconds": 0,
+    "id": "metronome"
+   },
+   {
+    "type": "checkpoint",
+    "activeSeconds": 270.0000000000831,
+    "stageSeconds": 270.0000000000831,
+    "bossActiveSeconds": 0,
+    "finished": false,
+    "awarded": 7
+   },
+   {
+    "type": "eliteSpawn",
+    "activeSeconds": 300.0000000000558,
+    "stageSeconds": 300.0000000000558,
+    "bossActiveSeconds": 0,
+    "enemyId": "elite_raccoon"
+   },
+   {
+    "type": "checkpoint",
+    "activeSeconds": 300.0000000000558,
+    "stageSeconds": 300.0000000000558,
+    "bossActiveSeconds": 0,
+    "finished": false,
+    "awarded": 22
+   }
+  ],
+  "eventsTruncated": false,
+  "debugActions": [
+   {
+    "action": "autopilot",
+    "activeSeconds": 0
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 0
+   },
+   {
+    "action": "chooseUpgrade",
+    "activeSeconds": 13.1666666666669
+   },
+   {
+    "action": "chooseUpgrade",
+    "activeSeconds": 13.1666666666669
+   },
+   {
+    "action": "chooseUpgrade",
+    "activeSeconds": 13.1666666666669
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 13.1666666666669
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "chooseUpgrade",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "chooseUpgrade",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "chooseUpgrade",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 24.249999999999904
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 39.249999999999055
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 44.21666666666544
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 44.21666666666544
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 44.21666666666544
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 44.21666666666544
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 44.21666666666544
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 44.21666666666544
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 44.21666666666544
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 44.21666666666544
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 44.21666666666544
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 44.21666666666544
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 44.21666666666544
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 44.21666666666544
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 44.21666666666544
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 44.21666666666544
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 44.21666666666544
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 44.21666666666544
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 44.21666666666544
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 44.21666666666544
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 44.21666666666544
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 44.21666666666544
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 44.21666666666544
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 44.21666666666544
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 44.21666666666544
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 44.21666666666544
+   },
+   {
+    "action": "chooseUpgrade",
+    "activeSeconds": 44.21666666666544
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 44.21666666666544
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 59.21666666666459
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 65.66666666666423
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 65.66666666666423
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 65.66666666666423
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 65.66666666666423
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 65.66666666666423
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 65.66666666666423
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 65.66666666666423
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 65.66666666666423
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 65.66666666666423
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 65.66666666666423
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 65.66666666666423
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 65.66666666666423
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 65.66666666666423
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 65.66666666666423
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 65.66666666666423
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 65.66666666666423
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 65.66666666666423
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 65.66666666666423
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 65.66666666666423
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 65.66666666666423
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 65.66666666666423
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 65.66666666666423
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 65.66666666666423
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 65.66666666666423
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 65.66666666666423
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 65.66666666666423
+   },
+   {
+    "action": "chooseUpgrade",
+    "activeSeconds": 65.66666666666423
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 65.66666666666423
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 80.66666666666337
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 92.13333333332939
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 92.13333333332939
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 92.13333333332939
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 92.13333333332939
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 92.13333333332939
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 92.13333333332939
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 92.13333333332939
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 92.13333333332939
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 92.13333333332939
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 92.13333333332939
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 92.13333333332939
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 92.13333333332939
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 92.13333333332939
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 92.13333333332939
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 92.13333333332939
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 92.13333333332939
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 92.13333333332939
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 92.13333333332939
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 92.13333333332939
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 92.13333333332939
+   },
+   {
+    "action": "chooseUpgrade",
+    "activeSeconds": 92.13333333332939
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 92.13333333332939
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 107.13333333332854
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 112.01666666666159
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 112.01666666666159
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 112.01666666666159
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 112.01666666666159
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 112.01666666666159
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 112.01666666666159
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 112.01666666666159
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 112.01666666666159
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 112.01666666666159
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 112.01666666666159
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 112.01666666666159
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 112.01666666666159
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 112.01666666666159
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 112.01666666666159
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 112.01666666666159
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 112.01666666666159
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 112.01666666666159
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 112.01666666666159
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 112.01666666666159
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 112.01666666666159
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 112.01666666666159
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 112.01666666666159
+   },
+   {
+    "action": "chooseUpgrade",
+    "activeSeconds": 112.01666666666159
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 112.01666666666159
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 127.01666666666074
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 131.2333333333299
+   },
+   {
+    "action": "chooseUpgrade",
+    "activeSeconds": 131.2333333333299
+   },
+   {
+    "action": "chooseUpgrade",
+    "activeSeconds": 131.2333333333299
+   },
+   {
+    "action": "chooseUpgrade",
+    "activeSeconds": 131.2333333333299
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 131.2333333333299
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 146.23333333334185
+   },
+   {
+    "action": "chooseUpgrade",
+    "activeSeconds": 150.8500000000122
+   },
+   {
+    "action": "chooseUpgrade",
+    "activeSeconds": 150.8500000000122
+   },
+   {
+    "action": "chooseUpgrade",
+    "activeSeconds": 150.8500000000122
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 150.8500000000122
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 165.85000000002412
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 171.31666666669514
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 171.31666666669514
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 171.31666666669514
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 171.31666666669514
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 171.31666666669514
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 171.31666666669514
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 171.31666666669514
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 171.31666666669514
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 171.31666666669514
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 171.31666666669514
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 171.31666666669514
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 171.31666666669514
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 171.31666666669514
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 171.31666666669514
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 171.31666666669514
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 171.31666666669514
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 171.31666666669514
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 171.31666666669514
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 171.31666666669514
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 171.31666666669514
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 171.31666666669514
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 171.31666666669514
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 171.31666666669514
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 171.31666666669514
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 171.31666666669514
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 171.31666666669514
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 171.31666666669514
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 171.31666666669514
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 171.31666666669514
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 171.31666666669514
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 171.31666666669514
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 171.31666666669514
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 171.31666666669514
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 171.31666666669514
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 171.31666666669514
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 171.31666666669514
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 171.31666666669514
+   },
+   {
+    "action": "chooseUpgrade",
+    "activeSeconds": 171.31666666669514
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 171.31666666669514
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 186.31666666670708
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 187.76666666670823
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 187.76666666670823
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 187.76666666670823
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 187.76666666670823
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 187.76666666670823
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 187.76666666670823
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 187.76666666670823
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 187.76666666670823
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 187.76666666670823
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 187.76666666670823
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 187.76666666670823
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 187.76666666670823
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 187.76666666670823
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 187.76666666670823
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 187.76666666670823
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 187.76666666670823
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 187.76666666670823
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 187.76666666670823
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 187.76666666670823
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 187.76666666670823
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 187.76666666670823
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 187.76666666670823
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 187.76666666670823
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 187.76666666670823
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 187.76666666670823
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 187.76666666670823
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 187.76666666670823
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 187.76666666670823
+   },
+   {
+    "action": "chooseUpgrade",
+    "activeSeconds": 187.76666666670823
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 187.76666666670823
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 199.60000000005098
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 205.8166666667226
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 205.8166666667226
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 205.8166666667226
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 205.8166666667226
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 205.8166666667226
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 205.8166666667226
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 205.8166666667226
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 205.8166666667226
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 205.8166666667226
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 205.8166666667226
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 205.8166666667226
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 205.8166666667226
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 205.8166666667226
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 205.8166666667226
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 205.8166666667226
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 205.8166666667226
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 205.8166666667226
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 205.8166666667226
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 205.8166666667226
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 205.8166666667226
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 205.8166666667226
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 205.8166666667226
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 205.8166666667226
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 205.8166666667226
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 205.8166666667226
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 205.8166666667226
+   },
+   {
+    "action": "chooseUpgrade",
+    "activeSeconds": 205.8166666667226
+   },
+   {
+    "action": "chooseUpgrade",
+    "activeSeconds": 205.8166666667226
+   },
+   {
+    "action": "chooseUpgrade",
+    "activeSeconds": 205.8166666667226
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 205.8166666667226
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 220.81666666673453
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 235.81666666674647
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 236.83333333341395
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 236.83333333341395
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 236.83333333341395
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 236.83333333341395
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 236.83333333341395
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 236.83333333341395
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 236.83333333341395
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 236.83333333341395
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 236.83333333341395
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 236.83333333341395
+   },
+   {
+    "action": "chooseUpgrade",
+    "activeSeconds": 236.83333333341395
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 236.83333333341395
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 251.83333333342588
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 259.26666666675953
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 259.26666666675953
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 259.26666666675953
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 259.26666666675953
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 259.26666666675953
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 259.26666666675953
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 259.26666666675953
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 259.26666666675953
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 259.26666666675953
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 259.26666666675953
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 259.26666666675953
+   },
+   {
+    "action": "chooseUpgrade",
+    "activeSeconds": 259.26666666675953
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 259.26666666675953
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 274.2666666667459
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 275.983333333411
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 275.983333333411
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 275.983333333411
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 275.983333333411
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 275.983333333411
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 275.983333333411
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 275.983333333411
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 275.983333333411
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 275.983333333411
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 275.983333333411
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 275.983333333411
+   },
+   {
+    "action": "chooseUpgrade",
+    "activeSeconds": 275.983333333411
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 275.983333333411
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 290.98333333339735
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 296.3000000000592
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 296.3000000000592
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 296.3000000000592
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 296.3000000000592
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 296.3000000000592
+   },
+   {
+    "action": "chooseUpgrade",
+    "activeSeconds": 296.3000000000592
+   },
+   {
+    "action": "advance",
+    "activeSeconds": 296.3000000000592
+   }
+  ],
+  "result": null
+ },
+ "logs": [
+  "WARNING [.WebGL-0x13400437e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "WARNING [.WebGL-0x1340043ea00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "WARNING [.WebGL-0x1340043ea00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "WARNING [.WebGL-0x1340043ea00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+ ]
+}
