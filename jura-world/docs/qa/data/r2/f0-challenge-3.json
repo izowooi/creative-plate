@@ -1,0 +1,1129 @@
+{
+ "diff": "challenge",
+ "vpName": "desktop",
+ "ctx": {
+  "levelCards": 2,
+  "recPicked": 2,
+  "endScene": "cap"
+ },
+ "wall": 121.112,
+ "samples": [
+  {
+   "t": 0,
+   "boss": false,
+   "lvl": 1,
+   "hp": 115,
+   "enemies": 13,
+   "onScreen": 0,
+   "onScreenElite": 0,
+   "gemsOnScreen": 0,
+   "gems": 0,
+   "kills": 0,
+   "fps": 50
+  },
+  {
+   "t": 5.1,
+   "boss": false,
+   "lvl": 1,
+   "hp": 115,
+   "enemies": 18,
+   "onScreen": 9,
+   "onScreenElite": 0,
+   "gemsOnScreen": 1,
+   "gems": 1,
+   "kills": 1,
+   "fps": 54
+  },
+  {
+   "t": 10.2,
+   "boss": false,
+   "lvl": 1,
+   "hp": 115,
+   "enemies": 21,
+   "onScreen": 10,
+   "onScreenElite": 0,
+   "gemsOnScreen": 4,
+   "gems": 4,
+   "kills": 4,
+   "fps": 55
+  },
+  {
+   "t": 15.2,
+   "boss": false,
+   "lvl": 1,
+   "hp": 107.8,
+   "enemies": 25,
+   "onScreen": 16,
+   "onScreenElite": 0,
+   "gemsOnScreen": 3,
+   "gems": 6,
+   "kills": 8,
+   "fps": 56
+  },
+  {
+   "t": 20.3,
+   "boss": false,
+   "lvl": 1,
+   "hp": 108.3,
+   "enemies": 28,
+   "onScreen": 15,
+   "onScreenElite": 0,
+   "gemsOnScreen": 5,
+   "gems": 7,
+   "kills": 11,
+   "fps": 56
+  },
+  {
+   "t": 25.3,
+   "boss": false,
+   "lvl": 1,
+   "hp": 108.8,
+   "enemies": 32,
+   "onScreen": 17,
+   "onScreenElite": 0,
+   "gemsOnScreen": 3,
+   "gems": 7,
+   "kills": 13,
+   "fps": 55
+  },
+  {
+   "t": 30.3,
+   "boss": false,
+   "lvl": 1,
+   "hp": 109.3,
+   "enemies": 35,
+   "onScreen": 19,
+   "onScreenElite": 0,
+   "gemsOnScreen": 4,
+   "gems": 9,
+   "kills": 16,
+   "fps": 55
+  },
+  {
+   "t": 35.3,
+   "boss": false,
+   "lvl": 2,
+   "hp": 109.8,
+   "enemies": 40,
+   "onScreen": 22,
+   "onScreenElite": 0,
+   "gemsOnScreen": 4,
+   "gems": 11,
+   "kills": 19,
+   "fps": 44
+  },
+  {
+   "t": 40.4,
+   "boss": false,
+   "lvl": 2,
+   "hp": 110.3,
+   "enemies": 43,
+   "onScreen": 20,
+   "onScreenElite": 0,
+   "gemsOnScreen": 2,
+   "gems": 12,
+   "kills": 22,
+   "fps": 53
+  },
+  {
+   "t": 45.4,
+   "boss": false,
+   "lvl": 2,
+   "hp": 110.8,
+   "enemies": 45,
+   "onScreen": 27,
+   "onScreenElite": 0,
+   "gemsOnScreen": 3,
+   "gems": 14,
+   "kills": 26,
+   "fps": 56
+  },
+  {
+   "t": 50.5,
+   "boss": false,
+   "lvl": 2,
+   "hp": 111.3,
+   "enemies": 51,
+   "onScreen": 32,
+   "onScreenElite": 0,
+   "gemsOnScreen": 5,
+   "gems": 16,
+   "kills": 28,
+   "fps": 56
+  },
+  {
+   "t": 55.5,
+   "boss": false,
+   "lvl": 2,
+   "hp": 111.9,
+   "enemies": 54,
+   "onScreen": 25,
+   "onScreenElite": 0,
+   "gemsOnScreen": 2,
+   "gems": 16,
+   "kills": 31,
+   "fps": 56
+  },
+  {
+   "t": 60.6,
+   "boss": false,
+   "lvl": 2,
+   "hp": 112.4,
+   "enemies": 57,
+   "onScreen": 28,
+   "onScreenElite": 0,
+   "gemsOnScreen": 3,
+   "gems": 19,
+   "kills": 34,
+   "fps": 56
+  },
+  {
+   "t": 65.7,
+   "boss": false,
+   "lvl": 2,
+   "hp": 112.9,
+   "enemies": 65,
+   "onScreen": 27,
+   "onScreenElite": 0,
+   "gemsOnScreen": 1,
+   "gems": 18,
+   "kills": 36,
+   "fps": 56
+  },
+  {
+   "t": 70.8,
+   "boss": false,
+   "lvl": 2,
+   "hp": 106.2,
+   "enemies": 69,
+   "onScreen": 22,
+   "onScreenElite": 0,
+   "gemsOnScreen": 3,
+   "gems": 21,
+   "kills": 40,
+   "fps": 53
+  },
+  {
+   "t": 75.8,
+   "boss": false,
+   "lvl": 2,
+   "hp": 106.7,
+   "enemies": 74,
+   "onScreen": 27,
+   "onScreenElite": 0,
+   "gemsOnScreen": 4,
+   "gems": 23,
+   "kills": 43,
+   "fps": 51
+  },
+  {
+   "t": 80.9,
+   "boss": false,
+   "lvl": 2,
+   "hp": 107.2,
+   "enemies": 78,
+   "onScreen": 30,
+   "onScreenElite": 0,
+   "gemsOnScreen": 3,
+   "gems": 25,
+   "kills": 47,
+   "fps": 50
+  },
+  {
+   "t": 86,
+   "boss": false,
+   "lvl": 3,
+   "hp": 107.7,
+   "enemies": 83,
+   "onScreen": 50,
+   "onScreenElite": 0,
+   "gemsOnScreen": 1,
+   "gems": 23,
+   "kills": 50,
+   "fps": 46
+  },
+  {
+   "t": 91.1,
+   "boss": false,
+   "lvl": 3,
+   "hp": 108.2,
+   "enemies": 89,
+   "onScreen": 16,
+   "onScreenElite": 0,
+   "gemsOnScreen": 1,
+   "gems": 24,
+   "kills": 52,
+   "fps": 47
+  },
+  {
+   "t": 96.1,
+   "boss": false,
+   "lvl": 3,
+   "hp": 108.7,
+   "enemies": 94,
+   "onScreen": 29,
+   "onScreenElite": 0,
+   "gemsOnScreen": 2,
+   "gems": 25,
+   "kills": 55,
+   "fps": 49
+  },
+  {
+   "t": 101.2,
+   "boss": false,
+   "lvl": 3,
+   "hp": 109.2,
+   "enemies": 98,
+   "onScreen": 34,
+   "onScreenElite": 0,
+   "gemsOnScreen": 2,
+   "gems": 28,
+   "kills": 59,
+   "fps": 50
+  },
+  {
+   "t": 106.3,
+   "boss": false,
+   "lvl": 3,
+   "hp": 109.7,
+   "enemies": 102,
+   "onScreen": 35,
+   "onScreenElite": 0,
+   "gemsOnScreen": 4,
+   "gems": 32,
+   "kills": 63,
+   "fps": 49
+  },
+  {
+   "t": 111.4,
+   "boss": false,
+   "lvl": 3,
+   "hp": 110.2,
+   "enemies": 109,
+   "onScreen": 5,
+   "onScreenElite": 0,
+   "gemsOnScreen": 1,
+   "gems": 32,
+   "kills": 64,
+   "fps": 49
+  },
+  {
+   "t": 116.5,
+   "boss": false,
+   "lvl": 3,
+   "hp": 110.7,
+   "enemies": 113,
+   "onScreen": 27,
+   "onScreenElite": 0,
+   "gemsOnScreen": 3,
+   "gems": 34,
+   "kills": 68,
+   "fps": 50
+  }
+ ],
+ "tel": {
+  "version": 1,
+  "balanceRevision": "2b",
+  "seed": null,
+  "characterId": "anni",
+  "difficultyId": "challenge",
+  "stageId": "pang_meadow",
+  "metaUpgradeLevels": {},
+  "assisted": false,
+  "timeScale": 1,
+  "phase": "stage",
+  "activeSeconds": 120.0833333333278,
+  "stageSeconds": 120.0833333333278,
+  "bossActiveSeconds": 0,
+  "capabilities": {
+   "version": 1,
+   "minuteCounters": true,
+   "xpMultiplier": true,
+   "soloRepeat": true,
+   "bonusDamageScaling": true,
+   "chestRewardCounts": true
+  },
+  "minutes": [
+   {
+    "phase": "stage",
+    "minute": 0,
+    "startSeconds": 0,
+    "durationSeconds": 60,
+    "complete": true,
+    "counters": {
+     "spawn": {
+      "attempted": 91,
+      "actual": 91,
+      "blocked": 0,
+      "byReason": {
+       "timer": {
+        "actual": 80
+       },
+       "minimumTopUp": {
+        "actual": 11
+       }
+      },
+      "byEnemyId": {
+       "raccoon": 91
+      },
+      "byRole": {
+       "normal": 91
+      }
+     },
+     "pops": {
+      "total": 34,
+      "byEnemyId": {
+       "raccoon": 34
+      },
+      "byRole": {
+       "normal": 34
+      }
+     },
+     "despawns": {
+      "bossTransition": 0,
+      "offscreen": 0,
+      "other": 0,
+      "transitionReward": 0
+     },
+     "xp": {
+      "rawGenerated": 34,
+      "rawAbsorbed": 11,
+      "modifiedAbsorbed": 11,
+      "skipGranted": 0,
+      "debugGranted": 0,
+      "explicitRawXpLost": 0,
+      "bySource": {
+       "normal": 34,
+       "elite": 0,
+       "transition": 0,
+       "bossResultOnly": 0
+      }
+     },
+     "levels": {
+      "gained": 1
+     },
+     "choices": {
+      "presented": 1,
+      "accepted": 1,
+      "rerolled": 0,
+      "skipped": 0,
+      "banished": 0,
+      "fourthCardRolls": 0,
+      "fourthCardHits": 0,
+      "fourthCardDisplayed": 0
+     },
+     "coins": {
+      "earned": 17,
+      "pickupBase": 0,
+      "pickupGreedBonus": 0,
+      "activeMinutes": 16,
+      "popMilestones": 1,
+      "chest": 0,
+      "levelChoice": 0,
+      "clear": 0,
+      "pickupRounding": 0,
+      "persistedDelta": 0
+     },
+     "weapons": {
+      "petal": {
+       "activeSeconds": 59.999999999997875,
+       "base": {
+        "activeSeconds": 59.999999999997875,
+        "emissions": 70,
+        "effectiveDamage": 773.6000000000005,
+        "hits": 70,
+        "byRole": {
+         "normal": {
+          "effectiveDamage": 773.6000000000005,
+          "hits": 70,
+          "pops": 34
+         }
+        },
+        "pops": 34
+       },
+       "emissions": 70,
+       "effectiveDamage": 773.6000000000005,
+       "hits": 70,
+       "byRole": {
+        "normal": {
+         "effectiveDamage": 773.6000000000005,
+         "hits": 70,
+         "pops": 34
+        }
+       },
+       "pops": 34
+      }
+     },
+     "damage": {
+      "effectiveDamage": 773.6000000000005,
+      "hits": 70,
+      "soloRepeatHits": 0,
+      "bySource": {
+       "petal": 773.6000000000005
+      }
+     },
+     "player": {
+      "hitsTaken": 1,
+      "damageTaken": 7.199999999999999,
+      "contactAttempts": 25,
+      "invulnerabilityBlocked": 24,
+      "revivals": 0
+     },
+     "healing": {
+      "regen": 4.498333333333223,
+      "pickup": 0,
+      "chest": 0,
+      "levelChoice": 0,
+      "revive": 0,
+      "overheal": 1.5016666666666878
+     },
+     "chests": {
+      "spawned": 0,
+      "collected": 0,
+      "opened": 0,
+      "rewardCounts": {
+       "one": 0,
+       "two": 0,
+       "three": 0
+      },
+      "evolutions": 0
+     }
+    },
+    "endState": {
+     "level": 2,
+     "xpInLevel": 5,
+     "requiredXp": 11,
+     "pendingChoices": 0,
+     "hp": 112.29833333332924,
+     "maxHp": 115,
+     "minHpThisMinute": 107.8,
+     "secondsBelow35Percent": 0,
+     "coinsEarnedSoFar": 17,
+     "weapons": [
+      {
+       "id": "petal",
+       "level": 2,
+       "evolved": false
+      }
+     ],
+     "passives": {},
+     "stats": {
+      "maxHp": 115,
+      "recovery": 0.1,
+      "armor": 0,
+      "moveSpeed": 190,
+      "area": 1,
+      "projectileSpeed": 1,
+      "duration": 1,
+      "amount": 0,
+      "cooldown": 1,
+      "luck": 1,
+      "growth": 1,
+      "magnet": 85,
+      "revival": 0
+     },
+     "enemyAlive": 57,
+     "peakAlive": 57,
+     "projectilesAlive": 0,
+     "peakProjectilesAlive": 2,
+     "rawXpOnGround": 23,
+     "rawXpPendingSpawn": 0,
+     "pickupCoinsOnGround": 0,
+     "chestStored": 0,
+     "chestOnGround": 0,
+     "poolMiss": null,
+     "fpsAverage": 54.97545351832853,
+     "frameMsP95": 20
+    }
+   },
+   {
+    "phase": "stage",
+    "minute": 1,
+    "startSeconds": 59.999999999997875,
+    "durationSeconds": 60,
+    "complete": true,
+    "counters": {
+     "spawn": {
+      "attempted": 96,
+      "actual": 96,
+      "blocked": 0,
+      "byReason": {
+       "timer": {
+        "actual": 96
+       }
+      },
+      "byEnemyId": {
+       "mole": 30,
+       "raccoon": 66
+      },
+      "byRole": {
+       "normal": 96
+      }
+     },
+     "pops": {
+      "total": 36,
+      "byEnemyId": {
+       "raccoon": 30,
+       "mole": 6
+      },
+      "byRole": {
+       "normal": 36
+      }
+     },
+     "despawns": {
+      "bossTransition": 0,
+      "offscreen": 0,
+      "other": 0,
+      "transitionReward": 0
+     },
+     "xp": {
+      "rawGenerated": 42,
+      "rawAbsorbed": 18,
+      "modifiedAbsorbed": 18.96,
+      "skipGranted": 0,
+      "debugGranted": 0,
+      "explicitRawXpLost": 0,
+      "bySource": {
+       "normal": 42,
+       "elite": 0,
+       "transition": 0,
+       "bossResultOnly": 0
+      }
+     },
+     "levels": {
+      "gained": 1
+     },
+     "choices": {
+      "presented": 1,
+      "accepted": 1,
+      "rerolled": 0,
+      "skipped": 0,
+      "banished": 0,
+      "fourthCardRolls": 0,
+      "fourthCardHits": 0,
+      "fourthCardDisplayed": 0
+     },
+     "coins": {
+      "earned": 17,
+      "pickupBase": 0,
+      "pickupGreedBonus": 0,
+      "activeMinutes": 16,
+      "popMilestones": 1,
+      "chest": 0,
+      "levelChoice": 0,
+      "clear": 0,
+      "pickupRounding": 0,
+      "persistedDelta": 18
+     },
+     "weapons": {
+      "petal": {
+       "activeSeconds": 59.999999999997875,
+       "base": {
+        "activeSeconds": 59.999999999997875,
+        "emissions": 74,
+        "effectiveDamage": 883.6000000000004,
+        "hits": 73,
+        "byRole": {
+         "normal": {
+          "effectiveDamage": 883.6000000000004,
+          "hits": 73,
+          "pops": 36
+         }
+        },
+        "pops": 36
+       },
+       "emissions": 74,
+       "effectiveDamage": 883.6000000000004,
+       "hits": 73,
+       "byRole": {
+        "normal": {
+         "effectiveDamage": 883.6000000000004,
+         "hits": 73,
+         "pops": 36
+        }
+       },
+       "pops": 36
+      }
+     },
+     "damage": {
+      "effectiveDamage": 883.6000000000004,
+      "hits": 73,
+      "soloRepeatHits": 0,
+      "bySource": {
+       "petal": 883.6000000000004
+      }
+     },
+     "player": {
+      "hitsTaken": 1,
+      "damageTaken": 7.199999999999999,
+      "contactAttempts": 8,
+      "invulnerabilityBlocked": 7,
+      "revivals": 0
+     },
+     "healing": {
+      "regen": 6.000000000000124,
+      "pickup": 0,
+      "chest": 0,
+      "levelChoice": 0,
+      "revive": 0,
+      "overheal": 0
+     },
+     "chests": {
+      "spawned": 0,
+      "collected": 0,
+      "opened": 0,
+      "rewardCounts": {
+       "one": 0,
+       "two": 0,
+       "three": 0
+      },
+      "evolutions": 0
+     }
+    },
+    "endState": {
+     "level": 3,
+     "xpInLevel": 12.96,
+     "requiredXp": 16,
+     "pendingChoices": 0,
+     "hp": 111.09833333332378,
+     "maxHp": 115,
+     "minHpThisMinute": 105.68999999999536,
+     "secondsBelow35Percent": 0,
+     "coinsEarnedSoFar": 34,
+     "weapons": [
+      {
+       "id": "petal",
+       "level": 2,
+       "evolved": false
+      }
+     ],
+     "passives": {
+      "sprout": 1
+     },
+     "stats": {
+      "maxHp": 115,
+      "recovery": 0.1,
+      "armor": 0,
+      "moveSpeed": 190,
+      "area": 1,
+      "projectileSpeed": 1,
+      "duration": 1,
+      "amount": 0,
+      "cooldown": 1,
+      "luck": 1,
+      "growth": 1.08,
+      "magnet": 85,
+      "revival": 0
+     },
+     "enemyAlive": 117,
+     "peakAlive": 117,
+     "projectilesAlive": 1,
+     "peakProjectilesAlive": 1,
+     "rawXpOnGround": 47,
+     "rawXpPendingSpawn": 0,
+     "pickupCoinsOnGround": 0,
+     "chestStored": 0,
+     "chestOnGround": 0,
+     "poolMiss": null,
+     "fpsAverage": 49.057746333125564,
+     "frameMsP95": 21.670000000001163
+    }
+   },
+   {
+    "phase": "stage",
+    "minute": 2,
+    "startSeconds": 119.99999999999447,
+    "durationSeconds": 0.08333333333333333,
+    "complete": false,
+    "counters": {
+     "spawn": {
+      "attempted": 0,
+      "actual": 0,
+      "blocked": 0,
+      "byReason": {},
+      "byEnemyId": {},
+      "byRole": {}
+     },
+     "pops": {
+      "total": 0,
+      "byEnemyId": {},
+      "byRole": {}
+     },
+     "despawns": {
+      "bossTransition": 0,
+      "offscreen": 0,
+      "other": 0,
+      "transitionReward": 0
+     },
+     "xp": {
+      "rawGenerated": 0,
+      "rawAbsorbed": 0,
+      "modifiedAbsorbed": 0,
+      "skipGranted": 0,
+      "debugGranted": 0,
+      "explicitRawXpLost": 0,
+      "bySource": {
+       "normal": 0,
+       "elite": 0,
+       "transition": 0,
+       "bossResultOnly": 0
+      }
+     },
+     "levels": {
+      "gained": 0
+     },
+     "choices": {
+      "presented": 0,
+      "accepted": 0,
+      "rerolled": 0,
+      "skipped": 0,
+      "banished": 0,
+      "fourthCardRolls": 0,
+      "fourthCardHits": 0,
+      "fourthCardDisplayed": 0
+     },
+     "coins": {
+      "earned": 0,
+      "pickupBase": 0,
+      "pickupGreedBonus": 0,
+      "activeMinutes": 0,
+      "popMilestones": 0,
+      "chest": 0,
+      "levelChoice": 0,
+      "clear": 0,
+      "pickupRounding": 0,
+      "persistedDelta": 16
+     },
+     "weapons": {
+      "petal": {
+       "activeSeconds": 0.08333333333333333,
+       "base": {
+        "activeSeconds": 0.08333333333333333
+       }
+      }
+     },
+     "damage": {
+      "effectiveDamage": 0,
+      "hits": 0,
+      "soloRepeatHits": 0,
+      "bySource": {}
+     },
+     "player": {
+      "hitsTaken": 0,
+      "damageTaken": 0,
+      "contactAttempts": 0,
+      "invulnerabilityBlocked": 0,
+      "revivals": 0
+     },
+     "healing": {
+      "regen": 0.008333333333333333,
+      "pickup": 0,
+      "chest": 0,
+      "levelChoice": 0,
+      "revive": 0,
+      "overheal": 0
+     },
+     "chests": {
+      "spawned": 0,
+      "collected": 0,
+      "opened": 0,
+      "rewardCounts": {
+       "one": 0,
+       "two": 0,
+       "three": 0
+      },
+      "evolutions": 0
+     }
+    },
+    "endState": {
+     "level": 3,
+     "xpInLevel": 12.96,
+     "requiredXp": 16,
+     "pendingChoices": 0,
+     "hp": 111.1066666666571,
+     "maxHp": 115,
+     "minHpThisMinute": 111.09833333332378,
+     "secondsBelow35Percent": 0,
+     "coinsEarnedSoFar": 34,
+     "weapons": [
+      {
+       "id": "petal",
+       "level": 2,
+       "evolved": false
+      }
+     ],
+     "passives": {
+      "sprout": 1
+     },
+     "stats": {
+      "maxHp": 115,
+      "recovery": 0.1,
+      "armor": 0,
+      "moveSpeed": 190,
+      "area": 1,
+      "projectileSpeed": 1,
+      "duration": 1,
+      "amount": 0,
+      "cooldown": 1,
+      "luck": 1,
+      "growth": 1.08,
+      "magnet": 85,
+      "revival": 0
+     },
+     "enemyAlive": 117,
+     "peakAlive": 117,
+     "projectilesAlive": 1,
+     "peakProjectilesAlive": 1,
+     "rawXpOnGround": 47,
+     "rawXpPendingSpawn": 0,
+     "pickupCoinsOnGround": 0,
+     "chestStored": 0,
+     "chestOnGround": 0,
+     "poolMiss": null,
+     "fpsAverage": 50,
+     "frameMsP95": 20
+    }
+   }
+  ],
+  "totals": {
+   "spawn": {
+    "attempted": 187,
+    "actual": 187,
+    "blocked": 0,
+    "byReason": {
+     "timer": {
+      "actual": 176
+     },
+     "minimumTopUp": {
+      "actual": 11
+     }
+    },
+    "byEnemyId": {
+     "raccoon": 157,
+     "mole": 30
+    },
+    "byRole": {
+     "normal": 187
+    }
+   },
+   "pops": {
+    "total": 70,
+    "byEnemyId": {
+     "raccoon": 64,
+     "mole": 6
+    },
+    "byRole": {
+     "normal": 70
+    }
+   },
+   "despawns": {
+    "bossTransition": 0,
+    "offscreen": 0,
+    "other": 0,
+    "transitionReward": 0
+   },
+   "xp": {
+    "rawGenerated": 76,
+    "rawAbsorbed": 29,
+    "modifiedAbsorbed": 29.959999999999994,
+    "skipGranted": 0,
+    "debugGranted": 0,
+    "explicitRawXpLost": 0,
+    "bySource": {
+     "normal": 76,
+     "elite": 0,
+     "transition": 0,
+     "bossResultOnly": 0
+    }
+   },
+   "levels": {
+    "gained": 2
+   },
+   "choices": {
+    "presented": 2,
+    "accepted": 2,
+    "rerolled": 0,
+    "skipped": 0,
+    "banished": 0,
+    "fourthCardRolls": 0,
+    "fourthCardHits": 0,
+    "fourthCardDisplayed": 0
+   },
+   "coins": {
+    "earned": 34,
+    "pickupBase": 0,
+    "pickupGreedBonus": 0,
+    "activeMinutes": 32,
+    "popMilestones": 2,
+    "chest": 0,
+    "levelChoice": 0,
+    "clear": 0,
+    "pickupRounding": 0,
+    "persistedDelta": 34
+   },
+   "weapons": {
+    "petal": {
+     "activeSeconds": 120.0833333333278,
+     "base": {
+      "activeSeconds": 120.0833333333278,
+      "emissions": 144,
+      "effectiveDamage": 1657.1999999999987,
+      "hits": 143,
+      "byRole": {
+       "normal": {
+        "effectiveDamage": 1657.1999999999987,
+        "hits": 143,
+        "pops": 70
+       }
+      },
+      "pops": 70
+     },
+     "emissions": 144,
+     "effectiveDamage": 1657.1999999999987,
+     "hits": 143,
+     "byRole": {
+      "normal": {
+       "effectiveDamage": 1657.1999999999987,
+       "hits": 143,
+       "pops": 70
+      }
+     },
+     "pops": 70
+    }
+   },
+   "damage": {
+    "effectiveDamage": 1657.1999999999987,
+    "hits": 143,
+    "soloRepeatHits": 0,
+    "bySource": {
+     "petal": 1657.1999999999987
+    }
+   },
+   "player": {
+    "hitsTaken": 2,
+    "damageTaken": 14.399999999999999,
+    "contactAttempts": 33,
+    "invulnerabilityBlocked": 31,
+    "revivals": 0
+   },
+   "healing": {
+    "regen": 10.506666666667495,
+    "pickup": 0,
+    "chest": 0,
+    "levelChoice": 0,
+    "revive": 0,
+    "overheal": 1.5016666666666878
+   },
+   "chests": {
+    "spawned": 0,
+    "collected": 0,
+    "opened": 0,
+    "rewardCounts": {
+     "one": 0,
+     "two": 0,
+     "three": 0
+    },
+    "evolutions": 0
+   }
+  },
+  "events": [
+   {
+    "type": "firstXp",
+    "activeSeconds": 14.63333333333364,
+    "stageSeconds": 14.63333333333364,
+    "bossActiveSeconds": 0
+   },
+   {
+    "type": "checkpoint",
+    "activeSeconds": 30.016666666666243,
+    "stageSeconds": 30.016666666666243,
+    "bossActiveSeconds": 0,
+    "finished": false,
+    "awarded": 0
+   },
+   {
+    "type": "firstLevelUp",
+    "activeSeconds": 34.8999999999993,
+    "stageSeconds": 34.8999999999993,
+    "bossActiveSeconds": 0
+   },
+   {
+    "type": "reservedOffer",
+    "activeSeconds": 34.8999999999993,
+    "stageSeconds": 34.8999999999993,
+    "bossActiveSeconds": 0,
+    "id": "petal",
+    "level": 2
+   },
+   {
+    "type": "reservedAccept",
+    "activeSeconds": 34.8999999999993,
+    "stageSeconds": 34.8999999999993,
+    "bossActiveSeconds": 0,
+    "id": "petal"
+   },
+   {
+    "type": "checkpoint",
+    "activeSeconds": 60.01666666666454,
+    "stageSeconds": 60.01666666666454,
+    "bossActiveSeconds": 0,
+    "finished": false,
+    "awarded": 17
+   },
+   {
+    "type": "reservedOffer",
+    "activeSeconds": 81.18333333333001,
+    "stageSeconds": 81.18333333333001,
+    "bossActiveSeconds": 0,
+    "id": "sprout",
+    "level": 3
+   },
+   {
+    "type": "reservedAccept",
+    "activeSeconds": 81.18333333333001,
+    "stageSeconds": 81.18333333333001,
+    "bossActiveSeconds": 0,
+    "id": "sprout"
+   },
+   {
+    "type": "checkpoint",
+    "activeSeconds": 90.01666666666284,
+    "stageSeconds": 90.01666666666284,
+    "bossActiveSeconds": 0,
+    "finished": false,
+    "awarded": 1
+   },
+   {
+    "type": "checkpoint",
+    "activeSeconds": 120.01666666666114,
+    "stageSeconds": 120.01666666666114,
+    "bossActiveSeconds": 0,
+    "finished": false,
+    "awarded": 16
+   },
+   {
+    "type": "checkpoint",
+    "activeSeconds": 120.01666666666114,
+    "stageSeconds": 120.01666666666114,
+    "bossActiveSeconds": 0,
+    "finished": false,
+    "awarded": 0
+   }
+  ],
+  "eventsTruncated": false,
+  "debugActions": [],
+  "result": null
+ },
+ "final": {
+  "scene": "Game",
+  "time": 120.0833333333278,
+  "level": 3,
+  "kills": 70
+ },
+ "logs": [
+  "WARNING [.WebGL-0x1340043a800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "WARNING [.WebGL-0x1340043f600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "WARNING [.WebGL-0x1340043f600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "WARNING [.WebGL-0x1340043f600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+ ]
+}
