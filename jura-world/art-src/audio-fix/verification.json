@@ -1,0 +1,162 @@
+[
+  {
+    "key": "sfx_clear",
+    "decode": "pass",
+    "samples": 120000,
+    "channels": 1,
+    "duration": 2.5,
+    "peakDbfs": -6.475,
+    "sha256": "20d2e206132c4e6406ef69d33f46d86cc64ba5e0eb6a4cf965f171ce2e759deb"
+  },
+  {
+    "key": "sfx_evolve",
+    "decode": "pass",
+    "samples": 57600,
+    "channels": 1,
+    "duration": 1.2,
+    "peakDbfs": -6.058,
+    "sha256": "4e9ff07d9ab4178cf0e6975bafc18a754b08c3b3a6f515078fb06bb3921911ea"
+  },
+  {
+    "key": "sfx_magnet",
+    "decode": "pass",
+    "samples": 24000,
+    "channels": 1,
+    "duration": 0.5,
+    "peakDbfs": -7.972,
+    "sha256": "0f35c6204f4c4736a5dd7750a9e0872f1bf2143391889d168ea64332f580f2a5"
+  },
+  {
+    "key": "sfx_unlock",
+    "decode": "pass",
+    "samples": 43200,
+    "channels": 1,
+    "duration": 0.9,
+    "peakDbfs": -6.169,
+    "sha256": "f62bfbbab097f332b1886dce5bb14dce165713bbebc27840fb870da5c66e7a98"
+  },
+  {
+    "key": "sfx_combo_low",
+    "decode": "pass",
+    "samples": 14400,
+    "channels": 1,
+    "duration": 0.3,
+    "peakDbfs": -6.038,
+    "sha256": "9c76daacc347ffdeca7422efe59ce816bead08da3b563ff823478abdaff48c53",
+    "dominantHz": 310.547
+  },
+  {
+    "key": "sfx_combo_mid",
+    "decode": "pass",
+    "samples": 14400,
+    "channels": 1,
+    "duration": 0.3,
+    "peakDbfs": -5.989,
+    "sha256": "03e2ceb51333a423942fc8d2556346294d331f9b64346d635012f309398623de",
+    "dominantHz": 392.578
+  },
+  {
+    "key": "sfx_combo",
+    "decode": "pass",
+    "samples": 14400,
+    "channels": 1,
+    "duration": 0.3,
+    "peakDbfs": -6.048,
+    "sha256": "1abf51582de33e9c96aaa27ec78936c8f3d09efa7ba99c34114585f21f6dc4e0",
+    "dominantHz": 462.891
+  },
+  {
+    "key": "sfx_combo_high",
+    "decode": "pass",
+    "samples": 14400,
+    "channels": 1,
+    "duration": 0.3,
+    "peakDbfs": -5.939,
+    "sha256": "7a28453c937a0da959c6c1d3aee8343dd989a3d4ac4b9688de52dec6239a2e5f",
+    "dominantHz": 585.938
+  },
+  {
+    "key": "sfx_coin",
+    "decode": "pass",
+    "samples": 8640,
+    "channels": 1,
+    "duration": 0.18,
+    "peakDbfs": -8.046,
+    "sha256": "fb0007312ed001384db4e81cf4a96ceefbfdf245117ee22b068236a7991e1214"
+  },
+  {
+    "key": "sfx_button",
+    "decode": "pass",
+    "samples": 4800,
+    "channels": 1,
+    "duration": 0.1,
+    "peakDbfs": -9.01,
+    "sha256": "5e29f36f55e363467c1e6adb7c3cfa06d27a8de589a37e67299e65a9d3dfc65c"
+  },
+  {
+    "key": "sfx_bomb",
+    "decode": "pass",
+    "samples": 21600,
+    "channels": 1,
+    "duration": 0.45,
+    "peakDbfs": -8.026,
+    "sha256": "2beab7f0d6fce5b7a63a9e7642cac69af6d224ddf85da146438c3d1900f8d4aa"
+  },
+  {
+    "key": "sfx_revive",
+    "decode": "pass",
+    "samples": 33472,
+    "channels": 1,
+    "duration": 0.697333,
+    "peakDbfs": -8.02,
+    "sha256": "d0b4acf7f6d9ec6a4b14e260517dfb3162ce3c626f76dd5dfab1167a032864a4"
+  },
+  {
+    "key": "sfx_telegraph",
+    "decode": "pass",
+    "samples": 17344,
+    "channels": 1,
+    "duration": 0.361333,
+    "peakDbfs": -10.005,
+    "sha256": "2a8445c92fd8a769c2579ea9c56273422b0e78b57f27a33e182e882e172ad236"
+  },
+  {
+    "key": "sfx_gameover",
+    "decode": "pass",
+    "samples": 86400,
+    "channels": 1,
+    "duration": 1.8,
+    "peakDbfs": -7.129,
+    "sha256": "7e2d6d16a21826286fb061321fca6548888b0e8175183b72879b4016cbfa65ab"
+  },
+  {
+    "key": "bgm_title",
+    "decode": "pass",
+    "samples": 2304000,
+    "channels": 2,
+    "duration": 48.0,
+    "peakDbfs": -5.671,
+    "sha256": "e007c0850eac606e1c352447450df996e8bc42435b810d174368131fdc5ae3b6",
+    "ebur128LUFS": -17.9
+  },
+  {
+    "key": "bgm_meadow",
+    "decode": "pass",
+    "samples": 1536000,
+    "channels": 2,
+    "duration": 32.0,
+    "peakDbfs": -5.042,
+    "sha256": "27f74451bc6fef24b491b37b516f63e5879708e9f155220a4d133a695ebdcab8",
+    "ebur128LUFS": -17.9
+  },
+  {
+    "key": "bgm_boss",
+    "decode": "pass",
+    "samples": 1536000,
+    "channels": 2,
+    "duration": 32.0,
+    "peakDbfs": -4.852,
+    "sha256": "524a8ea04e37b8e9478850d1abc257516ad01968ae82283091a66a813fa98ab0",
+    "ebur128LUFS": -17.9
+  }
+]

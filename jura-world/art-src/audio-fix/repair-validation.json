@@ -1,0 +1,47 @@
+[
+  {
+    "duration": 0.697333,
+    "peakDbfs": -8.02,
+    "rmsDbfs": -23.88,
+    "flatness": 4.7e-06,
+    "top6BinEnergy": 0.799462,
+    "above6kEnergy": 0.004533,
+    "centroidHz": 1498.4,
+    "key": "sfx_revive",
+    "path": "public/assets/audio/sfx/sfx_revive.ogg",
+    "sampleRate": 48000,
+    "channels": 1,
+    "bytes": 7633,
+    "sha256": "d0b4acf7f6d9ec6a4b14e260517dfb3162ce3c626f76dd5dfab1167a032864a4"
+  },
+  {
+    "duration": 0.361333,
+    "peakDbfs": -10.005,
+    "rmsDbfs": -23.339,
+    "flatness": 1.9e-06,
+    "top6BinEnergy": 0.978985,
+    "above6kEnergy": 6.6e-05,
+    "centroidHz": 3822.0,
+    "key": "sfx_telegraph",
+    "path": "public/assets/audio/sfx/sfx_telegraph.ogg",
+    "sampleRate": 48000,
+    "channels": 1,
+    "bytes": 6938,
+    "sha256": "2a8445c92fd8a769c2579ea9c56273422b0e78b57f27a33e182e882e172ad236"
+  },
+  {
+    "duration": 1.8,
+    "peakDbfs": -7.129,
+    "rmsDbfs": -21.789,
+    "flatness": 1.1e-06,
+    "top6BinEnergy": 0.976899,
+    "above6kEnergy": 0.0,
+    "centroidHz": 385.5,
+    "key": "sfx_gameover",
+    "path": "public/assets/audio/sfx/sfx_gameover.ogg",
+    "sampleRate": 48000,
+    "channels": 1,
+    "bytes": 18344,
+    "sha256": "7e2d6d16a21826286fb061321fca6548888b0e8175183b72879b4016cbfa65ab"
+  }
+]

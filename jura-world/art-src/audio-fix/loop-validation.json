@@ -1,0 +1,254 @@
+[
+  {
+    "duration": 48.0,
+    "peakDbfs": -5.671,
+    "rmsDbfs": -20.159,
+    "flatness": 0.0013714,
+    "top6BinEnergy": 0.796368,
+    "above6kEnergy": 0.001743,
+    "centroidHz": 429.8,
+    "key": "bgm_title",
+    "path": "public/assets/audio/bgm/bgm_title.ogg",
+    "sampleRate": 48000,
+    "channels": 2,
+    "bytes": 842415,
+    "sha256": "e007c0850eac606e1c352447450df996e8bc42435b810d174368131fdc5ae3b6",
+    "integratedLUFS": -17.9,
+    "truePeakDbtp": -6.0,
+    "measuredBpm": 80.0,
+    "crossfadeSeconds": 0.75,
+    "loop": {
+      "start": 28.339999999999844,
+      "end": 76.33999999999958,
+      "beats": 64,
+      "score": 1.9590827968917253,
+      "rmsStart": -18.33392465487137,
+      "rmsEnd": -18.62291155213741,
+      "spectrumCosine": 0.9130948185920715,
+      "chromaCosine": 0.9731069300809374
+    },
+    "seamStepDbfs": -30.309,
+    "seamRmsDifferenceDb": 0.945,
+    "candidateCount": 31,
+    "topCandidates": [
+      {
+        "start": 28.339999999999844,
+        "end": 76.33999999999958,
+        "beats": 64,
+        "score": 1.9590827968917253,
+        "rmsStart": -18.33392465487137,
+        "rmsEnd": -18.62291155213741,
+        "spectrumCosine": 0.9130948185920715,
+        "chromaCosine": 0.9731069300809374
+      },
+      {
+        "start": 21.589999999999883,
+        "end": 69.5899999999996,
+        "beats": 64,
+        "score": 1.9478380674064868,
+        "rmsStart": -14.874706912265832,
+        "rmsEnd": -13.720078049317031,
+        "spectrumCosine": 0.9736733436584473,
+        "chromaCosine": 0.9705350327839442
+      },
+      {
+        "start": 22.33999999999988,
+        "end": 70.3399999999996,
+        "beats": 64,
+        "score": 1.9342959879365966,
+        "rmsStart": -16.93102664249585,
+        "rmsEnd": -15.638340695627313,
+        "spectrumCosine": 0.9688186049461365,
+        "chromaCosine": 0.9728922587399438
+      },
+      {
+        "start": 17.089999999999907,
+        "end": 65.08999999999963,
+        "beats": 64,
+        "score": 1.9029882648021244,
+        "rmsStart": -15.337174616533904,
+        "rmsEnd": -13.357331051399017,
+        "spectrumCosine": 0.9855002760887146,
+        "chromaCosine": 0.9798754739242013
+      },
+      {
+        "start": 15.589999999999915,
+        "end": 63.58999999999965,
+        "beats": 64,
+        "score": 1.8937755405366297,
+        "rmsStart": -18.507647645022097,
+        "rmsEnd": -17.265930063603342,
+        "spectrumCosine": 0.9136077761650085,
+        "chromaCosine": 0.983505170885122
+      }
+    ]
+  },
+  {
+    "duration": 32.0,
+    "peakDbfs": -5.042,
+    "rmsDbfs": -19.864,
+    "flatness": 0.0015215,
+    "top6BinEnergy": 0.817245,
+    "above6kEnergy": 0.0013,
+    "centroidHz": 387.5,
+    "key": "bgm_meadow",
+    "path": "public/assets/audio/bgm/bgm_meadow.ogg",
+    "sampleRate": 48000,
+    "channels": 2,
+    "bytes": 569985,
+    "sha256": "27f74451bc6fef24b491b37b516f63e5879708e9f155220a4d133a695ebdcab8",
+    "integratedLUFS": -17.9,
+    "truePeakDbtp": -5.1,
+    "measuredBpm": 120.0,
+    "crossfadeSeconds": 1.0,
+    "loop": {
+      "start": 40.57999999999984,
+      "end": 72.57999999999973,
+      "beats": 64,
+      "score": 2.0383008230035395,
+      "rmsStart": -12.735745905944956,
+      "rmsEnd": -12.719331709663443,
+      "spectrumCosine": 0.9917592406272888,
+      "chromaCosine": 0.9838547180787721
+    },
+    "seamStepDbfs": -39.087,
+    "seamRmsDifferenceDb": -1.191,
+    "candidateCount": 150,
+    "topCandidates": [
+      {
+        "start": 40.57999999999984,
+        "end": 72.57999999999973,
+        "beats": 64,
+        "score": 2.0383008230035395,
+        "rmsStart": -12.735745905944956,
+        "rmsEnd": -12.719331709663443,
+        "spectrumCosine": 0.9917592406272888,
+        "chromaCosine": 0.9838547180787721
+      },
+      {
+        "start": 41.07999999999984,
+        "end": 73.07999999999973,
+        "beats": 64,
+        "score": 2.0359428149599537,
+        "rmsStart": -12.905013531286222,
+        "rmsEnd": -12.740605067827389,
+        "spectrumCosine": 0.9905169010162354,
+        "chromaCosine": 0.9945785910204252
+      },
+      {
+        "start": 44.079999999999835,
+        "end": 76.07999999999971,
+        "beats": 64,
+        "score": 2.031629544963231,
+        "rmsStart": -13.09955623078647,
+        "rmsEnd": -13.198431626859978,
+        "spectrumCosine": 0.9758185148239136,
+        "chromaCosine": 0.9997210618251983
+      },
+      {
+        "start": 40.07999999999985,
+        "end": 72.07999999999973,
+        "beats": 64,
+        "score": 2.03006529418647,
+        "rmsStart": -13.426888580041549,
+        "rmsEnd": -13.499771488789765,
+        "spectrumCosine": 0.9825679659843445,
+        "chromaCosine": 0.9893279609019829
+      },
+      {
+        "start": 44.57999999999983,
+        "end": 76.5799999999997,
+        "beats": 64,
+        "score": 2.0197358859520698,
+        "rmsStart": -13.536020475794498,
+        "rmsEnd": -13.638926023916987,
+        "spectrumCosine": 0.9728943705558777,
+        "chromaCosine": 0.9910739592459917
+      }
+    ]
+  },
+  {
+    "duration": 32.0,
+    "peakDbfs": -4.852,
+    "rmsDbfs": -21.204,
+    "flatness": 0.0028092,
+    "top6BinEnergy": 0.694458,
+    "above6kEnergy": 0.004151,
+    "centroidHz": 713.1,
+    "key": "bgm_boss",
+    "path": "public/assets/audio/bgm/bgm_boss.ogg",
+    "sampleRate": 48000,
+    "channels": 2,
+    "bytes": 551239,
+    "sha256": "524a8ea04e37b8e9478850d1abc257516ad01968ae82283091a66a813fa98ab0",
+    "integratedLUFS": -17.9,
+    "truePeakDbtp": -4.8,
+    "measuredBpm": 120.0,
+    "crossfadeSeconds": 1.0,
+    "loop": {
+      "start": 29.14999999999989,
+      "end": 61.149999999999764,
+      "beats": 64,
+      "score": 1.9441861673214385,
+      "rmsStart": -15.648549723444125,
+      "rmsEnd": -15.61173532010541,
+      "spectrumCosine": 0.8946353793144226,
+      "chromaCosine": 0.988495940274113
+    },
+    "seamStepDbfs": -39.063,
+    "seamRmsDifferenceDb": -9.423,
+    "candidateCount": 84,
+    "topCandidates": [
+      {
+        "start": 29.14999999999989,
+        "end": 61.149999999999764,
+        "beats": 64,
+        "score": 1.9441861673214385,
+        "rmsStart": -15.648549723444125,
+        "rmsEnd": -15.61173532010541,
+        "spectrumCosine": 0.8946353793144226,
+        "chromaCosine": 0.988495940274113
+      },
+      {
+        "start": 29.64999999999989,
+        "end": 61.649999999999764,
+        "beats": 64,
+        "score": 1.9422468522143792,
+        "rmsStart": -15.7548051129456,
+        "rmsEnd": -15.816505405315265,
+        "spectrumCosine": 0.915632963180542,
+        "chromaCosine": 0.9675499124234105
+      },
+      {
+        "start": 23.149999999999913,
+        "end": 55.14999999999979,
+        "beats": 64,
+        "score": 1.9384917619462585,
+        "rmsStart": -15.605017875195902,
+        "rmsEnd": -14.871710791356898,
+        "spectrumCosine": 0.9610821604728699,
+        "chromaCosine": 0.972074168180509
+      },
+      {
+        "start": 17.64999999999993,
+        "end": 49.64999999999981,
+        "beats": 64,
+        "score": 1.9384801882943907,
+        "rmsStart": -15.516486564847714,
+        "rmsEnd": -14.735576358758934,
+        "spectrumCosine": 0.951819896697998,
+        "chromaCosine": 0.9851331080834954
+      },
+      {
+        "start": 21.649999999999917,
+        "end": 53.64999999999979,
+        "beats": 64,
+        "score": 1.9215387166991278,
+        "rmsStart": -15.253492119501164,
+        "rmsEnd": -14.190995373098257,
+        "spectrumCosine": 0.9580652117729187,
+        "chromaCosine": 0.984473244638442
+      }
+    ]
+  }
+]

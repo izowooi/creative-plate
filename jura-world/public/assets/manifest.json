@@ -492,19 +492,40 @@
     "key": "bgm_title",
     "path": "/assets/audio/bgm/bgm_title.ogg",
     "type": "audio",
-    "usage": "타이틀"
+    "usage": "타이틀",
+    "durationSeconds": 48.0,
+    "sampleRate": 48000,
+    "channels": 2,
+    "peakDbfs": -5.671,
+    "audioRevision": "2026-10-31",
+    "integratedLUFS": -17.9,
+    "loop": true
   },
   {
     "key": "bgm_meadow",
     "path": "/assets/audio/bgm/bgm_meadow.ogg",
     "type": "audio",
-    "usage": "스테이지"
+    "usage": "스테이지",
+    "durationSeconds": 32.0,
+    "sampleRate": 48000,
+    "channels": 2,
+    "peakDbfs": -5.042,
+    "audioRevision": "2026-10-31",
+    "integratedLUFS": -17.9,
+    "loop": true
   },
   {
     "key": "bgm_boss",
     "path": "/assets/audio/bgm/bgm_boss.ogg",
     "type": "audio",
-    "usage": "보스"
+    "usage": "보스",
+    "durationSeconds": 32.0,
+    "sampleRate": 48000,
+    "channels": 2,
+    "peakDbfs": -4.852,
+    "audioRevision": "2026-10-31",
+    "integratedLUFS": -17.9,
+    "loop": true
   },
   {
     "key": "sfx_hit",
@@ -832,7 +853,12 @@
     "key": "sfx_evolve",
     "path": "/assets/audio/sfx/sfx_evolve.ogg",
     "type": "audio",
-    "usage": "공통 이벤트 / evolve"
+    "usage": "공통 이벤트 / evolve",
+    "durationSeconds": 1.2,
+    "sampleRate": 48000,
+    "channels": 1,
+    "peakDbfs": -6.058,
+    "audioRevision": "2026-10-31"
   },
   {
     "key": "sfx_chest",
@@ -844,7 +870,12 @@
     "key": "sfx_button",
     "path": "/assets/audio/sfx/sfx_button.ogg",
     "type": "audio",
-    "usage": "공통 이벤트 / button"
+    "usage": "공통 이벤트 / button",
+    "durationSeconds": 0.1,
+    "sampleRate": 48000,
+    "channels": 1,
+    "peakDbfs": -9.01,
+    "audioRevision": "2026-10-31"
   },
   {
     "key": "sfx_hurt",
@@ -862,19 +893,34 @@
     "key": "sfx_magnet",
     "path": "/assets/audio/sfx/sfx_magnet.ogg",
     "type": "audio",
-    "usage": "공통 이벤트 / magnet"
+    "usage": "공통 이벤트 / magnet",
+    "durationSeconds": 0.5,
+    "sampleRate": 48000,
+    "channels": 1,
+    "peakDbfs": -7.972,
+    "audioRevision": "2026-10-31"
   },
   {
     "key": "sfx_coin",
     "path": "/assets/audio/sfx/sfx_coin.ogg",
     "type": "audio",
-    "usage": "공통 이벤트 / coin"
+    "usage": "공통 이벤트 / coin",
+    "durationSeconds": 0.18,
+    "sampleRate": 48000,
+    "channels": 1,
+    "peakDbfs": -8.046,
+    "audioRevision": "2026-10-31"
   },
   {
     "key": "sfx_telegraph",
     "path": "/assets/audio/sfx/sfx_telegraph.ogg",
     "type": "audio",
-    "usage": "공통 이벤트 / telegraph"
+    "usage": "공통 이벤트 / telegraph",
+    "durationSeconds": 0.361333,
+    "sampleRate": 48000,
+    "channels": 1,
+    "peakDbfs": -10.005,
+    "audioRevision": "2026-10-31"
   },
   {
     "key": "sfx_boss",
@@ -886,13 +932,23 @@
     "key": "sfx_revive",
     "path": "/assets/audio/sfx/sfx_revive.ogg",
     "type": "audio",
-    "usage": "공통 이벤트 / revive"
+    "usage": "공통 이벤트 / revive",
+    "durationSeconds": 0.697333,
+    "sampleRate": 48000,
+    "channels": 1,
+    "peakDbfs": -8.02,
+    "audioRevision": "2026-10-31"
   },
   {
     "key": "sfx_gameover",
     "path": "/assets/audio/sfx/sfx_gameover.ogg",
     "type": "audio",
-    "usage": "공통 이벤트 / gameover"
+    "usage": "공통 이벤트 / gameover",
+    "durationSeconds": 1.8,
+    "sampleRate": 48000,
+    "channels": 1,
+    "peakDbfs": -7.129,
+    "audioRevision": "2026-10-31"
   },
   {
     "key": "ui_title_logo",
@@ -935,25 +991,45 @@
     "key": "sfx_bomb",
     "path": "/assets/audio/sfx/sfx_bomb.ogg",
     "type": "audio",
-    "usage": "공통 이벤트 / bomb"
+    "usage": "공통 이벤트 / bomb",
+    "durationSeconds": 0.45,
+    "sampleRate": 48000,
+    "channels": 1,
+    "peakDbfs": -8.026,
+    "audioRevision": "2026-10-31"
   },
   {
     "key": "sfx_unlock",
     "path": "/assets/audio/sfx/sfx_unlock.ogg",
     "type": "audio",
-    "usage": "공통 이벤트 / unlock"
+    "usage": "공통 이벤트 / unlock",
+    "durationSeconds": 0.9,
+    "sampleRate": 48000,
+    "channels": 1,
+    "peakDbfs": -6.169,
+    "audioRevision": "2026-10-31"
   },
   {
     "key": "sfx_clear",
     "path": "/assets/audio/sfx/sfx_clear.ogg",
     "type": "audio",
-    "usage": "공통 이벤트 / clear"
+    "usage": "공통 이벤트 / clear",
+    "durationSeconds": 2.5,
+    "sampleRate": 48000,
+    "channels": 1,
+    "peakDbfs": -6.475,
+    "audioRevision": "2026-10-31"
   },
   {
     "key": "sfx_combo",
     "path": "/assets/audio/sfx/sfx_combo.ogg",
     "type": "audio",
-    "usage": "공통 이벤트 / combo"
+    "usage": "공통 이벤트 / combo",
+    "durationSeconds": 0.3,
+    "sampleRate": 48000,
+    "channels": 1,
+    "peakDbfs": -6.048,
+    "audioRevision": "2026-10-31"
   },
   {
     "key": "tile_meadow",
@@ -983,19 +1059,34 @@
     "key": "sfx_combo_low",
     "path": "/assets/audio/sfx/sfx_combo_low.ogg",
     "type": "audio",
-    "usage": "sfx_combo low pitch variant"
+    "usage": "sfx_combo low pitch variant",
+    "durationSeconds": 0.3,
+    "sampleRate": 48000,
+    "channels": 1,
+    "peakDbfs": -6.038,
+    "audioRevision": "2026-10-31"
   },
   {
     "key": "sfx_combo_mid",
     "path": "/assets/audio/sfx/sfx_combo_mid.ogg",
     "type": "audio",
-    "usage": "sfx_combo mid pitch variant"
+    "usage": "sfx_combo mid pitch variant",
+    "durationSeconds": 0.3,
+    "sampleRate": 48000,
+    "channels": 1,
+    "peakDbfs": -5.989,
+    "audioRevision": "2026-10-31"
   },
   {
     "key": "sfx_combo_high",
     "path": "/assets/audio/sfx/sfx_combo_high.ogg",
     "type": "audio",
-    "usage": "sfx_combo high pitch variant"
+    "usage": "sfx_combo high pitch variant",
+    "durationSeconds": 0.3,
+    "sampleRate": 48000,
+    "channels": 1,
+    "peakDbfs": -5.939,
+    "audioRevision": "2026-10-31"
   },
   {
     "key": "portrait_anni",
