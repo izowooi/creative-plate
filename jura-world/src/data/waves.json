@@ -1,5 +1,339 @@
 [
- {"minute":0,"weights":{"puff":8,"bean":2},"minAlive":25,"interval":0.8,"batch":4,"events":[]},
- {"minute":1,"weights":{"puff":4,"bean":5,"cloud":1},"minAlive":70,"interval":0.6,"batch":6,"events":[{"at":90,"enemyId":"cloud","kind":"elite"}]},
- {"minute":2,"weights":{"puff":2,"bean":5,"cloud":3},"minAlive":130,"interval":0.45,"batch":8,"events":[{"at":179,"enemyId":"cloud","kind":"boss"}]}
+  {
+    "minute": 0,
+    "weights": {
+      "raccoon": 10,
+      "mole": 0,
+      "crow": 0,
+      "bee": 0,
+      "hedgehog": 0,
+      "boar": 0,
+      "lamb": 0,
+      "squirrel": 0,
+      "otter": 0
+    },
+    "minAlive": 14,
+    "interval": 1.5,
+    "batch": 2,
+    "events": []
+  },
+  {
+    "minute": 1,
+    "weights": {
+      "raccoon": 7,
+      "mole": 3,
+      "crow": 0,
+      "bee": 0,
+      "hedgehog": 0,
+      "boar": 0,
+      "lamb": 0,
+      "squirrel": 0,
+      "otter": 0
+    },
+    "minAlive": 24,
+    "interval": 1.3,
+    "batch": 2,
+    "events": []
+  },
+  {
+    "minute": 2,
+    "weights": {
+      "raccoon": 5,
+      "mole": 3,
+      "crow": 2,
+      "bee": 0,
+      "hedgehog": 0,
+      "boar": 0,
+      "lamb": 0,
+      "squirrel": 0,
+      "otter": 0
+    },
+    "minAlive": 36,
+    "interval": 1.2,
+    "batch": 3,
+    "events": []
+  },
+  {
+    "minute": 3,
+    "weights": {
+      "raccoon": 4,
+      "mole": 3,
+      "crow": 3,
+      "bee": 0,
+      "hedgehog": 0,
+      "boar": 0,
+      "lamb": 0,
+      "squirrel": 0,
+      "otter": 0
+    },
+    "minAlive": 50,
+    "interval": 1.15,
+    "batch": 3,
+    "events": [
+      {
+        "at": 180,
+        "enemyId": "elite_raccoon",
+        "kind": "elite"
+      }
+    ]
+  },
+  {
+    "minute": 4,
+    "weights": {
+      "raccoon": 3,
+      "mole": 0,
+      "crow": 3,
+      "bee": 4,
+      "hedgehog": 0,
+      "boar": 0,
+      "lamb": 0,
+      "squirrel": 0,
+      "otter": 0
+    },
+    "minAlive": 68,
+    "interval": 1.1,
+    "batch": 4,
+    "events": []
+  },
+  {
+    "minute": 5,
+    "weights": {
+      "raccoon": 4,
+      "mole": 0,
+      "crow": 0,
+      "bee": 3,
+      "hedgehog": 3,
+      "boar": 0,
+      "lamb": 0,
+      "squirrel": 0,
+      "otter": 0
+    },
+    "minAlive": 80,
+    "interval": 1.05,
+    "batch": 4,
+    "events": [
+      {
+        "at": 300,
+        "enemyId": "elite_raccoon",
+        "kind": "elite"
+      }
+    ]
+  },
+  {
+    "minute": 6,
+    "weights": {
+      "raccoon": 4,
+      "mole": 0,
+      "crow": 0,
+      "bee": 2,
+      "hedgehog": 0,
+      "boar": 4,
+      "lamb": 0,
+      "squirrel": 0,
+      "otter": 0
+    },
+    "minAlive": 96,
+    "interval": 1.0,
+    "batch": 5,
+    "events": []
+  },
+  {
+    "minute": 7,
+    "weights": {
+      "raccoon": 5,
+      "mole": 0,
+      "crow": 3,
+      "bee": 0,
+      "hedgehog": 2,
+      "boar": 0,
+      "lamb": 0,
+      "squirrel": 0,
+      "otter": 0
+    },
+    "minAlive": 105,
+    "interval": 1.1,
+    "batch": 5,
+    "events": [
+      {
+        "at": 420,
+        "enemyId": "elite_hedgehog",
+        "kind": "elite"
+      }
+    ]
+  },
+  {
+    "minute": 8,
+    "weights": {
+      "raccoon": 4,
+      "mole": 0,
+      "crow": 0,
+      "bee": 0,
+      "hedgehog": 0,
+      "boar": 3,
+      "lamb": 3,
+      "squirrel": 0,
+      "otter": 0
+    },
+    "minAlive": 125,
+    "interval": 0.95,
+    "batch": 6,
+    "events": []
+  },
+  {
+    "minute": 9,
+    "weights": {
+      "raccoon": 5,
+      "mole": 0,
+      "crow": 0,
+      "bee": 3,
+      "hedgehog": 2,
+      "boar": 0,
+      "lamb": 0,
+      "squirrel": 0,
+      "otter": 0
+    },
+    "minAlive": 140,
+    "interval": 1.05,
+    "batch": 6,
+    "events": [
+      {
+        "at": 540,
+        "enemyId": "elite_hedgehog",
+        "kind": "elite"
+      }
+    ]
+  },
+  {
+    "minute": 10,
+    "weights": {
+      "raccoon": 4,
+      "mole": 0,
+      "crow": 0,
+      "bee": 0,
+      "hedgehog": 0,
+      "boar": 0,
+      "lamb": 2,
+      "squirrel": 4,
+      "otter": 0
+    },
+    "minAlive": 160,
+    "interval": 0.9,
+    "batch": 7,
+    "events": []
+  },
+  {
+    "minute": 11,
+    "weights": {
+      "raccoon": 5,
+      "mole": 3,
+      "crow": 0,
+      "bee": 0,
+      "hedgehog": 0,
+      "boar": 2,
+      "lamb": 0,
+      "squirrel": 0,
+      "otter": 0
+    },
+    "minAlive": 170,
+    "interval": 0.95,
+    "batch": 7,
+    "events": [
+      {
+        "at": 660,
+        "enemyId": "elite_otter",
+        "kind": "elite"
+      }
+    ]
+  },
+  {
+    "minute": 12,
+    "weights": {
+      "raccoon": 4,
+      "mole": 0,
+      "crow": 0,
+      "bee": 0,
+      "hedgehog": 0,
+      "boar": 0,
+      "lamb": 0,
+      "squirrel": 3,
+      "otter": 3
+    },
+    "minAlive": 195,
+    "interval": 0.85,
+    "batch": 8,
+    "events": []
+  },
+  {
+    "minute": 13,
+    "weights": {
+      "raccoon": 5,
+      "mole": 0,
+      "crow": 0,
+      "bee": 3,
+      "hedgehog": 0,
+      "boar": 0,
+      "lamb": 2,
+      "squirrel": 0,
+      "otter": 0
+    },
+    "minAlive": 215,
+    "interval": 0.9,
+    "batch": 8,
+    "events": [
+      {
+        "at": 780,
+        "enemyId": "elite_otter",
+        "kind": "elite"
+      }
+    ]
+  },
+  {
+    "minute": 14,
+    "weights": {
+      "raccoon": 6,
+      "mole": 0,
+      "crow": 2,
+      "bee": 0,
+      "hedgehog": 0,
+      "boar": 0,
+      "lamb": 0,
+      "squirrel": 0,
+      "otter": 2
+    },
+    "minAlive": 240,
+    "interval": 0.8,
+    "batch": 9,
+    "events": [
+      {
+        "at": 870,
+        "enemyId": "elite_otter",
+        "kind": "elite"
+      }
+    ]
+  },
+  {
+    "minute": 15,
+    "weights": {
+      "raccoon": 1,
+      "mole": 0,
+      "crow": 0,
+      "bee": 0,
+      "hedgehog": 0,
+      "boar": 0,
+      "lamb": 0,
+      "squirrel": 0,
+      "otter": 0
+    },
+    "minAlive": 0,
+    "interval": 60,
+    "batch": 1,
+    "events": [
+      {
+        "at": 900,
+        "enemyId": "boss_capybara",
+        "kind": "boss"
+      }
+    ],
+    "stopNormalSpawns": true
+  }
 ]

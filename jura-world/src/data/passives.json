@@ -1,1 +1,328 @@
-[{"id":"sprout","name":"새싹 배지 (예시)","icon":"♧","levels":[{"add":{"maxHp":10},"multiply":{"growth":1.1}},{"add":{"maxHp":20},"multiply":{"growth":1.2}},{"add":{"maxHp":30},"multiply":{"growth":1.3}}]}]
+[
+  {
+    "id": "sprout",
+    "name": "새싹 수첩",
+    "icon": "♧",
+    "levels": [
+      {
+        "add": {
+          "growth": 0.08
+        }
+      },
+      {
+        "add": {
+          "growth": 0.16
+        }
+      },
+      {
+        "add": {
+          "growth": 0.24
+        }
+      },
+      {
+        "add": {
+          "growth": 0.32
+        }
+      }
+    ],
+    "description": "블록 경험치 +8/16/24/32%"
+  },
+  {
+    "id": "knot",
+    "name": "느긋한 매듭",
+    "icon": "∞",
+    "levels": [
+      {
+        "add": {
+          "duration": 0.12
+        }
+      },
+      {
+        "add": {
+          "duration": 0.24
+        }
+      },
+      {
+        "add": {
+          "duration": 0.36
+        }
+      },
+      {
+        "add": {
+          "duration": 0.48
+        }
+      }
+    ],
+    "description": "지속시간 +12/24/36/48%"
+  },
+  {
+    "id": "pad",
+    "name": "폭신 무릎패드",
+    "icon": "◇",
+    "levels": [
+      {
+        "add": {
+          "armor": 1
+        }
+      },
+      {
+        "add": {
+          "armor": 2
+        }
+      },
+      {
+        "add": {
+          "armor": 3
+        }
+      },
+      {
+        "add": {
+          "armor": 4
+        }
+      }
+    ],
+    "description": "접촉 피해 -1/2/3/4"
+  },
+  {
+    "id": "picnic",
+    "name": "소풍 보자기",
+    "icon": "▧",
+    "levels": [
+      {
+        "add": {
+          "area": 0.15
+        }
+      },
+      {
+        "add": {
+          "area": 0.3
+        }
+      },
+      {
+        "add": {
+          "area": 0.45
+        }
+      },
+      {
+        "add": {
+          "area": 0.6
+        }
+      }
+    ],
+    "description": "면적 +15/30/45/60%"
+  },
+  {
+    "id": "pinwheel",
+    "name": "바람개비 핀",
+    "icon": "✧",
+    "levels": [
+      {
+        "add": {
+          "projectileSpeed": 0.12
+        }
+      },
+      {
+        "add": {
+          "projectileSpeed": 0.24
+        }
+      },
+      {
+        "add": {
+          "projectileSpeed": 0.36
+        }
+      },
+      {
+        "add": {
+          "projectileSpeed": 0.48
+        }
+      }
+    ],
+    "description": "투사체·궤도 속도 +12/24/36/48%"
+  },
+  {
+    "id": "metronome",
+    "name": "통통 박자추",
+    "icon": "♪",
+    "levels": [
+      {
+        "add": {
+          "cooldown": -0.06
+        }
+      },
+      {
+        "add": {
+          "cooldown": -0.12
+        }
+      },
+      {
+        "add": {
+          "cooldown": -0.18
+        }
+      },
+      {
+        "add": {
+          "cooldown": -0.24
+        }
+      }
+    ],
+    "description": "공격 간격 -6/12/18/24%"
+  },
+  {
+    "id": "pocket",
+    "name": "나눔 주머니",
+    "icon": "▱",
+    "levels": [
+      {
+        "add": {
+          "amount": 1
+        }
+      },
+      {
+        "add": {
+          "amount": 2
+        }
+      }
+    ],
+    "description": "적용 무기의 발사·대상 수 +1/2"
+  },
+  {
+    "id": "cushion",
+    "name": "하트 방석",
+    "icon": "♥",
+    "levels": [
+      {
+        "add": {
+          "maxHp": 15
+        }
+      },
+      {
+        "add": {
+          "maxHp": 30
+        }
+      },
+      {
+        "add": {
+          "maxHp": 45
+        }
+      },
+      {
+        "add": {
+          "maxHp": 60
+        }
+      }
+    ],
+    "description": "최대 HP +15/30/45/60"
+  },
+  {
+    "id": "tea",
+    "name": "따뜻한 보리차",
+    "icon": "♨",
+    "levels": [
+      {
+        "add": {
+          "recovery": 0.15
+        }
+      },
+      {
+        "add": {
+          "recovery": 0.3
+        }
+      },
+      {
+        "add": {
+          "recovery": 0.45
+        }
+      },
+      {
+        "add": {
+          "recovery": 0.6
+        }
+      }
+    ],
+    "description": "초당 회복 +0.15/0.30/0.45/0.60 HP"
+  },
+  {
+    "id": "shoes",
+    "name": "사뿐 운동화",
+    "icon": "↗",
+    "levels": [
+      {
+        "add": {
+          "moveSpeed": 12
+        }
+      },
+      {
+        "add": {
+          "moveSpeed": 24
+        }
+      },
+      {
+        "add": {
+          "moveSpeed": 36
+        }
+      },
+      {
+        "add": {
+          "moveSpeed": 48
+        }
+      }
+    ],
+    "description": "이동속도 +12/24/36/48 px/s"
+  },
+  {
+    "id": "bell",
+    "name": "웃음 방울",
+    "icon": "♬",
+    "levels": [
+      {
+        "add": {
+          "luck": 0.12
+        }
+      },
+      {
+        "add": {
+          "luck": 0.24
+        }
+      },
+      {
+        "add": {
+          "luck": 0.36
+        }
+      },
+      {
+        "add": {
+          "luck": 0.48
+        }
+      }
+    ],
+    "description": "행운 +12/24/36/48%"
+  },
+  {
+    "id": "basket",
+    "name": "블록 바구니",
+    "icon": "∪",
+    "levels": [
+      {
+        "add": {
+          "magnet": 20
+        }
+      },
+      {
+        "add": {
+          "magnet": 40
+        }
+      },
+      {
+        "add": {
+          "magnet": 60
+        }
+      },
+      {
+        "add": {
+          "magnet": 80
+        }
+      }
+    ],
+    "description": "블록 수집 반경 +20/40/60/80 px"
+  }
+]

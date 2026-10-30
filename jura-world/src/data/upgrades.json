@@ -1,0 +1,432 @@
+[
+  {
+    "id": "wellness",
+    "name": "든든한 도시락",
+    "costs": [
+      40,
+      90,
+      160,
+      260
+    ],
+    "levels": [
+      {
+        "modifier": {
+          "add": {
+            "maxHp": 10,
+            "recovery": 0.05
+          }
+        }
+      },
+      {
+        "modifier": {
+          "add": {
+            "maxHp": 20,
+            "recovery": 0.1
+          }
+        }
+      },
+      {
+        "modifier": {
+          "add": {
+            "maxHp": 30,
+            "recovery": 0.15
+          }
+        }
+      },
+      {
+        "modifier": {
+          "add": {
+            "maxHp": 40,
+            "recovery": 0.2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "padding",
+    "name": "폭신 연습복",
+    "costs": [
+      70,
+      170,
+      330
+    ],
+    "levels": [
+      {
+        "modifier": {
+          "add": {
+            "armor": 1
+          }
+        }
+      },
+      {
+        "modifier": {
+          "add": {
+            "armor": 2
+          }
+        }
+      },
+      {
+        "modifier": {
+          "add": {
+            "armor": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "footwork",
+    "name": "가벼운 산책",
+    "costs": [
+      50,
+      120,
+      230
+    ],
+    "levels": [
+      {
+        "modifier": {
+          "add": {
+            "moveSpeed": 8
+          }
+        }
+      },
+      {
+        "modifier": {
+          "add": {
+            "moveSpeed": 16
+          }
+        }
+      },
+      {
+        "modifier": {
+          "add": {
+            "moveSpeed": 24
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "wide_picnic",
+    "name": "넓은 돗자리",
+    "costs": [
+      70,
+      160,
+      300
+    ],
+    "levels": [
+      {
+        "modifier": {
+          "add": {
+            "area": 0.08
+          }
+        }
+      },
+      {
+        "modifier": {
+          "add": {
+            "area": 0.16
+          }
+        }
+      },
+      {
+        "modifier": {
+          "add": {
+            "area": 0.24
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "breeze",
+    "name": "산들바람 교실",
+    "costs": [
+      55,
+      130,
+      250
+    ],
+    "levels": [
+      {
+        "modifier": {
+          "add": {
+            "projectileSpeed": 0.08
+          }
+        }
+      },
+      {
+        "modifier": {
+          "add": {
+            "projectileSpeed": 0.16
+          }
+        }
+      },
+      {
+        "modifier": {
+          "add": {
+            "projectileSpeed": 0.24
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "long_play",
+    "name": "느긋한 놀이",
+    "costs": [
+      65,
+      150,
+      280
+    ],
+    "levels": [
+      {
+        "modifier": {
+          "add": {
+            "duration": 0.08
+          }
+        }
+      },
+      {
+        "modifier": {
+          "add": {
+            "duration": 0.16
+          }
+        }
+      },
+      {
+        "modifier": {
+          "add": {
+            "duration": 0.24
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "extra_share",
+    "name": "한 줌 더",
+    "costs": [
+      300,
+      900
+    ],
+    "levels": [
+      {
+        "modifier": {
+          "add": {
+            "amount": 1
+          }
+        }
+      },
+      {
+        "modifier": {
+          "add": {
+            "amount": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "rhythm",
+    "name": "통통 리듬 연습",
+    "costs": [
+      100,
+      250,
+      500
+    ],
+    "levels": [
+      {
+        "modifier": {
+          "add": {
+            "cooldown": -0.03
+          }
+        }
+      },
+      {
+        "modifier": {
+          "add": {
+            "cooldown": -0.06
+          }
+        }
+      },
+      {
+        "modifier": {
+          "add": {
+            "cooldown": -0.09
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "smile",
+    "name": "행운 인사",
+    "costs": [
+      60,
+      140,
+      270
+    ],
+    "levels": [
+      {
+        "modifier": {
+          "add": {
+            "luck": 0.08
+          }
+        }
+      },
+      {
+        "modifier": {
+          "add": {
+            "luck": 0.16
+          }
+        }
+      },
+      {
+        "modifier": {
+          "add": {
+            "luck": 0.24
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "study",
+    "name": "블록 관찰",
+    "costs": [
+      70,
+      170,
+      330
+    ],
+    "levels": [
+      {
+        "modifier": {
+          "add": {
+            "growth": 0.06
+          }
+        }
+      },
+      {
+        "modifier": {
+          "add": {
+            "growth": 0.12
+          }
+        }
+      },
+      {
+        "modifier": {
+          "add": {
+            "growth": 0.18
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "collect",
+    "name": "바구니 손잡이",
+    "costs": [
+      45,
+      110,
+      220
+    ],
+    "levels": [
+      {
+        "modifier": {
+          "add": {
+            "magnet": 12
+          }
+        }
+      },
+      {
+        "modifier": {
+          "add": {
+            "magnet": 24
+          }
+        }
+      },
+      {
+        "modifier": {
+          "add": {
+            "magnet": 36
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "encore",
+    "name": "다시 소풍",
+    "costs": [
+      600
+    ],
+    "levels": [
+      {
+        "modifier": {
+          "add": {
+            "revival": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "coin_ribbon",
+    "name": "알뜰 리본",
+    "costs": [
+      80,
+      200,
+      400
+    ],
+    "levels": [
+      {
+        "modifier": {},
+        "greedBonus": 0.08
+      },
+      {
+        "modifier": {},
+        "greedBonus": 0.16
+      },
+      {
+        "modifier": {},
+        "greedBonus": 0.24
+      }
+    ]
+  },
+  {
+    "id": "choices",
+    "name": "골라 담기 연습",
+    "costs": [
+      120,
+      320,
+      700
+    ],
+    "levels": [
+      {
+        "modifier": {},
+        "resources": {
+          "reroll": 1,
+          "skip": 0,
+          "banish": 1
+        }
+      },
+      {
+        "modifier": {},
+        "resources": {
+          "reroll": 2,
+          "skip": 1,
+          "banish": 1
+        }
+      },
+      {
+        "modifier": {},
+        "resources": {
+          "reroll": 3,
+          "skip": 2,
+          "banish": 2
+        }
+      }
+    ]
+  }
+]

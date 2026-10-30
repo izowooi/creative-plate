@@ -1,0 +1,194 @@
+[
+  {
+    "id": "pang_meadow",
+    "name": "팡팡 소풍 들판",
+    "description": "작은 블록과 동물 친구들이 모이는 낮의 들판",
+    "durationMinutes": 15,
+    "wavesFile": "waves.json",
+    "bossId": "boss_capybara",
+    "tileIds": [
+      "tile_meadow",
+      "tile_path"
+    ],
+    "decorationIds": [
+      "deco_flowers",
+      "deco_stump",
+      "deco_picnic"
+    ],
+    "bgmIds": {
+      "title": "bgm_title",
+      "stage": "bgm_meadow",
+      "boss": "bgm_boss"
+    },
+    "unlock": {
+      "kind": "default"
+    },
+    "rules": {
+      "schemaVersion": 1,
+      "defaultDifficultyId": "relaxed",
+      "endCondition": "bossDefeated",
+      "bossClockMode": "freezeAtDuration",
+      "bossTimeoutSeconds": null,
+      "stopNormalSpawnsAtSeconds": 900,
+      "clearExistingNormalsOnBoss": true,
+      "baseResources": {
+        "reroll": 1,
+        "skip": 1,
+        "banish": 0
+      },
+      "invulnerabilitySeconds": 0.7,
+      "reviveInvulnerabilitySeconds": 3,
+      "evolutionMinSeconds": 420,
+      "eventStatsMode": "absolute",
+      "difficultyOptions": [
+        {
+          "id": "relaxed",
+          "name": "느긋하게",
+          "enemyHpMultiplier": 0.8,
+          "enemyDamageMultiplier": 0.65,
+          "enemySpeedMultiplier": 0.85,
+          "spawnMultiplier": 0.8,
+          "bonusRevivals": 1
+        },
+        {
+          "id": "normal",
+          "name": "보통",
+          "enemyHpMultiplier": 1,
+          "enemyDamageMultiplier": 1,
+          "enemySpeedMultiplier": 1,
+          "spawnMultiplier": 1,
+          "bonusRevivals": 0
+        },
+        {
+          "id": "challenge",
+          "name": "도전",
+          "enemyHpMultiplier": 1.2,
+          "enemyDamageMultiplier": 1.2,
+          "enemySpeedMultiplier": 1.1,
+          "spawnMultiplier": 1.1,
+          "bonusRevivals": 0
+        }
+      ],
+      "selection": {
+        "ownedWeight": 3,
+        "newWeight": 1,
+        "startingWeaponOfferLevels": [
+          2,
+          5,
+          8,
+          11,
+          14
+        ],
+        "materialOfferLevels": [
+          3,
+          6,
+          9,
+          12
+        ],
+        "fourthCardChancePerLuckBonus": 0.25,
+        "fourthCardChanceCap": 0.2,
+        "skipXpFraction": 0.2,
+        "fallbackCoinReward": 5
+      },
+      "chest": {
+        "coinReward": 20,
+        "fallbackHealFraction": 0.25,
+        "eligibleEvolutionGuaranteed": true,
+        "selection": "playerChoice",
+        "normalReward": "oneOwnedLevel",
+        "preserveUntilCollected": true,
+        "storageSlots": 1
+      },
+      "pickups": {
+        "healFraction": 0.35,
+        "bombDamage": 150,
+        "bombRadius": 420,
+        "bombBossDamage": 150,
+        "normalDropChance": 0.025,
+        "dropWeights": {
+          "coin": 70,
+          "heal": 20,
+          "magnet": 6,
+          "bomb": 4
+        },
+        "luckDropChanceCap": 0.04,
+        "healGuaranteeSeconds": 90,
+        "lowHpThreshold": 0.35,
+        "lowHpHealCooldownSeconds": 45
+      },
+      "scheduledPickups": [
+        {
+          "at": 60,
+          "kind": "heal"
+        },
+        {
+          "at": 150,
+          "kind": "magnet"
+        },
+        {
+          "at": 240,
+          "kind": "heal"
+        },
+        {
+          "at": 390,
+          "kind": "magnet"
+        },
+        {
+          "at": 450,
+          "kind": "heal"
+        },
+        {
+          "at": 570,
+          "kind": "heal"
+        },
+        {
+          "at": 630,
+          "kind": "magnet"
+        },
+        {
+          "at": 690,
+          "kind": "heal"
+        },
+        {
+          "at": 810,
+          "kind": "magnet"
+        },
+        {
+          "at": 840,
+          "kind": "heal"
+        }
+      ],
+      "economy": {
+        "coinValue": 1,
+        "coinsPerActiveMinute": 10,
+        "popsPerCoin": 30,
+        "clearBonus": 80,
+        "greedAppliesTo": "pickupCoinsOnly",
+        "refundFraction": 1
+      },
+      "combo": {
+        "windowSeconds": 2,
+        "thresholds": [
+          5,
+          12,
+          24
+        ],
+        "reward": "visualOnly"
+      },
+      "save": {
+        "schemaVersion": 2,
+        "storage": "local",
+        "checkpointSeconds": 30,
+        "allowRunResume": false,
+        "persistUnlocksImmediately": true
+      },
+      "statCaps": {
+        "armor": 7,
+        "minCooldown": 0.6,
+        "area": 2.5,
+        "duration": 2,
+        "amount": 4
+      }
+    }
+  }
+]

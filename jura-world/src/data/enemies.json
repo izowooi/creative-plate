@@ -1,5 +1,230 @@
 [
- {"id":"puff","name":"솜 병아리","hp":18,"speed":55,"damage":7,"radius":13,"xp":1,"color":16769130},
- {"id":"bean","name":"콩 햄스터","hp":32,"speed":72,"damage":10,"radius":16,"xp":2,"color":13612950},
- {"id":"cloud","name":"구름 양","hp":65,"speed":42,"damage":15,"radius":21,"xp":4,"color":15725299}
+  {
+    "id": "raccoon",
+    "name": "도토리 너구리",
+    "hp": 18,
+    "speed": 52,
+    "damage": 6,
+    "radius": 14,
+    "xp": 1,
+    "color": 12165517,
+    "appearance": "갈색 꼬리띠, 둥근 도토리 주머니",
+    "behavior": "chase",
+    "firstAppearsSeconds": 0,
+    "role": "normal"
+  },
+  {
+    "id": "mole",
+    "name": "땅콩 두더지",
+    "hp": 30,
+    "speed": 46,
+    "damage": 7,
+    "radius": 15,
+    "xp": 2,
+    "color": 12161967,
+    "appearance": "분홍 코, 흙 묻은 둥근 장갑",
+    "behavior": "pause_step",
+    "firstAppearsSeconds": 60,
+    "role": "normal",
+    "behaviorParams": {
+      "moveSeconds": 2.0,
+      "restSeconds": 0.7
+    }
+  },
+  {
+    "id": "crow",
+    "name": "리본 까마귀",
+    "hp": 25,
+    "speed": 78,
+    "damage": 7,
+    "radius": 13,
+    "xp": 2,
+    "color": 8948653,
+    "appearance": "보랏빛 몸, 둥근 부리, 작은 리본",
+    "behavior": "sway_chase",
+    "firstAppearsSeconds": 120,
+    "role": "normal",
+    "behaviorParams": {
+      "amplitudePx": 20,
+      "periodSeconds": 1.6
+    }
+  },
+  {
+    "id": "bee",
+    "name": "꿀방울 벌",
+    "hp": 22,
+    "speed": 90,
+    "damage": 7,
+    "radius": 12,
+    "xp": 2,
+    "color": 15321977,
+    "appearance": "노랑 줄무늬, 둥근 날개, 침 없음",
+    "behavior": "dash_pause",
+    "firstAppearsSeconds": 240,
+    "role": "normal",
+    "behaviorParams": {
+      "telegraphSeconds": 0.9,
+      "dashSeconds": 0.6,
+      "dashSpeed": 135,
+      "restSeconds": 1.6
+    }
+  },
+  {
+    "id": "hedgehog",
+    "name": "솔방울 고슴도치",
+    "hp": 95,
+    "speed": 36,
+    "damage": 10,
+    "radius": 20,
+    "xp": 4,
+    "color": 11778446,
+    "appearance": "뾰족하지 않은 솔방울 등, 작은 발",
+    "behavior": "chase",
+    "firstAppearsSeconds": 300,
+    "role": "normal"
+  },
+  {
+    "id": "boar",
+    "name": "쪼르르 아기멧돼지",
+    "hp": 62,
+    "speed": 66,
+    "damage": 10,
+    "radius": 18,
+    "xp": 3,
+    "color": 13278624,
+    "appearance": "장밋빛 코와 짧은 꼬리, 송곳니 없음",
+    "behavior": "dash_pause",
+    "firstAppearsSeconds": 360,
+    "role": "normal",
+    "behaviorParams": {
+      "telegraphSeconds": 1.1,
+      "dashSeconds": 0.7,
+      "dashSpeed": 145,
+      "restSeconds": 2.0
+    }
+  },
+  {
+    "id": "lamb",
+    "name": "몽실 양",
+    "hp": 130,
+    "speed": 32,
+    "damage": 11,
+    "radius": 22,
+    "xp": 5,
+    "color": 15261399,
+    "appearance": "둥근 크림 털구름과 갈색 귀",
+    "behavior": "chase",
+    "firstAppearsSeconds": 480,
+    "role": "normal"
+  },
+  {
+    "id": "squirrel",
+    "name": "밤송 다람쥐",
+    "hp": 48,
+    "speed": 94,
+    "damage": 8,
+    "radius": 14,
+    "xp": 3,
+    "color": 13607539,
+    "appearance": "큰 밤색 꼬리, 볼에 밤 한 알",
+    "behavior": "sway_chase",
+    "firstAppearsSeconds": 600,
+    "role": "normal",
+    "behaviorParams": {
+      "amplitudePx": 28,
+      "periodSeconds": 1.9
+    }
+  },
+  {
+    "id": "otter",
+    "name": "물방울 수달",
+    "hp": 180,
+    "speed": 50,
+    "damage": 12,
+    "radius": 21,
+    "xp": 6,
+    "color": 10337219,
+    "appearance": "푸른 배, 조개 대신 비누 접시",
+    "behavior": "pause_step",
+    "firstAppearsSeconds": 720,
+    "role": "normal",
+    "behaviorParams": {
+      "moveSeconds": 2.5,
+      "restSeconds": 0.8
+    }
+  },
+  {
+    "id": "elite_raccoon",
+    "name": "소풍대장 너구리",
+    "hp": 500,
+    "speed": 48,
+    "damage": 10,
+    "radius": 24,
+    "xp": 30,
+    "color": 13346683,
+    "appearance": "잎 왕관과 크림 배지, 금색 점선 링",
+    "behavior": "chase",
+    "firstAppearsSeconds": 180,
+    "role": "elite"
+  },
+  {
+    "id": "elite_hedgehog",
+    "name": "리본대장 고슴도치",
+    "hp": 1100,
+    "speed": 38,
+    "damage": 12,
+    "radius": 28,
+    "xp": 45,
+    "color": 12241822,
+    "appearance": "민트 리본과 둥근 솔방울 등, 점선 링",
+    "behavior": "chase",
+    "firstAppearsSeconds": 420,
+    "role": "elite"
+  },
+  {
+    "id": "elite_otter",
+    "name": "비눗방울 대장 수달",
+    "hp": 1800,
+    "speed": 48,
+    "damage": 13,
+    "radius": 28,
+    "xp": 60,
+    "color": 11194330,
+    "appearance": "하늘색 큰 수건, 별 배지, 점선 링",
+    "behavior": "pause_step",
+    "firstAppearsSeconds": 660,
+    "role": "elite",
+    "behaviorParams": {
+      "moveSeconds": 2.5,
+      "restSeconds": 0.8
+    }
+  },
+  {
+    "id": "boss_capybara",
+    "name": "낮잠왕 카피바라",
+    "hp": 12000,
+    "speed": 38,
+    "damage": 16,
+    "radius": 46,
+    "xp": 150,
+    "color": 13809039,
+    "appearance": "잎 왕관, 목욕 공, 졸린 미소의 큰 갈색 카피바라",
+    "behavior": "boss_picnic",
+    "firstAppearsSeconds": 900,
+    "role": "boss",
+    "behaviorParams": {
+      "cycleSeconds": 10,
+      "telegraphSeconds": 1.4,
+      "restSeconds": 2.0,
+      "dashSeconds": 1.0,
+      "dashSpeed": 115,
+      "ringGapDegrees": 100,
+      "ringProjectileCount": 10,
+      "ringProjectileSpeed": 70,
+      "ringProjectileRadius": 12,
+      "ringProjectileDuration": 4,
+      "ringProjectileDamage": 12,
+      "phaseHpFraction": 0.5
+    }
+  }
 ]
