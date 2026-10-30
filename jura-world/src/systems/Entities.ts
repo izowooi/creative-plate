@@ -1,54 +1,83 @@
 import Phaser from 'phaser';
-import type { CharacterData, EnemyData, Stats } from '../data/schema';
+import type { CharacterData, Difficulty, EnemyData, Stats } from '../data/schema';
 import { Pool } from './Pool';
 import { SpatialGrid, type SpatialEntity } from './SpatialGrid';
+import { bindTexture } from './Atlas';
+import { texture } from './Assets';
+import { save } from '../store';
+import { audio } from './Audio';
 export interface Player { x: number; y: number; radius: number; hp: number; stats: Stats; sprite: Phaser.GameObjects.Image; invulnerability: number; revivalsUsed: number }
-export interface Enemy extends SpatialEntity { sprite: Phaser.GameObjects.Image; hp: number; damage: number; speed: number; xp: number; flash: number; color: number; elite: boolean }
+export interface Enemy extends SpatialEntity { sprite: Phaser.GameObjects.Image; data: EnemyData; hp: number; maxHp: number; damage: number; speed: number; xp: number; flash: number; color: number; elite: boolean; age: number; centerX: number; centerY: number; offsetX: number; offsetY: number; state: 'chase'|'telegraph'|'dash'|'rest'; stateClock: number; heading: number; cycle: number; ring: boolean; telegraphId: number }
+interface Hazard { active: boolean; x: number; y: number; vx: number; vy: number; radius: number; life: number; damage: number; sprite: Phaser.GameObjects.Image }
+export const normalDifficulty: Difficulty={id:'normal',name:'보통',enemyHpMultiplier:1,enemyDamageMultiplier:1,enemySpeedMultiplier:1,spawnMultiplier:1,bonusRevivals:0};
 export function createPlayer(scene: Phaser.Scene, character: CharacterData, stats: Stats): Player {
-  const texture = scene.textures.exists(`character-${character.id}`) ? `character-${character.id}` : 'friend';
-  const sprite = scene.add.image(0, 0, texture).setDisplaySize(42, 42).setDepth(5);
-  if (texture === 'friend') sprite.setTint(character.color);
-  return { x: 0, y: 0, radius: 16, hp: stats.maxHp, stats, sprite, invulnerability: 0, revivalsUsed: 0 };
+  const key=texture(scene,[`character_${character.id}_base`,`character_${character.id}_sprite`],'friend');
+  const sprite=scene.add.image(0,0,key).setDepth(5), h=key==='friend'?42:72;
+  sprite.setDisplaySize(h*sprite.width/sprite.height,h); if (key==='friend') sprite.setTint(character.color);
+  return {x:0,y:0,radius:16,hp:stats.maxHp,stats,sprite,invulnerability:0,revivalsUsed:0};
 }
 export class Enemies {
-  readonly pool: Pool<Enemy>;
-  readonly grid = new SpatialGrid<Enemy>(64);
-  private nextId = 0;
-  constructor(scene: Phaser.Scene, capacity: number) {
-    this.pool = new Pool<Enemy>(capacity, () => ({ active: false, id: 0, x: 0, y: 0, radius: 0, hp: 0, speed: 0, damage: 0, xp: 0, flash: 0, color: 0, elite: false, sprite: scene.add.image(0, 0, 'friend').setVisible(false).setDepth(3) }), e => e.sprite.setVisible(false));
+  readonly pool: Pool<Enemy>; readonly hazards: Pool<Hazard>; readonly grid=new SpatialGrid<Enemy>(64); private nextId=0; private guides: Phaser.GameObjects.Graphics;
+  constructor(private scene: Phaser.Scene, capacity: number, readonly difficulty: Difficulty=normalDifficulty) {
+    this.guides=scene.add.graphics().setDepth(2);
+    this.pool=new Pool<Enemy>(capacity,()=>({active:false,id:0,x:0,y:0,radius:0,hp:0,maxHp:0,speed:0,damage:0,xp:0,flash:0,color:0,elite:false,data:{} as EnemyData,age:0,centerX:0,centerY:0,offsetX:0,offsetY:0,state:'chase',stateClock:0,heading:0,cycle:0,ring:false,telegraphId:0,sprite:scene.add.image(0,0,'friend').setVisible(false).setDepth(3)}),e=>e.sprite.setVisible(false));
+    this.hazards=new Pool<Hazard>(80,()=>({active:false,x:0,y:0,vx:0,vy:0,radius:0,life:0,damage:0,sprite:scene.add.image(0,0,texture(scene,['boss_ring_projectile','projectile_boss_bubble'],'orb')).setDepth(4).setVisible(false)}),h=>h.sprite.setVisible(false));
   }
-  spawn(data: EnemyData, x: number, y: number, scale = 1): Enemy | undefined {
-    const e = this.pool.acquire(); if (!e) return;
-    Object.assign(e, { id: ++this.nextId, x, y, radius: data.radius * (scale > 1 ? 1.6 : 1), hp: data.hp * scale, speed: data.speed, damage: data.damage * Math.sqrt(scale), xp: data.xp * scale, flash: 0, color: data.color, elite: scale > 1 });
-    e.sprite.setPosition(x, y).setDisplaySize(e.radius * 2, e.radius * 2).setTint(e.color).setAlpha(1).setVisible(true);
-    return e;
+  spawn(data: EnemyData,x: number,y: number): Enemy | undefined {
+    if (data.role==='boss' && this.pool.count>=this.pool.capacity) {const normal=this.pool.items.find(e=>e.active && !e.elite);if(normal)this.pool.release(normal);}
+    const e=this.pool.acquire();if(!e)return;
+    Object.assign(e,{id:++this.nextId,data,x,y,centerX:x,centerY:y,offsetX:0,offsetY:0,radius:data.radius,hp:data.hp*this.difficulty.enemyHpMultiplier,maxHp:data.hp*this.difficulty.enemyHpMultiplier,speed:data.speed*this.difficulty.enemySpeedMultiplier,damage:data.damage*this.difficulty.enemyDamageMultiplier,xp:data.xp,flash:0,color:data.color,elite:!!data.role && data.role!=='normal',age:0,state:'chase',stateClock:2+(this.nextId%17)/10,heading:0,cycle:0,ring:false,telegraphId:0});
+    const key=texture(this.scene,[`enemy_${data.id}`,`boss_${data.id}`,data.id],'friend');
+    bindTexture(this.scene,e.sprite,key).setPosition(x,y).setDisplaySize(e.radius*2,e.radius*2).setAlpha(1).setVisible(true).setRotation(0).setFlipX(false).clearTint();if(key==='friend')e.sprite.setTint(e.color);
+    save.discover(data.id);return e;
   }
-  update(dt: number, player: Player, viewRadius: number): void {
-    for (const e of this.pool.items) if (e.active) {
-      let dx = player.x - e.x, dy = player.y - e.y, distance = Math.hypot(dx, dy);
-      if (distance > viewRadius * 2.5) {
-        const a = Math.random() * Math.PI * 2; e.x = player.x + Math.cos(a) * viewRadius; e.y = player.y + Math.sin(a) * viewRadius;
-        dx = player.x - e.x; dy = player.y - e.y; distance = Math.hypot(dx, dy);
+  private ring(e: Enemy): void {
+    const p=e.data.behaviorParams!, gap=(p.ringGapDegrees ?? 100)*Math.PI/180, count=p.ringProjectileCount ?? 10;
+    for(let i=0;i<count;i++){const h=this.hazards.acquire();if(!h)break;const a=e.heading+gap/2+(Math.PI*2-gap)*(i+.5)/count,s=(p.ringProjectileSpeed ?? 70)*this.difficulty.enemySpeedMultiplier;Object.assign(h,{x:e.x,y:e.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,radius:p.ringProjectileRadius ?? 12,life:p.ringProjectileDuration ?? 4,damage:(p.ringProjectileDamage ?? 12)*this.difficulty.enemyDamageMultiplier});h.sprite.setPosition(h.x,h.y).setDisplaySize(h.radius*2,h.radius*2).setTint(0xffda91).setAlpha(.8).setVisible(true);}
+  }
+  update(dt: number,player: Player,viewRadius: number): void {
+    for(const e of this.pool.items)if(e.active){
+      e.age+=dt;e.flash=Math.max(0,e.flash-dt);let dx=player.x-e.x,dy=player.y-e.y,distance=Math.hypot(dx,dy);
+      if(distance>viewRadius*2.5 && !e.elite){const a=Math.random()*Math.PI*2;e.x=player.x+Math.cos(a)*viewRadius;e.y=player.y+Math.sin(a)*viewRadius;e.centerX=e.x;e.centerY=e.y;e.offsetX=0;e.offsetY=0;dx=player.x-e.x;dy=player.y-e.y;distance=Math.hypot(dx,dy);}
+      const behavior=e.data.behavior ?? 'chase',p=e.data.behaviorParams ?? {};let speed=e.speed;
+      if(behavior==='pause_step' && e.age%((p.moveSeconds ?? 2)+(p.restSeconds ?? .7))>(p.moveSeconds ?? 2))speed=0;
+      if(behavior==='dash_pause' || behavior==='boss_picnic'){
+        e.stateClock-=dt;
+        if(e.stateClock<=0){
+          if(e.state==='chase'){e.state='telegraph';e.stateClock=p.telegraphSeconds ?? 1;e.heading=Math.atan2(dy,dx);e.cycle++;e.ring=behavior==='boss_picnic' && e.hp/e.maxHp<=(p.phaseHpFraction ?? .5) && e.cycle%2===0;e.telegraphId++;audio.sfx('telegraph');}
+          else if(e.state==='telegraph'){e.state='dash';e.stateClock=p.dashSeconds ?? .6;if(e.ring)this.ring(e);}
+          else if(e.state==='dash'){e.state='rest';e.stateClock=p.restSeconds ?? 1.6;}
+          else {e.state='chase';e.stateClock=behavior==='boss_picnic'?Math.max(.1,(p.cycleSeconds ?? 10)-(p.telegraphSeconds ?? 1.4)-(p.dashSeconds ?? 1)-(p.restSeconds ?? 2)):2;}
+        }
+        if(e.state==='telegraph' || e.state==='rest' || e.state==='dash' && e.ring)speed=0;
+        else if(e.state==='dash'){speed=(p.dashSpeed ?? 135)*this.difficulty.enemySpeedMultiplier;dx=Math.cos(e.heading);dy=Math.sin(e.heading);distance=1;}
       }
-      if (distance > 0.1) { e.x += dx / distance * e.speed * dt; e.y += dy / distance * e.speed * dt; }
-      e.flash = Math.max(0, e.flash - dt);
+      if(behavior==='sway_chase'){
+        const cx=player.x-e.centerX,cy=player.y-e.centerY,d=Math.hypot(cx,cy)||1;
+        e.centerX+=cx/d*speed*dt;e.centerY+=cy/d*speed*dt;
+        const offset=(p.amplitudePx ?? 20)*Math.sin(e.age*Math.PI*2/(p.periodSeconds ?? 1.6));e.x=e.centerX-cy/d*offset;e.y=e.centerY+cx/d*offset;
+      }else if(distance>.1){e.x+=dx/distance*speed*dt;e.y+=dy/distance*speed*dt;}
     }
     this.grid.rebuild(this.pool.items);
-    // Each pair is resolved once; small capped pushes avoid dense-crowd explosions.
-    for (const e of this.pool.items) if (e.active) this.grid.query(e.x, e.y, e.radius, other => {
-      if (other.id <= e.id) return;
-      let dx = other.x - e.x, dy = other.y - e.y, length = Math.hypot(dx, dy);
-      if (length < 0.01) { dx = e.id % 2 ? 1 : -1; dy = 0; length = 1; }
-      const push = Math.min(2, Math.max(0, e.radius + other.radius - length) * 3 * dt);
-      e.x -= dx / length * push; e.y -= dy / length * push; other.x += dx / length * push; other.y += dy / length * push;
-    });
-    // Rebuild after separation so projectile and contact queries see current positions.
+    for(const e of this.pool.items)if(e.active){let neighbors=0;this.grid.query(e.x,e.y,e.radius,other=>{
+      if(other.id<=e.id || ++neighbors>12)return;let dx=other.x-e.x,dy=other.y-e.y,length=Math.hypot(dx,dy);if(length<.01){dx=e.id%2?1:-1;dy=0;length=1;}
+      const push=Math.min(2,Math.max(0,e.radius+other.radius-length)*3*dt);e.x-=dx/length*push;e.y-=dy/length*push;other.x+=dx/length*push;other.y+=dy/length*push;
+    });}
     this.grid.rebuild(this.pool.items);
+    for(const h of this.hazards.items)if(h.active){h.life-=dt;if(h.life<=0){this.hazards.release(h);continue;}h.x+=h.vx*dt;h.y+=h.vy*dt;h.sprite.setPosition(h.x,h.y);}
   }
   render(): void {
-    for (const e of this.pool.items) if (e.active) {
-      e.sprite.setPosition(e.x, e.y);
-      if (e.flash > 0) e.sprite.setTintFill(0xffffff); else e.sprite.setTint(e.color);
+    this.guides.clear();const reduced=save.value.settings.reducedMotion;
+    for(const e of this.pool.items)if(e.active){
+      const bounce=reduced?0:Math.sin(e.age*8+e.id)*2;e.sprite.setPosition(e.x,e.y+bounce).setFlipX(e.x>this.scene.cameras.main.midPoint.x);
+      if(e.flash>0 && save.value.settings.flashes)e.sprite.setTintFill(0xffffff);else if(e.sprite.texture.key==='friend')e.sprite.setTint(e.color);else e.sprite.clearTint();
+      if(e.elite){this.guides.lineStyle(2,e.data.role==='boss'?0xffb499:0xffe59c,.8);this.guides.strokeCircle(e.x,e.y,e.radius+6);}
+      if(e.state==='telegraph'){
+        const p=e.data.behaviorParams ?? {},length=(p.dashSpeed ?? 135)*(p.dashSeconds ?? .6), spread=(p.ringGapDegrees ?? 100)*Math.PI/360;
+        this.guides.lineStyle(4,0xffd575,.85);
+        if(e.ring){this.guides.beginPath();this.guides.arc(e.x,e.y,100,e.heading+spread,e.heading+Math.PI*2-spread);this.guides.strokePath();}
+        else {this.guides.lineBetween(e.x,e.y,e.x+Math.cos(e.heading)*length,e.y+Math.sin(e.heading)*length);this.guides.strokeCircle(e.x+Math.cos(e.heading)*length,e.y+Math.sin(e.heading)*length,12);}
+      }
     }
   }
 }

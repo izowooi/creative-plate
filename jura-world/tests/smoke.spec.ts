@@ -1,108 +1,63 @@
 import { test, expect, type Page } from '@playwright/test';
+import { data } from '../src/data';
 import type { AniDebug } from '../src/systems/Debug';
 declare global { interface Window { __ANI_DEBUG__: AniDebug } }
-async function start(page: Page, debug = true): Promise<string[]> {
-  const errors: string[] = [];
-  page.on('pageerror', e => errors.push(e.message));
-  page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
-  await page.goto(debug ? '/?debug=1' : '/');
-  await page.getByTestId('start').click();
-  await expect(page.locator('[data-character]')).toHaveCount(7);
-  await page.locator('[data-character="anni"]').click();
-  await page.getByTestId('play').click();
-  await expect(page.locator('[data-scene="HUD"]')).toBeVisible();
-  await page.evaluate(() => window.__ANI_DEBUG__.setInvincible());
-  return errors;
+function errorsOn(page:Page):string[]{const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});return errors;}
+async function start(page:Page,options:{character?:string;unlock?:boolean;debug?:boolean;difficulty?:string}={}):Promise<string[]>{
+  const errors=errorsOn(page);await page.goto(options.debug===false?'/':'/?debug=1');await page.getByTestId('start').click();
+  await expect(page.locator('[data-character]')).toHaveCount(7);if(options.unlock){await page.evaluate(()=>window.__ANI_DEBUG__.unlockAll());await page.locator(`[data-character="${options.character ?? 'anni'}"]`).click();}
+  await page.getByTestId('play').click();if(options.difficulty)await page.locator(`[data-difficulty="${options.difficulty}"]`).click();await page.getByTestId('depart').click();await expect(page.locator('[data-scene="HUD"]')).toBeVisible();await page.evaluate(()=>window.__ANI_DEBUG__.setInvincible());return errors;
 }
-async function advance(page: Page, seconds: number, speed = 15): Promise<void> {
-  const target = await page.evaluate(seconds => { window.__ANI_DEBUG__.setTimeScale(15); return window.__ANI_DEBUG__.getState().time + seconds; }, seconds);
-  await page.evaluate(speed => window.__ANI_DEBUG__.setTimeScale(speed), speed);
-  await expect.poll(async () => page.evaluate(() => {
-    const d = window.__ANI_DEBUG__; if (d.getState().scene === 'LevelUp') d.chooseUpgrade(0); return d.getState().time;
-  }), { timeout: 60_000, intervals: [50, 100] }).toBeGreaterThanOrEqual(target);
-  await page.evaluate(() => window.__ANI_DEBUG__.setTimeScale(1));
+async function advance(page:Page,seconds:number,speed=30):Promise<void>{
+  const target=await page.evaluate(({seconds,speed})=>{const d=window.__ANI_DEBUG__;d.setTimeScale(speed);return d.getState().time+seconds;},{seconds,speed});
+  await expect.poll(()=>page.evaluate(()=>{const d=window.__ANI_DEBUG__;if(d.getState().scene==='LevelUp')d.chooseUpgrade(0);document.querySelector<HTMLButtonElement>('[data-store]')?.click();return d.getState().time;}),{timeout:110_000,intervals:[30,50]}).toBeGreaterThanOrEqual(Math.min(900,target-.02));await page.evaluate(()=>window.__ANI_DEBUG__.setTimeScale(1));
 }
-test('title → character → 60 seconds, 600-enemy crowd, pause and result', async ({ page }) => {
-  const errors = await start(page);
-  await expect(page.getByTestId('debug-overlay')).toBeVisible();
-  await advance(page, 60);
-  let state = await page.evaluate(() => window.__ANI_DEBUG__.getState());
-  expect(state.time).toBeGreaterThanOrEqual(60); expect(state.kills).toBeGreaterThan(0);
-  expect(state.fps).toBeGreaterThan(30);
-  if (state.scene === 'LevelUp') await page.evaluate(() => window.__ANI_DEBUG__.chooseUpgrade(0));
-  await page.evaluate(() => window.__ANI_DEBUG__.spawnEnemies(900, 280));
-  await expect.poll(() => page.evaluate(() => window.__ANI_DEBUG__.getState().enemies)).toBeGreaterThanOrEqual(600);
-  // Keep the crowd dense despite automatic attacks; dismiss upgrades promptly so the simulation keeps running.
-  const upkeep = await page.evaluate(() => window.setInterval(() => {
-    const d = window.__ANI_DEBUG__; d.chooseUpgrade(-1);
-    const count = d.getState().enemies;
-    if (count < 900) d.spawnEnemies(900 - count, 280);
-  }, 25));
-  const samples: number[] = [];
-  for (let i = 0; i < 6; i++) {
-    await page.waitForTimeout(500);
-    const sample = await page.evaluate(() => window.__ANI_DEBUG__.getState());
-    expect(sample.enemies).toBeGreaterThanOrEqual(600); samples.push(sample.fps);
-  }
-  const averageFps = samples.reduce((s, n) => s + n, 0) / samples.length;
-  console.log(`600+ crowd FPS samples: ${samples.map(n=>n.toFixed(1)).join(', ')}; mean ${averageFps.toFixed(1)}`);
-  expect(averageFps).toBeGreaterThan(30);
-  expect(await page.evaluate(() => window.__ANI_DEBUG__.getState().enemies)).toBeGreaterThanOrEqual(600);
-  await page.screenshot({ path: 'test-results/visual-crowd.png' });
-  await page.evaluate(id => clearInterval(id), upkeep);
-  await expect.poll(() => page.evaluate(() => { const d = window.__ANI_DEBUG__; d.chooseUpgrade(-1); return d.getState().scene; })).toBe('Game');
-  await page.keyboard.press('Escape');
-  await expect(page.locator('[data-scene="Pause"]')).toBeVisible();
-  const before = await page.evaluate(() => window.__ANI_DEBUG__.getState().time);
-  await page.waitForTimeout(250);
-  expect(await page.evaluate(() => window.__ANI_DEBUG__.getState().time)).toBe(before);
-  await page.keyboard.press('p');
-  await expect(page.locator('[data-scene="Pause"]')).toHaveCount(0);
-  await page.evaluate(() => { const d = window.__ANI_DEBUG__; d.chooseUpgrade(-1); d.setDuration(d.getState().time + 1); d.setTimeScale(5); });
-  await expect(page.getByTestId('retry')).toBeVisible();
-  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('ani-survivor-v1') ?? '{}'));
-  expect(saved.bestSeconds).toBeGreaterThan(60); expect(saved.bestKills).toBeGreaterThan(0);
-  await page.getByTestId('retry').click(); await page.getByTestId('play').click();
-  await expect(page.locator('[data-scene="HUD"]')).toBeVisible();
-  state = await page.evaluate(() => window.__ANI_DEBUG__.getState());
-  expect(state.time).toBeLessThan(2); expect(state.level).toBe(1); expect(state.timeScale).toBe(1);
-  expect(errors).toEqual([]);
+async function dismiss(page:Page):Promise<void>{await expect.poll(()=>page.evaluate(()=>{const d=window.__ANI_DEBUG__;d.chooseUpgrade(0);document.querySelector<HTMLButtonElement>('[data-store]')?.click();return d.getState().scene;})).toBe('Game');}
+
+
+test('first launch locks friends, settings persist and recipes are always visible',async({page})=>{
+  const errors=errorsOn(page);await page.goto('/');await page.getByRole('button',{name:'설정',exact:true}).click();await page.getByLabel('배경음', {exact:true}).fill('0.25');await page.getByLabel('음소거',{exact:true}).check();await page.getByRole('button',{name:'설정 닫기'}).click();await page.getByRole('button',{name:'도감',exact:true}).click();await page.locator('[data-tab="recipes"]').click();await expect(page.locator('.codex-row')).toHaveCount(7);await expect(page.locator('.codex-list')).toContainText(`${data.stages[0].rules.evolutionMinSeconds/60}분 이후 상자`);await page.locator('[data-close]').click();await page.getByTestId('start').click();await page.locator('[data-character="mongi"]').click();await expect(page.getByTestId('play')).toBeDisabled();await expect(page.locator('.character-description')).toContainText('2분 생존');await page.locator('[data-character="mickey"]').click();await expect(page.locator('[data-buy-character]')).toBeDisabled();await page.reload();expect(await page.evaluate(()=>window.__ANI_DEBUG__.getSave().settings.bgm)).toBe(.25);expect(errors).toEqual([]);
 });
-test('upgrade, passive, chest evolution and every weapon pattern', async ({ page }) => {
-  const errors = await start(page, false);
-  await expect(page.getByTestId('debug-overlay')).toHaveCount(0);
-  await page.evaluate(() => window.__ANI_DEBUG__.levelUp());
-  await expect(page.locator('[data-scene="LevelUp"]')).toBeVisible();
-  await expect(page.locator('[data-upgrade]')).toHaveCount(3);
-  await page.locator('[data-reroll]').click();
-  await page.locator('[data-upgrade="0"]').click();
-  await page.evaluate(() => {
-    const d = window.__ANI_DEBUG__; d.giveWeapon('petal'); d.giveWeapon('petal'); d.givePassive('sprout'); d.spawnPickup('chest');
-  });
-  await expect.poll(() => page.evaluate(() => window.__ANI_DEBUG__.getState().weapons.find(w => w.id === 'petal')?.evolved)).toBe(true);
-  const state = await page.evaluate(() => window.__ANI_DEBUG__.getState()); expect(state.playerStats!.growth).toBeGreaterThan(1);
-  const patterns = ['projectile','directional','orbit','aura','area_drop','boomerang','bounce','chain','melee_arc'] as const;
-  await page.evaluate(() => { window.__ANI_DEBUG__.giveWeapon('hoop'); window.__ANI_DEBUG__.giveWeapon('puddle'); window.__ANI_DEBUG__.spawnEnemies(200); });
-  for (const pattern of patterns) {
-    await page.evaluate(pattern => window.__ANI_DEBUG__.setWeaponPattern('petal', pattern), pattern);
-    await advance(page, 3, 5);
-    expect((await page.evaluate(() => window.__ANI_DEBUG__.getState())).weapons[0].pattern).toBe(pattern);
-  }
-  for (const kind of ['heal','magnet','bomb'] as const) { await page.evaluate(kind => window.__ANI_DEBUG__.spawnPickup(kind), kind); await page.waitForTimeout(100); }
-  expect(errors).toEqual([]);
+for(const c of data.characters)test(`${c.name}: own starting weapon, trait and Korean UI`,async({page})=>{
+  const errors=await start(page,{character:c.id,unlock:true});const state=await page.evaluate(()=>window.__ANI_DEBUG__.getState());expect(state.characterId).toBe(c.id);expect(state.weapons[0].id).toBe(c.weapon);expect(state.playerStats?.maxHp).toBe(c.id==='anni'?115:100);await page.keyboard.down('ArrowRight');await page.waitForTimeout(180);await page.keyboard.up('ArrowRight');expect((await page.evaluate(()=>window.__ANI_DEBUG__.getState())).player!.x).toBeGreaterThan(10);expect(errors).toEqual([]);
 });
-test('portrait / landscape resize and drag joystick', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  const errors = await start(page);
-  const startX = await page.evaluate(() => window.__ANI_DEBUG__.getState().player!.x);
-  await page.mouse.move(120, 440); await page.mouse.down(); await page.mouse.move(200, 440); await page.waitForTimeout(350); await page.mouse.up();
-  expect(await page.evaluate(() => window.__ANI_DEBUG__.getState().player!.x)).toBeGreaterThan(startX + 20);
-  await page.setViewportSize({ width: 844, height: 390 });
-  await expect(page.locator('canvas')).toHaveAttribute('width', '844');
-  await expect(page.locator('canvas')).toHaveAttribute('height', '390');
-  await page.getByRole('button', { name: '일시정지', exact: true }).click();
-  await expect(page.locator('[data-scene="Pause"]')).toBeVisible();
-  await page.locator('[data-resume]').click();
-  await page.keyboard.down('ArrowRight'); await page.waitForTimeout(200); await page.keyboard.up('ArrowRight');
-  expect(errors).toEqual([]);
+test('level queue, reroll/skip/banish resources and time-gated chest evolution choice',async({page})=>{
+  const errors=await start(page);await page.evaluate(()=>window.__ANI_DEBUG__.levelUp(2));await expect(page.locator('[data-scene="LevelUp"]')).toBeVisible();for(let i=0;i<data.stages[0].rules.baseResources.reroll;i++)await page.locator('[data-reroll]').click();await expect(page.locator('[data-reroll]')).toBeDisabled();await page.locator('[data-skip]').click();await expect(page.locator('[data-scene="LevelUp"]')).toBeVisible();await expect(page.locator('[data-skip]')).toBeDisabled();await page.locator('[data-upgrade="0"]').click();await dismiss(page);
+  await page.evaluate(gate=>{const d=window.__ANI_DEBUG__;for(let i=0;i<6;i++)d.giveWeapon('petal');d.givePassive('sprout');for(let i=0;i<6;i++)d.giveWeapon('hoop');d.givePassive('knot');d.setElapsed(gate-1);d.spawnPickup('chest');},Math.max(data.stages[0].rules.evolutionMinSeconds,data.weapons[0].evolution!.minSeconds ?? 0));await expect(page.locator('[data-scene="Chest"]')).toBeVisible();await page.locator('[data-store]').click();expect((await page.evaluate(()=>window.__ANI_DEBUG__.getState())).weapons[0].evolved).toBe(false);
+  await page.evaluate(gate=>window.__ANI_DEBUG__.setElapsed(gate),Math.max(data.stages[0].rules.evolutionMinSeconds,data.weapons[0].evolution!.minSeconds ?? 0));await page.locator('[data-chest]').click();await page.locator('[data-open]').click();await expect(page.locator('[data-upgrade]')).toHaveCount(2);await page.locator('[data-upgrade="1"]').click();await expect.poll(()=>page.evaluate(()=>window.__ANI_DEBUG__.getState().weapons.find(w=>w.id==='hoop')?.evolved)).toBe(true);const state=await page.evaluate(()=>window.__ANI_DEBUG__.getState());expect(state.weapons.filter(w=>w.evolved)).toHaveLength(1);expect(state.passives.knot).toBe(1);expect(state.storedChest).toBe(false);expect(errors).toEqual([]);
+});
+test('all 14 weapons and 7 evolutions execute, pickups do bounded damage and XP is preserved',async({page})=>{
+  const errors=await start(page,{debug:false});await expect(page.getByTestId('debug-overlay')).toHaveCount(0);
+  for(const weapon of data.weapons){await dismiss(page);await page.evaluate(id=>{const d=window.__ANI_DEBUG__;d.resetBuild();for(let i=0;i<6;i++)d.giveWeapon(id);d.spawnEnemies(80,180);},weapon.id);await advance(page,3,5);expect((await page.evaluate(()=>window.__ANI_DEBUG__.getState())).weapons[0].level).toBe(6);if(weapon.evolution){await dismiss(page);await page.evaluate(({id,passive})=>{const d=window.__ANI_DEBUG__;d.setElapsed(420);d.givePassive(passive);d.evolve(id);},{id:weapon.id,passive:weapon.evolution.passiveId});await advance(page,3,5);expect((await page.evaluate(()=>window.__ANI_DEBUG__.getState())).weapons[0].evolved).toBe(true);}}
+  await dismiss(page);await page.evaluate(()=>{const d=window.__ANI_DEBUG__;d.resetBuild();d.spawnEnemy('boss_capybara',100,0);d.spawnPickup('bomb');});await page.waitForTimeout(100);let state=await page.evaluate(()=>window.__ANI_DEBUG__.getState());expect(state.enemyDetails.find(e=>e.id==='boss_capybara')?.hp).toBe(data.enemies.find(e=>e.id==='boss_capybara')!.hp*data.stages[0].rules.difficultyOptions[0].enemyHpMultiplier-data.stages[0].rules.pickups.bombBossDamage);expect(state.statistics.pickup.damage).toBeGreaterThanOrEqual(150);
+  await page.evaluate(()=>window.__ANI_DEBUG__.spawnPickup('magnet'));await page.waitForTimeout(800);state=await page.evaluate(()=>window.__ANI_DEBUG__.getState());expect(state.rawXp!.collected).toBeLessThanOrEqual(state.rawXp!.dropped);expect(errors).toEqual([]);
+});
+test('15-minute accelerated pacing freezes clock at boss, then victory settles exactly once',async({page})=>{
+  test.setTimeout(180_000);const errors=await start(page,{difficulty:'normal'});await advance(page,900);await dismiss(page);let state=await page.evaluate(()=>window.__ANI_DEBUG__.getState());expect(state.bossStarted).toBe(true);expect(state.time).toBe(900);expect(state.enemyDetails.some(e=>e.role==='boss')).toBe(true);expect(state.enemyDetails.every(e=>e.role==='boss')).toBe(true);await expect(page.getByTestId('retry')).toHaveCount(0);await page.waitForTimeout(500);state=await page.evaluate(()=>window.__ANI_DEBUG__.getState());expect(state.time).toBe(900);expect(state.bossElapsedSeconds).toBeGreaterThan(0);expect((await page.evaluate(()=>window.__ANI_DEBUG__.getSave())).unlocked).toContain('mongi');
+  await page.evaluate(loadout=>{const d=window.__ANI_DEBUG__;d.resetBuild();for(const w of loadout){for(let i=0;i<6;i++)d.giveWeapon(w.id);d.givePassive(w.passive);d.evolve(w.id);}d.setTimeScale(15);},data.weapons.filter(w=>w.evolution).slice(0,6).map(w=>({id:w.id,passive:w.evolution!.passiveId})));
+  await expect.poll(()=>page.evaluate(()=>{const d=window.__ANI_DEBUG__;d.chooseUpgrade(0);document.querySelector<HTMLButtonElement>('[data-store]')?.click();return d.getState().scene;}),{timeout:20_000,intervals:[50]}).toBe('Result');await expect(page.getByTestId('retry')).toBeVisible();await expect(page.locator('[data-scene="Result"]')).toContainText('소풍 성공');const coins=await page.evaluate(()=>window.__ANI_DEBUG__.getSave().coins);await page.waitForTimeout(300);expect(await page.evaluate(()=>window.__ANI_DEBUG__.getSave().coins)).toBe(coins);await page.getByTestId('retry').click();await page.getByTestId('play').click();await page.getByTestId('depart').click();await expect(page.locator('[data-scene="HUD"]')).toBeVisible();state=await page.evaluate(()=>window.__ANI_DEBUG__.getState());expect(state.time).toBeLessThan(2);expect(state.level).toBe(1);expect(state.timeScale).toBe(1);expect(errors).toEqual([]);
+});
+test('pause freezes simulation, revive requires a click, result/shop/refund/character purchase persist',async({page})=>{
+  const errors=await start(page);await page.keyboard.press('Escape');await expect(page.locator('[data-scene="Pause"]')).toBeVisible();const before=await page.evaluate(()=>window.__ANI_DEBUG__.getState().time);await page.waitForTimeout(200);expect(await page.evaluate(()=>window.__ANI_DEBUG__.getState().time)).toBe(before);await expect(page.locator('.build-list')).toContainText('꽃단추 팡팡');await page.keyboard.press('p');await expect(page.locator('[data-scene="Pause"]')).toHaveCount(0);
+  await page.evaluate(()=>window.__ANI_DEBUG__.damagePlayer(1000));await expect(page.locator('[data-scene="Revive"]')).toBeVisible();await page.locator('[data-revive]').click();await page.waitForTimeout(100);expect((await page.evaluate(()=>window.__ANI_DEBUG__.getState())).player!.hp).toBeGreaterThan(100);await page.evaluate(()=>window.__ANI_DEBUG__.damagePlayer(1000));await expect(page.getByTestId('retry')).toBeVisible();await page.evaluate(()=>window.__ANI_DEBUG__.setCoins(2000));await page.locator('[data-shop]').click();await expect(page.locator('[data-purchase]')).toHaveCount(14);await page.locator('[data-purchase="wellness"]').click();await expect(page.locator('[data-balance]')).toHaveText(String(2000-data.upgrades.find(u=>u.id==='wellness')!.costs[0]));await page.locator('[data-refund="wellness"]').click();await expect(page.locator('[data-balance]')).toHaveText('2000');await page.locator('[data-character]').click();await page.locator('[data-character="mickey"]').click();await page.locator('[data-buy-character]').click();await expect(page.getByTestId('play')).toBeEnabled();await page.reload();expect((await page.evaluate(()=>window.__ANI_DEBUG__.getSave())).unlocked).toContain('mickey');expect((await page.evaluate(()=>window.__ANI_DEBUG__.getSave())).coins).toBe(1820);expect(errors).toEqual([]);
+});
+test('portrait/landscape touch joystick, scrolling cards and settings return safely',async({page})=>{
+  await page.setViewportSize({width:390,height:844});const errors=await start(page);const x=await page.evaluate(()=>window.__ANI_DEBUG__.getState().player!.x);await page.mouse.move(100,430);await page.mouse.down();await page.mouse.move(185,430);await page.waitForTimeout(300);await page.mouse.up();expect(await page.evaluate(()=>window.__ANI_DEBUG__.getState().player!.x)).toBeGreaterThan(x+20);await page.evaluate(()=>window.__ANI_DEBUG__.levelUp());await page.locator('.upgrades img').evaluateAll(images=>Promise.all(images.map(img=>(img as HTMLImageElement).decode().catch(()=>{}))));await page.screenshot({path:'test-results/visual-portrait-cards.png'});await page.locator('[data-upgrade="2"]').click();await dismiss(page);await page.setViewportSize({width:844,height:390});await expect(page.locator('canvas')).toHaveAttribute('width','844');await page.getByRole('button',{name:'일시정지',exact:true}).click();await page.locator('[data-settings]').click();await page.getByLabel('동작 줄이기',{exact:true}).check();await page.locator('[data-close]').click();await page.locator('[data-resume]').click();await expect(page.locator('[data-scene="Pause"]')).toHaveCount(0);await page.screenshot({path:'test-results/visual-landscape.png'});expect(errors).toEqual([]);
+});
+test.describe('crowd performance',()=>{test.describe.configure({retries:1});test('configured enemy cap averages at least 50 FPS with pooling',async({page})=>{
+  const errors=await start(page);await page.evaluate(()=>{const d=window.__ANI_DEBUG__;d.giveWeapon('cloud_nest');d.giveWeapon('blanket');d.spawnEnemies(850,300,100000);});await expect.poll(()=>page.evaluate(()=>window.__ANI_DEBUG__.getState().enemies)).toBeGreaterThanOrEqual(Math.min(600,data.config.maxEnemies));await page.waitForTimeout(1500);const samples:number[]=[];for(let i=0;i<8;i++){await page.waitForTimeout(400);const state=await page.evaluate(()=>window.__ANI_DEBUG__.getState());expect(state.enemies).toBeGreaterThanOrEqual(Math.min(600,data.config.maxEnemies));samples.push(state.fps);}const average=samples.reduce((a,b)=>a+b,0)/samples.length;console.log(`Crowd cap ${data.config.maxEnemies} FPS: ${samples.map(n=>n.toFixed(1)).join(', ')}; mean ${average.toFixed(1)}`);expect(average).toBeGreaterThanOrEqual(50);await page.screenshot({path:'test-results/visual-crowd.png'});expect(errors).toEqual([]);
+});});
+test('coin-shop selection resources enable banish without consuming a pending reward',async({page})=>{
+  const errors=errorsOn(page);await page.goto('/');await page.getByTestId('start').waitFor();await page.evaluate(()=>window.__ANI_DEBUG__.setCoins(500));await page.locator('[data-shop]').click();await page.locator('[data-purchase="choices"]').click();await page.locator('[data-character]').click();await page.getByTestId('play').click();await page.getByTestId('depart').click();await expect(page.locator('[data-scene="HUD"]')).toBeVisible();await page.evaluate(()=>window.__ANI_DEBUG__.levelUp());await expect(page.locator('[data-scene="LevelUp"]')).toBeVisible();const name=await page.locator('[data-banish="0"]').textContent();await page.locator('[data-banish="0"]').click();await expect(page.locator('[data-scene="LevelUp"]')).toBeVisible();expect(await page.locator('.upgrades').textContent()).not.toContain(name!.replace(' 봉인',''));expect((await page.evaluate(()=>window.__ANI_DEBUG__.getState())).resources?.banish).toBe(data.stages[0].rules.baseResources.banish);await page.locator('[data-upgrade="0"]').click();await dismiss(page);expect(errors).toEqual([]);
+});
+test('dash telegraph holds its direction and low-HP boss alternates a bubble ring',async({page})=>{
+  const errors=await start(page,{difficulty:'normal'});await page.evaluate(()=>{const d=window.__ANI_DEBUG__;d.resetBuild();d.spawnEnemy('bee',150,0);});await expect.poll(()=>page.evaluate(()=>window.__ANI_DEBUG__.getState().enemyDetails.find(e=>e.id==='bee')?.state)).toBe('telegraph');const heading=await page.evaluate(()=>window.__ANI_DEBUG__.getState().enemyDetails.find(e=>e.id==='bee')!.heading);await page.keyboard.down('ArrowUp');await page.waitForTimeout(250);await page.keyboard.up('ArrowUp');expect(await page.evaluate(()=>window.__ANI_DEBUG__.getState().enemyDetails.find(e=>e.id==='bee')!.heading)).toBe(heading);
+  await page.evaluate(hp=>{const d=window.__ANI_DEBUG__;d.spawnEnemy('boss_capybara',220,0);d.damageEnemies(hp*.51,'boss');d.setTimeScale(10);},data.enemies.find(e=>e.id==='boss_capybara')!.hp);await expect.poll(()=>page.evaluate(()=>window.__ANI_DEBUG__.getState().hazards),{timeout:8000,intervals:[40]}).toBeGreaterThan(0);await page.evaluate(()=>window.__ANI_DEBUG__.setTimeScale(1));expect(errors).toEqual([]);
+});
+test('persistent overlapping areas share their hit interval; solo-chain remainder follows data',async({page})=>{
+  const errors=await start(page,{difficulty:'normal'});await page.evaluate(()=>{const d=window.__ANI_DEBUG__;d.resetBuild();d.trainingTarget();for(let i=0;i<6;i++)d.giveWeapon('puddle');});await page.waitForTimeout(1100);const damage=(await page.evaluate(()=>window.__ANI_DEBUG__.getState())).statistics.puddle.damage;expect(damage).toBeGreaterThan(0);expect(damage).toBeLessThanOrEqual(data.weapons.find(w=>w.id==='puddle')!.levels[5].damage*4);
+  const chain=data.weapons.find(w=>w.id==='glitter_string')!;await page.evaluate(()=>{const d=window.__ANI_DEBUG__;d.resetBuild();d.trainingTarget();for(let i=0;i<6;i++)d.giveWeapon('glitter_string');d.setTimeScale(.1);});await expect.poll(()=>page.evaluate(()=>window.__ANI_DEBUG__.getState().statistics.glitter_string?.damage ?? 0)).toBeGreaterThan(0);const stats=await page.evaluate(()=>window.__ANI_DEBUG__.getState().statistics.glitter_string);const level=chain.levels[5],repeat=chain.soloRepeat;expect(stats.damage).toBeCloseTo(level.damage*(1+(repeat?Math.min(level.amount-1,repeat.maxRepeats)*repeat.damageFraction:0)));expect(errors).toEqual([]);
+});
+test('experience beyond the gem pool cap preserves every raw point',async({page})=>{
+  const errors=await start(page);await page.evaluate(cap=>{const d=window.__ANI_DEBUG__;d.resetBuild();for(let i=0;i<6;i++){d.spawnEnemies(cap,250);d.damageEnemies(1e9,'normal');}},data.config.maxEnemies);const state=await page.evaluate(()=>window.__ANI_DEBUG__.getState());expect(state.rawXp!.dropped).toBeGreaterThan(data.config.maxGems);expect(state.gems).toBeLessThanOrEqual(data.config.maxGems);expect(state.rawXp!.onGround+state.rawXp!.collected).toBeCloseTo(state.rawXp!.dropped);expect(errors).toEqual([]);
 });

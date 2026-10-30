@@ -1,14 +1,25 @@
 import Phaser from 'phaser';
 import { Pool } from './Pool';
 import type { Player } from './Entities';
-export type PickupKind = 'heal' | 'magnet' | 'bomb' | 'chest';
-interface Pickup { active: boolean; x: number; y: number; kind: PickupKind; sprite: Phaser.GameObjects.Text }
-const icons: Record<PickupKind, string> = { heal: '♥', magnet: 'U', bomb: '✦', chest: '▣' };
+import { bindTexture } from './Atlas';
+import { texture } from './Assets';
+export type PickupKind='heal'|'magnet'|'bomb'|'chest'|'coin';
+interface Pickup {active:boolean;x:number;y:number;kind:PickupKind;value:number;sprite:Phaser.GameObjects.Image;label:Phaser.GameObjects.Text}
+const icons:Record<PickupKind,string>={heal:'♥',magnet:'U',bomb:'✦',chest:'▣',coin:'✿'};
 export class Pickups {
-  readonly pool: Pool<Pickup>;
-  constructor(scene: Phaser.Scene, private collect: (kind: PickupKind) => void) {
-    this.pool = new Pool<Pickup>(64, () => ({ active: false, x: 0, y: 0, kind: 'heal', sprite: scene.add.text(0, 0, '', { fontSize: '26px', color: '#fff4a8', backgroundColor: '#315659' }).setOrigin(0.5).setDepth(2).setVisible(false) }), p => p.sprite.setVisible(false));
+  readonly pool:Pool<Pickup>;readonly pending:{kind:PickupKind;x:number;y:number;value:number}[]=[];
+  constructor(private scene:Phaser.Scene,private collect:(kind:PickupKind,value:number)=>boolean){
+    this.pool=new Pool<Pickup>(96,()=>({active:false,x:0,y:0,kind:'heal',value:1,sprite:scene.add.image(0,0,'orb').setDepth(2).setVisible(false),label:scene.add.text(0,0,'',{fontSize:'24px',color:'#fff4a8',stroke:'#315659',strokeThickness:4}).setOrigin(.5).setDepth(2).setVisible(false)}),p=>{p.sprite.setVisible(false);p.label.setVisible(false);});
   }
-  drop(kind: PickupKind, x: number, y: number): void { const p = this.pool.acquire(); if (p) { Object.assign(p, { kind, x, y }); p.sprite.setText(icons[kind]).setPosition(x, y).setVisible(true); } }
-  update(player: Player): void { for (const p of this.pool.items) if (p.active && Math.hypot(p.x - player.x, p.y - player.y) < player.radius + 22) { const kind = p.kind; this.pool.release(p); this.collect(kind); } }
+  drop(kind:PickupKind,x:number,y:number,value=1):void{
+    const p=this.pool.acquire();if(!p){const coin=kind==='coin'?this.pool.items.find(p=>p.active && p.kind==='coin'):undefined;if(coin)coin.value+=value;else this.pending.push({kind,x,y,value});return;}
+    Object.assign(p,{kind,x,y,value});const key=texture(this.scene,[`pickup_${kind}`,kind==='heal'?'pickup_sandwich':kind==='bomb'?'pickup_balloon':`pickup_${kind}`],'orb');bindTexture(this.scene,p.sprite,key).setPosition(x,y).setDisplaySize(32,32).setVisible(key!=='orb');p.label.setText(icons[kind]).setPosition(x,y).setVisible(key==='orb');
+  }
+  update(player:Player):void{
+    while(this.pending.length && this.pool.count<this.pool.capacity){const p=this.pending.shift()!;this.drop(p.kind,p.x,p.y,p.value);}
+    for(const p of this.pool.items)if(p.active && Math.hypot(p.x-player.x,p.y-player.y)<player.radius+22){if(this.collect(p.kind,p.value)){this.pool.release(p);if(p.kind==='chest')break;}}
+  }
+  directions(player:Player,width:number,height:number):{kind:PickupKind;angle:number}[]{
+    return this.pool.items.filter(p=>p.active && p.kind!=='coin' && (Math.abs(p.x-player.x)>width/2-40 || Math.abs(p.y-player.y)>height/2-40)).slice(0,6).map(p=>({kind:p.kind,angle:Math.atan2(p.y-player.y,p.x-player.x)}));
+  }
 }
