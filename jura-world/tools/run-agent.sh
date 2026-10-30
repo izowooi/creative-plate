@@ -16,8 +16,8 @@ case "$ENGINE" in
   sonnet|opus)
     claude -p --model "$ENGINE" --effort "$EFFORT" --dangerously-skip-permissions "$PROMPT" > "$OUT" 2> "$LOG" < /dev/null ;;
   gemini)
-    agy -p --model "gemini-4-argon-$([ "$EFFORT" = low ] && echo low || echo high)" --dangerously-skip-permissions \
-      "$PROMPT" > "$OUT" 2> "$LOG" < /dev/null ;;
+    agy --model "gemini-4-argon-$([ "$EFFORT" = low ] && echo low || echo high)" --dangerously-skip-permissions \
+      -p "$PROMPT" > "$OUT" 2> "$LOG" < /dev/null ;;
   *) echo "unknown engine $ENGINE"; exit 2 ;;
 esac
 RC=$?
