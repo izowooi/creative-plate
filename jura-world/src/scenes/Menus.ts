@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import { data } from '../data';
 import { save } from '../store';
 import { audio } from '../systems/Audio';
-import { imageMarkup } from '../systems/Assets';
+import { imageMarkup, mountCachedIcons } from '../systems/Assets';
 import { clock, escape, mount } from '../ui';
 import type { GameScene } from './Game';
 import { modifierText, statsText, type Upgrade } from '../systems/Progression';
@@ -54,6 +54,7 @@ export class LevelUp extends Phaser.Scene {
   private draw(previous:string[]=[]):void{
     this.ui?.remove();const g=this.gameScene;this.choices=g.progression.candidates(previous,g.player.hp<g.player.stats.maxHp);
     const ui=this.ui=mount(this,'modal levelup',`<div class="modal-card"><div class="eyebrow">팡 레벨업</div><h1>어떤 놀이를 키울까요? <em>Lv.${g.progression.level-g.progression.pending+1}</em></h1><p>${save.value.bestLevel<=2?'블록을 모으면 놀이가 자라요. 추천 재료를 함께 골라 보세요.':`무기 L6 + 짝 패시브 + ${g.stage.rules.evolutionMinSeconds/60}분 이후 상자로 진화해요.`}</p><div class="upgrades">${this.choices.map(card).join('')}</div><div class="banish-row">${this.choices.map((c,i)=>c.kind==='weapon'||c.kind==='passive'?`<button data-banish="${i}" ${g.banishes<=0?'disabled':''}>${E(c.name)} 봉인</button>`:'').join('')}</div><div class="actions"><button data-reroll ${g.rerolls<=0?'disabled':''}>리롤 (${g.rerolls})</button><button data-skip ${g.skips<=0?'disabled':''}>스킵 (${g.skips})</button><small>봉인 ${g.banishes} · 대기 선택 ${g.progression.pending}</small></div></div>`);
+    mountCachedIcons(ui);
     ui.querySelectorAll<HTMLButtonElement>('[data-upgrade]').forEach(b=>b.addEventListener('click',()=>this.choose(Number(b.dataset.upgrade))));
     ui.querySelector('[data-reroll]')!.addEventListener('click',()=>{if(g.rerolls<=0)return;g.rerolls--;g.telemetry.inc('choices.rerolled');this.draw(this.choices.map(c=>c.id));});
     ui.querySelector('[data-skip]')!.addEventListener('click',()=>this.choose(-1));
@@ -73,8 +74,10 @@ export class Chest extends Phaser.Scene {
     this.ui?.remove();const g=this.target,options=g.chestRewards(),ready=options.some(o=>o.kind==='evolution');
     const requirements=g.progression.weapons.filter(w=>w.data.evolution && !w.evolved).map(w=>`<li>${E(w.data.name)} ${w.level}/${w.data.levels.length} ${w.level===w.data.levels.length?'✓':''} + ${E(data.passives.find(p=>p.id===w.data.evolution!.passiveId)!.name)} ${g.progression.passives.has(w.data.evolution!.passiveId)?'✓':'미보유'} · ${g.elapsed>=Math.max(g.stage.rules.evolutionMinSeconds,w.data.evolution!.minSeconds ?? 0)?`${Math.max(g.stage.rules.evolutionMinSeconds,w.data.evolution!.minSeconds ?? 0)/60}분 조건 ✓`:`${Math.max(g.stage.rules.evolutionMinSeconds,w.data.evolution!.minSeconds ?? 0)/60}분 이후`}</li>`).join('');
     const ui=this.ui=mount(this,'modal chest',`<div class="modal-card"><div class="eyebrow">소풍 상자 · 금화 ${g.stage.rules.chest.coinReward}</div><h1>${this.opened?ready?'진화 놀이를 골라요':`선물을 골라요 (남은 ${g.chestRemaining}개)`:'지금 열까요, 보관할까요?'}</h1><ul class="recipe-checks">${requirements}</ul>${this.opened?`<div class="upgrades">${options.map(card).join('')}</div>${!options.length?'<p>모든 놀이가 완성됐어요. 금화를 받아요!</p><button data-claim>금화 받기</button>':''}<p>${ready?'한 상자에서 한 가지를 진화해요.':options.length?'보유 장비 1단계 강화와 HP 25% 회복':'완성 보상: 금화만 받아요'}</p>`:`<p>${ready?'진화 준비 완료! 열면 진화를 확정으로 골라요.':`${g.stage.rules.evolutionMinSeconds/60}분 전 상자도 보관해 나중에 진화할 수 있어요.`}</p><button class="primary" data-open>상자 개봉</button><button data-store>보관하고 계속</button>`}</div>`);
+    mountCachedIcons(ui);
     ui.querySelector('[data-open]')?.addEventListener('click',()=>{this.opened=true;g.beginChest();audio.sfx('chest');this.draw();});ui.querySelector('[data-store]')?.addEventListener('click',()=>this.close());
     const claim=(id?:string)=>{if(!this.claimed && g.claimChest(id)){if(!g.storedChest){this.claimed=true;this.close();}else this.draw();}};
+    mountCachedIcons(ui);
     ui.querySelectorAll<HTMLButtonElement>('[data-upgrade]').forEach(b=>b.addEventListener('click',()=>claim(options[Number(b.dataset.upgrade)].id)));ui.querySelector('[data-claim]')?.addEventListener('click',()=>claim());
   }
 }

@@ -14,10 +14,11 @@ import { Progression, type Upgrade } from '../systems/Progression';
 import { Weapons } from '../systems/Weapons';
 import { Telemetry } from '../systems/Telemetry';
 import { steerAutopilot } from '../systems/Autopilot';
+import { RunRandom, querySeed } from '../systems/Random';
 import { Spawner } from '../systems/Spawner';
 export class GameScene extends Phaser.Scene {
   player!:Player;enemies!:Enemies;gems!:Gems;effects!:Effects;combat!:Combat;progression!:Progression;weapons!:Weapons;spawner!:Spawner;pickups!:Pickups;movement!:MovementInput;
-  telemetry!:Telemetry;autopilotEnabled=false;private decorations:Phaser.GameObjects.Image[]=[];private chestEvolved=false;
+  telemetry!:Telemetry;autopilotEnabled=false;manualStep=false;random=new RunRandom();private seedOverride:number|null=null;private decorations:Phaser.GameObjects.Image[]=[];private chestEvolved=false;
   stage!:StageData;difficulty!:Difficulty;
   elapsed=0;stageActivitySeconds=0;simulationTime=0;bossElapsedSeconds=0;bossStarted=false;bossDefeated=false;timeScale=1;duration=900;rerolls=1;skips=1;banishes=0;ended=false;modal='';message='';messageUntil=0;storedChest=false;openedChests=0;chestRemaining=0;private chestMode:'normal'|'evolution'='normal';private chestHadUpgrade=false;pickupCoins=0;cardCoins=0;combo=0;runId='';newUnlocks:string[]=[];
   private greed=0;private accumulator=0;private floor!:Phaser.GameObjects.TileSprite;private shadow!:Phaser.GameObjects.Ellipse;private checkpointAt=30;private scheduled=new Set<number>();private lastHeal=0;private guaranteedHealPending=false;private lastLowHeal=-45;private comboTimes:number[]=[];private slowSeconds=0;private lastHp=0;private hurtUntil=0;
@@ -25,17 +26,18 @@ export class GameScene extends Phaser.Scene {
   create(payload:{characterId?:string;stageId?:string;difficultyId?:string}):void{
     this.stage=data.stages.find(s=>s.id===payload.stageId) ?? data.stages[0];this.difficulty=this.stage.rules.difficultyOptions.find(d=>d.id===(payload.difficultyId ?? save.value.difficulty)) ?? this.stage.rules.difficultyOptions[0];
     Object.assign(this,{elapsed:0,stageActivitySeconds:0,simulationTime:0,bossElapsedSeconds:0,bossStarted:false,bossDefeated:false,timeScale:1,duration:this.stage.durationMinutes*60,ended:false,modal:'',message:'',messageUntil:0,storedChest:false,openedChests:0,chestRemaining:0,chestMode:'normal',chestHadUpgrade:false,pickupCoins:0,cardCoins:0,combo:0,accumulator:0,checkpointAt:this.stage.rules.save.checkpointSeconds,lastHeal:0,guaranteedHealPending:false,lastLowHeal:-45,slowSeconds:0,hurtUntil:0});
+    this.random=new RunRandom(this.seedOverride ?? querySeed());
     this.autopilotEnabled=false;this.chestEvolved=false;this.decorations=[];this.runId=crypto.randomUUID();this.scheduled.clear();this.comboTimes=[];this.newUnlocks=[];
     const character=data.characters.find(c=>c.id===payload.characterId && save.isUnlocked(c.id)) ?? data.characters[0],meta=save.meta(),r=this.stage.rules;
     this.greed=meta.greed;this.rerolls=r.baseResources.reroll+meta.resources.reroll;this.skips=r.baseResources.skip+meta.resources.skip;this.banishes=r.baseResources.banish+meta.resources.banish;
     this.floor=this.add.tileSprite(0,0,this.scale.width,this.scale.height,texture(this,this.stage.tileIds,'floor')).setOrigin(0).setScrollFactor(0).setDepth(-10);
     for(let i=0;i<28;i++){const key=texture(this,[this.stage.decorationIds[i%this.stage.decorationIds.length]],'');if(key)this.decorations.push(this.add.image((i%7-3)*320+(i%3)*38,(Math.floor(i/7)-2)*340,key).setDisplaySize(70,70).setDepth(-5));}
-    this.progression=new Progression(data,character,r,[...meta.modifiers,{add:{revival:this.difficulty.bonusRevivals}}]);this.player=createPlayer(this,character,this.progression.stats());this.lastHp=this.player.hp;save.discover(character.weapon);
+    this.progression=new Progression(data,character,r,[...meta.modifiers,{add:{revival:this.difficulty.bonusRevivals}}],this.random.next);this.player=createPlayer(this,character,this.progression.stats());this.lastHp=this.player.hp;save.discover(character.weapon);
     this.shadow=this.add.ellipse(0,17,36,12,0x15352d,.25).setDepth(0);
-    this.enemies=new Enemies(this,data.config.maxEnemies,this.difficulty);this.effects=new Effects(this);this.effects.lowSpec=save.value.settings.lowSpec;
-    this.gems=new Gems(this,data.config.maxGems,xp=>{this.progression.gain(xp);audio.sfx(xp>=10?'block_high':xp>=3?'block_mid':'block_low');},this.difficulty.xpMultiplier ?? 1);
+    this.enemies=new Enemies(this,data.config.maxEnemies,this.difficulty,this.random.next);this.effects=new Effects(this);this.effects.lowSpec=save.value.settings.lowSpec;
+    this.gems=new Gems(this,data.config.maxGems,(xp,batch)=>{this.progression.gain(xp,batch);audio.sfx(xp>=10?'block_high':xp>=3?'block_mid':'block_low');},this.difficulty.xpMultiplier ?? 1,batch=>this.progression.endBatch(batch));
     this.pickups=new Pickups(this,(kind,value)=>this.collectPickup(kind,value));this.combat=new Combat(this.enemies,this.gems,this.effects,e=>this.onPop(e),r.invulnerabilitySeconds);
-    this.weapons=new Weapons(this,data.config.maxProjectiles,this.enemies,this.combat.damage);this.spawner=new Spawner(data,this.enemies);this.movement=new MovementInput(this);
+    this.weapons=new Weapons(this,data.config.maxProjectiles,this.enemies,this.combat.damage,this.random.next);this.spawner=new Spawner(data,this.enemies,this.difficulty,this.random.next);this.movement=new MovementInput(this);
     this.telemetry=new Telemetry(this);for(const system of [this.progression,this.enemies,this.gems,this.pickups,this.combat,this.weapons,this.spawner])system.telemetry=this.telemetry;
     this.cameras.main.startFollow(this.player.sprite,true,1,1);audio.music(this.stage.bgmIds.stage);
     const resize=()=>{this.floor.setSize(this.scale.width,this.scale.height);this.movement.reset();};this.scale.on('resize',resize);
@@ -65,7 +67,7 @@ export class GameScene extends Phaser.Scene {
   beginChest():void {
     if(this.chestRemaining)return;
     this.chestMode=this.progression.evolutionCandidates(this.elapsed).length?'evolution':'normal';this.chestHadUpgrade=false;this.chestEvolved=false;
-    const weights=this.stage.rules.chest.rewardCountWeights ?? {one:1,two:0,three:0},luck=this.player.stats.luck,total=weights.one+(weights.two+weights.three)*luck,roll=Math.random()*total;
+    const weights=this.stage.rules.chest.rewardCountWeights ?? {one:1,two:0,three:0},luck=this.player.stats.luck,total=weights.one+(weights.two+weights.three)*luck,roll=this.random.next()*total;
     this.chestRemaining=roll<weights.one?1:roll<weights.one+weights.two*luck?2:3;
     this.telemetry.inc(`chests.rewardCounts.${['one','two','three'][this.chestRemaining-1]}`);this.telemetry.event('chestRewardRoll',{luck,probabilities:[weights.one/total,weights.two*luck/total,weights.three*luck/total],rewardCount:this.chestRemaining});
   }
@@ -97,7 +99,7 @@ export class GameScene extends Phaser.Scene {
     else{
       const r=this.stage.rules.pickups,low=this.player.hp/this.player.stats.maxHp<r.lowHpThreshold && this.simulationTime-this.lastLowHeal>=r.lowHpHealCooldownSeconds;
       if(this.simulationTime-this.lastHeal>=r.healGuaranteeSeconds && !this.guaranteedHealPending || low){this.pickups.drop('heal',e.x,e.y);this.guaranteedHealPending=true;if(low)this.lastLowHeal=this.simulationTime;}
-      else if(Math.random()<Math.min(r.luckDropChanceCap,r.normalDropChance*this.player.stats.luck)){const entries=Object.entries(r.dropWeights) as [PickupKind,number][],total=entries.reduce((s,[,n])=>s+n,0);let roll=Math.random()*total;for(const [kind,n]of entries)if((roll-=n)<0){this.pickups.drop(kind,e.x,e.y);break;}}
+      else if(this.random.next()<Math.min(r.luckDropChanceCap,r.normalDropChance*this.player.stats.luck)){const entries=Object.entries(r.dropWeights) as [PickupKind,number][],total=entries.reduce((s,[,n])=>s+n,0);let roll=this.random.next()*total;for(const [kind,n]of entries)if((roll-=n)<0){this.pickups.drop(kind,e.x,e.y);break;}}
     }
     const r=this.stage.rules.combo;this.comboTimes.push(this.simulationTime);while(this.comboTimes[0]<this.simulationTime-r.windowSeconds)this.comboTimes.shift();this.combo=this.comboTimes.length;
     const tier=r.thresholds.indexOf(this.combo);if(tier>=0){this.toast('팡'.repeat(tier+1)+'!',1);audio.sfx(tier===0?'combo_low':tier===1?'combo_mid':'combo_high');if(save.value.settings.shake && !save.value.settings.reducedMotion)this.cameras.main.shake(90,.001);}
@@ -129,13 +131,14 @@ export class GameScene extends Phaser.Scene {
     if(!this.bossStarted && this.elapsed>=Math.min(this.duration,this.stage.rules.stopNormalSpawnsAtSeconds)-1e-7)this.startBoss();
     this.telemetry.tick(dt);
     try {
+    if(this.autopilotEnabled)steerAutopilot(this);
     const beforeMinute=Math.floor((this.stageActivitySeconds+1e-7)/60);
     this.simulationTime+=dt;if(this.bossStarted)this.bossElapsedSeconds+=dt;else {this.elapsed=Math.min(this.duration,this.elapsed+dt);this.stageActivitySeconds+=dt;}
     if(!this.bossStarted && Math.floor((this.stageActivitySeconds+1e-7)/60)>beforeMinute)this.telemetry.coin('activeMinutes',this.stage.rules.economy.coinsPerActiveMinute);
     const p=this.player,w=this.scale.width,h=this.scale.height;p.x+=this.movement.direction.x*p.stats.moveSpeed*dt;p.y+=this.movement.direction.y*p.stats.moveSpeed*dt;
     this.spawner.update(dt,this.elapsed,p,w,h);this.enemies.update(dt,p,Math.hypot(w,h)/2+150);this.weapons.update(dt,p,this.progression.weapons,this.movement.facing,w,h);
     if(this.bossDefeated){this.finish(true);return;}
-    this.gems.update(dt,p,w,h);this.pickups.update(p);this.effects.update(dt);
+    this.progression.update(dt);this.gems.update(dt,p,w,h);this.pickups.update(p);this.effects.update(dt);
     for(const [i,event]of this.stage.rules.scheduledPickups.entries())if(!this.scheduled.has(i) && this.elapsed>=event.at){this.scheduled.add(i);this.pickups.drop(event.kind,p.x+this.movement.facing.x*70,p.y+this.movement.facing.y*70);}
     if(this.modal)return;
     const state=this.combat.update(dt,p);if(state==='over'){this.finish(false);return;}if(state==='revive'){this.openModal('Revive');return;}
@@ -143,10 +146,18 @@ export class GameScene extends Phaser.Scene {
     if(this.progression.pending>0)this.openLevelUp();
     }finally{if(!this.ended && !this.bossStarted && this.elapsed>=Math.min(this.duration,this.stage.rules.stopNormalSpawnsAtSeconds)-1e-7)this.startBoss();else this.telemetry.closeBoundary();}
   }
-  debugAdvance(seconds:number):void{let remaining=seconds;while(remaining>1e-8 && !this.ended && !this.modal){const dt=Math.min(1/60,remaining);if(this.autopilotEnabled)steerAutopilot(this);this.step(dt);remaining-=dt;}if(!this.ended)this.update(0,0);}
+  setSeed(seed:number):void{this.seedOverride=seed;this.random.setSeed(seed);}
+  debugAdvance(seconds:number):void{
+    // Count whole fixed steps instead of repeatedly subtracting dt: chunk sizes must
+    // not introduce tiny partial steps that shift hit/spawn cooldown boundaries.
+    const frames=Math.floor((seconds+1e-8)*60),remainder=seconds-frames/60;
+    for(let i=0;i<frames && !this.ended && !this.modal;i++)this.step(1/60);
+    if(remainder>1e-8 && !this.ended && !this.modal)this.step(remainder);
+    if(!this.ended)this.update(0,0);
+  }
   update(_time:number,delta:number):void{
-    if(this.ended || this.modal)return;if(this.progression.pending>0){this.openLevelUp();return;}
-    this.telemetry.frame(delta);this.movement.update();if(this.autopilotEnabled)steerAutopilot(this);this.accumulator+=Math.min(delta/1000,.1)*this.timeScale;const dt=1/60;let steps=0;
+    if(this.ended || this.modal || this.manualStep && delta>0)return;if(this.progression.pending>0){this.openLevelUp();return;}
+    this.telemetry.frame(delta);this.movement.update();this.accumulator+=Math.min(delta/1000,.1)*this.timeScale;const dt=1/60;let steps=0;
     while(this.accumulator>=dt && steps++<Math.ceil(this.timeScale)*4 && !this.ended && !this.modal){this.accumulator-=dt;this.step(dt);}
     this.accumulator=Math.min(this.accumulator,Math.max(dt,.1*this.timeScale));if(this.ended)return;
     if(this.game.loop.actualFps<48)this.slowSeconds+=delta/1000;else this.slowSeconds=Math.max(0,this.slowSeconds-delta/1000);if(this.slowSeconds>4)this.effects.lowSpec=true;

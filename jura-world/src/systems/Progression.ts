@@ -5,11 +5,34 @@ export interface OwnedWeapon { data: WeaponData; level: number; evolved: boolean
 export interface Upgrade { kind: 'weapon' | 'passive' | 'heal' | 'coin' | 'evolution'; id: string; name: string; icon: string; description: string; recommended?: string; level?: number }
 export class Progression {
   telemetry?:Telemetry;
-  level = 1; xp = 0; pending = 0;
+  level = 1; xp = 0; pending = 0; deferredXp = 0;
+  private releaseClock = 0;
+  private batchLevels = new Map<number, number>();
   readonly weapons: OwnedWeapon[] = []; readonly passives = new Map<string, number>(); readonly banished = new Set<string>(); readonly evolutions: string[]=[];
-  constructor(readonly data: GameData, readonly character: CharacterData, readonly rules: StageRules=data.stages[0].rules, private meta: Modifier[]=[]) { this.giveWeapon(character.weapon); }
+  constructor(readonly data: GameData, readonly character: CharacterData, readonly rules: StageRules=data.stages[0].rules, private meta: Modifier[]=[], private random:()=>number=()=>Math.random()) { this.giveWeapon(character.weapon); }
   get requiredXp(): number { return this.data.config.baseXp + (this.level - 1) * this.data.config.xpStep; }
-  gain(xp: number): void { if (!Number.isFinite(xp) || xp<0) return; this.xp += xp; while (this.xp >= this.requiredXp) { this.xp -= this.requiredXp; this.level++; this.pending++;this.telemetry?.inc('levels.gained');this.telemetry?.event('firstLevelUp',{},true); } }
+  gain(xp: number, batch?: number): void {
+    if (!Number.isFinite(xp) || xp<0) return;
+    // Once a burst overflows, subsequent arrivals join its deferred reservoir.
+    if (this.deferredXp>0) { this.deferredXp+=xp; return; }
+    this.xp+=xp;
+    let budget=Math.max(0,2-Math.max(this.pending,batch===undefined?0:this.batchLevels.get(batch) ?? 0)),gained=0;
+    while (this.xp>=this.requiredXp && budget-->0) { this.addLevel(); gained++; }
+    if(batch!==undefined)this.batchLevels.set(batch,(this.batchLevels.get(batch) ?? 0)+gained);
+    if(this.xp>=this.requiredXp){this.deferredXp=this.xp;this.xp=0;this.releaseClock=0;}
+  }
+  endBatch(batch:number):void { this.batchLevels.delete(batch); }
+  private addLevel():void {
+    this.xp-=this.requiredXp;this.level++;this.pending++;
+    this.telemetry?.inc('levels.gained');this.telemetry?.event('firstLevelUp',{},true);
+  }
+  update(dt:number):void {
+    if(this.deferredXp<=0)return;
+    this.releaseClock+=dt;if(this.releaseClock<2-1e-8)return;
+    this.releaseClock=0;this.xp+=this.deferredXp;this.deferredXp=0;
+    if(this.xp>=this.requiredXp)this.addLevel();
+    if(this.xp>=this.requiredXp){this.deferredXp=this.xp;this.xp=0;}
+  }
   stats(): Stats {
     const s=calculateStats(this.data.config.baseStats,[this.character.modifier,...this.meta,...Array.from(this.passives,([id,l])=>this.data.passives.find(p=>p.id===id)!.levels[l-1])]), c=this.rules.statCaps;
     s.armor=Math.min(c.armor,s.armor); s.cooldown=Math.max(c.minCooldown,s.cooldown); s.area=Math.min(c.area,s.area); s.duration=Math.min(c.duration,s.duration); s.amount=Math.min(c.amount,s.amount); return s;
@@ -43,12 +66,12 @@ export class Progression {
       const reserved=options.find(o=>o.id===id); if (reserved) {this.telemetry?.event('reservedOffer',{id:reserved.id,level:selectionLevel});chosen.push({...reserved,recommended:reserved.kind==='weapon' ? '시작 무기 추천':'진화 재료'}); options=options.filter(o=>o!==reserved);}
     }
     const probability=Math.min(r.fourthCardChanceCap,Math.max(0,this.stats().luck-1)*r.fourthCardChancePerLuckBonus),eligible=options.length+chosen.length>=4 && probability>0;
-    const fourth=eligible && Math.random()<probability;
+    const fourth=eligible && this.random()<probability;
     if(eligible)this.telemetry?.inc('choices.fourthCardRolls');if(fourth)this.telemetry?.inc('choices.fourthCardHits');
     const count=this.data.config.upgradeChoices+(fourth?1:0);
     while (chosen.length<count && options.length) {
       const weight=(o:Upgrade)=>this.weapons.some(w=>w.data.id===o.id)||this.passives.has(o.id) ? r.ownedWeight:r.newWeight;
-      let roll=Math.random()*options.reduce((s,o)=>s+weight(o),0), index=options.findIndex(o=>(roll-=weight(o))<0); if (index<0) index=options.length-1;
+      let roll=this.random()*options.reduce((s,o)=>s+weight(o),0), index=options.findIndex(o=>(roll-=weight(o))<0); if (index<0) index=options.length-1;
       chosen.push(options.splice(index,1)[0]);
     }
     while (chosen.length<count) chosen.push({kind:hurt?'heal':'coin',id:`rest-${chosen.length}`,name:hurt?'잠깐의 간식':`금화 ${r.fallbackCoinReward}`,icon:hurt?'♥':'✿',description:hurt?'최대 HP의 25% 회복':`금화 ${r.fallbackCoinReward} 획득`});

@@ -33,7 +33,7 @@ test('smart cards prepare starting evolution by level 14, rerolls differ and ban
 });
 test('full slots suppress new equipment, queue preserves XP and fallback never blocks',()=>{
   const p=new Progression(data,data.characters[0]);for(const w of data.weapons.slice(0,6))for(let i=0;i<w.levels.length;i++)p.giveWeapon(w.id);for(const passive of data.passives.slice(0,6))p.passives.set(passive.id,passive.levels.length);
-  expect(p.candidates().every(c=>c.kind==='heal')).toBe(true);expect(p.candidates([],false).every(c=>c.kind==='coin')).toBe(true);p.gain(1000);expect(p.pending).toBeGreaterThan(10);expect(p.xp).toBeGreaterThanOrEqual(0);expect(p.xp).toBeLessThan(p.requiredXp);
+  expect(p.candidates().every(c=>c.kind==='heal')).toBe(true);expect(p.candidates([],false).every(c=>c.kind==='coin')).toBe(true);p.gain(1000);expect(p.pending).toBe(2);expect(p.deferredXp).toBeGreaterThan(0);while(p.deferredXp>0){const level=p.level;p.update(2);expect(p.level-level).toBeLessThanOrEqual(1);}expect(p.pending).toBeGreaterThan(10);expect(p.xp).toBeGreaterThanOrEqual(0);expect(p.xp).toBeLessThan(p.requiredXp);
 });
 test('save migration, purchase/refund snapshots and checkpoint/result ledger prevent double payment',()=>{
   const memory=new Map<string,string>();Object.defineProperty(globalThis,'localStorage',{value:{getItem:(k:string)=>memory.get(k) ?? null,setItem:(k:string,v:string)=>memory.set(k,v)},configurable:true});
@@ -50,7 +50,7 @@ test('pattern scaling keeps area square-root, amount and duration roles distinct
 test('2b damage conversion uses capped bonus stats once; validates both evolution contracts',async()=>{
   const {scaledLevel}=await import('../src/systems/WeaponStats');
   const bubble=data.weapons.find(w=>w.id==='bubble_ball')!.evolution!,stats={...data.config.baseStats,amount:4,duration:1.48,projectileSpeed:1.72};
-  expect(scaledLevel(bubble.stats,bubble.scaling!,{stats},bubble.bonusDamageScaling).damage).toBeCloseTo(211.2);
+  expect(scaledLevel({...bubble.stats,damage:64},bubble.scaling!,{stats},{amount:.5,duration:.25,projectileSpeed:.25}).damage).toBeCloseTo(211.2);
   const acorn=data.weapons.find(w=>w.id==='hoop')!.evolution!;
   const s=scaledLevel(acorn.stats,acorn.scaling!,{stats:{...stats,projectileSpeed:1}},acorn.bonusDamageScaling);expect(s.damage).toBeCloseTo(140.8);expect(s.amount).toBe(7);
   for(const mutate of [(d:typeof data)=>{d.weapons[0].evolution!.soloRepeat={maxRepeats:10,damageFraction:.6};},(d:typeof data)=>{d.weapons[0].evolution!.bonusDamageScaling={amount:-1};},(d:typeof data)=>{d.weapons[0].soloRepeat={maxRepeats:1,damageFraction:Infinity};}]){const bad=structuredClone(data);mutate(bad);expect(()=>validateData(bad)).toThrow();}

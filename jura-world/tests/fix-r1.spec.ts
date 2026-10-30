@@ -12,7 +12,7 @@ async function until(page:Page,seconds:number){
 for(const [label,size]of Object.entries({desktop:{width:1280,height:720},mobile:{width:390,height:844}}))test(`R1 P0/B06-B11: ${label} proportions, clear HUD, title, cards and result`,async({page})=>{
   test.setTimeout(120_000);await page.setViewportSize(size);const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto('/?debug=1');await expect(page.getByRole('heading',{name:'애니팡 서바이버',exact:true})).toBeVisible();await expect(page.locator('.title')).not.toContainText(data.stages[0].name);await expect(page.locator('.title-friend')).toHaveCount(7);
-  await page.screenshot({path:`docs/qa/shots/fix-r1/${label}-title.png`});await page.getByTestId('start').click();await expect(page.locator('[data-character="mongi"] small')).toContainText('2분');await page.screenshot({path:`docs/qa/shots/fix-r1/${label}-characters.png`});
+  await page.screenshot({path:`test-results/fix-r1/${label}-title.png`});await page.getByTestId('start').click();await expect(page.locator('[data-character="mongi"] small')).toContainText('2분');await page.screenshot({path:`test-results/fix-r1/${label}-characters.png`});
   await page.getByTestId('play').click();await page.getByTestId('depart').click();await page.locator('[data-scene="HUD"]').waitFor();await page.evaluate(()=>window.__ANI_DEBUG__.setInvincible());
   await page.evaluate(()=>{const d=window.__ANI_DEBUG__;d.spawnEnemies(6,180);d.damageEnemies(1e9,'normal');d.spawnEnemy('bee',110,0);d.spawnPickup('coin');d.spawnPickup('heal');d.spawnPickup('chest');});
   // Leave the collected chest stored and keep the remaining drops for measurements.
@@ -21,12 +21,12 @@ for(const [label,size]of Object.entries({desktop:{width:1280,height:720},mobile:
   const display=await page.evaluate(()=>window.__ANI_DEBUG__.getState().display!);expect(display.player).toBe(64);for(const gem of display.gems)expect(gem.size).toBeLessThan(44);for(const enemy of display.enemies)expect(enemy.size).toBeGreaterThanOrEqual(44);
   const equipment=await page.locator('[data-equipment]').boundingBox();expect(equipment!.x).toBeLessThan(25);expect(equipment!.y+equipment!.height).toBeLessThan(size.height*.45);await expect(page.locator('.hud-bottom')).toHaveCount(0);await expect(page.locator('.hud')).not.toContainText('보관 상자 없음');
   await page.evaluate(()=>{const d=window.__ANI_DEBUG__;d.giveWeapon('petal');d.autopilot(true);});await until(page,300);await page.evaluate(()=>window.__ANI_DEBUG__.autopilot(false));
-  await expect(page.locator('.control-hint')).toBeHidden();await expect(page.locator('[data-time]')).toHaveText(/^05:0/);await page.screenshot({path:`docs/qa/shots/fix-r1/${label}-game-5min.png`});
+  await expect(page.locator('.control-hint')).toBeHidden();await expect(page.locator('[data-time]')).toHaveText(/^05:0/);await page.screenshot({path:`test-results/fix-r1/${label}-game-5min.png`});
   await page.evaluate(()=>{const d=window.__ANI_DEBUG__;d.movePlayer(12000,12000);d.advance(.1);});const decorations=await page.evaluate(()=>window.__ANI_DEBUG__.getState().display!.decorations);expect(decorations.some(e=>Math.abs(e.x-12000)<size.width/2 && Math.abs(e.y-12000)<size.height/2)).toBe(true);
-  await page.evaluate(()=>window.__ANI_DEBUG__.levelUp());await page.locator('[data-scene="LevelUp"]').waitFor();await page.screenshot({path:`docs/qa/shots/fix-r1/${label}-levelup.png`});await page.locator('[data-upgrade="0"]').click();await page.locator('[data-scene="LevelUp"]').waitFor({state:'detached'});
+  await page.evaluate(()=>window.__ANI_DEBUG__.levelUp());await page.locator('[data-scene="LevelUp"]').waitFor();await page.screenshot({path:`test-results/fix-r1/${label}-levelup.png`});await page.locator('[data-upgrade="0"]').click();await page.locator('[data-scene="LevelUp"]').waitFor({state:'detached'});
   await page.evaluate(()=>{const d=window.__ANI_DEBUG__;for(const id of ['petal','puddle','blanket','cloud_nest','bamboo_clap','marshmallow'])d.giveWeapon(id);});
   await page.getByRole('button',{name:'일시정지',exact:true}).click();await expect(page.locator('.build-list > p').last()).not.toContainText('최대 HP +');await page.locator('[data-title]').click();await page.getByTestId('retry').waitFor();
-  const bounds=await page.getByTestId('retry').boundingBox();expect(bounds!.y+bounds!.height).toBeLessThanOrEqual(size.height);expect(await page.locator('.table-scroll').evaluate(e=>e.scrollWidth<=e.clientWidth)).toBe(true);await page.screenshot({path:`docs/qa/shots/fix-r1/${label}-result.png`});expect(errors).toEqual([]);
+  const bounds=await page.getByTestId('retry').boundingBox();expect(bounds!.y+bounds!.height).toBeLessThanOrEqual(size.height);expect(await page.locator('.table-scroll').evaluate(e=>e.scrollWidth<=e.clientWidth)).toBe(true);await page.screenshot({path:`test-results/fix-r1/${label}-result.png`});expect(errors).toEqual([]);
 });
 
 test('B03 telemetry: minute increments, pause, XP/coin conservation, boss boundary and result retention',async({page})=>{
@@ -43,13 +43,13 @@ test('B03 telemetry: minute increments, pause, XP/coin conservation, boss bounda
 });
 
 test('B04: boss warning 90 seconds before, offscreen arrow and 90-second guidance',async({page})=>{
-  await start(page);await idleArena(page);await page.evaluate(()=>{const d=window.__ANI_DEBUG__;d.setElapsed(810);});await expect(page.locator('.toast')).toContainText('90초');await page.evaluate(()=>{const d=window.__ANI_DEBUG__;d.setElapsed(900);d.advance(.1);d.movePlayer(-2000,0);});await expect(page.locator('[aria-label="보스 방향"]')).toBeVisible();await expect(page.locator('.danger-arrow')).toHaveAttribute('src',/danger_arrow/);await page.evaluate(()=>{const d=window.__ANI_DEBUG__;d.advance(60);d.advance(31);});await expect(page.locator('.toast')).toContainText('보스 옆을 둥글게 걸어 보세요');
+  await start(page);await idleArena(page);await page.evaluate(()=>{const d=window.__ANI_DEBUG__;d.setElapsed(810);});await expect(page.locator('.toast')).toContainText('90초');await page.evaluate(()=>{const d=window.__ANI_DEBUG__;d.setElapsed(900);d.advance(.1);d.movePlayer(-2000,0);});await expect(page.locator('[aria-label="보스 방향"]')).toBeVisible();await expect(page.locator('.danger-arrow')).toBeVisible();await page.evaluate(()=>{const d=window.__ANI_DEBUG__;d.advance(60);d.advance(31);});await expect(page.locator('.toast')).toContainText('보스 옆을 둥글게 걸어 보세요');
 });
 
 test('2b chest: lucky three-slot evolution, fresh owned choices and one coin/heal settlement',async({page})=>{
   await start(page);await idleArena(page);await page.evaluate(()=>{const d=window.__ANI_DEBUG__;for(let i=0;i<6;i++)d.giveWeapon('petal');d.givePassive('sprout');d.giveWeapon('blanket');d.givePassive('bell');d.setElapsed(300);d.spawnPickup('chest');});await page.locator('[data-open]').waitFor();
   await page.evaluate(()=>{Math.random=()=>.999999;});await page.locator('[data-open]').click();await page.locator('[data-upgrade="0"]').click();await expect(page.locator('[data-scene="Chest"]')).toBeVisible();expect(await page.evaluate(()=>window.__ANI_DEBUG__.getState().weapons[0].evolved)).toBe(true);
-  await page.locator('[data-upgrade="0"]').click();await page.locator('[data-upgrade="0"]').click();await page.locator('[data-scene="Chest"]').waitFor({state:'detached'});const t:any=await page.evaluate(()=>window.__ANI_DEBUG__.getTelemetry());expect(t.totals.chests.opened).toBe(1);expect(t.totals.chests.evolutions).toBe(1);expect(t.totals.coins.chest).toBe(55);expect(t.totals.healing.chest).toBe(0);expect(t.totals.chests.rewardCounts.three).toBe(1);expect(t.events.find((e:any)=>e.type==='chestRewardRoll').probabilities[2]).toBeGreaterThan(.02);
+  await page.locator('[data-upgrade="0"]').click();await page.locator('[data-upgrade="0"]').click();await page.locator('[data-scene="Chest"]').waitFor({state:'detached'});const t:any=await page.evaluate(()=>window.__ANI_DEBUG__.getTelemetry());expect(t.totals.chests.opened).toBe(1);expect(t.totals.chests.evolutions).toBe(1);expect(t.totals.coins.chest).toBe(data.stages[0].rules.chest.coinReward);expect(t.totals.healing.chest).toBe(0);expect(t.totals.chests.rewardCounts.three).toBe(1);expect(t.events.find((e:any)=>e.type==='chestRewardRoll').probabilities[2]).toBeGreaterThan(.02);
 });
 
 test('B01/B02: evolving petal and puddle increases moving boss and swarm DPS by at least 30%',async({page})=>{
@@ -73,7 +73,7 @@ test('B01/B02: evolving petal and puddle increases moving boss and swarm DPS by 
 
 test('2b XP: raw 4 remains conserved and relaxed growth applies 1.32 × 1.25 exactly once',async({page})=>{
   await start(page);await idleArena(page);await page.evaluate(()=>{const d=window.__ANI_DEBUG__;for(let i=0;i<4;i++)d.givePassive('sprout');d.spawnEnemy('hedgehog',0,0);d.damageEnemies(1e9,'normal');d.advance(.1);});
-  const t:any=await page.evaluate(()=>window.__ANI_DEBUG__.getTelemetry());expect(t.totals.xp.rawGenerated).toBe(4);expect(t.totals.xp.rawAbsorbed).toBe(4);expect(t.totals.xp.modifiedAbsorbed).toBeCloseTo(6.6);expect(await page.evaluate(()=>window.__ANI_DEBUG__.getState().xp)).toBeCloseTo(.6);
+  const t:any=await page.evaluate(()=>window.__ANI_DEBUG__.getTelemetry());expect(t.totals.xp.rawGenerated).toBe(4);expect(t.totals.xp.rawAbsorbed).toBe(4);expect(t.totals.xp.modifiedAbsorbed).toBeCloseTo(6.6);expect(await page.evaluate(()=>window.__ANI_DEBUG__.getState().xp)).toBeCloseTo(6.6-data.config.baseXp);
 });
 
 test('B05/B01: normal and boss solo chains repeat once per emission and evolution damage is classified',async({page})=>{

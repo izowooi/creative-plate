@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { loadAssets } from '../systems/Assets';
+import { loadAssets, preloadUiIcons } from '../systems/Assets';
 import { packPlayAtlas } from '../systems/Atlas';
 import { audio } from '../systems/Audio';
 export class Boot extends Phaser.Scene {
@@ -7,7 +7,7 @@ export class Boot extends Phaser.Scene {
   preload(): void {
     loadAssets(this);
   }
-  create(): void {
+  async create(): Promise<void> {
     const g = this.make.graphics({ x: 0, y: 0 });
     g.fillStyle(0xffffff); g.fillCircle(20, 21, 17); g.fillCircle(10, 7, 7); g.fillCircle(30, 7, 7);
     g.fillStyle(0x213b42); g.fillCircle(14, 20, 2); g.fillCircle(26, 20, 2); g.fillRoundedRect(17, 26, 6, 3, 2); g.generateTexture('friend', 40, 40); g.clear();
@@ -24,6 +24,7 @@ export class Boot extends Phaser.Scene {
     g.fillStyle(0x31575a); g.fillCircle(24, 25, 2); g.fillCircle(73, 72, 2); g.generateTexture('floor', 96, 96); g.destroy();
     packPlayAtlas(this);
     audio.attach(this.game); audio.music('bgm_title');
+    await preloadUiIcons();
     this.scene.start('Title');
   }
 }

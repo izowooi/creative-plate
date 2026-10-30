@@ -4,9 +4,9 @@ import { Enemies, type Enemy, type Player } from './Entities';
 export class Spawner {
   telemetry?:Telemetry;
   private clock=0; private fired=new Set<string>(); eventLabel=''; stopped=false;
-  constructor(private data: GameData,private enemies: Enemies,private difficulty: Difficulty=enemies.difficulty) {}
+  constructor(private data: GameData,private enemies: Enemies,private difficulty: Difficulty=enemies.difficulty, private random:()=>number=()=>Math.random()) {}
   spawn(player: Player,width: number,height: number,id?: string,reason='debug'): Enemy | undefined {
-    const a=Math.random()*Math.PI*2,r=Math.hypot(width,height)/2+90+Math.random()*100;
+    const a=this.random()*Math.PI*2,r=Math.hypot(width,height)/2+90+this.random()*100;
     return this.enemies.spawn(this.data.enemies.find(e=>e.id===id) ?? this.data.enemies[0],player.x+Math.cos(a)*r,player.y+Math.sin(a)*r,reason);
   }
   update(dt: number,time: number,player: Player,width: number,height: number): void {
@@ -14,7 +14,7 @@ export class Spawner {
     if(!this.stopped && !wave.stopNormalSpawns && this.clock<=0){
       this.clock=wave.interval;const deficit=Math.max(0,Math.round(wave.minAlive*this.difficulty.spawnMultiplier)-this.enemies.pool.count),count=Math.min(24,Math.max(1,Math.round(wave.batch*this.difficulty.spawnMultiplier),deficit));
       const entries=Object.entries(wave.weights).filter(([id,n])=>n>0 && this.data.enemies.find(e=>e.id===id)?.role!=='boss'),total=entries.reduce((s,[,n])=>s+n,0);
-      if(total>0)for(let i=0;i<count;i++){let roll=Math.random()*total,id=entries[0][0];for(const [key,weight]of entries){roll-=weight;if(roll<0){id=key;break;}}this.spawn(player,width,height,id,i<Math.round(wave.batch*this.difficulty.spawnMultiplier)?'timer':'minimumTopUp');}
+      if(total>0)for(let i=0;i<count;i++){let roll=this.random()*total,id=entries[0][0];for(const [key,weight]of entries){roll-=weight;if(roll<0){id=key;break;}}this.spawn(player,width,height,id,i<Math.round(wave.batch*this.difficulty.spawnMultiplier)?'timer':'minimumTopUp');}
     }
     for(const w of this.data.waves)for(const [index,event]of(w.events ?? []).entries()){
       const key=`${w.minute}:${index}`;if(event.kind==='boss')continue;

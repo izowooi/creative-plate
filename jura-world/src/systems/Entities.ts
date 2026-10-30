@@ -20,7 +20,7 @@ export function createPlayer(scene: Phaser.Scene, character: CharacterData, stat
 export class Enemies {
   telemetry?:Telemetry;
   readonly pool: Pool<Enemy>; readonly hazards: Pool<Hazard>; readonly grid=new SpatialGrid<Enemy>(64); private nextId=0; private guides: Phaser.GameObjects.Graphics;
-  constructor(private scene: Phaser.Scene, capacity: number, readonly difficulty: Difficulty=normalDifficulty) {
+  constructor(private scene: Phaser.Scene, capacity: number, readonly difficulty: Difficulty=normalDifficulty, private random:()=>number=()=>Math.random()) {
     this.guides=scene.add.graphics().setDepth(2);
     this.pool=new Pool<Enemy>(capacity,()=>({active:false,id:0,x:0,y:0,radius:0,hp:0,maxHp:0,speed:0,damage:0,xp:0,flash:0,color:0,elite:false,data:{} as EnemyData,age:0,centerX:0,centerY:0,offsetX:0,offsetY:0,state:'chase',stateClock:0,heading:0,cycle:0,ring:false,telegraphId:0,sprite:scene.add.image(0,0,'friend').setVisible(false).setDepth(3)}),e=>e.sprite.setVisible(false));
     this.hazards=new Pool<Hazard>(80,()=>({active:false,x:0,y:0,vx:0,vy:0,radius:0,life:0,damage:0,sprite:scene.add.image(0,0,texture(scene,['boss_ring_projectile','projectile_boss_bubble'],'orb')).setDepth(4).setVisible(false)}),h=>h.sprite.setVisible(false));
@@ -40,7 +40,7 @@ export class Enemies {
   update(dt: number,player: Player,viewRadius: number): void {
     for(const e of this.pool.items)if(e.active){
       e.age+=dt;e.flash=Math.max(0,e.flash-dt);let dx=player.x-e.x,dy=player.y-e.y,distance=Math.hypot(dx,dy);
-      if(distance>viewRadius*2.5 && !e.elite){const a=Math.random()*Math.PI*2;e.x=player.x+Math.cos(a)*viewRadius;e.y=player.y+Math.sin(a)*viewRadius;e.centerX=e.x;e.centerY=e.y;e.offsetX=0;e.offsetY=0;dx=player.x-e.x;dy=player.y-e.y;distance=Math.hypot(dx,dy);}
+      if(distance>viewRadius*2.5 && !e.elite){const a=this.random()*Math.PI*2;e.x=player.x+Math.cos(a)*viewRadius;e.y=player.y+Math.sin(a)*viewRadius;e.centerX=e.x;e.centerY=e.y;e.offsetX=0;e.offsetY=0;dx=player.x-e.x;dy=player.y-e.y;distance=Math.hypot(dx,dy);}
       const behavior=e.data.behavior ?? 'chase',p=e.data.behaviorParams ?? {};let speed=e.speed;
       if(behavior==='pause_step' && e.age%((p.moveSeconds ?? 2)+(p.restSeconds ?? .7))>(p.moveSeconds ?? 2))speed=0;
       if(behavior==='dash_pause' || behavior==='boss_picnic'){
@@ -72,7 +72,7 @@ export class Enemies {
     this.guides.clear();const reduced=save.value.settings.reducedMotion;
     for(const e of this.pool.items)if(e.active){
       const bounce=reduced?0:Math.sin(e.age*8+e.id)*2;e.sprite.setPosition(e.x,e.y+bounce).setFlipX(e.x>this.scene.cameras.main.midPoint.x);
-      if(e.flash>0 && save.value.settings.flashes)e.sprite.setTintFill(0xffffff);else if(e.sprite.texture.key==='friend')e.sprite.setTint(e.color);else e.sprite.clearTint();
+      if(e.flash>0 && save.value.settings.flashes){if(e.elite)e.sprite.setTint(0xffe5db);else e.sprite.setTintFill(0xffffff);}else if(e.sprite.texture.key==='friend')e.sprite.setTint(e.color);else e.sprite.clearTint();
       if(e.elite){this.guides.lineStyle(2,e.data.role==='boss'?0xffb499:0xffe59c,.8);this.guides.strokeCircle(e.x,e.y,e.radius+6);}
       if(e.state==='telegraph'){
         const p=e.data.behaviorParams ?? {},length=(p.dashSpeed ?? 135)*(p.dashSeconds ?? .6), spread=(p.ringGapDegrees ?? 100)*Math.PI/360;

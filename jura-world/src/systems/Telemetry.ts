@@ -2,7 +2,7 @@ import type { GameScene } from '../scenes/Game';
 import type { Enemy } from './Entities';
 import { save } from '../store';
 
-export const telemetryCapabilities = {version:1, minuteCounters:true, xpMultiplier:true, soloRepeat:true, bonusDamageScaling:true, chestRewardCounts:true};
+export const telemetryCapabilities = {version:1, minuteCounters:true,deferredXp:true,seed:true, xpMultiplier:true, soloRepeat:true, bonusDamageScaling:true, chestRewardCounts:true};
 export interface CounterTree { [key:string]: number | CounterTree }
 const counters = ():CounterTree => ({
   spawn:{attempted:0,actual:0,blocked:0,byReason:{},byEnemyId:{},byRole:{}}, pops:{total:0,byEnemyId:{},byRole:{}},
@@ -71,10 +71,10 @@ export class Telemetry {
   finish(won:boolean):void{this.event('result',{won});this.close();this.result={won,awardedThisRun:save.value.ledger[this.g.runId]?.coins ?? 0};this.phase='result';}
   state(){
     const g=this.g,p=g.player,pr=g.progression;
-    return {level:pr.level,xpInLevel:pr.xp,requiredXp:pr.requiredXp,pendingChoices:pr.pending,hp:p.hp,maxHp:p.stats.maxHp,minHpThisMinute:Math.min(this.minimumHp,p.hp),secondsBelow35Percent:this.lowHpSeconds,
+    return {level:pr.level,xpInLevel:pr.xp,deferredXp:pr.deferredXp,requiredXp:pr.requiredXp,pendingChoices:pr.pending,hp:p.hp,maxHp:p.stats.maxHp,minHpThisMinute:Math.min(this.minimumHp,p.hp),secondsBelow35Percent:this.lowHpSeconds,
       coinsEarnedSoFar:g.coins(g.bossDefeated),weapons:pr.weapons.map(w=>({id:w.data.id,level:w.level,evolved:w.evolved})),passives:Object.fromEntries(pr.passives),stats:{...p.stats},enemyAlive:g.enemies?.pool.count ?? 0,peakAlive:this.peakEnemies,projectilesAlive:g.weapons?.pool.count ?? 0,peakProjectilesAlive:this.peakProjectiles,
       rawXpOnGround:g.gems?.pool.items.reduce((s,e)=>s+(e.active?e.value:0),0) ?? 0,rawXpPendingSpawn:0,pickupCoinsOnGround:(g.pickups?.pool.items.reduce((s,e)=>s+(e.active && e.kind==='coin'?e.value:0),0) ?? 0)+(g.pickups?.pending.reduce((s,e)=>s+(e.kind==='coin'?e.value:0),0) ?? 0),chestStored:g.storedChest?1:0,chestOnGround:(g.pickups?.pool.items.filter(e=>e.active && e.kind==='chest').length ?? 0)+(g.pickups?.pending.filter(e=>e.kind==='chest').length ?? 0),poolMiss:null,
       fpsAverage:this.frames.length?1000/(this.frames.reduce((a,b)=>a+b,0)/this.frames.length):null,frameMsP95:this.frames.length?[...this.frames].sort((a,b)=>a-b)[Math.min(this.frames.length-1,Math.floor(this.frames.length*.95))]:null};
   }
-  snapshot(){return structuredClone({version:1,balanceRevision:'2b',seed:null,characterId:this.g.progression.character.id,difficultyId:this.g.difficulty.id,stageId:this.g.stage.id,metaUpgradeLevels:this.metaUpgradeLevels,assisted:this.assisted,timeScale:this.g.timeScale,phase:this.phase,activeSeconds:this.activeSeconds,stageSeconds:this.stageSeconds,bossActiveSeconds:this.bossActiveSeconds,capabilities:telemetryCapabilities,minutes:[...this.minutes,...(this.row?[{...this.row,endState:this.state()}]:[])],totals:this.totals,events:this.events,eventsTruncated:this.eventsTruncated,debugActions:this.debugActions,result:this.result});}
+  snapshot(){return structuredClone({version:1,balanceRevision:'2b',seed:this.g.random.seed,characterId:this.g.progression.character.id,difficultyId:this.g.difficulty.id,stageId:this.g.stage.id,metaUpgradeLevels:this.metaUpgradeLevels,assisted:this.assisted,timeScale:this.g.timeScale,phase:this.phase,activeSeconds:this.activeSeconds,stageSeconds:this.stageSeconds,bossActiveSeconds:this.bossActiveSeconds,capabilities:telemetryCapabilities,minutes:[...this.minutes,...(this.row?[{...this.row,endState:this.state()}]:[])],totals:this.totals,events:this.events,eventsTruncated:this.eventsTruncated,debugActions:this.debugActions,result:this.result});}
 }

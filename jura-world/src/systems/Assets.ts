@@ -42,3 +42,20 @@ export function imageMarkup(keys: string[], fallback: string, className='asset-i
   const path=entry ? assetPath(entry.path) : local ? assetPath(local):undefined;
   return path ? `<img class="${className}" src="${escape(path)}" alt="">` : `<span class="${className}">${escape(fallback)}</span>`;
 }
+
+const decodedIcons=new Map<string,HTMLImageElement>();
+export async function preloadUiIcons():Promise<void> {
+  await Promise.all(assetEntries.filter(e=>e.type==='image' && e.key.startsWith('icon_') && present(e.path)).map(async e=>{
+    const path=assetPath(e.path),img=new Image();img.src=path;
+    try{await img.decode();decodedIcons.set(path,img);}catch{/* Missing optional art keeps its normal fallback. */}
+  }));
+}
+export function mountCachedIcons(root:HTMLElement):void {
+  for(const node of Array.from(root.querySelectorAll<HTMLImageElement>('img'))){
+    const cached=decodedIcons.get(node.getAttribute('src') ?? '');if(!cached)continue;
+    // Moving the decoded image avoids a new image request/decode at modal mount.
+    const replacement=cached;
+    for(const attr of Array.from(node.attributes))if(attr.name!=='src')replacement.setAttribute(attr.name,attr.value);
+    node.replaceWith(replacement);
+  }
+}

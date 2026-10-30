@@ -16,7 +16,7 @@ export class Weapons {
   telemetry?:Telemetry;
   private clock=0; private prune=0; private locks=new Map<string,Map<number,number>>(); private links: {x:number;y:number;tx:number;ty:number;life:number}[]=[]; private lines: Phaser.GameObjects.Graphics;
   readonly pool: Pool<Projectile>;
-  constructor(private scene: Phaser.Scene, capacity: number, private enemies: Enemies, private damage: (enemy: Enemy, damage: number, source: string, evolved: boolean, soloRepeat?: boolean) => void) {
+  constructor(private scene: Phaser.Scene, capacity: number, private enemies: Enemies, private damage: (enemy: Enemy, damage: number, source: string, evolved: boolean, soloRepeat?: boolean) => void, private random:()=>number=()=>Math.random()) {
     this.lines=scene.add.graphics().setDepth(4);
     this.pool = new Pool<Projectile>(capacity, () => ({ active: false, sprite: scene.add.image(0, 0, 'orb').setDepth(4).setVisible(false), pattern: 'projectile', x: 0, y: 0, vx: 0, vy: 0, age: 0, life: 0, damage: 0, radius: 0, range: 0, pierce: 0, speed: 0, angle: 0, phase: 0, hits: new Map(), bounces: 0, slot:'', evolved:false, revision:0, hitInterval:.4,arcWidth:2.4 }), p => p.sprite.setVisible(false));
   }
@@ -28,7 +28,7 @@ export class Weapons {
     if (pattern === 'aura') { p.life = cooldown + 1/60; p.radius = s.range; }
     if (pattern === 'area_drop') {
       const target = this.enemies.grid.nearest(player.x, player.y, s.range);
-      const a = Math.random() * Math.PI * 2, r = Math.sqrt(Math.random()) * s.range;
+      const a = this.random() * Math.PI * 2, r = Math.sqrt(this.random()) * s.range;
       p.x = target ? target.x + Math.cos(a) * 35 : player.x + Math.cos(a) * r;
       p.y = target ? target.y + Math.sin(a) * 35 : player.y + Math.sin(a) * r;
     }
