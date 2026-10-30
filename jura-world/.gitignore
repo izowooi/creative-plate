@@ -1,1 +1,12 @@
 references/
+node_modules/
+dist/
+test-results/
+playwright-report/
+.wrangler/
+.env*
+!.env.example
+!.env.sample
+*.key
+*.pem
+.DS_Store
