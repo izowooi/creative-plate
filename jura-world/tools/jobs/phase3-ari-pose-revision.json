@@ -1,0 +1,25 @@
+{
+  "defaults": {
+    "model": "sunburst",
+    "transparent": true,
+    "style": false
+  },
+  "jobs": [
+    {
+      "mode": "edit",
+      "references": [
+        "art-src/characters/ari/base_full.png"
+      ],
+      "prompt": "IDENTITY-PRESERVING pose edit of the provided reference. Copy this EXACT flat matte 2D illustrated yellow chick: same round unified head/body, same body proportions, same eyes, orange beak, orange cheek patches with pale w marking on BOTH cheeks, and same small side wings. Change ONLY the expression and wing pose to a gently surprised O-shaped mouth and wide eyes, wings drawn a little closer to body, NO tears. The chick is floating, NO legs, feet, shoes, separate lower body, hats, scarf, hood or accessories. Keep the reference thin outlines and soft low-contrast shading, NO glossy 3D rendering. One fully visible chick, centered on a COMPLETELY EMPTY transparent background with broad clear margins. Absolutely no black aura, dark border area, vignette, glow, halo, light rays, sparkles, text, background paint or shadow. Transparent pixels immediately outside the thin character outline.",
+      "output": "art-src/phase3/character_ari_hurt-v2.png"
+    },
+    {
+      "mode": "edit",
+      "references": [
+        "art-src/characters/ari/base_full.png"
+      ],
+      "prompt": "IDENTITY-PRESERVING pose edit of the provided reference. Copy this EXACT flat matte 2D illustrated yellow chick: same round unified head/body, same body proportions, same eyes, orange beak, orange cheek patches with pale w marking on BOTH cheeks, and same small side wings. Change ONLY the expression and wing pose to a happy smile and both tiny wings lifted cheerfully above the sides of its body. The chick is floating, NO legs, feet, shoes, separate lower body, hats, scarf, hood or accessories. Keep the reference thin outlines and soft low-contrast shading, NO glossy 3D rendering. One fully visible chick, centered on a COMPLETELY EMPTY transparent background with broad clear margins. Absolutely no black aura, dark border area, vignette, glow, halo, light rays, sparkles, text, background paint or shadow. Transparent pixels immediately outside the thin character outline.",
+      "output": "art-src/phase3/character_ari_win-v2.png"
+    }
+  ]
+}

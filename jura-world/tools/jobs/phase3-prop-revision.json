@@ -1,0 +1,14 @@
+{
+  "defaults": {
+    "mode": "generate",
+    "model": "sunburst",
+    "transparent": true,
+    "style": false
+  },
+  "jobs": [
+    {
+      "output": "art-src/phase3/deco_flowers-v2.png",
+      "prompt": "Production decorative sprite for flat top-down picnic meadow floor. A small loose cluster of FIVE tiny rounded pastel wildflowers with two sage green leaves, simple thin stems. Flowers only; no rock, stone, soil mound, animal, face, eyes, mouth, character, pot or ground. Low saturation muted pink, cream and dusty yellow, deliberately low contrast, matte hand-drawn 2D with gentle shading and thin soft local-color outlines. Entire cluster visible centered with broad transparent margins. Transparent background. No shadow, labels, text, frame, sparkles or 3D."
+    }
+  ]
+}

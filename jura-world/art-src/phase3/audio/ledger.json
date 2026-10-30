@@ -1,0 +1,191 @@
+[
+  {
+    "key": "sfx_hit",
+    "model": "seed_audio",
+    "reserved_credits": 0.3,
+    "status": "downloaded",
+    "prompt": "One isolated cute soft wooden toy tap, 0.12 seconds, no speech or music."
+  },
+  {
+    "key": "bgm_boss",
+    "model": "sonilo_music",
+    "reserved_credits": 4.5,
+    "status": "downloaded",
+    "prompt": "Instrumental bright casual Korean puzzle game music, 125 BPM, cheerful comical march, bouncy bass, toy brass and wood percussion, sleepy capybara picnic party. Friendly matte pastel world. Seamless repeating full musical phrase; start immediately on beat, end precisely at a bar boundary. NO intro, outro, fade in, fade out, speech, vocals, horror, distortion, or silence. Consistent loudness and instrumentation throughout. Duration 72 seconds."
+  },
+  {
+    "key": "sfx_pop",
+    "model": "seed_audio",
+    "reserved_credits": 2.1,
+    "status": "downloaded",
+    "prompt": "Exactly ONE isolated game sound effect: one soft airy cotton puff pop. Length about 0.25 seconds. Immediate clean attack then natural short decay. Cute bright casual puzzle game, gentle loudness. NO speech, spoken words, narration, music bed, ambience or extra repetitions. Silence after the single effect."
+  },
+  {
+    "key": "bgm_meadow",
+    "model": "sonilo_music",
+    "reserved_credits": 6.0,
+    "status": "downloaded",
+    "prompt": "Instrumental bright casual Korean puzzle game music, 110 BPM, woodblock and marimba percussion, light friendly whistled melody, relaxing picnic walking rhythm. Friendly matte pastel world. Seamless repeating full musical phrase; start immediately on beat, end precisely at a bar boundary. NO intro, outro, fade in, fade out, speech, vocals, horror, distortion, or silence. Consistent loudness and instrumentation throughout. Duration 96 seconds."
+  },
+  {
+    "key": "bgm_title",
+    "model": "sonilo_music",
+    "reserved_credits": 4.0,
+    "status": "downloaded",
+    "prompt": "Instrumental bright casual Korean puzzle game music, 90 BPM, toy piano and little bells, cozy anticipation, simple memorable playful motif. Friendly matte pastel world. Seamless repeating full musical phrase; start immediately on beat, end precisely at a bar boundary. NO intro, outro, fade in, fade out, speech, vocals, horror, distortion, or silence. Consistent loudness and instrumentation throughout. Duration 64 seconds."
+  },
+  {
+    "key": "sfx_block",
+    "model": "seed_audio",
+    "reserved_credits": 2.2,
+    "status": "downloaded",
+    "prompt": "Exactly ONE isolated game sound effect: one bright tiny toy bell ding, medium pitch. Length about 0.12 seconds. Immediate clean attack then natural short decay. Cute bright casual puzzle game, gentle loudness. NO speech, spoken words, narration, music bed, ambience or extra repetitions. Silence after the single effect."
+  },
+  {
+    "key": "sfx_evolve",
+    "model": "seed_audio",
+    "reserved_credits": 2.3,
+    "status": "downloaded",
+    "prompt": "Exactly ONE isolated game sound effect: sparkling ribbon unfurl and bright magical toy chime flourish. Length about 1.2 seconds. Immediate clean attack then natural short decay. Cute bright casual puzzle game, gentle loudness. NO speech, spoken words, narration, music bed, ambience or extra repetitions. Silence after the single effect."
+  },
+  {
+    "key": "sfx_levelup",
+    "model": "seed_audio",
+    "reserved_credits": 2.3,
+    "status": "downloaded",
+    "prompt": "Exactly ONE isolated game sound effect: cheerful rising toy xylophone fanfare, three quick notes. Length about 0.7 seconds. Immediate clean attack then natural short decay. Cute bright casual puzzle game, gentle loudness. NO speech, spoken words, narration, music bed, ambience or extra repetitions. Silence after the single effect."
+  },
+  {
+    "key": "sfx_chest",
+    "model": "seed_audio",
+    "reserved_credits": 2.3,
+    "status": "downloaded",
+    "prompt": "Exactly ONE isolated game sound effect: paper gift box lid pop followed by a tiny sparkling chime. Length about 0.8 seconds. Immediate clean attack then natural short decay. Cute bright casual puzzle game, gentle loudness. NO speech, spoken words, narration, music bed, ambience or extra repetitions. Silence after the single effect."
+  },
+  {
+    "key": "sfx_button",
+    "model": "seed_audio",
+    "reserved_credits": 2.1,
+    "status": "downloaded",
+    "prompt": "Exactly ONE isolated game sound effect: one soft rubber button click. Length about 0.08 seconds. Immediate clean attack then natural short decay. Cute bright casual puzzle game, gentle loudness. NO speech, spoken words, narration, music bed, ambience or extra repetitions. Silence after the single effect."
+  },
+  {
+    "key": "sfx_hurt",
+    "model": "seed_audio",
+    "reserved_credits": 2.2,
+    "status": "downloaded",
+    "prompt": "Exactly ONE isolated game sound effect: one low soft cushion thump, clear feedback, no voice. Length about 0.22 seconds. Immediate clean attack then natural short decay. Cute bright casual puzzle game, gentle loudness. NO speech, spoken words, narration, music bed, ambience or extra repetitions. Silence after the single effect."
+  },
+  {
+    "key": "sfx_heal",
+    "model": "seed_audio",
+    "reserved_credits": 2.1,
+    "status": "downloaded",
+    "prompt": "Exactly ONE isolated game sound effect: one warm gentle heart chime. Length about 0.3 seconds. Immediate clean attack then natural short decay. Cute bright casual puzzle game, gentle loudness. NO speech, spoken words, narration, music bed, ambience or extra repetitions. Silence after the single effect."
+  },
+  {
+    "key": "sfx_magnet",
+    "model": "seed_audio",
+    "reserved_credits": 2.1,
+    "status": "downloaded",
+    "prompt": "Exactly ONE isolated game sound effect: one gentle rising shwooop suction sweep. Length about 0.5 seconds. Immediate clean attack then natural short decay. Cute bright casual puzzle game, gentle loudness. NO speech, spoken words, narration, music bed, ambience or extra repetitions. Silence after the single effect."
+  },
+  {
+    "key": "sfx_bomb",
+    "model": "seed_audio",
+    "reserved_credits": 2.4,
+    "status": "not-created",
+    "prompt": "Exactly ONE isolated game sound effect: one friendly balloon pop with sparkling stars, no explosion or bass boom. Length about 0.45 seconds. Immediate clean attack then natural short decay. Cute bright casual puzzle game, gentle loudness. NO speech, spoken words, narration, music bed, ambience or extra repetitions. Silence after the single effect."
+  },
+  {
+    "key": "sfx_unlock",
+    "model": "seed_audio",
+    "reserved_credits": 2.1,
+    "status": "nsfw",
+    "prompt": "Exactly ONE isolated game sound effect: welcoming three note toy piano greeting. Length about 0.9 seconds. Immediate clean attack then natural short decay. Cute bright casual puzzle game, gentle loudness. NO speech, spoken words, narration, music bed, ambience or extra repetitions. Silence after the single effect."
+  },
+  {
+    "key": "sfx_telegraph",
+    "model": "seed_audio",
+    "reserved_credits": 2.2,
+    "status": "downloaded",
+    "prompt": "Exactly ONE isolated game sound effect: two short clear gentle toy whistle notes. Length about 0.35 seconds. Immediate clean attack then natural short decay. Cute bright casual puzzle game, gentle loudness. NO speech, spoken words, narration, music bed, ambience or extra repetitions. Silence after the single effect."
+  },
+  {
+    "key": "sfx_coin",
+    "model": "seed_audio",
+    "reserved_credits": 2.1,
+    "status": "downloaded",
+    "prompt": "Exactly ONE isolated game sound effect: one tiny bright coin ting. Length about 0.12 seconds. Immediate clean attack then natural short decay. Cute bright casual puzzle game, gentle loudness. NO speech, spoken words, narration, music bed, ambience or extra repetitions. Silence after the single effect."
+  },
+  {
+    "key": "sfx_boss",
+    "model": "seed_audio",
+    "reserved_credits": 2.5,
+    "status": "downloaded",
+    "prompt": "Exactly ONE isolated game sound effect: one funny sleepy yawn-like slide whistle and a tiny cheerful marching drum pickup, no actual voice. Length about 1.1 seconds. Immediate clean attack then natural short decay. Cute bright casual puzzle game, gentle loudness. NO speech, spoken words, narration, music bed, ambience or extra repetitions. Silence after the single effect."
+  },
+  {
+    "key": "sfx_revive",
+    "model": "seed_audio",
+    "reserved_credits": 2.1,
+    "status": "downloaded",
+    "prompt": "Exactly ONE isolated game sound effect: two warm bouncy heart chimes rising. Length about 0.7 seconds. Immediate clean attack then natural short decay. Cute bright casual puzzle game, gentle loudness. NO speech, spoken words, narration, music bed, ambience or extra repetitions. Silence after the single effect."
+  },
+  {
+    "key": "sfx_clear",
+    "model": "seed_audio",
+    "reserved_credits": 2.2,
+    "status": "not-created",
+    "prompt": "Exactly ONE isolated game sound effect: bright happy toy piano and bell celebration jingle. Length about 2.5 seconds. Immediate clean attack then natural short decay. Cute bright casual puzzle game, gentle loudness. NO speech, spoken words, narration, music bed, ambience or extra repetitions. Silence after the single effect."
+  },
+  {
+    "key": "sfx_gameover",
+    "model": "seed_audio",
+    "reserved_credits": 2.3,
+    "status": "downloaded",
+    "prompt": "Exactly ONE isolated game sound effect: warm reassuring descending toy piano phrase, hopeful and cozy. Length about 1.8 seconds. Immediate clean attack then natural short decay. Cute bright casual puzzle game, gentle loudness. NO speech, spoken words, narration, music bed, ambience or extra repetitions. Silence after the single effect."
+  },
+  {
+    "key": "sfx_combo",
+    "model": "seed_audio",
+    "reserved_credits": 2.2,
+    "status": "not-created",
+    "prompt": "Exactly ONE isolated game sound effect: three quick soft bouncy pops, gently rising pitch. Length about 0.3 seconds. Immediate clean attack then natural short decay. Cute bright casual puzzle game, gentle loudness. NO speech, spoken words, narration, music bed, ambience or extra repetitions. Silence after the single effect."
+  },
+  {
+    "key": "sfx_bomb",
+    "model": "mirelo_text_to_audio",
+    "reserved_credits": 0.25,
+    "status": "downloaded",
+    "prompt": "A single friendly party balloon pop followed by tiny glitter chimes. Bright playful cartoon sound effect, gentle, isolated, no voice or music."
+  },
+  {
+    "key": "sfx_unlock",
+    "model": "mirelo_text_to_audio",
+    "reserved_credits": 0.25,
+    "status": "downloaded",
+    "prompt": "Three welcoming ascending toy piano notes for meeting a new animal friend. Gentle cheerful game sound effect, isolated, no voice."
+  },
+  {
+    "key": "sfx_clear",
+    "model": "mirelo_text_to_audio",
+    "reserved_credits": 0.75,
+    "status": "downloaded",
+    "prompt": "A happy celebratory toy xylophone and bell jingle for finishing a picnic. Bright playful game sound effect, no voice."
+  },
+  {
+    "key": "sfx_combo",
+    "model": "mirelo_text_to_audio",
+    "reserved_credits": 0.25,
+    "status": "downloaded",
+    "prompt": "Three tiny soft bouncy bubble pops rising in pitch. Cute isolated cartoon game sound effect, no voice or music."
+  },
+  {
+    "key": "bgm_title_v2",
+    "model": "sonilo_music",
+    "reserved_credits": 6.0,
+    "status": "downloaded",
+    "prompt": "Bright gentle instrumental casual puzzle game background music. Toy piano and small bells, 90 BPM, simple warm playful melody, cozy anticipation of a picnic. Continuous repeating steady game groove throughout all 96 seconds. No intro or outro. No fade or volume change, no vocals, voice or silence. Begin on beat with the full ensemble, finish on a bar boundary at full volume."
+  }
+]

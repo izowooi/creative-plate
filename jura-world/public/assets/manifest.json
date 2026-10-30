@@ -1,0 +1,1318 @@
+[
+  {
+    "key": "character_anni_base",
+    "path": "/assets/characters/anni/sprite.png",
+    "type": "image",
+    "usage": "인게임 이동·대기",
+    "scale": 0.28125,
+    "pivot": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "key": "character_mongi_base",
+    "path": "/assets/characters/mongi/sprite.png",
+    "type": "image",
+    "usage": "인게임 이동·대기",
+    "scale": 0.28125,
+    "pivot": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "key": "character_blue_base",
+    "path": "/assets/characters/blue/sprite.png",
+    "type": "image",
+    "usage": "인게임 이동·대기",
+    "scale": 0.28125,
+    "pivot": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "key": "character_mickey_base",
+    "path": "/assets/characters/mickey/sprite.png",
+    "type": "image",
+    "usage": "인게임 이동·대기",
+    "scale": 0.28125,
+    "pivot": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "key": "character_ari_base",
+    "path": "/assets/characters/ari/sprite.png",
+    "type": "image",
+    "usage": "인게임 이동·대기",
+    "scale": 0.28125,
+    "pivot": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "key": "character_lucy_base",
+    "path": "/assets/characters/lucy/sprite.png",
+    "type": "image",
+    "usage": "인게임 이동·대기",
+    "scale": 0.28125,
+    "pivot": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "key": "character_mao_base",
+    "path": "/assets/characters/mao/sprite.png",
+    "type": "image",
+    "usage": "인게임 이동·대기",
+    "scale": 0.28125,
+    "pivot": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "key": "raccoon",
+    "path": "/assets/enemies/raccoon.png",
+    "type": "image",
+    "usage": "일반 웨이브",
+    "scale": 0.21875,
+    "pivot": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "key": "mole",
+    "path": "/assets/enemies/mole.png",
+    "type": "image",
+    "usage": "일반 웨이브",
+    "scale": 0.21875,
+    "pivot": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "key": "crow",
+    "path": "/assets/enemies/crow.png",
+    "type": "image",
+    "usage": "일반 웨이브",
+    "scale": 0.21875,
+    "pivot": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "key": "bee",
+    "path": "/assets/enemies/bee.png",
+    "type": "image",
+    "usage": "일반 웨이브",
+    "scale": 0.21875,
+    "pivot": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "key": "hedgehog",
+    "path": "/assets/enemies/hedgehog.png",
+    "type": "image",
+    "usage": "일반 웨이브",
+    "scale": 0.21875,
+    "pivot": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "key": "boar",
+    "path": "/assets/enemies/boar.png",
+    "type": "image",
+    "usage": "일반 웨이브",
+    "scale": 0.21875,
+    "pivot": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "key": "lamb",
+    "path": "/assets/enemies/lamb.png",
+    "type": "image",
+    "usage": "일반 웨이브",
+    "scale": 0.21875,
+    "pivot": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "key": "squirrel",
+    "path": "/assets/enemies/squirrel.png",
+    "type": "image",
+    "usage": "일반 웨이브",
+    "scale": 0.21875,
+    "pivot": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "key": "otter",
+    "path": "/assets/enemies/otter.png",
+    "type": "image",
+    "usage": "일반 웨이브",
+    "scale": 0.21875,
+    "pivot": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "key": "elite_raccoon",
+    "path": "/assets/enemies/elite_raccoon.png",
+    "type": "image",
+    "usage": "상자 지급 엘리트",
+    "scale": 0.21875,
+    "pivot": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "key": "elite_hedgehog",
+    "path": "/assets/enemies/elite_hedgehog.png",
+    "type": "image",
+    "usage": "상자 지급 엘리트",
+    "scale": 0.21875,
+    "pivot": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "key": "elite_otter",
+    "path": "/assets/enemies/elite_otter.png",
+    "type": "image",
+    "usage": "상자 지급 엘리트",
+    "scale": 0.21875,
+    "pivot": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "key": "boss_capybara",
+    "path": "/assets/bosses/boss_capybara.png",
+    "type": "image",
+    "usage": "보스전",
+    "scale": 0.3515625,
+    "pivot": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "key": "elite_ring",
+    "path": "/assets/effects/elite_ring.png",
+    "type": "image",
+    "usage": "모든 엘리트 공통 배지",
+    "pivot": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "key": "ui_button",
+    "path": "/assets/ui/ui_button.png",
+    "type": "spritesheet",
+    "usage": "메뉴 공통",
+    "nineSlice": {
+      "left": 16,
+      "right": 16,
+      "top": 16,
+      "bottom": 16
+    },
+    "frameNames": [
+      "normal",
+      "selected",
+      "disabled"
+    ],
+    "frameWidth": 256,
+    "frameHeight": 80,
+    "frames": 3
+  },
+  {
+    "key": "ui_panel",
+    "path": "/assets/ui/ui_panel.png",
+    "type": "image",
+    "usage": "선택·상점·도감",
+    "nineSlice": {
+      "left": 24,
+      "right": 24,
+      "top": 24,
+      "bottom": 24
+    }
+  },
+  {
+    "key": "ui_level_card",
+    "path": "/assets/ui/ui_level_card.png",
+    "type": "image",
+    "usage": "레벨업 3~4카드",
+    "nineSlice": {
+      "left": 24,
+      "right": 24,
+      "top": 24,
+      "bottom": 24
+    }
+  },
+  {
+    "key": "ui_hp_frame",
+    "path": "/assets/ui/ui_hp_frame.png",
+    "type": "image",
+    "usage": "HUD HP",
+    "fillRect": [
+      40,
+      6,
+      272,
+      28
+    ]
+  },
+  {
+    "key": "ui_xp_frame",
+    "path": "/assets/ui/ui_xp_frame.png",
+    "type": "image",
+    "usage": "HUD XP",
+    "fillRect": [
+      24,
+      6,
+      288,
+      12
+    ]
+  },
+  {
+    "key": "ui_pause_icon",
+    "path": "/assets/ui/ui_pause_icon.png",
+    "type": "image",
+    "usage": "HUD 일시정지"
+  },
+  {
+    "key": "ui_choice_actions",
+    "path": "/assets/ui/ui_choice_actions.png",
+    "type": "spritesheet",
+    "usage": "레벨업 보조",
+    "frameNames": [
+      "reroll",
+      "skip",
+      "seal"
+    ],
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "frames": 3
+  },
+  {
+    "key": "ui_joystick",
+    "path": "/assets/ui/ui_joystick.png",
+    "type": "spritesheet",
+    "usage": "모바일 드래그",
+    "frameNames": [
+      "ring",
+      "handle"
+    ],
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 2
+  },
+  {
+    "key": "boss_ring_projectile",
+    "path": "/assets/projectiles/boss_ring_projectile.png",
+    "type": "image",
+    "usage": "카피바라 링 공격"
+  },
+  {
+    "key": "danger_arrow",
+    "path": "/assets/effects/danger_arrow.png",
+    "type": "image",
+    "usage": "벌·멧돼지·보스 달리기 예고",
+    "pivot": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "key": "danger_ring",
+    "path": "/assets/effects/danger_ring.png",
+    "type": "image",
+    "usage": "보스 링 예고",
+    "pivot": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "key": "weapon_petal",
+    "path": "/assets/projectiles/weapon_petal.png",
+    "type": "image",
+    "usage": "꽃단추 팡팡 기본 공격"
+  },
+  {
+    "key": "evolution_bloom_parade",
+    "path": "/assets/effects/evolution_bloom_parade.png",
+    "type": "image",
+    "usage": "진화 후 지속 공격; 코드로 개체 복제·궤적 표시"
+  },
+  {
+    "key": "weapon_hoop",
+    "path": "/assets/projectiles/weapon_hoop.png",
+    "type": "image",
+    "usage": "도토리 요요 기본 공격"
+  },
+  {
+    "key": "evolution_acorn_picnic",
+    "path": "/assets/effects/evolution_acorn_picnic.png",
+    "type": "image",
+    "usage": "진화 후 지속 공격; 코드로 개체 복제·궤적 표시"
+  },
+  {
+    "key": "weapon_bubble_ball",
+    "path": "/assets/projectiles/weapon_bubble_ball.png",
+    "type": "image",
+    "usage": "비눗방울 공 기본 공격"
+  },
+  {
+    "key": "evolution_bubble_cuddle",
+    "path": "/assets/effects/evolution_bubble_cuddle.png",
+    "type": "image",
+    "usage": "진화 후 지속 공격; 코드로 개체 복제·궤적 표시"
+  },
+  {
+    "key": "weapon_puddle",
+    "path": "/assets/effects/weapon_puddle.png",
+    "type": "image",
+    "usage": "젤리 점프판 기본 공격"
+  },
+  {
+    "key": "evolution_jelly_constellation",
+    "path": "/assets/effects/evolution_jelly_constellation.png",
+    "type": "image",
+    "usage": "진화 후 지속 공격; 코드로 개체 복제·궤적 표시"
+  },
+  {
+    "key": "weapon_cloud_nest",
+    "path": "/assets/projectiles/weapon_cloud_nest.png",
+    "type": "image",
+    "usage": "구름 둥지 기본 공격"
+  },
+  {
+    "key": "evolution_cloud_post",
+    "path": "/assets/effects/evolution_cloud_post.png",
+    "type": "image",
+    "usage": "진화 후 지속 공격; 코드로 개체 복제·궤적 표시"
+  },
+  {
+    "key": "weapon_glitter_string",
+    "path": "/assets/effects/weapon_glitter_string.png",
+    "type": "image",
+    "usage": "반짝 실뜨기 기본 공격"
+  },
+  {
+    "key": "icon_weapon_petal",
+    "path": "/assets/icons/weapons/icon_weapon_petal.png",
+    "type": "image",
+    "usage": "무기 슬롯·카드·도감"
+  },
+  {
+    "key": "icon_evolution_bloom_parade",
+    "path": "/assets/icons/weapons/icon_evolution_bloom_parade.png",
+    "type": "image",
+    "usage": "진화 상자·결과·도감"
+  },
+  {
+    "key": "icon_weapon_hoop",
+    "path": "/assets/icons/weapons/icon_weapon_hoop.png",
+    "type": "image",
+    "usage": "무기 슬롯·카드·도감"
+  },
+  {
+    "key": "icon_evolution_acorn_picnic",
+    "path": "/assets/icons/weapons/icon_evolution_acorn_picnic.png",
+    "type": "image",
+    "usage": "진화 상자·결과·도감"
+  },
+  {
+    "key": "icon_weapon_bubble_ball",
+    "path": "/assets/icons/weapons/icon_weapon_bubble_ball.png",
+    "type": "image",
+    "usage": "무기 슬롯·카드·도감"
+  },
+  {
+    "key": "icon_evolution_bubble_cuddle",
+    "path": "/assets/icons/weapons/icon_evolution_bubble_cuddle.png",
+    "type": "image",
+    "usage": "진화 상자·결과·도감"
+  },
+  {
+    "key": "icon_weapon_puddle",
+    "path": "/assets/icons/weapons/icon_weapon_puddle.png",
+    "type": "image",
+    "usage": "무기 슬롯·카드·도감"
+  },
+  {
+    "key": "icon_evolution_jelly_constellation",
+    "path": "/assets/icons/weapons/icon_evolution_jelly_constellation.png",
+    "type": "image",
+    "usage": "진화 상자·결과·도감"
+  },
+  {
+    "key": "icon_weapon_cloud_nest",
+    "path": "/assets/icons/weapons/icon_weapon_cloud_nest.png",
+    "type": "image",
+    "usage": "무기 슬롯·카드·도감"
+  },
+  {
+    "key": "icon_evolution_cloud_post",
+    "path": "/assets/icons/weapons/icon_evolution_cloud_post.png",
+    "type": "image",
+    "usage": "진화 상자·결과·도감"
+  },
+  {
+    "key": "icon_weapon_glitter_string",
+    "path": "/assets/icons/weapons/icon_weapon_glitter_string.png",
+    "type": "image",
+    "usage": "무기 슬롯·카드·도감"
+  },
+  {
+    "key": "bgm_title",
+    "path": "/assets/audio/bgm/bgm_title.ogg",
+    "type": "audio",
+    "usage": "타이틀"
+  },
+  {
+    "key": "bgm_meadow",
+    "path": "/assets/audio/bgm/bgm_meadow.ogg",
+    "type": "audio",
+    "usage": "스테이지"
+  },
+  {
+    "key": "bgm_boss",
+    "path": "/assets/audio/bgm/bgm_boss.ogg",
+    "type": "audio",
+    "usage": "보스"
+  },
+  {
+    "key": "sfx_hit",
+    "path": "/assets/audio/sfx/sfx_hit.ogg",
+    "type": "audio",
+    "usage": "공통 이벤트 / hit"
+  },
+  {
+    "key": "sfx_pop",
+    "path": "/assets/audio/sfx/sfx_pop.ogg",
+    "type": "audio",
+    "usage": "공통 이벤트 / pop"
+  },
+  {
+    "key": "sfx_block",
+    "path": "/assets/audio/sfx/sfx_block.ogg",
+    "type": "audio",
+    "usage": "공통 이벤트 / block"
+  },
+  {
+    "key": "evolution_ribbon_dance",
+    "path": "/assets/effects/evolution_ribbon_dance.png",
+    "type": "image",
+    "usage": "진화 후 지속 공격; 코드로 개체 복제·궤적 표시"
+  },
+  {
+    "key": "weapon_bamboo_clap",
+    "path": "/assets/effects/weapon_bamboo_clap.png",
+    "type": "image",
+    "usage": "대나무 박수 기본 공격"
+  },
+  {
+    "key": "evolution_bamboo_playground",
+    "path": "/assets/effects/evolution_bamboo_playground.png",
+    "type": "image",
+    "usage": "진화 후 지속 공격; 코드로 개체 복제·궤적 표시"
+  },
+  {
+    "key": "weapon_blanket",
+    "path": "/assets/effects/weapon_blanket.png",
+    "type": "image",
+    "usage": "포근 담요 기본 공격"
+  },
+  {
+    "key": "weapon_paper_glider",
+    "path": "/assets/projectiles/weapon_paper_glider.png",
+    "type": "image",
+    "usage": "새싹 종이비행기 기본 공격"
+  },
+  {
+    "key": "weapon_popcorn",
+    "path": "/assets/projectiles/weapon_popcorn.png",
+    "type": "image",
+    "usage": "옥수수 팝콘 기본 공격"
+  },
+  {
+    "key": "weapon_pudding",
+    "path": "/assets/effects/weapon_pudding.png",
+    "type": "image",
+    "usage": "푸딩 소풍 기본 공격"
+  },
+  {
+    "key": "weapon_marshmallow",
+    "path": "/assets/projectiles/weapon_marshmallow.png",
+    "type": "image",
+    "usage": "마시멜로 행진 기본 공격"
+  },
+  {
+    "key": "weapon_beach_ball",
+    "path": "/assets/projectiles/weapon_beach_ball.png",
+    "type": "image",
+    "usage": "방울 비치볼 기본 공격"
+  },
+  {
+    "key": "weapon_ribbon_wheel",
+    "path": "/assets/projectiles/weapon_ribbon_wheel.png",
+    "type": "image",
+    "usage": "리본 바람개비 기본 공격"
+  },
+  {
+    "key": "icon_evolution_ribbon_dance",
+    "path": "/assets/icons/weapons/icon_evolution_ribbon_dance.png",
+    "type": "image",
+    "usage": "진화 상자·결과·도감"
+  },
+  {
+    "key": "icon_weapon_bamboo_clap",
+    "path": "/assets/icons/weapons/icon_weapon_bamboo_clap.png",
+    "type": "image",
+    "usage": "무기 슬롯·카드·도감"
+  },
+  {
+    "key": "icon_evolution_bamboo_playground",
+    "path": "/assets/icons/weapons/icon_evolution_bamboo_playground.png",
+    "type": "image",
+    "usage": "진화 상자·결과·도감"
+  },
+  {
+    "key": "icon_weapon_blanket",
+    "path": "/assets/icons/weapons/icon_weapon_blanket.png",
+    "type": "image",
+    "usage": "무기 슬롯·카드·도감"
+  },
+  {
+    "key": "icon_weapon_paper_glider",
+    "path": "/assets/icons/weapons/icon_weapon_paper_glider.png",
+    "type": "image",
+    "usage": "무기 슬롯·카드·도감"
+  },
+  {
+    "key": "icon_weapon_popcorn",
+    "path": "/assets/icons/weapons/icon_weapon_popcorn.png",
+    "type": "image",
+    "usage": "무기 슬롯·카드·도감"
+  },
+  {
+    "key": "icon_weapon_pudding",
+    "path": "/assets/icons/weapons/icon_weapon_pudding.png",
+    "type": "image",
+    "usage": "무기 슬롯·카드·도감"
+  },
+  {
+    "key": "icon_weapon_marshmallow",
+    "path": "/assets/icons/weapons/icon_weapon_marshmallow.png",
+    "type": "image",
+    "usage": "무기 슬롯·카드·도감"
+  },
+  {
+    "key": "icon_weapon_beach_ball",
+    "path": "/assets/icons/weapons/icon_weapon_beach_ball.png",
+    "type": "image",
+    "usage": "무기 슬롯·카드·도감"
+  },
+  {
+    "key": "icon_weapon_ribbon_wheel",
+    "path": "/assets/icons/weapons/icon_weapon_ribbon_wheel.png",
+    "type": "image",
+    "usage": "무기 슬롯·카드·도감"
+  },
+  {
+    "key": "icon_passive_sprout",
+    "path": "/assets/icons/passives/icon_passive_sprout.png",
+    "type": "image",
+    "usage": "패시브 슬롯·카드·도감"
+  },
+  {
+    "key": "icon_passive_knot",
+    "path": "/assets/icons/passives/icon_passive_knot.png",
+    "type": "image",
+    "usage": "패시브 슬롯·카드·도감"
+  },
+  {
+    "key": "icon_passive_pad",
+    "path": "/assets/icons/passives/icon_passive_pad.png",
+    "type": "image",
+    "usage": "패시브 슬롯·카드·도감"
+  },
+  {
+    "key": "icon_passive_picnic",
+    "path": "/assets/icons/passives/icon_passive_picnic.png",
+    "type": "image",
+    "usage": "패시브 슬롯·카드·도감"
+  },
+  {
+    "key": "icon_passive_pinwheel",
+    "path": "/assets/icons/passives/icon_passive_pinwheel.png",
+    "type": "image",
+    "usage": "패시브 슬롯·카드·도감"
+  },
+  {
+    "key": "icon_passive_metronome",
+    "path": "/assets/icons/passives/icon_passive_metronome.png",
+    "type": "image",
+    "usage": "패시브 슬롯·카드·도감"
+  },
+  {
+    "key": "icon_passive_pocket",
+    "path": "/assets/icons/passives/icon_passive_pocket.png",
+    "type": "image",
+    "usage": "패시브 슬롯·카드·도감"
+  },
+  {
+    "key": "icon_passive_cushion",
+    "path": "/assets/icons/passives/icon_passive_cushion.png",
+    "type": "image",
+    "usage": "패시브 슬롯·카드·도감"
+  },
+  {
+    "key": "icon_passive_tea",
+    "path": "/assets/icons/passives/icon_passive_tea.png",
+    "type": "image",
+    "usage": "패시브 슬롯·카드·도감"
+  },
+  {
+    "key": "icon_passive_shoes",
+    "path": "/assets/icons/passives/icon_passive_shoes.png",
+    "type": "image",
+    "usage": "패시브 슬롯·카드·도감"
+  },
+  {
+    "key": "icon_passive_bell",
+    "path": "/assets/icons/passives/icon_passive_bell.png",
+    "type": "image",
+    "usage": "패시브 슬롯·카드·도감"
+  },
+  {
+    "key": "icon_passive_basket",
+    "path": "/assets/icons/passives/icon_passive_basket.png",
+    "type": "image",
+    "usage": "패시브 슬롯·카드·도감"
+  },
+  {
+    "key": "pickup_xp_small",
+    "path": "/assets/pickups/pickup_xp_small.png",
+    "type": "image",
+    "usage": "필드 픽업·상자 보관칸"
+  },
+  {
+    "key": "pickup_xp_medium",
+    "path": "/assets/pickups/pickup_xp_medium.png",
+    "type": "image",
+    "usage": "필드 픽업·상자 보관칸"
+  },
+  {
+    "key": "pickup_xp_large",
+    "path": "/assets/pickups/pickup_xp_large.png",
+    "type": "image",
+    "usage": "필드 픽업·상자 보관칸"
+  },
+  {
+    "key": "pickup_heal",
+    "path": "/assets/pickups/pickup_heal.png",
+    "type": "image",
+    "usage": "필드 픽업·상자 보관칸"
+  },
+  {
+    "key": "pickup_magnet",
+    "path": "/assets/pickups/pickup_magnet.png",
+    "type": "image",
+    "usage": "필드 픽업·상자 보관칸"
+  },
+  {
+    "key": "pickup_bomb",
+    "path": "/assets/pickups/pickup_bomb.png",
+    "type": "image",
+    "usage": "필드 픽업·상자 보관칸"
+  },
+  {
+    "key": "pickup_chest",
+    "path": "/assets/pickups/pickup_chest.png",
+    "type": "spritesheet",
+    "usage": "필드 픽업·상자 보관칸",
+    "frameNames": [
+      "closed",
+      "open"
+    ],
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 2
+  },
+  {
+    "key": "pickup_coin",
+    "path": "/assets/pickups/pickup_coin.png",
+    "type": "image",
+    "usage": "필드 픽업·상자 보관칸"
+  },
+  {
+    "key": "fx_hit",
+    "path": "/assets/effects/fx_hit.png",
+    "type": "image",
+    "usage": "공통 피드백"
+  },
+  {
+    "key": "fx_pop",
+    "path": "/assets/effects/fx_pop.png",
+    "type": "image",
+    "usage": "공통 피드백",
+    "animation": "1-frame + Phaser scale/alpha tween; explicitly permitted fallback"
+  },
+  {
+    "key": "fx_levelup",
+    "path": "/assets/effects/fx_levelup.png",
+    "type": "image",
+    "usage": "공통 피드백",
+    "animation": "1-frame + Phaser scale/alpha tween; explicitly permitted fallback"
+  },
+  {
+    "key": "fx_evolve",
+    "path": "/assets/effects/fx_evolve.png",
+    "type": "image",
+    "usage": "공통 피드백",
+    "animation": "1-frame + Phaser scale/alpha tween; explicitly permitted fallback"
+  },
+  {
+    "key": "fx_heal",
+    "path": "/assets/effects/fx_heal.png",
+    "type": "image",
+    "usage": "공통 피드백"
+  },
+  {
+    "key": "fx_magnet",
+    "path": "/assets/effects/fx_magnet.png",
+    "type": "image",
+    "usage": "공통 피드백"
+  },
+  {
+    "key": "fx_bomb",
+    "path": "/assets/effects/fx_bomb.png",
+    "type": "image",
+    "usage": "공통 피드백"
+  },
+  {
+    "key": "fx_revive",
+    "path": "/assets/effects/fx_revive.png",
+    "type": "image",
+    "usage": "공통 피드백"
+  },
+  {
+    "key": "sfx_levelup",
+    "path": "/assets/audio/sfx/sfx_levelup.ogg",
+    "type": "audio",
+    "usage": "공통 이벤트 / levelup"
+  },
+  {
+    "key": "sfx_evolve",
+    "path": "/assets/audio/sfx/sfx_evolve.ogg",
+    "type": "audio",
+    "usage": "공통 이벤트 / evolve"
+  },
+  {
+    "key": "sfx_chest",
+    "path": "/assets/audio/sfx/sfx_chest.ogg",
+    "type": "audio",
+    "usage": "공통 이벤트 / chest"
+  },
+  {
+    "key": "sfx_button",
+    "path": "/assets/audio/sfx/sfx_button.ogg",
+    "type": "audio",
+    "usage": "공통 이벤트 / button"
+  },
+  {
+    "key": "sfx_hurt",
+    "path": "/assets/audio/sfx/sfx_hurt.ogg",
+    "type": "audio",
+    "usage": "공통 이벤트 / hurt"
+  },
+  {
+    "key": "sfx_heal",
+    "path": "/assets/audio/sfx/sfx_heal.ogg",
+    "type": "audio",
+    "usage": "공통 이벤트 / heal"
+  },
+  {
+    "key": "sfx_magnet",
+    "path": "/assets/audio/sfx/sfx_magnet.ogg",
+    "type": "audio",
+    "usage": "공통 이벤트 / magnet"
+  },
+  {
+    "key": "sfx_coin",
+    "path": "/assets/audio/sfx/sfx_coin.ogg",
+    "type": "audio",
+    "usage": "공통 이벤트 / coin"
+  },
+  {
+    "key": "sfx_telegraph",
+    "path": "/assets/audio/sfx/sfx_telegraph.ogg",
+    "type": "audio",
+    "usage": "공통 이벤트 / telegraph"
+  },
+  {
+    "key": "sfx_boss",
+    "path": "/assets/audio/sfx/sfx_boss.ogg",
+    "type": "audio",
+    "usage": "공통 이벤트 / boss"
+  },
+  {
+    "key": "sfx_revive",
+    "path": "/assets/audio/sfx/sfx_revive.ogg",
+    "type": "audio",
+    "usage": "공통 이벤트 / revive"
+  },
+  {
+    "key": "sfx_gameover",
+    "path": "/assets/audio/sfx/sfx_gameover.ogg",
+    "type": "audio",
+    "usage": "공통 이벤트 / gameover"
+  },
+  {
+    "key": "ui_title_logo",
+    "path": "/assets/ui/ui_title_logo.png",
+    "type": "image",
+    "usage": "타이틀",
+    "textSafeRect": [
+      174,
+      54,
+      420,
+      148
+    ]
+  },
+  {
+    "key": "ui_recommend_badge",
+    "path": "/assets/ui/ui_recommend_badge.png",
+    "type": "image",
+    "usage": "진화 재료·보유 강화 추천"
+  },
+  {
+    "key": "ui_lock",
+    "path": "/assets/ui/ui_lock.png",
+    "type": "image",
+    "usage": "잠긴 캐릭터"
+  },
+  {
+    "key": "ui_result",
+    "path": "/assets/ui/ui_result.png",
+    "type": "spritesheet",
+    "usage": "결과",
+    "frameNames": [
+      "success",
+      "finish"
+    ],
+    "frameWidth": 256,
+    "frameHeight": 192,
+    "frames": 2
+  },
+  {
+    "key": "sfx_bomb",
+    "path": "/assets/audio/sfx/sfx_bomb.ogg",
+    "type": "audio",
+    "usage": "공통 이벤트 / bomb"
+  },
+  {
+    "key": "sfx_unlock",
+    "path": "/assets/audio/sfx/sfx_unlock.ogg",
+    "type": "audio",
+    "usage": "공통 이벤트 / unlock"
+  },
+  {
+    "key": "sfx_clear",
+    "path": "/assets/audio/sfx/sfx_clear.ogg",
+    "type": "audio",
+    "usage": "공통 이벤트 / clear"
+  },
+  {
+    "key": "sfx_combo",
+    "path": "/assets/audio/sfx/sfx_combo.ogg",
+    "type": "audio",
+    "usage": "공통 이벤트 / combo"
+  },
+  {
+    "key": "tile_meadow",
+    "path": "/assets/tiles/tile_meadow.png",
+    "type": "image",
+    "usage": "무한 들판 바닥"
+  },
+  {
+    "key": "sfx_block_low",
+    "path": "/assets/audio/sfx/sfx_block_low.ogg",
+    "type": "audio",
+    "usage": "sfx_block low pitch variant"
+  },
+  {
+    "key": "sfx_block_mid",
+    "path": "/assets/audio/sfx/sfx_block_mid.ogg",
+    "type": "audio",
+    "usage": "sfx_block mid pitch variant"
+  },
+  {
+    "key": "sfx_block_high",
+    "path": "/assets/audio/sfx/sfx_block_high.ogg",
+    "type": "audio",
+    "usage": "sfx_block high pitch variant"
+  },
+  {
+    "key": "sfx_combo_low",
+    "path": "/assets/audio/sfx/sfx_combo_low.ogg",
+    "type": "audio",
+    "usage": "sfx_combo low pitch variant"
+  },
+  {
+    "key": "sfx_combo_mid",
+    "path": "/assets/audio/sfx/sfx_combo_mid.ogg",
+    "type": "audio",
+    "usage": "sfx_combo mid pitch variant"
+  },
+  {
+    "key": "sfx_combo_high",
+    "path": "/assets/audio/sfx/sfx_combo_high.ogg",
+    "type": "audio",
+    "usage": "sfx_combo high pitch variant"
+  },
+  {
+    "key": "portrait_anni",
+    "path": "/assets/characters/anni/portrait.png",
+    "type": "image",
+    "usage": "캐릭터 선택·해금 토스트"
+  },
+  {
+    "key": "portrait_mongi",
+    "path": "/assets/characters/mongi/portrait.png",
+    "type": "image",
+    "usage": "캐릭터 선택·해금 토스트"
+  },
+  {
+    "key": "portrait_blue",
+    "path": "/assets/characters/blue/portrait.png",
+    "type": "image",
+    "usage": "캐릭터 선택·해금 토스트"
+  },
+  {
+    "key": "portrait_mickey",
+    "path": "/assets/characters/mickey/portrait.png",
+    "type": "image",
+    "usage": "캐릭터 선택·해금 토스트"
+  },
+  {
+    "key": "portrait_ari",
+    "path": "/assets/characters/ari/portrait.png",
+    "type": "image",
+    "usage": "캐릭터 선택·해금 토스트"
+  },
+  {
+    "key": "portrait_lucy",
+    "path": "/assets/characters/lucy/portrait.png",
+    "type": "image",
+    "usage": "캐릭터 선택·해금 토스트"
+  },
+  {
+    "key": "portrait_mao",
+    "path": "/assets/characters/mao/portrait.png",
+    "type": "image",
+    "usage": "캐릭터 선택·해금 토스트"
+  },
+  {
+    "key": "icon_upgrade_wellness",
+    "path": "/assets/icons/passives/icon_upgrade_wellness.png",
+    "type": "image",
+    "usage": "영구 상점"
+  },
+  {
+    "key": "icon_upgrade_padding",
+    "path": "/assets/icons/passives/icon_upgrade_padding.png",
+    "type": "image",
+    "usage": "영구 상점"
+  },
+  {
+    "key": "icon_upgrade_footwork",
+    "path": "/assets/icons/passives/icon_upgrade_footwork.png",
+    "type": "image",
+    "usage": "영구 상점"
+  },
+  {
+    "key": "icon_upgrade_wide_picnic",
+    "path": "/assets/icons/passives/icon_upgrade_wide_picnic.png",
+    "type": "image",
+    "usage": "영구 상점"
+  },
+  {
+    "key": "icon_upgrade_breeze",
+    "path": "/assets/icons/passives/icon_upgrade_breeze.png",
+    "type": "image",
+    "usage": "영구 상점"
+  },
+  {
+    "key": "icon_upgrade_long_play",
+    "path": "/assets/icons/passives/icon_upgrade_long_play.png",
+    "type": "image",
+    "usage": "영구 상점"
+  },
+  {
+    "key": "icon_upgrade_extra_share",
+    "path": "/assets/icons/passives/icon_upgrade_extra_share.png",
+    "type": "image",
+    "usage": "영구 상점"
+  },
+  {
+    "key": "icon_upgrade_rhythm",
+    "path": "/assets/icons/passives/icon_upgrade_rhythm.png",
+    "type": "image",
+    "usage": "영구 상점"
+  },
+  {
+    "key": "icon_upgrade_smile",
+    "path": "/assets/icons/passives/icon_upgrade_smile.png",
+    "type": "image",
+    "usage": "영구 상점"
+  },
+  {
+    "key": "icon_upgrade_study",
+    "path": "/assets/icons/passives/icon_upgrade_study.png",
+    "type": "image",
+    "usage": "영구 상점"
+  },
+  {
+    "key": "icon_upgrade_collect",
+    "path": "/assets/icons/passives/icon_upgrade_collect.png",
+    "type": "image",
+    "usage": "영구 상점"
+  },
+  {
+    "key": "icon_upgrade_encore",
+    "path": "/assets/icons/passives/icon_upgrade_encore.png",
+    "type": "image",
+    "usage": "영구 상점"
+  },
+  {
+    "key": "icon_upgrade_coin_ribbon",
+    "path": "/assets/icons/passives/icon_upgrade_coin_ribbon.png",
+    "type": "image",
+    "usage": "영구 상점"
+  },
+  {
+    "key": "icon_upgrade_choices",
+    "path": "/assets/icons/passives/icon_upgrade_choices.png",
+    "type": "image",
+    "usage": "영구 상점"
+  },
+  {
+    "key": "tile_path",
+    "path": "/assets/tiles/tile_path.png",
+    "type": "image",
+    "usage": "변주 바닥; 단독 반복 우선"
+  },
+  {
+    "key": "deco_flowers",
+    "path": "/assets/props/deco_flowers.png",
+    "type": "image",
+    "usage": "충돌 없는 바닥 장식; 캐릭터와 겹칠 때 낮은 알파"
+  },
+  {
+    "key": "deco_stump",
+    "path": "/assets/props/deco_stump.png",
+    "type": "image",
+    "usage": "충돌 없는 바닥 장식; 캐릭터와 겹칠 때 낮은 알파"
+  },
+  {
+    "key": "deco_picnic",
+    "path": "/assets/props/deco_picnic.png",
+    "type": "image",
+    "usage": "충돌 없는 바닥 장식; 캐릭터와 겹칠 때 낮은 알파"
+  },
+  {
+    "key": "character_anni_hurt",
+    "path": "/assets/characters/anni/hurt.png",
+    "type": "image",
+    "usage": "피격 반응; 기본은 코드 squash·점멸",
+    "scale": 0.28125,
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "animation": "single-pose; same canvas as sprite"
+  },
+  {
+    "key": "character_anni_win",
+    "path": "/assets/characters/anni/win.png",
+    "type": "image",
+    "usage": "결과·클리어; 기본은 base 통통 트윈",
+    "scale": 0.28125,
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "animation": "single-pose; same canvas as sprite"
+  },
+  {
+    "key": "character_mongi_hurt",
+    "path": "/assets/characters/mongi/hurt.png",
+    "type": "image",
+    "usage": "피격 반응; 기본은 코드 squash·점멸",
+    "scale": 0.28125,
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "animation": "single-pose; same canvas as sprite"
+  },
+  {
+    "key": "character_mongi_win",
+    "path": "/assets/characters/mongi/win.png",
+    "type": "image",
+    "usage": "결과·클리어; 기본은 base 통통 트윈",
+    "scale": 0.28125,
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "animation": "single-pose; same canvas as sprite"
+  },
+  {
+    "key": "character_blue_hurt",
+    "path": "/assets/characters/blue/hurt.png",
+    "type": "image",
+    "usage": "피격 반응; 기본은 코드 squash·점멸",
+    "scale": 0.28125,
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "animation": "single-pose; same canvas as sprite"
+  },
+  {
+    "key": "character_blue_win",
+    "path": "/assets/characters/blue/win.png",
+    "type": "image",
+    "usage": "결과·클리어; 기본은 base 통통 트윈",
+    "scale": 0.28125,
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "animation": "single-pose; same canvas as sprite"
+  },
+  {
+    "key": "character_mickey_hurt",
+    "path": "/assets/characters/mickey/hurt.png",
+    "type": "image",
+    "usage": "피격 반응; 기본은 코드 squash·점멸",
+    "scale": 0.28125,
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "animation": "single-pose; same canvas as sprite"
+  },
+  {
+    "key": "character_mickey_win",
+    "path": "/assets/characters/mickey/win.png",
+    "type": "image",
+    "usage": "결과·클리어; 기본은 base 통통 트윈",
+    "scale": 0.28125,
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "animation": "single-pose; same canvas as sprite"
+  },
+  {
+    "key": "character_ari_hurt",
+    "path": "/assets/characters/ari/hurt.png",
+    "type": "image",
+    "usage": "피격 반응; 기본은 코드 squash·점멸",
+    "scale": 0.28125,
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "animation": "single-pose; same canvas as sprite"
+  },
+  {
+    "key": "character_ari_win",
+    "path": "/assets/characters/ari/win.png",
+    "type": "image",
+    "usage": "결과·클리어; 기본은 base 통통 트윈",
+    "scale": 0.28125,
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "animation": "single-pose; same canvas as sprite"
+  },
+  {
+    "key": "character_lucy_hurt",
+    "path": "/assets/characters/lucy/hurt.png",
+    "type": "image",
+    "usage": "피격 반응; 기본은 코드 squash·점멸",
+    "scale": 0.28125,
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "animation": "single-pose; same canvas as sprite"
+  },
+  {
+    "key": "character_lucy_win",
+    "path": "/assets/characters/lucy/win.png",
+    "type": "image",
+    "usage": "결과·클리어; 기본은 base 통통 트윈",
+    "scale": 0.28125,
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "animation": "single-pose; same canvas as sprite"
+  },
+  {
+    "key": "character_mao_hurt",
+    "path": "/assets/characters/mao/hurt.png",
+    "type": "image",
+    "usage": "피격 반응; 기본은 코드 squash·점멸",
+    "scale": 0.28125,
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "animation": "single-pose; same canvas as sprite"
+  },
+  {
+    "key": "character_mao_win",
+    "path": "/assets/characters/mao/win.png",
+    "type": "image",
+    "usage": "결과·클리어; 기본은 base 통통 트윈",
+    "scale": 0.28125,
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "animation": "single-pose; same canvas as sprite"
+  }
+]

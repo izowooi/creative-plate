@@ -1,0 +1,22 @@
+{
+  "defaults": {
+    "mode": "generate",
+    "model": "sunburst",
+    "transparent": true,
+    "style": false
+  },
+  "jobs": [
+    {
+      "output": "art-src/phase3/weapon_cloud_nest-v2.png",
+      "prompt": "Production game sprite, hand-drawn 2D casual Korean puzzle game illustration, matte soft airbrush shading, thin colored outline, simple and readable at 32 pixels. ONE small compact fluffy white cotton cloud CLUMP with pale yellow soft outline. Four rounded puffs form one solid cluster. No hollow ring or hole, no extra stars, no orbit, no face. Fully visible and centered with 15 percent transparent margin. Transparent background, no text, no shadow, no characters, no plastic or 3D."
+    },
+    {
+      "output": "art-src/phase3/evolution_cloud_post-v2.png",
+      "prompt": "Production game sprite, hand-drawn 2D casual Korean puzzle game illustration, matte soft airbrush shading, thin colored outline, simple and readable at 32 pixels. ONE folded cream envelope made from fluffy white cloud paper with pale yellow rounded edges and one small cloud seal. A single reusable projectile motif, not an attack diagram. No branches, trails, arrows, multiple envelopes or orbit. Fully visible and centered with 15 percent transparent margin. Transparent background, no text, no shadow, no characters, no plastic or 3D."
+    },
+    {
+      "output": "art-src/phase3/evolution_jelly_constellation-v2.png",
+      "prompt": "Production game sprite, hand-drawn 2D casual Korean puzzle game illustration, matte soft airbrush shading, thin colored outline, simple and readable at 32 pixels. ONE lime green translucent star-shaped jelly cushion with five very rounded soft lobes, cream highlight and one tiny pink star detail. A single reusable rotating projectile motif, no circular orbit, no other stars or objects. Fully visible and centered with 15 percent transparent margin. Transparent background, no text, no shadow, no characters, no plastic or 3D."
+    }
+  ]
+}

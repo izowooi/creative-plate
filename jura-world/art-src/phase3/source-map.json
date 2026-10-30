@@ -1,0 +1,685 @@
+{
+  "raccoon": {
+    "source": "art-src/phase3/raccoon.png",
+    "layout": "single"
+  },
+  "mole": {
+    "source": "art-src/phase3/mole.png",
+    "layout": "single"
+  },
+  "crow": {
+    "source": "art-src/phase3/crow.png",
+    "layout": "single"
+  },
+  "bee": {
+    "source": "art-src/phase3/bee.png",
+    "layout": "single"
+  },
+  "hedgehog": {
+    "source": "art-src/phase3/hedgehog.png",
+    "layout": "single"
+  },
+  "boar": {
+    "source": "art-src/phase3/boar.png",
+    "layout": "single"
+  },
+  "lamb": {
+    "source": "art-src/phase3/lamb.png",
+    "layout": "single"
+  },
+  "squirrel": {
+    "source": "art-src/phase3/squirrel.png",
+    "layout": "single"
+  },
+  "otter": {
+    "source": "art-src/phase3/otter.png",
+    "layout": "single"
+  },
+  "elite_raccoon": {
+    "source": "art-src/phase3/elite_raccoon.png",
+    "layout": "single"
+  },
+  "elite_hedgehog": {
+    "source": "art-src/phase3/elite_hedgehog.png",
+    "layout": "single"
+  },
+  "elite_otter": {
+    "source": "art-src/phase3/elite_otter.png",
+    "layout": "single"
+  },
+  "boss_capybara": {
+    "source": "art-src/phase3/boss_capybara.png",
+    "layout": "single"
+  },
+  "elite_ring": {
+    "source": "art-src/phase3/elite_ring.png",
+    "layout": "single"
+  },
+  "boss_ring_projectile": {
+    "source": "art-src/phase3/boss_ring_projectile.png",
+    "layout": "single"
+  },
+  "danger_arrow": {
+    "source": "art-src/phase3/danger_arrow.png",
+    "layout": "single"
+  },
+  "danger_ring": {
+    "source": "art-src/phase3/danger_ring.png",
+    "layout": "single"
+  },
+  "weapon_petal": {
+    "source": "art-src/phase3/weapon_petal.png",
+    "layout": "single"
+  },
+  "evolution_bloom_parade": {
+    "source": "art-src/phase3/evolution_bloom_parade.png",
+    "layout": "single"
+  },
+  "weapon_hoop": {
+    "source": "art-src/phase3/weapon_hoop.png",
+    "layout": "single"
+  },
+  "evolution_acorn_picnic": {
+    "source": "art-src/phase3/evolution_acorn_picnic.png",
+    "layout": "single"
+  },
+  "weapon_bubble_ball": {
+    "source": "art-src/phase3/weapon_bubble_ball.png",
+    "layout": "single"
+  },
+  "evolution_bubble_cuddle": {
+    "source": "art-src/phase3/evolution_bubble_cuddle.png",
+    "layout": "single"
+  },
+  "weapon_puddle": {
+    "source": "art-src/phase3/weapon_puddle.png",
+    "layout": "single"
+  },
+  "evolution_jelly_constellation": {
+    "source": "art-src/phase3/evolution_jelly_constellation.png",
+    "layout": "single"
+  },
+  "weapon_cloud_nest": {
+    "source": "art-src/phase3/weapon_cloud_nest.png",
+    "layout": "single"
+  },
+  "evolution_cloud_post": {
+    "source": "art-src/phase3/evolution_cloud_post.png",
+    "layout": "single"
+  },
+  "weapon_glitter_string": {
+    "source": "art-src/phase3/weapon_glitter_string.png",
+    "layout": "single"
+  },
+  "evolution_ribbon_dance": {
+    "source": "art-src/phase3/evolution_ribbon_dance.png",
+    "layout": "single"
+  },
+  "weapon_bamboo_clap": {
+    "source": "art-src/phase3/weapon_bamboo_clap.png",
+    "layout": "single"
+  },
+  "evolution_bamboo_playground": {
+    "source": "art-src/phase3/evolution_bamboo_playground.png",
+    "layout": "single"
+  },
+  "weapon_blanket": {
+    "source": "art-src/phase3/weapon_blanket.png",
+    "layout": "single"
+  },
+  "weapon_paper_glider": {
+    "source": "art-src/phase3/weapon_paper_glider.png",
+    "layout": "single"
+  },
+  "weapon_popcorn": {
+    "source": "art-src/phase3/weapon_popcorn.png",
+    "layout": "single"
+  },
+  "weapon_pudding": {
+    "source": "art-src/phase3/weapon_pudding.png",
+    "layout": "single"
+  },
+  "weapon_marshmallow": {
+    "source": "art-src/phase3/weapon_marshmallow.png",
+    "layout": "single"
+  },
+  "weapon_beach_ball": {
+    "source": "art-src/phase3/weapon_beach_ball.png",
+    "layout": "single"
+  },
+  "weapon_ribbon_wheel": {
+    "source": "art-src/phase3/weapon_ribbon_wheel.png",
+    "layout": "single"
+  },
+  "icon_weapon_petal": {
+    "reuse": "weapon_petal"
+  },
+  "icon_evolution_bloom_parade": {
+    "reuse": "evolution_bloom_parade"
+  },
+  "icon_weapon_hoop": {
+    "reuse": "weapon_hoop"
+  },
+  "icon_evolution_acorn_picnic": {
+    "reuse": "evolution_acorn_picnic"
+  },
+  "icon_weapon_bubble_ball": {
+    "reuse": "weapon_bubble_ball"
+  },
+  "icon_evolution_bubble_cuddle": {
+    "reuse": "evolution_bubble_cuddle"
+  },
+  "icon_weapon_puddle": {
+    "reuse": "weapon_puddle"
+  },
+  "icon_evolution_jelly_constellation": {
+    "reuse": "evolution_jelly_constellation"
+  },
+  "icon_weapon_cloud_nest": {
+    "reuse": "weapon_cloud_nest"
+  },
+  "icon_evolution_cloud_post": {
+    "reuse": "evolution_cloud_post"
+  },
+  "icon_weapon_glitter_string": {
+    "reuse": "weapon_glitter_string"
+  },
+  "icon_evolution_ribbon_dance": {
+    "reuse": "evolution_ribbon_dance"
+  },
+  "icon_weapon_bamboo_clap": {
+    "reuse": "weapon_bamboo_clap"
+  },
+  "icon_evolution_bamboo_playground": {
+    "reuse": "evolution_bamboo_playground"
+  },
+  "icon_weapon_blanket": {
+    "reuse": "weapon_blanket"
+  },
+  "icon_weapon_paper_glider": {
+    "reuse": "weapon_paper_glider"
+  },
+  "icon_weapon_popcorn": {
+    "reuse": "weapon_popcorn"
+  },
+  "icon_weapon_pudding": {
+    "reuse": "weapon_pudding"
+  },
+  "icon_weapon_marshmallow": {
+    "reuse": "weapon_marshmallow"
+  },
+  "icon_weapon_beach_ball": {
+    "reuse": "weapon_beach_ball"
+  },
+  "icon_weapon_ribbon_wheel": {
+    "reuse": "weapon_ribbon_wheel"
+  },
+  "icon_passive_sprout": {
+    "source": "art-src/phase3/passives-1.png",
+    "layout": "grid",
+    "column": 0,
+    "row": 0,
+    "columns": 3,
+    "rows": 2
+  },
+  "icon_passive_knot": {
+    "source": "art-src/phase3/passives-1.png",
+    "layout": "grid",
+    "column": 1,
+    "row": 0,
+    "columns": 3,
+    "rows": 2
+  },
+  "icon_passive_pad": {
+    "source": "art-src/phase3/passives-1.png",
+    "layout": "grid",
+    "column": 2,
+    "row": 0,
+    "columns": 3,
+    "rows": 2
+  },
+  "icon_passive_picnic": {
+    "source": "art-src/phase3/passives-1.png",
+    "layout": "grid",
+    "column": 0,
+    "row": 1,
+    "columns": 3,
+    "rows": 2
+  },
+  "icon_passive_pinwheel": {
+    "source": "art-src/phase3/passives-1.png",
+    "layout": "grid",
+    "column": 1,
+    "row": 1,
+    "columns": 3,
+    "rows": 2
+  },
+  "icon_passive_metronome": {
+    "source": "art-src/phase3/passives-1.png",
+    "layout": "grid",
+    "column": 2,
+    "row": 1,
+    "columns": 3,
+    "rows": 2
+  },
+  "icon_passive_pocket": {
+    "source": "art-src/phase3/passives-2.png",
+    "layout": "grid",
+    "column": 0,
+    "row": 0,
+    "columns": 3,
+    "rows": 2
+  },
+  "icon_passive_cushion": {
+    "source": "art-src/phase3/passives-2.png",
+    "layout": "grid",
+    "column": 1,
+    "row": 0,
+    "columns": 3,
+    "rows": 2
+  },
+  "icon_passive_tea": {
+    "source": "art-src/phase3/passives-2.png",
+    "layout": "grid",
+    "column": 2,
+    "row": 0,
+    "columns": 3,
+    "rows": 2
+  },
+  "icon_passive_shoes": {
+    "source": "art-src/phase3/passives-2.png",
+    "layout": "grid",
+    "column": 0,
+    "row": 1,
+    "columns": 3,
+    "rows": 2
+  },
+  "icon_passive_bell": {
+    "source": "art-src/phase3/passives-2.png",
+    "layout": "grid",
+    "column": 1,
+    "row": 1,
+    "columns": 3,
+    "rows": 2
+  },
+  "icon_passive_basket": {
+    "source": "art-src/phase3/passives-2.png",
+    "layout": "grid",
+    "column": 2,
+    "row": 1,
+    "columns": 3,
+    "rows": 2
+  },
+  "fx_hit": {
+    "source": "art-src/phase3/feedback-1.png",
+    "layout": "grid",
+    "column": 0,
+    "row": 0,
+    "columns": 3,
+    "rows": 2
+  },
+  "fx_pop": {
+    "source": "art-src/phase3/feedback-1.png",
+    "layout": "grid",
+    "column": 1,
+    "row": 0,
+    "columns": 3,
+    "rows": 2
+  },
+  "fx_levelup": {
+    "source": "art-src/phase3/feedback-1.png",
+    "layout": "grid",
+    "column": 2,
+    "row": 0,
+    "columns": 3,
+    "rows": 2
+  },
+  "fx_evolve": {
+    "source": "art-src/phase3/feedback-1.png",
+    "layout": "grid",
+    "column": 0,
+    "row": 1,
+    "columns": 3,
+    "rows": 2
+  },
+  "fx_heal": {
+    "source": "art-src/phase3/feedback-1.png",
+    "layout": "grid",
+    "column": 1,
+    "row": 1,
+    "columns": 3,
+    "rows": 2
+  },
+  "fx_magnet": {
+    "source": "art-src/phase3/feedback-1.png",
+    "layout": "grid",
+    "column": 2,
+    "row": 1,
+    "columns": 3,
+    "rows": 2
+  },
+  "fx_bomb": {
+    "source": "art-src/phase3/feedback-2.png",
+    "layout": "grid",
+    "column": 0,
+    "row": 0,
+    "columns": 3,
+    "rows": 2
+  },
+  "fx_revive": {
+    "source": "art-src/phase3/feedback-2.png",
+    "layout": "grid",
+    "column": 1,
+    "row": 0,
+    "columns": 3,
+    "rows": 2
+  },
+  "pickup_xp_small": {
+    "source": "art-src/phase3/pickups-1.png",
+    "layout": "grid",
+    "column": 0,
+    "row": 0,
+    "columns": 3,
+    "rows": 2
+  },
+  "pickup_xp_medium": {
+    "source": "art-src/phase3/pickups-1.png",
+    "layout": "grid",
+    "column": 1,
+    "row": 0,
+    "columns": 3,
+    "rows": 2
+  },
+  "pickup_xp_large": {
+    "source": "art-src/phase3/pickups-1.png",
+    "layout": "grid",
+    "column": 2,
+    "row": 0,
+    "columns": 3,
+    "rows": 2
+  },
+  "pickup_heal": {
+    "source": "art-src/phase3/pickups-1.png",
+    "layout": "grid",
+    "column": 0,
+    "row": 1,
+    "columns": 3,
+    "rows": 2
+  },
+  "pickup_magnet": {
+    "source": "art-src/phase3/pickups-1.png",
+    "layout": "grid",
+    "column": 1,
+    "row": 1,
+    "columns": 3,
+    "rows": 2
+  },
+  "pickup_bomb": {
+    "source": "art-src/phase3/pickups-1.png",
+    "layout": "grid",
+    "column": 2,
+    "row": 1,
+    "columns": 3,
+    "rows": 2
+  },
+  "pickup_coin": {
+    "source": "art-src/phase3/pickups-2.png",
+    "layout": "grid",
+    "column": 0,
+    "row": 0,
+    "columns": 3,
+    "rows": 2
+  },
+  "pickup_chest_closed": {
+    "source": "art-src/phase3/pickups-2.png",
+    "layout": "grid",
+    "column": 1,
+    "row": 0,
+    "columns": 3,
+    "rows": 2
+  },
+  "pickup_chest_open": {
+    "source": "art-src/phase3/pickups-2.png",
+    "layout": "grid",
+    "column": 2,
+    "row": 0,
+    "columns": 3,
+    "rows": 2
+  },
+  "ui_recommend_badge": {
+    "source": "art-src/phase3/ui-motifs-1.png",
+    "layout": "grid",
+    "column": 0,
+    "row": 0,
+    "columns": 3,
+    "rows": 2
+  },
+  "ui_lock": {
+    "source": "art-src/phase3/ui-motifs-1.png",
+    "layout": "grid",
+    "column": 1,
+    "row": 0,
+    "columns": 3,
+    "rows": 2
+  },
+  "ui_result_success": {
+    "source": "art-src/phase3/ui-motifs-1.png",
+    "layout": "grid",
+    "column": 2,
+    "row": 0,
+    "columns": 3,
+    "rows": 2
+  },
+  "ui_result_finish": {
+    "source": "art-src/phase3/ui-motifs-1.png",
+    "layout": "grid",
+    "column": 0,
+    "row": 1,
+    "columns": 3,
+    "rows": 2
+  },
+  "ui_title_decoration": {
+    "source": "art-src/phase3/ui-motifs-1.png",
+    "layout": "grid",
+    "column": 1,
+    "row": 1,
+    "columns": 3,
+    "rows": 2
+  },
+  "ui_hp_heart": {
+    "source": "art-src/phase3/ui-motifs-1.png",
+    "layout": "grid",
+    "column": 2,
+    "row": 1,
+    "columns": 3,
+    "rows": 2
+  },
+  "tile_meadow": {
+    "source": "art-src/phase3/tile_meadow.png",
+    "layout": "single"
+  },
+  "icon_upgrade_wellness": {
+    "source": "art-src/phase3/upgrades-1.png",
+    "layout": "grid",
+    "column": 0,
+    "row": 0,
+    "columns": 3,
+    "rows": 2
+  },
+  "icon_upgrade_padding": {
+    "source": "art-src/phase3/upgrades-1.png",
+    "layout": "grid",
+    "column": 1,
+    "row": 0,
+    "columns": 3,
+    "rows": 2
+  },
+  "icon_upgrade_footwork": {
+    "source": "art-src/phase3/upgrades-1.png",
+    "layout": "grid",
+    "column": 2,
+    "row": 0,
+    "columns": 3,
+    "rows": 2
+  },
+  "icon_upgrade_wide_picnic": {
+    "source": "art-src/phase3/upgrades-1.png",
+    "layout": "grid",
+    "column": 0,
+    "row": 1,
+    "columns": 3,
+    "rows": 2
+  },
+  "icon_upgrade_breeze": {
+    "source": "art-src/phase3/upgrades-1.png",
+    "layout": "grid",
+    "column": 1,
+    "row": 1,
+    "columns": 3,
+    "rows": 2
+  },
+  "icon_upgrade_long_play": {
+    "source": "art-src/phase3/upgrades-1.png",
+    "layout": "grid",
+    "column": 2,
+    "row": 1,
+    "columns": 3,
+    "rows": 2
+  },
+  "icon_upgrade_extra_share": {
+    "source": "art-src/phase3/upgrades-2.png",
+    "layout": "grid",
+    "column": 0,
+    "row": 0,
+    "columns": 3,
+    "rows": 2
+  },
+  "icon_upgrade_rhythm": {
+    "source": "art-src/phase3/upgrades-2.png",
+    "layout": "grid",
+    "column": 1,
+    "row": 0,
+    "columns": 3,
+    "rows": 2
+  },
+  "icon_upgrade_smile": {
+    "source": "art-src/phase3/upgrades-2.png",
+    "layout": "grid",
+    "column": 2,
+    "row": 0,
+    "columns": 3,
+    "rows": 2
+  },
+  "icon_upgrade_study": {
+    "source": "art-src/phase3/upgrades-2.png",
+    "layout": "grid",
+    "column": 0,
+    "row": 1,
+    "columns": 3,
+    "rows": 2
+  },
+  "icon_upgrade_collect": {
+    "source": "art-src/phase3/upgrades-2.png",
+    "layout": "grid",
+    "column": 1,
+    "row": 1,
+    "columns": 3,
+    "rows": 2
+  },
+  "icon_upgrade_encore": {
+    "source": "art-src/phase3/upgrades-2.png",
+    "layout": "grid",
+    "column": 2,
+    "row": 1,
+    "columns": 3,
+    "rows": 2
+  },
+  "icon_upgrade_coin_ribbon": {
+    "source": "art-src/phase3/upgrades-3.png",
+    "layout": "grid",
+    "column": 0,
+    "row": 0,
+    "columns": 3,
+    "rows": 2
+  },
+  "icon_upgrade_choices": {
+    "source": "art-src/phase3/upgrades-3.png",
+    "layout": "grid",
+    "column": 1,
+    "row": 0,
+    "columns": 3,
+    "rows": 2
+  },
+  "tile_path": {
+    "source": "art-src/phase3/tile_path.png",
+    "layout": "single"
+  },
+  "deco_flowers": {
+    "source": "art-src/phase3/deco_flowers.png",
+    "layout": "single"
+  },
+  "deco_stump": {
+    "source": "art-src/phase3/deco_stump.png",
+    "layout": "single"
+  },
+  "deco_picnic": {
+    "source": "art-src/phase3/deco_picnic.png",
+    "layout": "single"
+  },
+  "character_anni_hurt": {
+    "source": "art-src/phase3/character_anni_hurt.png",
+    "layout": "single"
+  },
+  "character_anni_win": {
+    "source": "art-src/phase3/character_anni_win.png",
+    "layout": "single"
+  },
+  "character_mongi_hurt": {
+    "source": "art-src/phase3/character_mongi_hurt.png",
+    "layout": "single"
+  },
+  "character_mongi_win": {
+    "source": "art-src/phase3/character_mongi_win.png",
+    "layout": "single"
+  },
+  "character_blue_hurt": {
+    "source": "art-src/phase3/character_blue_hurt.png",
+    "layout": "single"
+  },
+  "character_blue_win": {
+    "source": "art-src/phase3/character_blue_win.png",
+    "layout": "single"
+  },
+  "character_mickey_hurt": {
+    "source": "art-src/phase3/character_mickey_hurt.png",
+    "layout": "single"
+  },
+  "character_mickey_win": {
+    "source": "art-src/phase3/character_mickey_win.png",
+    "layout": "single"
+  },
+  "character_ari_hurt": {
+    "source": "art-src/phase3/character_ari_hurt.png",
+    "layout": "single"
+  },
+  "character_ari_win": {
+    "source": "art-src/phase3/character_ari_win.png",
+    "layout": "single"
+  },
+  "character_lucy_hurt": {
+    "source": "art-src/phase3/character_lucy_hurt.png",
+    "layout": "single"
+  },
+  "character_lucy_win": {
+    "source": "art-src/phase3/character_lucy_win.png",
+    "layout": "single"
+  },
+  "character_mao_hurt": {
+    "source": "art-src/phase3/character_mao_hurt.png",
+    "layout": "single"
+  },
+  "character_mao_win": {
+    "source": "art-src/phase3/character_mao_win.png",
+    "layout": "single"
+  }
+}

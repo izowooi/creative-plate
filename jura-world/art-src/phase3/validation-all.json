@@ -1,0 +1,1815 @@
+{
+  "priority": "ALL",
+  "requested": 168,
+  "covered": 168,
+  "manifestEntries": 174,
+  "types": {
+    "image": 141,
+    "spritesheet": 5,
+    "audio": 28
+  },
+  "validated": [
+    {
+      "key": "character_anni_base",
+      "path": "/assets/characters/anni/sprite.png",
+      "sha256": "62682010c9edc7b85d7338d24b9001e9ec7f704d2e86401cbbd49d20267f977f",
+      "width": 179,
+      "height": 264,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "character_mongi_base",
+      "path": "/assets/characters/mongi/sprite.png",
+      "sha256": "dba37fd12a1a7b7b16eda087480a019027944fb7725967fe419b67da341b94d0",
+      "width": 197,
+      "height": 264,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "character_blue_base",
+      "path": "/assets/characters/blue/sprite.png",
+      "sha256": "51f684cf781db281d86ac3870e240d3f1d8b144a783024c9b3b4cd08ecf44d48",
+      "width": 207,
+      "height": 264,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "character_mickey_base",
+      "path": "/assets/characters/mickey/sprite.png",
+      "sha256": "52fe8f01c5999eeab6efb565a395fd8e7acdab0762caccda1c573d1a9707c1a2",
+      "width": 220,
+      "height": 264,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "character_ari_base",
+      "path": "/assets/characters/ari/sprite.png",
+      "sha256": "d961cc1af3f966f9a08ab381702a67545770abd1b57d2fe09782e044d6aa2c6a",
+      "width": 362,
+      "height": 264,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "character_lucy_base",
+      "path": "/assets/characters/lucy/sprite.png",
+      "sha256": "45292cc54b4d059b8ebc2396a514cb7fd1217a32447757fab51d26acb5ea18a3",
+      "width": 181,
+      "height": 264,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "character_mao_base",
+      "path": "/assets/characters/mao/sprite.png",
+      "sha256": "edb552ad3806df547fefc43e3a0aabd8dc150ec050b12b9b58655be75dfbdece",
+      "width": 201,
+      "height": 264,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "raccoon",
+      "path": "/assets/enemies/raccoon.png",
+      "sha256": "1cfe6dac29f66d9b181ebeb8a00e43fd66cea9e5f555a9df4f635d282783e06e",
+      "width": 256,
+      "height": 256,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "mole",
+      "path": "/assets/enemies/mole.png",
+      "sha256": "8be6a78e537189fce32aa491f2eaf78912369fb2c0c36670658f068721cc8ce0",
+      "width": 256,
+      "height": 256,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "crow",
+      "path": "/assets/enemies/crow.png",
+      "sha256": "3a7d749b18c10935bfc6bf5dc7b13d764b91e3fdc0f64e29acb3cf727d479d90",
+      "width": 256,
+      "height": 256,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "bee",
+      "path": "/assets/enemies/bee.png",
+      "sha256": "b195c68c40bade4b6f0306f9109ec5e88f50ad6f0b18d8cb1597f945b8dfbece",
+      "width": 256,
+      "height": 256,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "hedgehog",
+      "path": "/assets/enemies/hedgehog.png",
+      "sha256": "273092f3f15fbc0172c1c31072716234849df26eeb6fca07a9192c5ff5e3c6cd",
+      "width": 256,
+      "height": 256,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "boar",
+      "path": "/assets/enemies/boar.png",
+      "sha256": "06f15cd03ec2697138b3e5d06a64fce4161c7e3d0504d1b208d530b2a62592ea",
+      "width": 256,
+      "height": 256,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "lamb",
+      "path": "/assets/enemies/lamb.png",
+      "sha256": "f1fab776e9d0d16d3c3e0a01066a01d386db3de0ed1fa706eac299f510bb2a96",
+      "width": 256,
+      "height": 256,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "squirrel",
+      "path": "/assets/enemies/squirrel.png",
+      "sha256": "f1554cf359abfcdce5aa44adf6358b31e90359f9f1b80c8a296ac5fee20969f0",
+      "width": 256,
+      "height": 256,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "otter",
+      "path": "/assets/enemies/otter.png",
+      "sha256": "3ee278c0399fe0f90aafb1f070158446a46c16185efc1cf8bfb433732676fb0f",
+      "width": 256,
+      "height": 256,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "elite_raccoon",
+      "path": "/assets/enemies/elite_raccoon.png",
+      "sha256": "3437c542e393301067c97cd6832aff2061c12165f118dc6d42bf6ea100d72d67",
+      "width": 256,
+      "height": 256,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "elite_hedgehog",
+      "path": "/assets/enemies/elite_hedgehog.png",
+      "sha256": "b6e960fdead7f3d14e4715131c97a6cc6a0f4071be885f75c9b8d2bd0b9b170f",
+      "width": 256,
+      "height": 256,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "elite_otter",
+      "path": "/assets/enemies/elite_otter.png",
+      "sha256": "2ca9d07171ac145048de325c7f1e22e35d59135139b4087b1e999f26c8f5f617",
+      "width": 256,
+      "height": 256,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "boss_capybara",
+      "path": "/assets/bosses/boss_capybara.png",
+      "sha256": "1d37ad0f01f5ea47792344c18fb10ee71c3da118989239eb3dc4b33651cb7005",
+      "width": 512,
+      "height": 512,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "elite_ring",
+      "path": "/assets/effects/elite_ring.png",
+      "sha256": "5545dcbc696473f4fb55e482385e236cb4612070eb24ff14a66bb0b6ff18b5ce",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "ui_button",
+      "path": "/assets/ui/ui_button.png",
+      "sha256": "0d63ae5dcf4830c42ea7cd6fddd93cf4f622a26593192c1605dd8bd0b3de9d1c",
+      "width": 768,
+      "height": 80,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "ui_panel",
+      "path": "/assets/ui/ui_panel.png",
+      "sha256": "294cd12c41d99272ea4e98a78f8ffde47e8d3d20c6ffbb6120064bcd7b7d8de2",
+      "width": 256,
+      "height": 256,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "ui_level_card",
+      "path": "/assets/ui/ui_level_card.png",
+      "sha256": "d651160e768c03ce379a8b8125273a21fcd97e809a2a494973ea7faa1d6fff3f",
+      "width": 256,
+      "height": 384,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "ui_hp_frame",
+      "path": "/assets/ui/ui_hp_frame.png",
+      "sha256": "378f0c06e38e5c906392b260c6e10c6a98520c8effa6ebcf8896d720077c424a",
+      "width": 320,
+      "height": 40,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "ui_xp_frame",
+      "path": "/assets/ui/ui_xp_frame.png",
+      "sha256": "234ac6283c3a990b34d4ded01b70507b02e08ccfc94fe0b0abf42edf63e8ae71",
+      "width": 320,
+      "height": 24,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "ui_pause_icon",
+      "path": "/assets/ui/ui_pause_icon.png",
+      "sha256": "a3e3d13b5693acbfa43deace869bab80a4135183033350e1422547302ce40588",
+      "width": 64,
+      "height": 64,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "ui_choice_actions",
+      "path": "/assets/ui/ui_choice_actions.png",
+      "sha256": "cd9a6fcd34c327f65d714579d4b8d3e76bfda4923eea25f165aef984b538f500",
+      "width": 192,
+      "height": 64,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "ui_joystick",
+      "path": "/assets/ui/ui_joystick.png",
+      "sha256": "2c5c36826862783228f48a1f5fbbbf52adcf1fbbbd42f6f0818207b6598adfae",
+      "width": 256,
+      "height": 128,
+      "alphaRange": [
+        0,
+        214
+      ]
+    },
+    {
+      "key": "boss_ring_projectile",
+      "path": "/assets/projectiles/boss_ring_projectile.png",
+      "sha256": "f457ccdbafc78c7145fc40d40dc59f59dfc885516c8ca16ff2142acb9ea06d47",
+      "width": 64,
+      "height": 64,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "danger_arrow",
+      "path": "/assets/effects/danger_arrow.png",
+      "sha256": "f2f113810b4a446a49bcbb538dd0c29b4cf1bc67618652a1238faa8c9d720ee8",
+      "width": 256,
+      "height": 64,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "danger_ring",
+      "path": "/assets/effects/danger_ring.png",
+      "sha256": "4624494f70818954ee0c5d7098729051f49848dca53721f3d3e039509e699ef7",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "weapon_petal",
+      "path": "/assets/projectiles/weapon_petal.png",
+      "sha256": "5fc1654e18ed18f3213f4822c8b0fdb366644b8e063e5e6d24cd32c1e20b324b",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "evolution_bloom_parade",
+      "path": "/assets/effects/evolution_bloom_parade.png",
+      "sha256": "d43ac0ec562bdfb68bc6eeae6a300fa0bad4960714f23ffe73564c9b6f369972",
+      "width": 256,
+      "height": 256,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "weapon_hoop",
+      "path": "/assets/projectiles/weapon_hoop.png",
+      "sha256": "bad46deb319c0037d79748bfe5c3bf820912f36da8163ad6e3389d0cb82ecfa7",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "evolution_acorn_picnic",
+      "path": "/assets/effects/evolution_acorn_picnic.png",
+      "sha256": "3df91420569052c8e07216ac0f9452d775ccd8f9aa10f02342c68c2d7a4b3ead",
+      "width": 256,
+      "height": 256,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "weapon_bubble_ball",
+      "path": "/assets/projectiles/weapon_bubble_ball.png",
+      "sha256": "41927cfdbc07c59f69df6666a27ea6208239ba29a4a5877a87971353fa431056",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "evolution_bubble_cuddle",
+      "path": "/assets/effects/evolution_bubble_cuddle.png",
+      "sha256": "814017f450a667df35b58cdc8ed7fa78e0986d04cd033fdd7be2590b7a8c2568",
+      "width": 256,
+      "height": 256,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "weapon_puddle",
+      "path": "/assets/effects/weapon_puddle.png",
+      "sha256": "53e611b3eb3662182a6ca34035cc50994cdf21c98a125943bfa5be54fd49277b",
+      "width": 256,
+      "height": 256,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "evolution_jelly_constellation",
+      "path": "/assets/effects/evolution_jelly_constellation.png",
+      "sha256": "79cad9a31a988143a62eb84c41bc409ac049db60ce3759f518ab141a31058fb1",
+      "width": 256,
+      "height": 256,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "weapon_cloud_nest",
+      "path": "/assets/projectiles/weapon_cloud_nest.png",
+      "sha256": "cac50d8b07535538e50d9fd665ad6947a3671982e647f63129ed089f8d531117",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "evolution_cloud_post",
+      "path": "/assets/effects/evolution_cloud_post.png",
+      "sha256": "f1ed711a60b60e7fcca6f31e258d98f1573e2f5eae305863584edd6db3a0042a",
+      "width": 256,
+      "height": 256,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "weapon_glitter_string",
+      "path": "/assets/effects/weapon_glitter_string.png",
+      "sha256": "990fe4681a1c40fb583c1b7a4950c5f24634be067ecb1c9b6c9b384094b1dea9",
+      "width": 256,
+      "height": 256,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "icon_weapon_petal",
+      "path": "/assets/icons/weapons/icon_weapon_petal.png",
+      "sha256": "5fc1654e18ed18f3213f4822c8b0fdb366644b8e063e5e6d24cd32c1e20b324b",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "icon_evolution_bloom_parade",
+      "path": "/assets/icons/weapons/icon_evolution_bloom_parade.png",
+      "sha256": "6eb9d9ba55a4d137441675bbafdd87bdc4ea77b1ed81573066b0d15ef591a31d",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "icon_weapon_hoop",
+      "path": "/assets/icons/weapons/icon_weapon_hoop.png",
+      "sha256": "bad46deb319c0037d79748bfe5c3bf820912f36da8163ad6e3389d0cb82ecfa7",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "icon_evolution_acorn_picnic",
+      "path": "/assets/icons/weapons/icon_evolution_acorn_picnic.png",
+      "sha256": "8d8e1bae543e73153470bfac8a8018c2ef1cfbbd23c6b990da6ae5ca56ec47ae",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "icon_weapon_bubble_ball",
+      "path": "/assets/icons/weapons/icon_weapon_bubble_ball.png",
+      "sha256": "41927cfdbc07c59f69df6666a27ea6208239ba29a4a5877a87971353fa431056",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "icon_evolution_bubble_cuddle",
+      "path": "/assets/icons/weapons/icon_evolution_bubble_cuddle.png",
+      "sha256": "64f12bf502726f7f82a63d0cdbc0240c3f31f7f291e2b5ff445104bbb6e3c611",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "icon_weapon_puddle",
+      "path": "/assets/icons/weapons/icon_weapon_puddle.png",
+      "sha256": "35a5e7a9cd2c80a307d72b1076c69e538782bc8a12bfa31f08abc80df8460539",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "icon_evolution_jelly_constellation",
+      "path": "/assets/icons/weapons/icon_evolution_jelly_constellation.png",
+      "sha256": "60fabca9c365f3da2cbd28cc6e2ebae80cce0601d5dca8db852e46b29484b36c",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "icon_weapon_cloud_nest",
+      "path": "/assets/icons/weapons/icon_weapon_cloud_nest.png",
+      "sha256": "cac50d8b07535538e50d9fd665ad6947a3671982e647f63129ed089f8d531117",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "icon_evolution_cloud_post",
+      "path": "/assets/icons/weapons/icon_evolution_cloud_post.png",
+      "sha256": "09c5edeeb564feb3a8840bcdfce408511083a5f4e929ed8def97f6a29804c501",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "icon_weapon_glitter_string",
+      "path": "/assets/icons/weapons/icon_weapon_glitter_string.png",
+      "sha256": "be2d168e1ed33bcf7157b240a38f13ca1ad3344c82da88079e4351009f3c5dc1",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "bgm_title",
+      "path": "/assets/audio/bgm/bgm_title.ogg",
+      "sha256": "f640135bd356dcbca0ed0dedb956dedeff9ae1a222be0025fef762e0233e26be",
+      "duration": 63.9,
+      "channels": 2
+    },
+    {
+      "key": "bgm_meadow",
+      "path": "/assets/audio/bgm/bgm_meadow.ogg",
+      "sha256": "01a2ff8e5df80fb2bce5f3d8affed5d8083b531a9a7ad6f5bfe5b3dce59984a6",
+      "duration": 90.0,
+      "channels": 2
+    },
+    {
+      "key": "bgm_boss",
+      "path": "/assets/audio/bgm/bgm_boss.ogg",
+      "sha256": "9f754aee2e6ffb59c813b312961f056be794f1a08299b42bd8fb13ea21688165",
+      "duration": 69.02,
+      "channels": 2
+    },
+    {
+      "key": "sfx_hit",
+      "path": "/assets/audio/sfx/sfx_hit.ogg",
+      "sha256": "2a8182dce6bb2890276ba46cfba35740c52b54aa86fa3ed7c04b7b6fae8c4908",
+      "duration": 0.12,
+      "channels": 1
+    },
+    {
+      "key": "sfx_pop",
+      "path": "/assets/audio/sfx/sfx_pop.ogg",
+      "sha256": "1b3f4d249500095513c34b4fa68f0c1190302fefa5b7ee6eefffc03e4e17ff9e",
+      "duration": 0.25,
+      "channels": 1
+    },
+    {
+      "key": "sfx_block",
+      "path": "/assets/audio/sfx/sfx_block.ogg",
+      "sha256": "bdbff3b6be6983b987de47970b66a383f31deb08a50da1e5c8ab1f917633d6ad",
+      "duration": 0.12,
+      "channels": 1
+    },
+    {
+      "key": "evolution_ribbon_dance",
+      "path": "/assets/effects/evolution_ribbon_dance.png",
+      "sha256": "9a49e551b830ca9d6a3444ef11a26e1b6585a7e2a687b33dc3296e07109ef9b3",
+      "width": 256,
+      "height": 256,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "weapon_bamboo_clap",
+      "path": "/assets/effects/weapon_bamboo_clap.png",
+      "sha256": "ae058c5230ecf2f89e2cb91e428f922741f8b5f9fa90afb11f86d809f31970a4",
+      "width": 256,
+      "height": 256,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "evolution_bamboo_playground",
+      "path": "/assets/effects/evolution_bamboo_playground.png",
+      "sha256": "c848c607b939012783387adb54d63d230736c8d454216a461b53bed5e4000ca2",
+      "width": 256,
+      "height": 256,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "weapon_blanket",
+      "path": "/assets/effects/weapon_blanket.png",
+      "sha256": "84e24ef760e643ea8394be34098cdfe071dd9827b8acf6a9fa8b6fc67aa9a8fc",
+      "width": 256,
+      "height": 256,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "weapon_paper_glider",
+      "path": "/assets/projectiles/weapon_paper_glider.png",
+      "sha256": "a4c6557017a51adecc9dbef202c47b0b983297c6010bc58ba9b626ab4c1168f1",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "weapon_popcorn",
+      "path": "/assets/projectiles/weapon_popcorn.png",
+      "sha256": "ed2e7f381e9538d0ae20e740bfda7679419017e78cb1da22dc5cbf1bbc83d671",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "weapon_pudding",
+      "path": "/assets/effects/weapon_pudding.png",
+      "sha256": "a61dfbd14071490c8ab6abcac20049d098c9ac59c9cb96c4ec0ca07533a23b22",
+      "width": 256,
+      "height": 256,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "weapon_marshmallow",
+      "path": "/assets/projectiles/weapon_marshmallow.png",
+      "sha256": "31ce28b45828badaa473daf68ac66f426b25199c8166d24a58efe4dee2daf571",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "weapon_beach_ball",
+      "path": "/assets/projectiles/weapon_beach_ball.png",
+      "sha256": "4bdfa8077afda4d639dd8af09fe38593ca6dab84fd3ed39c987c299d5cf169ae",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "weapon_ribbon_wheel",
+      "path": "/assets/projectiles/weapon_ribbon_wheel.png",
+      "sha256": "ba242a60bea56791342e5aab40b8660085570037d99ef4feaa5107339ae46596",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "icon_evolution_ribbon_dance",
+      "path": "/assets/icons/weapons/icon_evolution_ribbon_dance.png",
+      "sha256": "ec423e201fdc7cabdb1edcc716879b72e18e79804549c08a2a1199f210120efb",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "icon_weapon_bamboo_clap",
+      "path": "/assets/icons/weapons/icon_weapon_bamboo_clap.png",
+      "sha256": "bb680511055e07d1e1d368157803670192e8249dfbe440f1223cd35d25b97c39",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "icon_evolution_bamboo_playground",
+      "path": "/assets/icons/weapons/icon_evolution_bamboo_playground.png",
+      "sha256": "e580b1f9094d66548f6732bc55902dc997e7c7220c056e1c260d305de0b7da5c",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "icon_weapon_blanket",
+      "path": "/assets/icons/weapons/icon_weapon_blanket.png",
+      "sha256": "c15ac1045576a5daa2741326bff1f8c0cf132534c890c57a3418dfcea0c04261",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "icon_weapon_paper_glider",
+      "path": "/assets/icons/weapons/icon_weapon_paper_glider.png",
+      "sha256": "a4c6557017a51adecc9dbef202c47b0b983297c6010bc58ba9b626ab4c1168f1",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "icon_weapon_popcorn",
+      "path": "/assets/icons/weapons/icon_weapon_popcorn.png",
+      "sha256": "ed2e7f381e9538d0ae20e740bfda7679419017e78cb1da22dc5cbf1bbc83d671",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "icon_weapon_pudding",
+      "path": "/assets/icons/weapons/icon_weapon_pudding.png",
+      "sha256": "89262970a5390b62e31faea89dd81ee43346b285cf599cee7844f78679d86ad1",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "icon_weapon_marshmallow",
+      "path": "/assets/icons/weapons/icon_weapon_marshmallow.png",
+      "sha256": "31ce28b45828badaa473daf68ac66f426b25199c8166d24a58efe4dee2daf571",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "icon_weapon_beach_ball",
+      "path": "/assets/icons/weapons/icon_weapon_beach_ball.png",
+      "sha256": "4bdfa8077afda4d639dd8af09fe38593ca6dab84fd3ed39c987c299d5cf169ae",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "icon_weapon_ribbon_wheel",
+      "path": "/assets/icons/weapons/icon_weapon_ribbon_wheel.png",
+      "sha256": "ba242a60bea56791342e5aab40b8660085570037d99ef4feaa5107339ae46596",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "icon_passive_sprout",
+      "path": "/assets/icons/passives/icon_passive_sprout.png",
+      "sha256": "384f40780548f9f6c715dccf823d8679307c42f037819dfb17d05f3f1e033f14",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "icon_passive_knot",
+      "path": "/assets/icons/passives/icon_passive_knot.png",
+      "sha256": "7ada314b7d6e9316c64d87659cd59754c1765b5bf653ce178927876346d8db70",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "icon_passive_pad",
+      "path": "/assets/icons/passives/icon_passive_pad.png",
+      "sha256": "ed1d4f951b79a2d5a0671fe7f2f6f2800aa89109dac185deaa280664b0335648",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "icon_passive_picnic",
+      "path": "/assets/icons/passives/icon_passive_picnic.png",
+      "sha256": "2ae083fa17d1dd6760ced827fc264fa5d7cd7519cbd57778761662deab23fa39",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "icon_passive_pinwheel",
+      "path": "/assets/icons/passives/icon_passive_pinwheel.png",
+      "sha256": "2ccda25a8a75568b19c3b549e381a676ef0833541dc532567373c23a5a26819c",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "icon_passive_metronome",
+      "path": "/assets/icons/passives/icon_passive_metronome.png",
+      "sha256": "4ebb98118ab2bfa9a023f6a465acd93688923760c176b6b62d58ec227bec931b",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "icon_passive_pocket",
+      "path": "/assets/icons/passives/icon_passive_pocket.png",
+      "sha256": "8a207510b6a96a0e5ff7c93c43056b8900ee7df508e57de114cf91dae8fdb44f",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "icon_passive_cushion",
+      "path": "/assets/icons/passives/icon_passive_cushion.png",
+      "sha256": "8fa1598c283932983a4e85e90fc274acb15e50ec01b03693c339b61640894d77",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "icon_passive_tea",
+      "path": "/assets/icons/passives/icon_passive_tea.png",
+      "sha256": "cc2654be24a38d089d675ea21fcb297631f1778e8ea35ef47841a74e0a3ab8df",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "icon_passive_shoes",
+      "path": "/assets/icons/passives/icon_passive_shoes.png",
+      "sha256": "80a6adf3385eaae2ee6954e29ca6bd28850cf87c9bcadcc00cbbdf00daee5353",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "icon_passive_bell",
+      "path": "/assets/icons/passives/icon_passive_bell.png",
+      "sha256": "dc70a11ae9c0fd0f95721f9e555b8c0c5a08c29bfd4db159b1d238e157d7b993",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "icon_passive_basket",
+      "path": "/assets/icons/passives/icon_passive_basket.png",
+      "sha256": "ff8314917043f15a9ed61a8bb5ad3f8f81fae2a855d0ffc8be21c185a2586655",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "pickup_xp_small",
+      "path": "/assets/pickups/pickup_xp_small.png",
+      "sha256": "b34efdfa76683a1bd468a3d4ff58ec17f66960b944b1dcd00e48610cccac7637",
+      "width": 64,
+      "height": 64,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "pickup_xp_medium",
+      "path": "/assets/pickups/pickup_xp_medium.png",
+      "sha256": "e1a007246aadb600b01ea6afe35a6302066d712619f25399937374fc64fbd5ac",
+      "width": 64,
+      "height": 64,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "pickup_xp_large",
+      "path": "/assets/pickups/pickup_xp_large.png",
+      "sha256": "7b3fbf53ad0b2c176a81cc5bc28a9ef4dbc32c2744d5fce6815c08093b54b361",
+      "width": 64,
+      "height": 64,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "pickup_heal",
+      "path": "/assets/pickups/pickup_heal.png",
+      "sha256": "d4aa9fe8c63cb3c4a6c7fc8f2b2cf5b52c990519ee75d82d172c878236166fd8",
+      "width": 64,
+      "height": 64,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "pickup_magnet",
+      "path": "/assets/pickups/pickup_magnet.png",
+      "sha256": "f006f1f50e1ac49e8bbeb46e1ef47a1462369a2f83911b3633ef90950fc1544d",
+      "width": 64,
+      "height": 64,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "pickup_bomb",
+      "path": "/assets/pickups/pickup_bomb.png",
+      "sha256": "9fee36a2027ab70b2db5fe2c475b6f32026ff2ee2d573692df96f7f19c7c7df1",
+      "width": 64,
+      "height": 64,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "pickup_chest",
+      "path": "/assets/pickups/pickup_chest.png",
+      "sha256": "11bc179d0a9b0d5c8f58d614673a91b684a99da7518b097b381080afaccf8da4",
+      "width": 256,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "pickup_coin",
+      "path": "/assets/pickups/pickup_coin.png",
+      "sha256": "a6e44cc275d2d8bf301ca591a4c1441df681ea2eab5106b08bd9b12bde10e302",
+      "width": 64,
+      "height": 64,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "fx_hit",
+      "path": "/assets/effects/fx_hit.png",
+      "sha256": "e3351c280d74551404325a38be28b3a40876fdbda041b5ab6edbe1188b3f9a55",
+      "width": 64,
+      "height": 64,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "fx_pop",
+      "path": "/assets/effects/fx_pop.png",
+      "sha256": "31f1afce47003b1f1443762aaeac210b24a1b648fabda1085a1e2816698155a5",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "fx_levelup",
+      "path": "/assets/effects/fx_levelup.png",
+      "sha256": "3a09f3f972a54443d9cdbd5460bc2fd1b95e99e73b40a863e0626cc50cdcdbc3",
+      "width": 256,
+      "height": 256,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "fx_evolve",
+      "path": "/assets/effects/fx_evolve.png",
+      "sha256": "ed72100385e7c3001c860f181abd88baf4f5eeb68c175e3faf9b48c2d506a681",
+      "width": 256,
+      "height": 256,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "fx_heal",
+      "path": "/assets/effects/fx_heal.png",
+      "sha256": "42c9a9429226fa6906c3b276fd369ee336fd6b6b6841728123b9ea2be55a782d",
+      "width": 64,
+      "height": 64,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "fx_magnet",
+      "path": "/assets/effects/fx_magnet.png",
+      "sha256": "365fd2c6563d38b0738162863e263a10838f7249058cf88d49b8d8a83724afe2",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "fx_bomb",
+      "path": "/assets/effects/fx_bomb.png",
+      "sha256": "af32260570c69b39e719d8100d5dc9e377836d925bfd960ac2ba894e5e984783",
+      "width": 256,
+      "height": 256,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "fx_revive",
+      "path": "/assets/effects/fx_revive.png",
+      "sha256": "ceeee6359b3f1aa7dc4a365074a9e3bd9ff4a5af75c94428d94b363f1d3ec2c7",
+      "width": 256,
+      "height": 256,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "sfx_levelup",
+      "path": "/assets/audio/sfx/sfx_levelup.ogg",
+      "sha256": "27bc013f8ad5a7bdbf835866bb7813cfb26891df3db2f7ba4332f4cb21c4a345",
+      "duration": 0.7,
+      "channels": 1
+    },
+    {
+      "key": "sfx_evolve",
+      "path": "/assets/audio/sfx/sfx_evolve.ogg",
+      "sha256": "d4430e37cefd0510e5619e70828ab91461e0963db2d7c0863bafa07118e57e7d",
+      "duration": 1.2,
+      "channels": 1
+    },
+    {
+      "key": "sfx_chest",
+      "path": "/assets/audio/sfx/sfx_chest.ogg",
+      "sha256": "3abaffb3560489ee516253a3d8a36ee13dfc52ad6ea5161fb39d2e15e47acadc",
+      "duration": 0.8,
+      "channels": 1
+    },
+    {
+      "key": "sfx_button",
+      "path": "/assets/audio/sfx/sfx_button.ogg",
+      "sha256": "27b3146499d2bdbe99228b89a51d7a1bb9682d01f298e521f527360bf041f7ea",
+      "duration": 0.08,
+      "channels": 1
+    },
+    {
+      "key": "sfx_hurt",
+      "path": "/assets/audio/sfx/sfx_hurt.ogg",
+      "sha256": "902899a981f9419200866d6d67fce19a4ec3ebc97e1913c945fbfb3fe6a38bf8",
+      "duration": 0.22,
+      "channels": 1
+    },
+    {
+      "key": "sfx_heal",
+      "path": "/assets/audio/sfx/sfx_heal.ogg",
+      "sha256": "46ace72fe59bcc2f38d670093f19b6782bf11c6caf727d2ebc0733d6a22fb699",
+      "duration": 0.3,
+      "channels": 1
+    },
+    {
+      "key": "sfx_magnet",
+      "path": "/assets/audio/sfx/sfx_magnet.ogg",
+      "sha256": "6a15b18d6ba6ee26d94c013c89f28062790ff443163f21baae91b9e49f01f02c",
+      "duration": 0.5,
+      "channels": 1
+    },
+    {
+      "key": "sfx_coin",
+      "path": "/assets/audio/sfx/sfx_coin.ogg",
+      "sha256": "28704b6343e3cc6d41cba8c05f1593b12008c54bb835840d2453fd2557a4992c",
+      "duration": 0.12,
+      "channels": 1
+    },
+    {
+      "key": "sfx_telegraph",
+      "path": "/assets/audio/sfx/sfx_telegraph.ogg",
+      "sha256": "6c4b00f3f47d6f3f3c688fc80f8a3146597e77bcbd272304ba9c891cff6d5e31",
+      "duration": 0.35,
+      "channels": 1
+    },
+    {
+      "key": "sfx_boss",
+      "path": "/assets/audio/sfx/sfx_boss.ogg",
+      "sha256": "259b6ec6316efe435bcadff5ecc3518a15483f63369ff0a379e8dfc23be65ab4",
+      "duration": 1.1,
+      "channels": 1
+    },
+    {
+      "key": "sfx_revive",
+      "path": "/assets/audio/sfx/sfx_revive.ogg",
+      "sha256": "fb60b5de4b27a49a105bed4b075193de2d6395a296f55121fcc13ff1bfa05da4",
+      "duration": 0.7,
+      "channels": 1
+    },
+    {
+      "key": "sfx_gameover",
+      "path": "/assets/audio/sfx/sfx_gameover.ogg",
+      "sha256": "8cbf9d2e5f398335910021199d2a04edab61bf84f54763894b2aae505f04a0aa",
+      "duration": 1.8,
+      "channels": 1
+    },
+    {
+      "key": "ui_title_logo",
+      "path": "/assets/ui/ui_title_logo.png",
+      "sha256": "ebc96c9d23e5d7e546a903a085d7826ed36b5accabc44bfef1300dfbd0ab4a20",
+      "width": 768,
+      "height": 256,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "ui_recommend_badge",
+      "path": "/assets/ui/ui_recommend_badge.png",
+      "sha256": "b79a76b13a86ccfa41647a378e8b8da8ba83221c1b1a1a39f467d0471a9929d2",
+      "width": 128,
+      "height": 48,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "ui_lock",
+      "path": "/assets/ui/ui_lock.png",
+      "sha256": "68f2aaf3a0a30c3eec9fd61efaa907c653e948e6166717b48d57b6db34415e05",
+      "width": 64,
+      "height": 64,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "ui_result",
+      "path": "/assets/ui/ui_result.png",
+      "sha256": "2f353f3090c30bd55746045f9618ac8fde8e6e0affc304d52184321d8e6643d6",
+      "width": 512,
+      "height": 192,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "sfx_bomb",
+      "path": "/assets/audio/sfx/sfx_bomb.ogg",
+      "sha256": "b1991773a5588789de3b8c6f9a883983cca9b039f31c47b7908db51d781b1cec",
+      "duration": 0.45,
+      "channels": 1
+    },
+    {
+      "key": "sfx_unlock",
+      "path": "/assets/audio/sfx/sfx_unlock.ogg",
+      "sha256": "16d59dcf9d5c0e280493c26e36a33665aaa12439e69cb884874ff5f1c407c197",
+      "duration": 0.9,
+      "channels": 1
+    },
+    {
+      "key": "sfx_clear",
+      "path": "/assets/audio/sfx/sfx_clear.ogg",
+      "sha256": "ee32a866adb76f84d2df9f0f15b3dbae1a7e1295009ddb5ff4f4823f440ae398",
+      "duration": 2.5,
+      "channels": 1
+    },
+    {
+      "key": "sfx_combo",
+      "path": "/assets/audio/sfx/sfx_combo.ogg",
+      "sha256": "fba7f426c62d8194b4a5d1f79297450a4b703d494c7bbf15d3a2ea7fc38d41a5",
+      "duration": 0.3,
+      "channels": 1
+    },
+    {
+      "key": "tile_meadow",
+      "path": "/assets/tiles/tile_meadow.png",
+      "sha256": "bc0d4f80d845b36d513fb3175f338cf85b0f3a7775e39e41573d831f3b9368c1",
+      "width": 256,
+      "height": 256,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "key": "sfx_block_low",
+      "path": "/assets/audio/sfx/sfx_block_low.ogg",
+      "sha256": "6046f7c808461ad953bb293e40461a9a2a51e4acbbbd3dc712c478ebed4076aa",
+      "duration": 0.12,
+      "channels": 1
+    },
+    {
+      "key": "sfx_block_mid",
+      "path": "/assets/audio/sfx/sfx_block_mid.ogg",
+      "sha256": "0848f43fd92ac58ccfa0a9c1fc281b97f125aaf30600ed2c1fc6013bcd1aa6eb",
+      "duration": 0.12,
+      "channels": 1
+    },
+    {
+      "key": "sfx_block_high",
+      "path": "/assets/audio/sfx/sfx_block_high.ogg",
+      "sha256": "13bfaae35d8bf114a247223fbd74a7a02c8cb6df31aca5104ce8d4df7640093a",
+      "duration": 0.12,
+      "channels": 1
+    },
+    {
+      "key": "sfx_combo_low",
+      "path": "/assets/audio/sfx/sfx_combo_low.ogg",
+      "sha256": "c64b9301ea40326dbae0818cc56c0488d8ee69687918d0b5218138dfcbb9b3d8",
+      "duration": 0.3,
+      "channels": 1
+    },
+    {
+      "key": "sfx_combo_mid",
+      "path": "/assets/audio/sfx/sfx_combo_mid.ogg",
+      "sha256": "20cde83bac79fe84d32b42d000c6bbcfd7f62b73ab51b5a8311ac94504732378",
+      "duration": 0.3,
+      "channels": 1
+    },
+    {
+      "key": "sfx_combo_high",
+      "path": "/assets/audio/sfx/sfx_combo_high.ogg",
+      "sha256": "2ccd5bd30d1feddafec92d701958448f0795212256f2e753c30300c0f159a865",
+      "duration": 0.3,
+      "channels": 1
+    },
+    {
+      "key": "portrait_anni",
+      "path": "/assets/characters/anni/portrait.png",
+      "sha256": "cc7cc179e92de7394e9933592ac997ee8363990fd0e19767b95bc82dda504290",
+      "width": 256,
+      "height": 256,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "portrait_mongi",
+      "path": "/assets/characters/mongi/portrait.png",
+      "sha256": "03a88a0752412b43952ec0e5acb635d055f36f5bd93a778ed88d8011eaa98ac2",
+      "width": 256,
+      "height": 256,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "portrait_blue",
+      "path": "/assets/characters/blue/portrait.png",
+      "sha256": "5d0f7fe3138e3117ae7da29da60d083d300faee2e1d65e5730a4ca7d781698f1",
+      "width": 256,
+      "height": 256,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "portrait_mickey",
+      "path": "/assets/characters/mickey/portrait.png",
+      "sha256": "16aeed5cb6b30f883b15a7cb3f2ff3d747757bc47017eee3c6105bdcd969edb5",
+      "width": 256,
+      "height": 256,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "portrait_ari",
+      "path": "/assets/characters/ari/portrait.png",
+      "sha256": "0ecd2be4b4afd54f939335bb19b03df3075fd1558004a34f54a3b393f19b7176",
+      "width": 256,
+      "height": 256,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "portrait_lucy",
+      "path": "/assets/characters/lucy/portrait.png",
+      "sha256": "f5be0b650c67903d2488d9d19e5a35d8693bdd0c528a8aef8dbf48e07f2f79ab",
+      "width": 256,
+      "height": 256,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "portrait_mao",
+      "path": "/assets/characters/mao/portrait.png",
+      "sha256": "ee0e5f1f9d0c9e838ce9dabcdb7789516e0271db93b8b226de0dae97f4f6e73f",
+      "width": 256,
+      "height": 256,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "icon_upgrade_wellness",
+      "path": "/assets/icons/passives/icon_upgrade_wellness.png",
+      "sha256": "f053f4c29cc2c2ca814c89521d6ae793a3cacaeac5ca796d283a4c6c7cd9a72f",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "icon_upgrade_padding",
+      "path": "/assets/icons/passives/icon_upgrade_padding.png",
+      "sha256": "7ca5c0477af0564ac4e4c5ad2d4cd8199d7b2a442923bf561ff7dd5dad5af129",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "icon_upgrade_footwork",
+      "path": "/assets/icons/passives/icon_upgrade_footwork.png",
+      "sha256": "cce624fe05508eafa753da250308fd78ce8a6b8a67269547412072a9653abf66",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "icon_upgrade_wide_picnic",
+      "path": "/assets/icons/passives/icon_upgrade_wide_picnic.png",
+      "sha256": "5038cd228492bbb2313aa6f1b30bef5fb1ce52e79756caa9f255d542f428b889",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "icon_upgrade_breeze",
+      "path": "/assets/icons/passives/icon_upgrade_breeze.png",
+      "sha256": "5d3b5e787387a450763583a3944d5a2b38ec13130a6878c80d7584430453ce2e",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "icon_upgrade_long_play",
+      "path": "/assets/icons/passives/icon_upgrade_long_play.png",
+      "sha256": "6b695c075618c629ae496ad178ac72253f11418e003cc3c2ec165874c374159e",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "icon_upgrade_extra_share",
+      "path": "/assets/icons/passives/icon_upgrade_extra_share.png",
+      "sha256": "e1578bdb8a92e4f5201885bea02efbdb32817149a50491954d9ef63470aa1779",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "icon_upgrade_rhythm",
+      "path": "/assets/icons/passives/icon_upgrade_rhythm.png",
+      "sha256": "835e64eb50d0be6f428e4aea01c399b3884d564829ebe32f6978a0a891770cd3",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "icon_upgrade_smile",
+      "path": "/assets/icons/passives/icon_upgrade_smile.png",
+      "sha256": "eeddbc0dd574153127268bed5e2bdef1878b7aa0a5a1834a6e8421d4af47b49e",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "icon_upgrade_study",
+      "path": "/assets/icons/passives/icon_upgrade_study.png",
+      "sha256": "68db4bb79a0b3f10d2da87af81ae48f47a80dc5a482c442609840bc54fc17cd0",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "icon_upgrade_collect",
+      "path": "/assets/icons/passives/icon_upgrade_collect.png",
+      "sha256": "a7311c0dea4e48639b7e42f82e6f489ad48e5274d98b014e1de6b0f08618d58a",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "icon_upgrade_encore",
+      "path": "/assets/icons/passives/icon_upgrade_encore.png",
+      "sha256": "4ceb300819492e24d1b00a2da66537d6f9b762d529f2effad80173237f24d29f",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "icon_upgrade_coin_ribbon",
+      "path": "/assets/icons/passives/icon_upgrade_coin_ribbon.png",
+      "sha256": "003a2cfcaf2cbef898979eb282ad93495209f3b0983738f4c48824d5a9fa6318",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "icon_upgrade_choices",
+      "path": "/assets/icons/passives/icon_upgrade_choices.png",
+      "sha256": "0e877557f85348174db28e43f13d9e1ac90b5a03d07bf246a0e57fde81594d00",
+      "width": 128,
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "tile_path",
+      "path": "/assets/tiles/tile_path.png",
+      "sha256": "8cea4107d9d1c770edca27f043e9a7f14c57d5a6d5323214263d248e47d51355",
+      "width": 256,
+      "height": 256,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "key": "deco_flowers",
+      "path": "/assets/props/deco_flowers.png",
+      "sha256": "7ab94d14f60202561284c7961addd89f1e4fe03dcc1ba1aa79877c0c46c2f245",
+      "width": 256,
+      "height": 256,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "deco_stump",
+      "path": "/assets/props/deco_stump.png",
+      "sha256": "5b78683d2c86b61bbf27046e4fa8520ff29c8d18dea933e66b3bdbcdfc520b8e",
+      "width": 256,
+      "height": 256,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "deco_picnic",
+      "path": "/assets/props/deco_picnic.png",
+      "sha256": "d406ffd1368c21f8bc1918d8cce6250ae1a09f9e70ffcf83fedcb8783acdda4f",
+      "width": 256,
+      "height": 256,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "character_anni_hurt",
+      "path": "/assets/characters/anni/hurt.png",
+      "sha256": "fcdcdb9c0308fa9ad0c47d6a19392454782c81cd2b6d240104f1b3f0187b8492",
+      "width": 179,
+      "height": 264,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "character_anni_win",
+      "path": "/assets/characters/anni/win.png",
+      "sha256": "906d858dfcc0fce25d37c3089205242484f383acb62a1d370a75cd57ca35b8c3",
+      "width": 179,
+      "height": 264,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "character_mongi_hurt",
+      "path": "/assets/characters/mongi/hurt.png",
+      "sha256": "68e56382b08955803c467e237541c139cd4d53b620d40a9d3cf0810bcf1a421d",
+      "width": 197,
+      "height": 264,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "character_mongi_win",
+      "path": "/assets/characters/mongi/win.png",
+      "sha256": "a0c50851f05b384e48c73fad15d41155e3db0efde6ace126ba223ed32539e933",
+      "width": 197,
+      "height": 264,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "character_blue_hurt",
+      "path": "/assets/characters/blue/hurt.png",
+      "sha256": "d122bd12643bb253362fdb4562fe401ca363853c13dda2c0aba11f941f75c9ed",
+      "width": 207,
+      "height": 264,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "character_blue_win",
+      "path": "/assets/characters/blue/win.png",
+      "sha256": "1f55c5259b8d9b5630f43ff7e97b8cf3ffeca56b6228979f1c08a9e924fd03f9",
+      "width": 207,
+      "height": 264,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "character_mickey_hurt",
+      "path": "/assets/characters/mickey/hurt.png",
+      "sha256": "683d15023bfd0469f8be991030983032876cb108c108f9349600ee8a8178f350",
+      "width": 220,
+      "height": 264,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "character_mickey_win",
+      "path": "/assets/characters/mickey/win.png",
+      "sha256": "b2a7a043934bd6c41f9913c91894d096c36ba81db35ef675ba60bac2f4e736ad",
+      "width": 220,
+      "height": 264,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "character_ari_hurt",
+      "path": "/assets/characters/ari/hurt.png",
+      "sha256": "0fab9c833a3e238bffcb17b6cb6a7f873d663cbdb99f51abcd056d27ab6709cd",
+      "width": 362,
+      "height": 264,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "character_ari_win",
+      "path": "/assets/characters/ari/win.png",
+      "sha256": "81442f7c1319547082e4cde82c71f189898d593031bd76f544566ca195e67495",
+      "width": 362,
+      "height": 264,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "character_lucy_hurt",
+      "path": "/assets/characters/lucy/hurt.png",
+      "sha256": "38ae971cf912c72a28dc10dc46cbd51498c07abe7976a2ad0e857850a20eb108",
+      "width": 181,
+      "height": 264,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "character_lucy_win",
+      "path": "/assets/characters/lucy/win.png",
+      "sha256": "58c5d10fcd204c7e2758074a3b5c7ffad292e846f5d9e94e255a4895d459dc0c",
+      "width": 181,
+      "height": 264,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "character_mao_hurt",
+      "path": "/assets/characters/mao/hurt.png",
+      "sha256": "0edaa353e1ea3de85ead1e75793cddec9dc2281584426c42276e992a6fceee7d",
+      "width": 201,
+      "height": 264,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "key": "character_mao_win",
+      "path": "/assets/characters/mao/win.png",
+      "sha256": "450412dd2da27d7cd27806ec863720b16599e93fb4485d229416ec080ee16acc",
+      "width": 201,
+      "height": 264,
+      "alphaRange": [
+        0,
+        255
+      ]
+    }
+  ]
+}

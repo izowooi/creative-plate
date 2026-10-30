@@ -1,0 +1,1178 @@
+[
+  {
+    "key": "character_anni_base",
+    "priority": "P0",
+    "kind": "character_pose",
+    "status": "ready",
+    "path": "/assets/characters/anni/sprite.png"
+  },
+  {
+    "key": "portrait_anni",
+    "priority": "P1",
+    "kind": "portrait",
+    "status": "ready",
+    "path": "/assets/characters/anni/portrait.png"
+  },
+  {
+    "key": "character_anni_hurt",
+    "priority": "P2",
+    "kind": "character_pose",
+    "status": "ready",
+    "path": "/assets/characters/anni/hurt.png"
+  },
+  {
+    "key": "character_anni_win",
+    "priority": "P2",
+    "kind": "character_pose",
+    "status": "ready",
+    "path": "/assets/characters/anni/win.png"
+  },
+  {
+    "key": "character_mongi_base",
+    "priority": "P0",
+    "kind": "character_pose",
+    "status": "ready",
+    "path": "/assets/characters/mongi/sprite.png"
+  },
+  {
+    "key": "portrait_mongi",
+    "priority": "P1",
+    "kind": "portrait",
+    "status": "ready",
+    "path": "/assets/characters/mongi/portrait.png"
+  },
+  {
+    "key": "character_mongi_hurt",
+    "priority": "P2",
+    "kind": "character_pose",
+    "status": "ready",
+    "path": "/assets/characters/mongi/hurt.png"
+  },
+  {
+    "key": "character_mongi_win",
+    "priority": "P2",
+    "kind": "character_pose",
+    "status": "ready",
+    "path": "/assets/characters/mongi/win.png"
+  },
+  {
+    "key": "character_blue_base",
+    "priority": "P0",
+    "kind": "character_pose",
+    "status": "ready",
+    "path": "/assets/characters/blue/sprite.png"
+  },
+  {
+    "key": "portrait_blue",
+    "priority": "P1",
+    "kind": "portrait",
+    "status": "ready",
+    "path": "/assets/characters/blue/portrait.png"
+  },
+  {
+    "key": "character_blue_hurt",
+    "priority": "P2",
+    "kind": "character_pose",
+    "status": "ready",
+    "path": "/assets/characters/blue/hurt.png"
+  },
+  {
+    "key": "character_blue_win",
+    "priority": "P2",
+    "kind": "character_pose",
+    "status": "ready",
+    "path": "/assets/characters/blue/win.png"
+  },
+  {
+    "key": "character_mickey_base",
+    "priority": "P0",
+    "kind": "character_pose",
+    "status": "ready",
+    "path": "/assets/characters/mickey/sprite.png"
+  },
+  {
+    "key": "portrait_mickey",
+    "priority": "P1",
+    "kind": "portrait",
+    "status": "ready",
+    "path": "/assets/characters/mickey/portrait.png"
+  },
+  {
+    "key": "character_mickey_hurt",
+    "priority": "P2",
+    "kind": "character_pose",
+    "status": "ready",
+    "path": "/assets/characters/mickey/hurt.png"
+  },
+  {
+    "key": "character_mickey_win",
+    "priority": "P2",
+    "kind": "character_pose",
+    "status": "ready",
+    "path": "/assets/characters/mickey/win.png"
+  },
+  {
+    "key": "character_ari_base",
+    "priority": "P0",
+    "kind": "character_pose",
+    "status": "ready",
+    "path": "/assets/characters/ari/sprite.png"
+  },
+  {
+    "key": "portrait_ari",
+    "priority": "P1",
+    "kind": "portrait",
+    "status": "ready",
+    "path": "/assets/characters/ari/portrait.png"
+  },
+  {
+    "key": "character_ari_hurt",
+    "priority": "P2",
+    "kind": "character_pose",
+    "status": "ready",
+    "path": "/assets/characters/ari/hurt.png"
+  },
+  {
+    "key": "character_ari_win",
+    "priority": "P2",
+    "kind": "character_pose",
+    "status": "ready",
+    "path": "/assets/characters/ari/win.png"
+  },
+  {
+    "key": "character_lucy_base",
+    "priority": "P0",
+    "kind": "character_pose",
+    "status": "ready",
+    "path": "/assets/characters/lucy/sprite.png"
+  },
+  {
+    "key": "portrait_lucy",
+    "priority": "P1",
+    "kind": "portrait",
+    "status": "ready",
+    "path": "/assets/characters/lucy/portrait.png"
+  },
+  {
+    "key": "character_lucy_hurt",
+    "priority": "P2",
+    "kind": "character_pose",
+    "status": "ready",
+    "path": "/assets/characters/lucy/hurt.png"
+  },
+  {
+    "key": "character_lucy_win",
+    "priority": "P2",
+    "kind": "character_pose",
+    "status": "ready",
+    "path": "/assets/characters/lucy/win.png"
+  },
+  {
+    "key": "character_mao_base",
+    "priority": "P0",
+    "kind": "character_pose",
+    "status": "ready",
+    "path": "/assets/characters/mao/sprite.png"
+  },
+  {
+    "key": "portrait_mao",
+    "priority": "P1",
+    "kind": "portrait",
+    "status": "ready",
+    "path": "/assets/characters/mao/portrait.png"
+  },
+  {
+    "key": "character_mao_hurt",
+    "priority": "P2",
+    "kind": "character_pose",
+    "status": "ready",
+    "path": "/assets/characters/mao/hurt.png"
+  },
+  {
+    "key": "character_mao_win",
+    "priority": "P2",
+    "kind": "character_pose",
+    "status": "ready",
+    "path": "/assets/characters/mao/win.png"
+  },
+  {
+    "key": "raccoon",
+    "priority": "P0",
+    "kind": "enemy",
+    "status": "ready",
+    "path": "/assets/enemies/raccoon.png"
+  },
+  {
+    "key": "mole",
+    "priority": "P0",
+    "kind": "enemy",
+    "status": "ready",
+    "path": "/assets/enemies/mole.png"
+  },
+  {
+    "key": "crow",
+    "priority": "P0",
+    "kind": "enemy",
+    "status": "ready",
+    "path": "/assets/enemies/crow.png"
+  },
+  {
+    "key": "bee",
+    "priority": "P0",
+    "kind": "enemy",
+    "status": "ready",
+    "path": "/assets/enemies/bee.png"
+  },
+  {
+    "key": "hedgehog",
+    "priority": "P0",
+    "kind": "enemy",
+    "status": "ready",
+    "path": "/assets/enemies/hedgehog.png"
+  },
+  {
+    "key": "boar",
+    "priority": "P0",
+    "kind": "enemy",
+    "status": "ready",
+    "path": "/assets/enemies/boar.png"
+  },
+  {
+    "key": "lamb",
+    "priority": "P0",
+    "kind": "enemy",
+    "status": "ready",
+    "path": "/assets/enemies/lamb.png"
+  },
+  {
+    "key": "squirrel",
+    "priority": "P0",
+    "kind": "enemy",
+    "status": "ready",
+    "path": "/assets/enemies/squirrel.png"
+  },
+  {
+    "key": "otter",
+    "priority": "P0",
+    "kind": "enemy",
+    "status": "ready",
+    "path": "/assets/enemies/otter.png"
+  },
+  {
+    "key": "elite_raccoon",
+    "priority": "P0",
+    "kind": "enemy",
+    "status": "ready",
+    "path": "/assets/enemies/elite_raccoon.png"
+  },
+  {
+    "key": "elite_hedgehog",
+    "priority": "P0",
+    "kind": "enemy",
+    "status": "ready",
+    "path": "/assets/enemies/elite_hedgehog.png"
+  },
+  {
+    "key": "elite_otter",
+    "priority": "P0",
+    "kind": "enemy",
+    "status": "ready",
+    "path": "/assets/enemies/elite_otter.png"
+  },
+  {
+    "key": "boss_capybara",
+    "priority": "P0",
+    "kind": "boss",
+    "status": "ready",
+    "path": "/assets/bosses/boss_capybara.png"
+  },
+  {
+    "key": "elite_ring",
+    "priority": "P0",
+    "kind": "effect",
+    "status": "ready",
+    "path": "/assets/effects/elite_ring.png"
+  },
+  {
+    "key": "boss_ring_projectile",
+    "priority": "P0",
+    "kind": "projectile",
+    "status": "ready",
+    "path": "/assets/projectiles/boss_ring_projectile.png"
+  },
+  {
+    "key": "danger_arrow",
+    "priority": "P0",
+    "kind": "effect",
+    "status": "ready",
+    "path": "/assets/effects/danger_arrow.png"
+  },
+  {
+    "key": "danger_ring",
+    "priority": "P0",
+    "kind": "effect",
+    "status": "ready",
+    "path": "/assets/effects/danger_ring.png"
+  },
+  {
+    "key": "weapon_petal",
+    "priority": "P0",
+    "kind": "projectile",
+    "status": "ready",
+    "path": "/assets/projectiles/weapon_petal.png"
+  },
+  {
+    "key": "evolution_bloom_parade",
+    "priority": "P0",
+    "kind": "effect",
+    "status": "ready",
+    "path": "/assets/effects/evolution_bloom_parade.png"
+  },
+  {
+    "key": "weapon_hoop",
+    "priority": "P0",
+    "kind": "projectile",
+    "status": "ready",
+    "path": "/assets/projectiles/weapon_hoop.png"
+  },
+  {
+    "key": "evolution_acorn_picnic",
+    "priority": "P0",
+    "kind": "effect",
+    "status": "ready",
+    "path": "/assets/effects/evolution_acorn_picnic.png"
+  },
+  {
+    "key": "weapon_bubble_ball",
+    "priority": "P0",
+    "kind": "projectile",
+    "status": "ready",
+    "path": "/assets/projectiles/weapon_bubble_ball.png"
+  },
+  {
+    "key": "evolution_bubble_cuddle",
+    "priority": "P0",
+    "kind": "effect",
+    "status": "ready",
+    "path": "/assets/effects/evolution_bubble_cuddle.png"
+  },
+  {
+    "key": "weapon_puddle",
+    "priority": "P0",
+    "kind": "effect",
+    "status": "ready",
+    "path": "/assets/effects/weapon_puddle.png"
+  },
+  {
+    "key": "evolution_jelly_constellation",
+    "priority": "P0",
+    "kind": "effect",
+    "status": "ready",
+    "path": "/assets/effects/evolution_jelly_constellation.png"
+  },
+  {
+    "key": "weapon_cloud_nest",
+    "priority": "P0",
+    "kind": "projectile",
+    "status": "ready",
+    "path": "/assets/projectiles/weapon_cloud_nest.png"
+  },
+  {
+    "key": "evolution_cloud_post",
+    "priority": "P0",
+    "kind": "effect",
+    "status": "ready",
+    "path": "/assets/effects/evolution_cloud_post.png"
+  },
+  {
+    "key": "weapon_glitter_string",
+    "priority": "P0",
+    "kind": "effect",
+    "status": "ready",
+    "path": "/assets/effects/weapon_glitter_string.png"
+  },
+  {
+    "key": "evolution_ribbon_dance",
+    "priority": "P0",
+    "kind": "effect",
+    "status": "ready",
+    "path": "/assets/effects/evolution_ribbon_dance.png"
+  },
+  {
+    "key": "weapon_bamboo_clap",
+    "priority": "P0",
+    "kind": "effect",
+    "status": "ready",
+    "path": "/assets/effects/weapon_bamboo_clap.png"
+  },
+  {
+    "key": "evolution_bamboo_playground",
+    "priority": "P0",
+    "kind": "effect",
+    "status": "ready",
+    "path": "/assets/effects/evolution_bamboo_playground.png"
+  },
+  {
+    "key": "weapon_blanket",
+    "priority": "P0",
+    "kind": "effect",
+    "status": "ready",
+    "path": "/assets/effects/weapon_blanket.png"
+  },
+  {
+    "key": "weapon_paper_glider",
+    "priority": "P0",
+    "kind": "projectile",
+    "status": "ready",
+    "path": "/assets/projectiles/weapon_paper_glider.png"
+  },
+  {
+    "key": "weapon_popcorn",
+    "priority": "P0",
+    "kind": "projectile",
+    "status": "ready",
+    "path": "/assets/projectiles/weapon_popcorn.png"
+  },
+  {
+    "key": "weapon_pudding",
+    "priority": "P0",
+    "kind": "effect",
+    "status": "ready",
+    "path": "/assets/effects/weapon_pudding.png"
+  },
+  {
+    "key": "weapon_marshmallow",
+    "priority": "P0",
+    "kind": "projectile",
+    "status": "ready",
+    "path": "/assets/projectiles/weapon_marshmallow.png"
+  },
+  {
+    "key": "weapon_beach_ball",
+    "priority": "P0",
+    "kind": "projectile",
+    "status": "ready",
+    "path": "/assets/projectiles/weapon_beach_ball.png"
+  },
+  {
+    "key": "weapon_ribbon_wheel",
+    "priority": "P0",
+    "kind": "projectile",
+    "status": "ready",
+    "path": "/assets/projectiles/weapon_ribbon_wheel.png"
+  },
+  {
+    "key": "icon_weapon_petal",
+    "priority": "P0",
+    "kind": "icon",
+    "status": "ready",
+    "path": "/assets/icons/weapons/icon_weapon_petal.png"
+  },
+  {
+    "key": "icon_evolution_bloom_parade",
+    "priority": "P0",
+    "kind": "icon",
+    "status": "ready",
+    "path": "/assets/icons/weapons/icon_evolution_bloom_parade.png"
+  },
+  {
+    "key": "icon_weapon_hoop",
+    "priority": "P0",
+    "kind": "icon",
+    "status": "ready",
+    "path": "/assets/icons/weapons/icon_weapon_hoop.png"
+  },
+  {
+    "key": "icon_evolution_acorn_picnic",
+    "priority": "P0",
+    "kind": "icon",
+    "status": "ready",
+    "path": "/assets/icons/weapons/icon_evolution_acorn_picnic.png"
+  },
+  {
+    "key": "icon_weapon_bubble_ball",
+    "priority": "P0",
+    "kind": "icon",
+    "status": "ready",
+    "path": "/assets/icons/weapons/icon_weapon_bubble_ball.png"
+  },
+  {
+    "key": "icon_evolution_bubble_cuddle",
+    "priority": "P0",
+    "kind": "icon",
+    "status": "ready",
+    "path": "/assets/icons/weapons/icon_evolution_bubble_cuddle.png"
+  },
+  {
+    "key": "icon_weapon_puddle",
+    "priority": "P0",
+    "kind": "icon",
+    "status": "ready",
+    "path": "/assets/icons/weapons/icon_weapon_puddle.png"
+  },
+  {
+    "key": "icon_evolution_jelly_constellation",
+    "priority": "P0",
+    "kind": "icon",
+    "status": "ready",
+    "path": "/assets/icons/weapons/icon_evolution_jelly_constellation.png"
+  },
+  {
+    "key": "icon_weapon_cloud_nest",
+    "priority": "P0",
+    "kind": "icon",
+    "status": "ready",
+    "path": "/assets/icons/weapons/icon_weapon_cloud_nest.png"
+  },
+  {
+    "key": "icon_evolution_cloud_post",
+    "priority": "P0",
+    "kind": "icon",
+    "status": "ready",
+    "path": "/assets/icons/weapons/icon_evolution_cloud_post.png"
+  },
+  {
+    "key": "icon_weapon_glitter_string",
+    "priority": "P0",
+    "kind": "icon",
+    "status": "ready",
+    "path": "/assets/icons/weapons/icon_weapon_glitter_string.png"
+  },
+  {
+    "key": "icon_evolution_ribbon_dance",
+    "priority": "P0",
+    "kind": "icon",
+    "status": "ready",
+    "path": "/assets/icons/weapons/icon_evolution_ribbon_dance.png"
+  },
+  {
+    "key": "icon_weapon_bamboo_clap",
+    "priority": "P0",
+    "kind": "icon",
+    "status": "ready",
+    "path": "/assets/icons/weapons/icon_weapon_bamboo_clap.png"
+  },
+  {
+    "key": "icon_evolution_bamboo_playground",
+    "priority": "P0",
+    "kind": "icon",
+    "status": "ready",
+    "path": "/assets/icons/weapons/icon_evolution_bamboo_playground.png"
+  },
+  {
+    "key": "icon_weapon_blanket",
+    "priority": "P0",
+    "kind": "icon",
+    "status": "ready",
+    "path": "/assets/icons/weapons/icon_weapon_blanket.png"
+  },
+  {
+    "key": "icon_weapon_paper_glider",
+    "priority": "P0",
+    "kind": "icon",
+    "status": "ready",
+    "path": "/assets/icons/weapons/icon_weapon_paper_glider.png"
+  },
+  {
+    "key": "icon_weapon_popcorn",
+    "priority": "P0",
+    "kind": "icon",
+    "status": "ready",
+    "path": "/assets/icons/weapons/icon_weapon_popcorn.png"
+  },
+  {
+    "key": "icon_weapon_pudding",
+    "priority": "P0",
+    "kind": "icon",
+    "status": "ready",
+    "path": "/assets/icons/weapons/icon_weapon_pudding.png"
+  },
+  {
+    "key": "icon_weapon_marshmallow",
+    "priority": "P0",
+    "kind": "icon",
+    "status": "ready",
+    "path": "/assets/icons/weapons/icon_weapon_marshmallow.png"
+  },
+  {
+    "key": "icon_weapon_beach_ball",
+    "priority": "P0",
+    "kind": "icon",
+    "status": "ready",
+    "path": "/assets/icons/weapons/icon_weapon_beach_ball.png"
+  },
+  {
+    "key": "icon_weapon_ribbon_wheel",
+    "priority": "P0",
+    "kind": "icon",
+    "status": "ready",
+    "path": "/assets/icons/weapons/icon_weapon_ribbon_wheel.png"
+  },
+  {
+    "key": "icon_passive_sprout",
+    "priority": "P0",
+    "kind": "icon",
+    "status": "ready",
+    "path": "/assets/icons/passives/icon_passive_sprout.png"
+  },
+  {
+    "key": "icon_passive_knot",
+    "priority": "P0",
+    "kind": "icon",
+    "status": "ready",
+    "path": "/assets/icons/passives/icon_passive_knot.png"
+  },
+  {
+    "key": "icon_passive_pad",
+    "priority": "P0",
+    "kind": "icon",
+    "status": "ready",
+    "path": "/assets/icons/passives/icon_passive_pad.png"
+  },
+  {
+    "key": "icon_passive_picnic",
+    "priority": "P0",
+    "kind": "icon",
+    "status": "ready",
+    "path": "/assets/icons/passives/icon_passive_picnic.png"
+  },
+  {
+    "key": "icon_passive_pinwheel",
+    "priority": "P0",
+    "kind": "icon",
+    "status": "ready",
+    "path": "/assets/icons/passives/icon_passive_pinwheel.png"
+  },
+  {
+    "key": "icon_passive_metronome",
+    "priority": "P0",
+    "kind": "icon",
+    "status": "ready",
+    "path": "/assets/icons/passives/icon_passive_metronome.png"
+  },
+  {
+    "key": "icon_passive_pocket",
+    "priority": "P0",
+    "kind": "icon",
+    "status": "ready",
+    "path": "/assets/icons/passives/icon_passive_pocket.png"
+  },
+  {
+    "key": "icon_passive_cushion",
+    "priority": "P0",
+    "kind": "icon",
+    "status": "ready",
+    "path": "/assets/icons/passives/icon_passive_cushion.png"
+  },
+  {
+    "key": "icon_passive_tea",
+    "priority": "P0",
+    "kind": "icon",
+    "status": "ready",
+    "path": "/assets/icons/passives/icon_passive_tea.png"
+  },
+  {
+    "key": "icon_passive_shoes",
+    "priority": "P0",
+    "kind": "icon",
+    "status": "ready",
+    "path": "/assets/icons/passives/icon_passive_shoes.png"
+  },
+  {
+    "key": "icon_passive_bell",
+    "priority": "P0",
+    "kind": "icon",
+    "status": "ready",
+    "path": "/assets/icons/passives/icon_passive_bell.png"
+  },
+  {
+    "key": "icon_passive_basket",
+    "priority": "P0",
+    "kind": "icon",
+    "status": "ready",
+    "path": "/assets/icons/passives/icon_passive_basket.png"
+  },
+  {
+    "key": "icon_upgrade_wellness",
+    "priority": "P1",
+    "kind": "icon",
+    "status": "ready",
+    "path": "/assets/icons/passives/icon_upgrade_wellness.png"
+  },
+  {
+    "key": "icon_upgrade_padding",
+    "priority": "P1",
+    "kind": "icon",
+    "status": "ready",
+    "path": "/assets/icons/passives/icon_upgrade_padding.png"
+  },
+  {
+    "key": "icon_upgrade_footwork",
+    "priority": "P1",
+    "kind": "icon",
+    "status": "ready",
+    "path": "/assets/icons/passives/icon_upgrade_footwork.png"
+  },
+  {
+    "key": "icon_upgrade_wide_picnic",
+    "priority": "P1",
+    "kind": "icon",
+    "status": "ready",
+    "path": "/assets/icons/passives/icon_upgrade_wide_picnic.png"
+  },
+  {
+    "key": "icon_upgrade_breeze",
+    "priority": "P1",
+    "kind": "icon",
+    "status": "ready",
+    "path": "/assets/icons/passives/icon_upgrade_breeze.png"
+  },
+  {
+    "key": "icon_upgrade_long_play",
+    "priority": "P1",
+    "kind": "icon",
+    "status": "ready",
+    "path": "/assets/icons/passives/icon_upgrade_long_play.png"
+  },
+  {
+    "key": "icon_upgrade_extra_share",
+    "priority": "P1",
+    "kind": "icon",
+    "status": "ready",
+    "path": "/assets/icons/passives/icon_upgrade_extra_share.png"
+  },
+  {
+    "key": "icon_upgrade_rhythm",
+    "priority": "P1",
+    "kind": "icon",
+    "status": "ready",
+    "path": "/assets/icons/passives/icon_upgrade_rhythm.png"
+  },
+  {
+    "key": "icon_upgrade_smile",
+    "priority": "P1",
+    "kind": "icon",
+    "status": "ready",
+    "path": "/assets/icons/passives/icon_upgrade_smile.png"
+  },
+  {
+    "key": "icon_upgrade_study",
+    "priority": "P1",
+    "kind": "icon",
+    "status": "ready",
+    "path": "/assets/icons/passives/icon_upgrade_study.png"
+  },
+  {
+    "key": "icon_upgrade_collect",
+    "priority": "P1",
+    "kind": "icon",
+    "status": "ready",
+    "path": "/assets/icons/passives/icon_upgrade_collect.png"
+  },
+  {
+    "key": "icon_upgrade_encore",
+    "priority": "P1",
+    "kind": "icon",
+    "status": "ready",
+    "path": "/assets/icons/passives/icon_upgrade_encore.png"
+  },
+  {
+    "key": "icon_upgrade_coin_ribbon",
+    "priority": "P1",
+    "kind": "icon",
+    "status": "ready",
+    "path": "/assets/icons/passives/icon_upgrade_coin_ribbon.png"
+  },
+  {
+    "key": "icon_upgrade_choices",
+    "priority": "P1",
+    "kind": "icon",
+    "status": "ready",
+    "path": "/assets/icons/passives/icon_upgrade_choices.png"
+  },
+  {
+    "key": "pickup_xp_small",
+    "priority": "P0",
+    "kind": "pickup",
+    "status": "ready",
+    "path": "/assets/pickups/pickup_xp_small.png"
+  },
+  {
+    "key": "pickup_xp_medium",
+    "priority": "P0",
+    "kind": "pickup",
+    "status": "ready",
+    "path": "/assets/pickups/pickup_xp_medium.png"
+  },
+  {
+    "key": "pickup_xp_large",
+    "priority": "P0",
+    "kind": "pickup",
+    "status": "ready",
+    "path": "/assets/pickups/pickup_xp_large.png"
+  },
+  {
+    "key": "pickup_heal",
+    "priority": "P0",
+    "kind": "pickup",
+    "status": "ready",
+    "path": "/assets/pickups/pickup_heal.png"
+  },
+  {
+    "key": "pickup_magnet",
+    "priority": "P0",
+    "kind": "pickup",
+    "status": "ready",
+    "path": "/assets/pickups/pickup_magnet.png"
+  },
+  {
+    "key": "pickup_bomb",
+    "priority": "P0",
+    "kind": "pickup",
+    "status": "ready",
+    "path": "/assets/pickups/pickup_bomb.png"
+  },
+  {
+    "key": "pickup_chest",
+    "priority": "P0",
+    "kind": "pickup",
+    "status": "ready",
+    "path": "/assets/pickups/pickup_chest.png"
+  },
+  {
+    "key": "pickup_coin",
+    "priority": "P0",
+    "kind": "pickup",
+    "status": "ready",
+    "path": "/assets/pickups/pickup_coin.png"
+  },
+  {
+    "key": "fx_hit",
+    "priority": "P0",
+    "kind": "effect",
+    "status": "ready",
+    "path": "/assets/effects/fx_hit.png"
+  },
+  {
+    "key": "fx_pop",
+    "priority": "P0",
+    "kind": "effect",
+    "status": "ready",
+    "path": "/assets/effects/fx_pop.png"
+  },
+  {
+    "key": "fx_levelup",
+    "priority": "P0",
+    "kind": "effect",
+    "status": "ready",
+    "path": "/assets/effects/fx_levelup.png"
+  },
+  {
+    "key": "fx_evolve",
+    "priority": "P0",
+    "kind": "effect",
+    "status": "ready",
+    "path": "/assets/effects/fx_evolve.png"
+  },
+  {
+    "key": "fx_heal",
+    "priority": "P0",
+    "kind": "effect",
+    "status": "ready",
+    "path": "/assets/effects/fx_heal.png"
+  },
+  {
+    "key": "fx_magnet",
+    "priority": "P0",
+    "kind": "effect",
+    "status": "ready",
+    "path": "/assets/effects/fx_magnet.png"
+  },
+  {
+    "key": "fx_bomb",
+    "priority": "P0",
+    "kind": "effect",
+    "status": "ready",
+    "path": "/assets/effects/fx_bomb.png"
+  },
+  {
+    "key": "fx_revive",
+    "priority": "P0",
+    "kind": "effect",
+    "status": "ready",
+    "path": "/assets/effects/fx_revive.png"
+  },
+  {
+    "key": "ui_title_logo",
+    "priority": "P0",
+    "kind": "ui",
+    "status": "ready",
+    "path": "/assets/ui/ui_title_logo.png"
+  },
+  {
+    "key": "ui_button",
+    "priority": "P0",
+    "kind": "ui",
+    "status": "ready",
+    "path": "/assets/ui/ui_button.png"
+  },
+  {
+    "key": "ui_panel",
+    "priority": "P0",
+    "kind": "ui",
+    "status": "ready",
+    "path": "/assets/ui/ui_panel.png"
+  },
+  {
+    "key": "ui_level_card",
+    "priority": "P0",
+    "kind": "ui",
+    "status": "ready",
+    "path": "/assets/ui/ui_level_card.png"
+  },
+  {
+    "key": "ui_recommend_badge",
+    "priority": "P0",
+    "kind": "ui",
+    "status": "ready",
+    "path": "/assets/ui/ui_recommend_badge.png"
+  },
+  {
+    "key": "ui_hp_frame",
+    "priority": "P0",
+    "kind": "ui",
+    "status": "ready",
+    "path": "/assets/ui/ui_hp_frame.png"
+  },
+  {
+    "key": "ui_xp_frame",
+    "priority": "P0",
+    "kind": "ui",
+    "status": "ready",
+    "path": "/assets/ui/ui_xp_frame.png"
+  },
+  {
+    "key": "ui_pause_icon",
+    "priority": "P0",
+    "kind": "ui",
+    "status": "ready",
+    "path": "/assets/ui/ui_pause_icon.png"
+  },
+  {
+    "key": "ui_lock",
+    "priority": "P0",
+    "kind": "ui",
+    "status": "ready",
+    "path": "/assets/ui/ui_lock.png"
+  },
+  {
+    "key": "ui_choice_actions",
+    "priority": "P0",
+    "kind": "ui",
+    "status": "ready",
+    "path": "/assets/ui/ui_choice_actions.png"
+  },
+  {
+    "key": "ui_joystick",
+    "priority": "P0",
+    "kind": "ui",
+    "status": "ready",
+    "path": "/assets/ui/ui_joystick.png"
+  },
+  {
+    "key": "ui_result",
+    "priority": "P0",
+    "kind": "ui",
+    "status": "ready",
+    "path": "/assets/ui/ui_result.png"
+  },
+  {
+    "key": "tile_meadow",
+    "priority": "P0",
+    "kind": "tile",
+    "status": "ready",
+    "path": "/assets/tiles/tile_meadow.png"
+  },
+  {
+    "key": "tile_path",
+    "priority": "P1",
+    "kind": "tile",
+    "status": "ready",
+    "path": "/assets/tiles/tile_path.png"
+  },
+  {
+    "key": "deco_flowers",
+    "priority": "P1",
+    "kind": "tile",
+    "status": "ready",
+    "path": "/assets/props/deco_flowers.png"
+  },
+  {
+    "key": "deco_stump",
+    "priority": "P1",
+    "kind": "tile",
+    "status": "ready",
+    "path": "/assets/props/deco_stump.png"
+  },
+  {
+    "key": "deco_picnic",
+    "priority": "P1",
+    "kind": "tile",
+    "status": "ready",
+    "path": "/assets/props/deco_picnic.png"
+  },
+  {
+    "key": "bgm_title",
+    "priority": "P0",
+    "kind": "bgm",
+    "status": "ready",
+    "path": "/assets/audio/bgm/bgm_title.ogg"
+  },
+  {
+    "key": "bgm_meadow",
+    "priority": "P0",
+    "kind": "bgm",
+    "status": "ready",
+    "path": "/assets/audio/bgm/bgm_meadow.ogg"
+  },
+  {
+    "key": "bgm_boss",
+    "priority": "P0",
+    "kind": "bgm",
+    "status": "ready",
+    "path": "/assets/audio/bgm/bgm_boss.ogg"
+  },
+  {
+    "key": "sfx_hit",
+    "priority": "P0",
+    "kind": "sfx",
+    "status": "ready",
+    "path": "/assets/audio/sfx/sfx_hit.ogg"
+  },
+  {
+    "key": "sfx_pop",
+    "priority": "P0",
+    "kind": "sfx",
+    "status": "ready",
+    "path": "/assets/audio/sfx/sfx_pop.ogg"
+  },
+  {
+    "key": "sfx_block",
+    "priority": "P0",
+    "kind": "sfx",
+    "status": "ready",
+    "path": "/assets/audio/sfx/sfx_block.ogg"
+  },
+  {
+    "key": "sfx_levelup",
+    "priority": "P0",
+    "kind": "sfx",
+    "status": "ready",
+    "path": "/assets/audio/sfx/sfx_levelup.ogg"
+  },
+  {
+    "key": "sfx_evolve",
+    "priority": "P0",
+    "kind": "sfx",
+    "status": "ready",
+    "path": "/assets/audio/sfx/sfx_evolve.ogg"
+  },
+  {
+    "key": "sfx_chest",
+    "priority": "P0",
+    "kind": "sfx",
+    "status": "ready",
+    "path": "/assets/audio/sfx/sfx_chest.ogg"
+  },
+  {
+    "key": "sfx_button",
+    "priority": "P0",
+    "kind": "sfx",
+    "status": "ready",
+    "path": "/assets/audio/sfx/sfx_button.ogg"
+  },
+  {
+    "key": "sfx_hurt",
+    "priority": "P0",
+    "kind": "sfx",
+    "status": "ready",
+    "path": "/assets/audio/sfx/sfx_hurt.ogg"
+  },
+  {
+    "key": "sfx_heal",
+    "priority": "P0",
+    "kind": "sfx",
+    "status": "ready",
+    "path": "/assets/audio/sfx/sfx_heal.ogg"
+  },
+  {
+    "key": "sfx_magnet",
+    "priority": "P0",
+    "kind": "sfx",
+    "status": "ready",
+    "path": "/assets/audio/sfx/sfx_magnet.ogg"
+  },
+  {
+    "key": "sfx_bomb",
+    "priority": "P0",
+    "kind": "sfx",
+    "status": "ready",
+    "path": "/assets/audio/sfx/sfx_bomb.ogg"
+  },
+  {
+    "key": "sfx_coin",
+    "priority": "P0",
+    "kind": "sfx",
+    "status": "ready",
+    "path": "/assets/audio/sfx/sfx_coin.ogg"
+  },
+  {
+    "key": "sfx_unlock",
+    "priority": "P0",
+    "kind": "sfx",
+    "status": "ready",
+    "path": "/assets/audio/sfx/sfx_unlock.ogg"
+  },
+  {
+    "key": "sfx_telegraph",
+    "priority": "P0",
+    "kind": "sfx",
+    "status": "ready",
+    "path": "/assets/audio/sfx/sfx_telegraph.ogg"
+  },
+  {
+    "key": "sfx_boss",
+    "priority": "P0",
+    "kind": "sfx",
+    "status": "ready",
+    "path": "/assets/audio/sfx/sfx_boss.ogg"
+  },
+  {
+    "key": "sfx_revive",
+    "priority": "P0",
+    "kind": "sfx",
+    "status": "ready",
+    "path": "/assets/audio/sfx/sfx_revive.ogg"
+  },
+  {
+    "key": "sfx_clear",
+    "priority": "P0",
+    "kind": "sfx",
+    "status": "ready",
+    "path": "/assets/audio/sfx/sfx_clear.ogg"
+  },
+  {
+    "key": "sfx_gameover",
+    "priority": "P0",
+    "kind": "sfx",
+    "status": "ready",
+    "path": "/assets/audio/sfx/sfx_gameover.ogg"
+  },
+  {
+    "key": "sfx_combo",
+    "priority": "P0",
+    "kind": "sfx",
+    "status": "ready",
+    "path": "/assets/audio/sfx/sfx_combo.ogg"
+  }
+]

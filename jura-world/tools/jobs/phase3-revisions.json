@@ -1,0 +1,16 @@
+{
+  "defaults": {
+    "mode": "generate",
+    "model": "sunburst",
+    "quality": "high",
+    "size": "1024x1024",
+    "transparent": true,
+    "style": false
+  },
+  "jobs": [
+    {
+      "output": "art-src/phase3/evolution_bubble_cuddle-v2.png",
+      "prompt": "Production 2D casual puzzle game VFX sprite. ONE single hollow circular soap bubble ring, pale sky blue thin rim with cream soft glints and two tiny star decorations ON the rim. Empty transparent center and background. Delicate matte hand-painted thin line art, subtle airbrush shading. White core with pale blue outline for tinting. Ring takes 70 percent of square canvas, centered precisely. No animals, faces, people, characters, bodies, letters, objects inside ring, ground, text, backdrop or shadow. This is a looping protective bubble aura sprite."
+    }
+  ]
+}

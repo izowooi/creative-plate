@@ -1,0 +1,197 @@
+[
+  {
+    "key": "bgm_title",
+    "master": "art-src/phase3/audio/masters/bgm_title.wav",
+    "sampleRate": 48000,
+    "channels": 2,
+    "duration": 63.9,
+    "samplePeakDb": -4.47,
+    "integratedLUFS": "-18.00",
+    "truePeakDb": "-4.44",
+    "boundaryStep": 0.0
+  },
+  {
+    "key": "bgm_meadow",
+    "master": "art-src/phase3/audio/masters/bgm_meadow.wav",
+    "sampleRate": 48000,
+    "channels": 2,
+    "duration": 90.0,
+    "samplePeakDb": -5.18,
+    "integratedLUFS": "-18.01",
+    "truePeakDb": "-5.11",
+    "boundaryStep": 0.0
+  },
+  {
+    "key": "bgm_boss",
+    "master": "art-src/phase3/audio/masters/bgm_boss.wav",
+    "sampleRate": 48000,
+    "channels": 2,
+    "duration": 69.02,
+    "samplePeakDb": -5.1,
+    "integratedLUFS": "-18.00",
+    "truePeakDb": "-5.09",
+    "boundaryStep": 0.0
+  },
+  {
+    "key": "sfx_hit",
+    "master": "art-src/phase3/audio/masters/sfx_hit.wav",
+    "sampleRate": 48000,
+    "channels": 1,
+    "duration": 0.12,
+    "samplePeakDb": -13.67
+  },
+  {
+    "key": "sfx_pop",
+    "master": "art-src/phase3/audio/masters/sfx_pop.wav",
+    "sampleRate": 48000,
+    "channels": 1,
+    "duration": 0.25,
+    "samplePeakDb": -6.0
+  },
+  {
+    "key": "sfx_block",
+    "master": "art-src/phase3/audio/masters/sfx_block.wav",
+    "sampleRate": 48000,
+    "channels": 1,
+    "duration": 0.12,
+    "samplePeakDb": -9.25,
+    "variants": [
+      "sfx_block_low",
+      "sfx_block_mid",
+      "sfx_block_high"
+    ]
+  },
+  {
+    "key": "sfx_levelup",
+    "master": "art-src/phase3/audio/masters/sfx_levelup.wav",
+    "sampleRate": 48000,
+    "channels": 1,
+    "duration": 0.7,
+    "samplePeakDb": -6.77
+  },
+  {
+    "key": "sfx_evolve",
+    "master": "art-src/phase3/audio/masters/sfx_evolve.wav",
+    "sampleRate": 48000,
+    "channels": 1,
+    "duration": 1.2,
+    "samplePeakDb": -6.05
+  },
+  {
+    "key": "sfx_chest",
+    "master": "art-src/phase3/audio/masters/sfx_chest.wav",
+    "sampleRate": 48000,
+    "channels": 1,
+    "duration": 0.8,
+    "samplePeakDb": -6.0
+  },
+  {
+    "key": "sfx_button",
+    "master": "art-src/phase3/audio/masters/sfx_button.wav",
+    "sampleRate": 48000,
+    "channels": 1,
+    "duration": 0.08,
+    "samplePeakDb": -12.93
+  },
+  {
+    "key": "sfx_hurt",
+    "master": "art-src/phase3/audio/masters/sfx_hurt.wav",
+    "sampleRate": 48000,
+    "channels": 1,
+    "duration": 0.22,
+    "samplePeakDb": -7.53
+  },
+  {
+    "key": "sfx_heal",
+    "master": "art-src/phase3/audio/masters/sfx_heal.wav",
+    "sampleRate": 48000,
+    "channels": 1,
+    "duration": 0.3,
+    "samplePeakDb": -9.17
+  },
+  {
+    "key": "sfx_magnet",
+    "master": "art-src/phase3/audio/masters/sfx_magnet.wav",
+    "sampleRate": 48000,
+    "channels": 1,
+    "duration": 0.5,
+    "samplePeakDb": -9.31
+  },
+  {
+    "key": "sfx_bomb",
+    "master": "art-src/phase3/audio/masters/sfx_bomb.wav",
+    "sampleRate": 48000,
+    "channels": 1,
+    "duration": 0.45,
+    "samplePeakDb": -7.46
+  },
+  {
+    "key": "sfx_coin",
+    "master": "art-src/phase3/audio/masters/sfx_coin.wav",
+    "sampleRate": 48000,
+    "channels": 1,
+    "duration": 0.12,
+    "samplePeakDb": -7.81
+  },
+  {
+    "key": "sfx_unlock",
+    "master": "art-src/phase3/audio/masters/sfx_unlock.wav",
+    "sampleRate": 48000,
+    "channels": 1,
+    "duration": 0.9,
+    "samplePeakDb": -6.0
+  },
+  {
+    "key": "sfx_telegraph",
+    "master": "art-src/phase3/audio/masters/sfx_telegraph.wav",
+    "sampleRate": 48000,
+    "channels": 1,
+    "duration": 0.35,
+    "samplePeakDb": -9.48
+  },
+  {
+    "key": "sfx_boss",
+    "master": "art-src/phase3/audio/masters/sfx_boss.wav",
+    "sampleRate": 48000,
+    "channels": 1,
+    "duration": 1.1,
+    "samplePeakDb": -10.78
+  },
+  {
+    "key": "sfx_revive",
+    "master": "art-src/phase3/audio/masters/sfx_revive.wav",
+    "sampleRate": 48000,
+    "channels": 1,
+    "duration": 0.7,
+    "samplePeakDb": -6.35
+  },
+  {
+    "key": "sfx_clear",
+    "master": "art-src/phase3/audio/masters/sfx_clear.wav",
+    "sampleRate": 48000,
+    "channels": 1,
+    "duration": 2.5,
+    "samplePeakDb": -6.0
+  },
+  {
+    "key": "sfx_gameover",
+    "master": "art-src/phase3/audio/masters/sfx_gameover.wav",
+    "sampleRate": 48000,
+    "channels": 1,
+    "duration": 1.8,
+    "samplePeakDb": -7.24
+  },
+  {
+    "key": "sfx_combo",
+    "master": "art-src/phase3/audio/masters/sfx_combo.wav",
+    "sampleRate": 48000,
+    "channels": 1,
+    "duration": 0.3,
+    "samplePeakDb": -6.0,
+    "variants": [
+      "sfx_combo_low",
+      "sfx_combo_mid",
+      "sfx_combo_high"
+    ]
+  }
+]

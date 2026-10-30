@@ -1,0 +1,123 @@
+{
+  "defaults": {
+    "model": "sunburst",
+    "quality": "high",
+    "size": "1024x1024",
+    "transparent": true,
+    "style": false
+  },
+  "jobs": [
+    {
+      "mode": "edit",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  Reference is identity lock: preserve exact species, colors, face markings, clothes, ears, tail, proportions. Same frontal view and body-center pivot as reference. Change ONLY expression and arms/wings: 애니, 몸을 조금 오므리고 놀란 눈; 상처·눈물 없음. Full body, generous margin, no new accessories. ",
+      "output": "art-src/phase3/character_anni_hurt.png",
+      "references": [
+        "art-src/characters/anni/base_full.png"
+      ]
+    },
+    {
+      "mode": "edit",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  Reference is identity lock: preserve exact species, colors, face markings, clothes, ears, tail, proportions. Same frontal view and body-center pivot as reference. Change ONLY expression and arms/wings: 애니, 즐겁게 손 들기. Full body, generous margin, no new accessories. ",
+      "output": "art-src/phase3/character_anni_win.png",
+      "references": [
+        "art-src/characters/anni/base_full.png"
+      ]
+    },
+    {
+      "mode": "edit",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  Reference is identity lock: preserve exact species, colors, face markings, clothes, ears, tail, proportions. Same frontal view and body-center pivot as reference. Change ONLY expression and arms/wings: 몽이, 몸을 조금 오므리고 놀란 눈; 상처·눈물 없음. Full body, generous margin, no new accessories. ",
+      "output": "art-src/phase3/character_mongi_hurt.png",
+      "references": [
+        "art-src/characters/mongi/base_full.png"
+      ]
+    },
+    {
+      "mode": "edit",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  Reference is identity lock: preserve exact species, colors, face markings, clothes, ears, tail, proportions. Same frontal view and body-center pivot as reference. Change ONLY expression and arms/wings: 몽이, 즐겁게 손 들기. Full body, generous margin, no new accessories. ",
+      "output": "art-src/phase3/character_mongi_win.png",
+      "references": [
+        "art-src/characters/mongi/base_full.png"
+      ]
+    },
+    {
+      "mode": "edit",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  Reference is identity lock: preserve exact species, colors, face markings, clothes, ears, tail, proportions. Same frontal view and body-center pivot as reference. Change ONLY expression and arms/wings: 블루, 몸을 조금 오므리고 놀란 눈; 상처·눈물 없음. Full body, generous margin, no new accessories. ",
+      "output": "art-src/phase3/character_blue_hurt.png",
+      "references": [
+        "art-src/characters/blue/base_full.png"
+      ]
+    },
+    {
+      "mode": "edit",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  Reference is identity lock: preserve exact species, colors, face markings, clothes, ears, tail, proportions. Same frontal view and body-center pivot as reference. Change ONLY expression and arms/wings: 블루, 즐겁게 손 들기. Full body, generous margin, no new accessories. ",
+      "output": "art-src/phase3/character_blue_win.png",
+      "references": [
+        "art-src/characters/blue/base_full.png"
+      ]
+    },
+    {
+      "mode": "edit",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  Reference is identity lock: preserve exact species, colors, face markings, clothes, ears, tail, proportions. Same frontal view and body-center pivot as reference. Change ONLY expression and arms/wings: 믹키, 몸을 조금 오므리고 놀란 눈; 상처·눈물 없음. Full body, generous margin, no new accessories. ",
+      "output": "art-src/phase3/character_mickey_hurt.png",
+      "references": [
+        "art-src/characters/mickey/base_full.png"
+      ]
+    },
+    {
+      "mode": "edit",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  Reference is identity lock: preserve exact species, colors, face markings, clothes, ears, tail, proportions. Same frontal view and body-center pivot as reference. Change ONLY expression and arms/wings: 믹키, 즐겁게 손 들기. Full body, generous margin, no new accessories. ",
+      "output": "art-src/phase3/character_mickey_win.png",
+      "references": [
+        "art-src/characters/mickey/base_full.png"
+      ]
+    },
+    {
+      "mode": "edit",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  Reference is identity lock: preserve exact species, colors, face markings, clothes, ears, tail, proportions. Same frontal view and body-center pivot as reference. Change ONLY expression and arms/wings: 아리, 몸을 조금 오므리고 놀란 눈; 상처·눈물 없음; 아리의 다리·두건 금지. Full body, generous margin, no new accessories. Unified round flying yellow chick body, BOTH orange cheeks have light w marking, tiny wings, absolutely NO legs, feet, shoes, lower body, hat, hood, scarf. ",
+      "output": "art-src/phase3/character_ari_hurt.png",
+      "references": [
+        "art-src/characters/ari/base_full.png"
+      ]
+    },
+    {
+      "mode": "edit",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  Reference is identity lock: preserve exact species, colors, face markings, clothes, ears, tail, proportions. Same frontal view and body-center pivot as reference. Change ONLY expression and arms/wings: 아리, 즐겁게 손 들기; 아리는 날개만 올리고 공중 유지. Full body, generous margin, no new accessories. Unified round flying yellow chick body, BOTH orange cheeks have light w marking, tiny wings, absolutely NO legs, feet, shoes, lower body, hat, hood, scarf. ",
+      "output": "art-src/phase3/character_ari_win.png",
+      "references": [
+        "art-src/characters/ari/base_full.png"
+      ]
+    },
+    {
+      "mode": "edit",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  Reference is identity lock: preserve exact species, colors, face markings, clothes, ears, tail, proportions. Same frontal view and body-center pivot as reference. Change ONLY expression and arms/wings: 루시, 몸을 조금 오므리고 놀란 눈; 상처·눈물 없음. Full body, generous margin, no new accessories. ",
+      "output": "art-src/phase3/character_lucy_hurt.png",
+      "references": [
+        "art-src/characters/lucy/base_full.png"
+      ]
+    },
+    {
+      "mode": "edit",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  Reference is identity lock: preserve exact species, colors, face markings, clothes, ears, tail, proportions. Same frontal view and body-center pivot as reference. Change ONLY expression and arms/wings: 루시, 즐겁게 손 들기. Full body, generous margin, no new accessories. ",
+      "output": "art-src/phase3/character_lucy_win.png",
+      "references": [
+        "art-src/characters/lucy/base_full.png"
+      ]
+    },
+    {
+      "mode": "edit",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  Reference is identity lock: preserve exact species, colors, face markings, clothes, ears, tail, proportions. Same frontal view and body-center pivot as reference. Change ONLY expression and arms/wings: 마오, 몸을 조금 오므리고 놀란 눈; 상처·눈물 없음. Full body, generous margin, no new accessories. ",
+      "output": "art-src/phase3/character_mao_hurt.png",
+      "references": [
+        "art-src/characters/mao/base_full.png"
+      ]
+    },
+    {
+      "mode": "edit",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  Reference is identity lock: preserve exact species, colors, face markings, clothes, ears, tail, proportions. Same frontal view and body-center pivot as reference. Change ONLY expression and arms/wings: 마오, 즐겁게 손 들기. Full body, generous margin, no new accessories. ",
+      "output": "art-src/phase3/character_mao_win.png",
+      "references": [
+        "art-src/characters/mao/base_full.png"
+      ]
+    }
+  ]
+}

@@ -115,3 +115,42 @@
 - 기존 원본은 1024×1536, 신규 아리는 1024×1024로 보존했다. 미세 알파 노이즈는 파생본에만 임계값4로 제거했다.
 - 기존 승인 이미지의 의상·광택·고개 기울기에는 소폭 차이가 남는다. 기준 이미지 선택 단계이며 걷기·날갯짓 프레임이나 게임 내 피벗·충돌체·밸런스는 아직 다루지 않았다.
 - Phaser 실제 런타임 로딩은 수행하지 않았다. atlas는 표준 JSON Hash 구조, spritesheet 출력은 `config`를 `load.spritesheet`에 전달하는 래퍼다. 게임 build·package.json 수정·배포·git 명령은 수행하지 않았다.
+
+## 3단계 P0 전달 체크포인트
+
+2026-10-30 · 디자이너. **P0 요청 129/129 준비 완료**, `tools/phase3_validate.py --priority P0` 통과 후 P1·P2 제작으로 이동했다. `public/assets/manifest.json`은 요청 id를 key로 사용하는 배열이며 P0 129개와 블록/콤보 저·중·고 음높이 변형 6개, 총 135개 항목이다. 경로는 `/assets/`로 시작한다. 기존 캐릭터 기본 스프라이트 7개는 재생성하지 않았다.
+
+- 대표 미리보기: `preview-p0-1.png`, `preview-p0-2.png`, `preview-tile_meadow-repeat.png`.
+- 요청별 진행·경로: `art-src/phase3/delivery-audit.json`. P0 검증 증거: `art-src/phase3/validation-P0.json`.
+- 생성 원본·보정 전 원본: `art-src/phase3/`. API 원본을 덮어쓰지 않고 게임용 RGBA 파생본을 별도로 만든다.
+- UI 버튼 3상태, 선택 행동 3종, 조이스틱 2요소, 결과 2종, 상자 2포즈는 가로 고정 셀 spritesheet다. manifest의 frameWidth/frameHeight/frames/frameNames를 사용한다.
+- 공통 퐁·레벨업·진화는 요청서에 명시된 **1장 + 코드 트윈 대체**다. 긴 애니메이션을 생성한 것으로 기록하지 않는다.
+- 공격 예고 화살표·점선 링과 9-slice 패널은 정확한 방향·여백을 위해 결정론적으로 그렸다. 엘리트 링 중심은 비어 있고 적 그림에 굽지 않았다. 장판 내부 알파는 최대51/255다.
+- BGM master WAV는 48kHz stereo, SFX master는 48kHz mono. 게임용은 OGG Vorbis. master 위치: `art-src/phase3/audio/masters/`. 음량·길이·파형 루프 경계 증거: `art-src/phase3/audio/audio-validation.json`.
+- 오디오 견적 예약 합계 상한 **56.1크레딧 / 80**. 실패·미생성 건까지 보수적으로 포함하며 최종 청구액과 구분한다. 음성·효과음 생성 실패 4건은 Mirelo로 보완했고 파일을 모두 확보했다.
+- 청감상 곡의 화성 연결·연타 피로도, 실제 Phaser 중첩·tint·밸런스는 후속 통합 QA에서 확인한다. 파형 연결은 무음 삽입 없이 25ms 원형 보간으로 연속화했다.
+
+## 3단계 최종 전달
+
+2026-10-31 · 디자이너. **P0 129개 → P1 25개 → P2 14개, 요청 168/168 완료**. 기존 캐릭터 기본 7개는 재사용했다. 최종 manifest는 **174개 항목 = PNG 146개 + OGG 28개**, 고유 경로도 174개다. 신규 PNG는139개이고 기존 기본 스프라이트7개가 포함된다. 시트 내부의 상태·포즈는 프레임으로 제공한다.
+
+| 종류 | 요청 대응 수 | 비고 |
+| --- | ---: | --- |
+| 캐릭터 포즈 | 21 | 기본7 재사용 + 피격7·승리7 신규 |
+| 초상화 | 7 | 기준 base에서 파생, 귀·날개 보존 |
+| 일반·엘리트 적 | 12 | 일반9 + 엘리트3, 링 별도 |
+| 보스 | 1 | 낮잠왕 카피바라 |
+| 투사체 / 효과 | 10 / 23 | 공통 퐁·레벨업·진화는 허용된1장+트윈 |
+| 아이콘 | 47 | 무기·진화21, 패시브12, 영구상점14 |
+| 픽업 / UI | 8 / 12 | 상자·UI 다중상태 시트 포함 |
+| 타일·소품 | 5 | 반복 바닥2 + 장식3 |
+| BGM / SFX | 3 / 19 | 추가 음높이 파생6개, 실제 OGG28개 |
+
+- API 이미지 **74/200장**, 사운드 견적 예약 상한 **62.1/80크레딧**. 실패·미생성 견적도 포함한 보수적 상한으로, 실제 청구액과 구분한다. 원본·생성 잡과 재현 도구를 함께 보존했다.
+- 최종 경로·키·시트 프레임·9-slice·피벗·스케일·대체 연출·검증 한계: **[phase3-delivery.md](phase3-delivery.md)**. 전체 요청별 경로 표가 있다.
+- **[manifest.json](../../public/assets/manifest.json)**, 요청 대조 `art-src/phase3/delivery-audit.json`, 자동 검사 증거 `art-src/phase3/validation-all.json`.
+- 미리보기: [P0 1](preview-p0-1.png), [P0 2](preview-p0-2.png), [P1](preview-p1-1.png), [P2](preview-p2-1.png), [UI 상태](preview-ui-states.png), [게임 표시 크기 정적 합성](preview-game-scale.png), [들판 반복](preview-tile_meadow-repeat.png), [흙길 반복](preview-tile_path-repeat.png).
+- 캐릭터 승인 원본7종의 SHA-256은 1단계 레지스트리와 전부 일치한다. 아리 포즈는 다리·두건 없이 제작하고 어두운 배경이 섞인 후보를 폐기했다. 격자 셀 테두리에 걸친 이웃 에셋 조각도 제거했다.
+- BGM 최종 길이: 타이틀63.9초·들판90초·보스69.02초. 모델이 붙인 끝 페이드를 제외했고100ms 원형 크로스페이드와25ms 경계 보간을 적용했다. 약-18 LUFS, true peak -1dB 미만, master 경계 샘플 차이0. 최종 음원 수치: `art-src/phase3/audio/audio-validation.json`.
+- **미제작 항목 없음.** 실제 Phaser 플레이에서 중첩·tint·충돌과 포즈 전환, BGM의 청감상 화성 연결·연타 피로도는 통합 QA 잔여다. 정적 합성 미리보기를 실제 게임 실행 결과로 기록하지 않았다.
+- 사용한 재현 도구는 Python의 기존 Pillow/requests와 환경에 설치된 NumPy/SciPy/soundfile, ffmpeg/ffprobe다. 프로젝트 dependency·package.json·게임 코드·기획 문서를 변경하지 않았다. git 작업은 수행하지 않았다.

@@ -1,0 +1,18 @@
+{
+  "defaults": {
+    "mode": "generate",
+    "model": "sunburst",
+    "transparent": true,
+    "style": false
+  },
+  "jobs": [
+    {
+      "prompt": "Hand-drawn 2D Korean casual puzzle game, matte soft airbrush shading, thin darker local-color outlines, rounded friendly chibi, low detail, top left light. No 3D, plastic, blood, weapons, text, watermark, ground shadow. Transparent background. Single fully visible centered animal with 14 percent clear margin. 도토리 너구리: 갈색 꼬리띠, 둥근 도토리 주머니; 둥근 무해한 얼굴, 소멸 잔해 없음",
+      "output": "art-src/phase3/raccoon.png"
+    },
+    {
+      "prompt": "Hand-drawn 2D Korean casual puzzle game, matte soft airbrush shading, thin darker local-color outlines, rounded friendly chibi, low detail, top left light. No 3D, plastic, blood, weapons, text, watermark, ground shadow. Transparent background. Single fully visible centered animal with 14 percent clear margin. 땅콩 두더지: 분홍 코, 흙 묻은 둥근 장갑; 둥근 무해한 얼굴, 소멸 잔해 없음",
+      "output": "art-src/phase3/mole.png"
+    }
+  ]
+}

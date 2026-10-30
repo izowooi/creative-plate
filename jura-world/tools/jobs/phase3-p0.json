@@ -1,0 +1,276 @@
+{
+  "defaults": {
+    "model": "sunburst",
+    "quality": "high",
+    "size": "1024x1024",
+    "transparent": true,
+    "style": false
+  },
+  "jobs": [
+    {
+      "mode": "edit",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  One isolated centered fully visible subject with 14 percent transparent margin. 리본 까마귀: 보랏빛 몸, 둥근 부리, 작은 리본; 둥근 무해한 얼굴, 소멸 잔해 없음 Front or slight three-quarter view, entire animal, cute simple face; no ring or halo (elite ring is a separate overlay). Reference images define painting style only, create the specified new species.",
+      "output": "art-src/phase3/crow.png",
+      "references": [
+        "art-src/phase3/raccoon.png",
+        "art-src/phase3/mole.png"
+      ]
+    },
+    {
+      "mode": "edit",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  One isolated centered fully visible subject with 14 percent transparent margin. 꿀방울 벌: 노랑 줄무늬, 둥근 날개, 침 없음; 둥근 무해한 얼굴, 소멸 잔해 없음 Front or slight three-quarter view, entire animal, cute simple face; no ring or halo (elite ring is a separate overlay). Reference images define painting style only, create the specified new species.",
+      "output": "art-src/phase3/bee.png",
+      "references": [
+        "art-src/phase3/raccoon.png",
+        "art-src/phase3/mole.png"
+      ]
+    },
+    {
+      "mode": "edit",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  One isolated centered fully visible subject with 14 percent transparent margin. 솔방울 고슴도치: 뾰족하지 않은 솔방울 등, 작은 발; 둥근 무해한 얼굴, 소멸 잔해 없음 Front or slight three-quarter view, entire animal, cute simple face; no ring or halo (elite ring is a separate overlay). Reference images define painting style only, create the specified new species.",
+      "output": "art-src/phase3/hedgehog.png",
+      "references": [
+        "art-src/phase3/raccoon.png",
+        "art-src/phase3/mole.png"
+      ]
+    },
+    {
+      "mode": "edit",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  One isolated centered fully visible subject with 14 percent transparent margin. 쪼르르 아기멧돼지: 장밋빛 코와 짧은 꼬리, 송곳니 없음; 둥근 무해한 얼굴, 소멸 잔해 없음 Front or slight three-quarter view, entire animal, cute simple face; no ring or halo (elite ring is a separate overlay). Reference images define painting style only, create the specified new species.",
+      "output": "art-src/phase3/boar.png",
+      "references": [
+        "art-src/phase3/raccoon.png",
+        "art-src/phase3/mole.png"
+      ]
+    },
+    {
+      "mode": "edit",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  One isolated centered fully visible subject with 14 percent transparent margin. 몽실 양: 둥근 크림 털구름과 갈색 귀; 둥근 무해한 얼굴, 소멸 잔해 없음 Front or slight three-quarter view, entire animal, cute simple face; no ring or halo (elite ring is a separate overlay). Reference images define painting style only, create the specified new species.",
+      "output": "art-src/phase3/lamb.png",
+      "references": [
+        "art-src/phase3/raccoon.png",
+        "art-src/phase3/mole.png"
+      ]
+    },
+    {
+      "mode": "edit",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  One isolated centered fully visible subject with 14 percent transparent margin. 밤송 다람쥐: 큰 밤색 꼬리, 볼에 밤 한 알; 둥근 무해한 얼굴, 소멸 잔해 없음 Front or slight three-quarter view, entire animal, cute simple face; no ring or halo (elite ring is a separate overlay). Reference images define painting style only, create the specified new species.",
+      "output": "art-src/phase3/squirrel.png",
+      "references": [
+        "art-src/phase3/raccoon.png",
+        "art-src/phase3/mole.png"
+      ]
+    },
+    {
+      "mode": "edit",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  One isolated centered fully visible subject with 14 percent transparent margin. 물방울 수달: 푸른 배, 조개 대신 비누 접시; 둥근 무해한 얼굴, 소멸 잔해 없음 Front or slight three-quarter view, entire animal, cute simple face; no ring or halo (elite ring is a separate overlay). Reference images define painting style only, create the specified new species.",
+      "output": "art-src/phase3/otter.png",
+      "references": [
+        "art-src/phase3/raccoon.png",
+        "art-src/phase3/mole.png"
+      ]
+    },
+    {
+      "mode": "edit",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  One isolated centered fully visible subject with 14 percent transparent margin. 소풍대장 너구리: 잎 왕관과 크림 배지, 금색 점선 링; 둥근 무해한 얼굴, 소멸 잔해 없음 Front or slight three-quarter view, entire animal, cute simple face; no ring or halo (elite ring is a separate overlay). Reference images define painting style only, create the specified new species.",
+      "output": "art-src/phase3/elite_raccoon.png",
+      "references": [
+        "art-src/phase3/raccoon.png",
+        "art-src/phase3/mole.png"
+      ]
+    },
+    {
+      "mode": "edit",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  One isolated centered fully visible subject with 14 percent transparent margin. 리본대장 고슴도치: 민트 리본과 둥근 솔방울 등, 점선 링; 둥근 무해한 얼굴, 소멸 잔해 없음 Front or slight three-quarter view, entire animal, cute simple face; no ring or halo (elite ring is a separate overlay). Reference images define painting style only, create the specified new species.",
+      "output": "art-src/phase3/elite_hedgehog.png",
+      "references": [
+        "art-src/phase3/raccoon.png",
+        "art-src/phase3/mole.png"
+      ]
+    },
+    {
+      "mode": "edit",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  One isolated centered fully visible subject with 14 percent transparent margin. 비눗방울 대장 수달: 하늘색 큰 수건, 별 배지, 점선 링; 둥근 무해한 얼굴, 소멸 잔해 없음 Front or slight three-quarter view, entire animal, cute simple face; no ring or halo (elite ring is a separate overlay). Reference images define painting style only, create the specified new species.",
+      "output": "art-src/phase3/elite_otter.png",
+      "references": [
+        "art-src/phase3/raccoon.png",
+        "art-src/phase3/mole.png"
+      ]
+    },
+    {
+      "mode": "edit",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  One isolated centered fully visible subject with 14 percent transparent margin. 낮잠왕 카피바라: 잎 왕관, 목욕 공, 졸린 미소의 큰 갈색 카피바라; 둥근 무해한 얼굴, 소멸 잔해 없음 Front or slight three-quarter view, entire animal, cute simple face; no ring or halo (elite ring is a separate overlay). Reference images define painting style only, create the specified new species.",
+      "output": "art-src/phase3/boss_capybara.png",
+      "references": [
+        "art-src/phase3/raccoon.png",
+        "art-src/phase3/mole.png"
+      ]
+    },
+    {
+      "mode": "generate",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  One isolated centered fully visible subject with 14 percent transparent margin. 금색 점선 원+작은 별; 적 그림에 굽지 않음 Game sprite, readable at 32 pixels. White/cream core and colored rim for tinting. No background scenery. For circular areas use only 20 percent opacity inside, stronger outer rim; exact center is the attack center. Create ONE reusable motif, not an entire attack sequence.",
+      "output": "art-src/phase3/elite_ring.png"
+    },
+    {
+      "mode": "generate",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  One isolated centered fully visible subject with 14 percent transparent margin. 크림 테두리의 투명 비눗방울, 안쪽 작은 잎, 붉은 위험색 없음 Game sprite, readable at 32 pixels. White/cream core and colored rim for tinting. No background scenery. For circular areas use only 20 percent opacity inside, stronger outer rim; exact center is the attack center. Create ONE reusable motif, not an entire attack sequence.",
+      "output": "art-src/phase3/boss_ring_projectile.png"
+    },
+    {
+      "mode": "generate",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  One isolated centered fully visible subject with 14 percent transparent margin. 노랑 점선 화살표와 둥근 끝; 색 외에 진행 방향을 명확히 표시 Game sprite, readable at 32 pixels. White/cream core and colored rim for tinting. No background scenery. For circular areas use only 20 percent opacity inside, stronger outer rim; exact center is the attack center. Create ONE reusable motif, not an entire attack sequence.",
+      "output": "art-src/phase3/danger_arrow.png"
+    },
+    {
+      "mode": "generate",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  One isolated centered fully visible subject with 14 percent transparent margin. 빈틈이 읽히는 점선 호; 원본은 한 조각, 코드로100도 비움 Game sprite, readable at 32 pixels. White/cream core and colored rim for tinting. No background scenery. For circular areas use only 20 percent opacity inside, stronger outer rim; exact center is the attack center. Create ONE reusable motif, not an entire attack sequence. Draw just one short curved dotted arc segment, not a whole ring; programmer repeats it leaving a 100 degree gap.",
+      "output": "art-src/phase3/danger_ring.png"
+    },
+    {
+      "mode": "generate",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  One isolated centered fully visible subject with 14 percent transparent margin. 분홍 꽃 모양 단추, 가운데 둥근 구멍2개 Game sprite, readable at 32 pixels. White/cream core and colored rim for tinting. No background scenery. For circular areas use only 20 percent opacity inside, stronger outer rim; exact center is the attack center. Create ONE reusable motif, not an entire attack sequence.",
+      "output": "art-src/phase3/weapon_petal.png"
+    },
+    {
+      "mode": "generate",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  One isolated centered fully visible subject with 14 percent transparent margin. 꽃수첩 퍼레이드: 꽃단추가 꽃도장으로 바뀌어 가까운 여섯 친구에게 차례로 팡!; 원본 주색+크림·별 장식, 플레이어보다 낮은 알파 Game sprite, readable at 32 pixels. White/cream core and colored rim for tinting. No background scenery. For circular areas use only 20 percent opacity inside, stronger outer rim; exact center is the attack center. Create ONE reusable motif, not an entire attack sequence.",
+      "output": "art-src/phase3/evolution_bloom_parade.png"
+    },
+    {
+      "mode": "generate",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  One isolated centered fully visible subject with 14 percent transparent margin. 갈색 도토리 요요, 짧은 크림 끈 Game sprite, readable at 32 pixels. White/cream core and colored rim for tinting. No background scenery. For circular areas use only 20 percent opacity inside, stronger outer rim; exact center is the attack center. Create ONE reusable motif, not an entire attack sequence.",
+      "output": "art-src/phase3/weapon_hoop.png"
+    },
+    {
+      "mode": "generate",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  One isolated centered fully visible subject with 14 percent transparent margin. 도토리 소풍길: 돌아온 요요가 세 곳의 도토리 돗자리로 펼쳐진다.; 원본 주색+크림·별 장식, 플레이어보다 낮은 알파 Game sprite, readable at 32 pixels. White/cream core and colored rim for tinting. No background scenery. For circular areas use only 20 percent opacity inside, stronger outer rim; exact center is the attack center. Create ONE reusable motif, not an entire attack sequence.",
+      "output": "art-src/phase3/evolution_acorn_picnic.png"
+    },
+    {
+      "mode": "generate",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  One isolated centered fully visible subject with 14 percent transparent margin. 하늘색 투명 비눗방울 공, 둥근 흰 빛 Game sprite, readable at 32 pixels. White/cream core and colored rim for tinting. No background scenery. For circular areas use only 20 percent opacity inside, stronger outer rim; exact center is the attack center. Create ONE reusable motif, not an entire attack sequence.",
+      "output": "art-src/phase3/weapon_bubble_ball.png"
+    },
+    {
+      "mode": "generate",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  One isolated centered fully visible subject with 14 percent transparent margin. 방울 안아주기: 튕기던 방울이 몸 주변의 포근한 동그라미로 모인다.; 원본 주색+크림·별 장식, 플레이어보다 낮은 알파 Game sprite, readable at 32 pixels. White/cream core and colored rim for tinting. No background scenery. For circular areas use only 20 percent opacity inside, stronger outer rim; exact center is the attack center. Create ONE reusable motif, not an entire attack sequence.",
+      "output": "art-src/phase3/evolution_bubble_cuddle.png"
+    },
+    {
+      "mode": "generate",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  One isolated centered fully visible subject with 14 percent transparent margin. 라임 젤리 점프판, 둥근 네모와 점선 중심 Game sprite, readable at 32 pixels. White/cream core and colored rim for tinting. No background scenery. For circular areas use only 20 percent opacity inside, stronger outer rim; exact center is the attack center. Create ONE reusable motif, not an entire attack sequence.",
+      "output": "art-src/phase3/weapon_puddle.png"
+    },
+    {
+      "mode": "generate",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  One isolated centered fully visible subject with 14 percent transparent margin. 젤리 별자리: 점프판이 별 모양 젤리 네 개가 되어 주위를 돈다.; 원본 주색+크림·별 장식, 플레이어보다 낮은 알파 Game sprite, readable at 32 pixels. White/cream core and colored rim for tinting. No background scenery. For circular areas use only 20 percent opacity inside, stronger outer rim; exact center is the attack center. Create ONE reusable motif, not an entire attack sequence.",
+      "output": "art-src/phase3/evolution_jelly_constellation.png"
+    },
+    {
+      "mode": "generate",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  One isolated centered fully visible subject with 14 percent transparent margin. 노랑 가장자리의 흰 솜구름 덩어리 Game sprite, readable at 32 pixels. White/cream core and colored rim for tinting. No background scenery. For circular areas use only 20 percent opacity inside, stronger outer rim; exact center is the attack center. Create ONE reusable motif, not an entire attack sequence.",
+      "output": "art-src/phase3/weapon_cloud_nest.png"
+    },
+    {
+      "mode": "generate",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  One isolated centered fully visible subject with 14 percent transparent margin. 구름 우편놀이: 구름이 접힌 편지가 되어 가까운 친구에게 다섯 갈래로 간다.; 원본 주색+크림·별 장식, 플레이어보다 낮은 알파 Game sprite, readable at 32 pixels. White/cream core and colored rim for tinting. No background scenery. For circular areas use only 20 percent opacity inside, stronger outer rim; exact center is the attack center. Create ONE reusable motif, not an entire attack sequence.",
+      "output": "art-src/phase3/evolution_cloud_post.png"
+    },
+    {
+      "mode": "generate",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  One isolated centered fully visible subject with 14 percent transparent margin. 은보라 반짝 실, 짧은 점선 고리; 선은 코드로 이어 붙임 Game sprite, readable at 32 pixels. White/cream core and colored rim for tinting. No background scenery. For circular areas use only 20 percent opacity inside, stronger outer rim; exact center is the attack center. Create ONE reusable motif, not an entire attack sequence.",
+      "output": "art-src/phase3/weapon_glitter_string.png"
+    },
+    {
+      "mode": "generate",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  One isolated centered fully visible subject with 14 percent transparent margin. 리본 원무: 실을 접은 리본 세 개가 나갔다 돌아오며 넓은 길을 만든다.; 원본 주색+크림·별 장식, 플레이어보다 낮은 알파 Game sprite, readable at 32 pixels. White/cream core and colored rim for tinting. No background scenery. For circular areas use only 20 percent opacity inside, stronger outer rim; exact center is the attack center. Create ONE reusable motif, not an entire attack sequence.",
+      "output": "art-src/phase3/evolution_ribbon_dance.png"
+    },
+    {
+      "mode": "generate",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  One isolated centered fully visible subject with 14 percent transparent margin. 초록 대나무 장난감 손바닥, 끝이 둥근 박수 파동 Game sprite, readable at 32 pixels. White/cream core and colored rim for tinting. No background scenery. For circular areas use only 20 percent opacity inside, stronger outer rim; exact center is the attack center. Create ONE reusable motif, not an entire attack sequence.",
+      "output": "art-src/phase3/weapon_bamboo_clap.png"
+    },
+    {
+      "mode": "generate",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  One isolated centered fully visible subject with 14 percent transparent margin. 대나무 놀이터: 박수 손이 네 곳에 둥근 대나무 놀이매트를 펼친다.; 원본 주색+크림·별 장식, 플레이어보다 낮은 알파 Game sprite, readable at 32 pixels. White/cream core and colored rim for tinting. No background scenery. For circular areas use only 20 percent opacity inside, stronger outer rim; exact center is the attack center. Create ONE reusable motif, not an entire attack sequence.",
+      "output": "art-src/phase3/evolution_bamboo_playground.png"
+    },
+    {
+      "mode": "generate",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  One isolated centered fully visible subject with 14 percent transparent margin. 분홍 담요의 부드러운 체크 원무늬, 외곽선이 투명하게 사라짐 Game sprite, readable at 32 pixels. White/cream core and colored rim for tinting. No background scenery. For circular areas use only 20 percent opacity inside, stronger outer rim; exact center is the attack center. Create ONE reusable motif, not an entire attack sequence.",
+      "output": "art-src/phase3/weapon_blanket.png"
+    },
+    {
+      "mode": "generate",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  One isolated centered fully visible subject with 14 percent transparent margin. 민트 잎사귀 종이비행기, 날카롭지 않은 둥근 꼭지 Game sprite, readable at 32 pixels. White/cream core and colored rim for tinting. No background scenery. For circular areas use only 20 percent opacity inside, stronger outer rim; exact center is the attack center. Create ONE reusable motif, not an entire attack sequence.",
+      "output": "art-src/phase3/weapon_paper_glider.png"
+    },
+    {
+      "mode": "generate",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  One isolated centered fully visible subject with 14 percent transparent margin. 노랑·크림 팝콘 한 알, 둥근 세 갈래 Game sprite, readable at 32 pixels. White/cream core and colored rim for tinting. No background scenery. For circular areas use only 20 percent opacity inside, stronger outer rim; exact center is the attack center. Create ONE reusable motif, not an entire attack sequence.",
+      "output": "art-src/phase3/weapon_popcorn.png"
+    },
+    {
+      "mode": "generate",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  One isolated centered fully visible subject with 14 percent transparent margin. 보라 접시와 커스터드 푸딩, 원형 바닥 무늬 Game sprite, readable at 32 pixels. White/cream core and colored rim for tinting. No background scenery. For circular areas use only 20 percent opacity inside, stronger outer rim; exact center is the attack center. Create ONE reusable motif, not an entire attack sequence.",
+      "output": "art-src/phase3/weapon_pudding.png"
+    },
+    {
+      "mode": "generate",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  One isolated centered fully visible subject with 14 percent transparent margin. 크림 마시멜로 한 알, 작은 웃는 얼굴 Game sprite, readable at 32 pixels. White/cream core and colored rim for tinting. No background scenery. For circular areas use only 20 percent opacity inside, stronger outer rim; exact center is the attack center. Create ONE reusable motif, not an entire attack sequence.",
+      "output": "art-src/phase3/weapon_marshmallow.png"
+    },
+    {
+      "mode": "generate",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  One isolated centered fully visible subject with 14 percent transparent margin. 민트·크림 줄무늬의 큰 방울 공 Game sprite, readable at 32 pixels. White/cream core and colored rim for tinting. No background scenery. For circular areas use only 20 percent opacity inside, stronger outer rim; exact center is the attack center. Create ONE reusable motif, not an entire attack sequence.",
+      "output": "art-src/phase3/weapon_beach_ball.png"
+    },
+    {
+      "mode": "generate",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  One isolated centered fully visible subject with 14 percent transparent margin. 살구 리본 바람개비, 네 개의 둥근 잎 Game sprite, readable at 32 pixels. White/cream core and colored rim for tinting. No background scenery. For circular areas use only 20 percent opacity inside, stronger outer rim; exact center is the attack center. Create ONE reusable motif, not an entire attack sequence.",
+      "output": "art-src/phase3/weapon_ribbon_wheel.png"
+    },
+    {
+      "mode": "generate",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  Transparent production sprite sheet, EXACT 3 columns by 2 rows equal cells. Each object is isolated INSIDE THE MIDDLE 65 percent of its cell, large clear transparent gutters. No visible grid, frames, labels, shadows, or backgrounds. Consistent scale and line weight across all cells. Cell row 1 column 1: 새싹 수첩: 초록 새싹이 꽂힌 크림 수첩. Cell row 1 column 2: 느긋한 매듭: 보라색 느슨한 끈매듭. Cell row 1 column 3: 폭신 무릎패드: 하늘색 둥근 무릎패드. Cell row 2 column 1: 소풍 보자기: 민트 체크 소풍 보자기. Cell row 2 column 2: 바람개비 핀: 노란 네 잎 바람개비 핀. Cell row 2 column 3: 통통 박자추: 분홍 둥근 박자추. ",
+      "output": "art-src/phase3/passives-1.png"
+    },
+    {
+      "mode": "generate",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  Transparent production sprite sheet, EXACT 3 columns by 2 rows equal cells. Each object is isolated INSIDE THE MIDDLE 65 percent of its cell, large clear transparent gutters. No visible grid, frames, labels, shadows, or backgrounds. Consistent scale and line weight across all cells. Cell row 1 column 1: 나눔 주머니: 크림색 열린 작은 주머니. Cell row 1 column 2: 하트 방석: 분홍 하트 방석. Cell row 1 column 3: 따뜻한 보리차: 갈색 보리차와 둥근 머그. Cell row 2 column 1: 사뿐 운동화: 민트 운동화 한 켤레. Cell row 2 column 2: 웃음 방울: 노랑 웃는 둥근 방울. Cell row 2 column 3: 블록 바구니: 파랑 손잡이의 블록 바구니. ",
+      "output": "art-src/phase3/passives-2.png"
+    },
+    {
+      "mode": "generate",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  Transparent production sprite sheet, EXACT 3 columns by 2 rows equal cells. Each object is isolated INSIDE THE MIDDLE 65 percent of its cell, large clear transparent gutters. No visible grid, frames, labels, shadows, or backgrounds. Consistent scale and line weight across all cells. Cell row 1 column 1: 작은 크림 별과 둥근 짧은 선. Cell row 1 column 2: 별·하트·솜 연기가 퍼졌다 사라짐; 몸 잔해 없음. Cell row 1 column 3: 작은 블록4개가 꽃 모양으로 팡, 얼굴 중앙 비움. Cell row 2 column 1: 보유 무기의 주색 리본과 별, 전체 화면 번쩍임 없음. Cell row 2 column 2: 분홍 하트1개가 위로 둥실. Cell row 2 column 3: 파랑 점선 고리가 블록 쪽으로 향함. ",
+      "output": "art-src/phase3/feedback-1.png"
+    },
+    {
+      "mode": "generate",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  Transparent production sprite sheet, EXACT 3 columns by 2 rows equal cells. Each object is isolated INSIDE THE MIDDLE 65 percent of its cell, large clear transparent gutters. No visible grid, frames, labels, shadows, or backgrounds. Consistent scale and line weight across all cells. Cell row 1 column 1: 살구 별의 둥근 외곽 파동. Cell row 1 column 2: 크림 하트와 초록 잎 원형 링. Cell row 1 column 3: EMPTY transparent. Cell row 2 column 1: EMPTY transparent. Cell row 2 column 2: EMPTY transparent. Cell row 2 column 3: EMPTY transparent. ",
+      "output": "art-src/phase3/feedback-2.png"
+    },
+    {
+      "mode": "generate",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  Transparent production sprite sheet, EXACT 3 columns by 2 rows equal cells. Each object is isolated INSIDE THE MIDDLE 65 percent of its cell, large clear transparent gutters. No visible grid, frames, labels, shadows, or backgrounds. Consistent scale and line weight across all cells. Cell row 1 column 1: 파랑 네모 블록, 가운데 점1개. Cell row 1 column 2: 민트 둥근 네모 블록, 점2개. Cell row 1 column 3: 노랑 꽃 블록, 점3개. Cell row 2 column 1: 딸기 샌드, 분홍 하트 표식. Cell row 2 column 2: 하늘색 U자 리본 자석. Cell row 2 column 3: 살구 별 풍선, 둥근 별 파동; 실제 폭발물 표현 없음. ",
+      "output": "art-src/phase3/pickups-1.png"
+    },
+    {
+      "mode": "generate",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  Transparent production sprite sheet, EXACT 3 columns by 2 rows equal cells. Each object is isolated INSIDE THE MIDDLE 65 percent of its cell, large clear transparent gutters. No visible grid, frames, labels, shadows, or backgrounds. Consistent scale and line weight across all cells. Cell row 1 column 1: 노랑 동전과 가운데 꽃무늬. Cell row 1 column 2: Cream gift box, pink flower latch, CLOSED lid. Cell row 1 column 3: Same cream gift box pink flower latch, OPEN lid, no burst or floating objects. Cell row 2 column 1: EMPTY transparent. Cell row 2 column 2: EMPTY transparent. Cell row 2 column 3: EMPTY transparent. ",
+      "output": "art-src/phase3/pickups-2.png"
+    },
+    {
+      "mode": "generate",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  Transparent production sprite sheet, EXACT 3 columns by 2 rows equal cells. Each object is isolated INSIDE THE MIDDLE 65 percent of its cell, large clear transparent gutters. No visible grid, frames, labels, shadows, or backgrounds. Consistent scale and line weight across all cells. Cell row 1 column 1: Tiny pink flower with green check mark, no text. Cell row 1 column 2: Rounded flower padlock. Cell row 1 column 3: Pastel flower wreath, empty center, success picnic. Cell row 2 column 1: Round warm tea cup with small leaf, cozy end of picnic. Cell row 2 column 2: Rounded pink flower and mint blue toy blocks arranged in a small cluster, no text. Cell row 2 column 3: Small pink puffy heart. ",
+      "output": "art-src/phase3/ui-motifs-1.png"
+    },
+    {
+      "mode": "generate",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  Flat top-down seamless square meadow floor texture. Desaturated pale sage mint grass, very low contrast, sparse soft broad blades. No objects, flowers, paths, shadows, border, vignette or perspective. Even lighting to all edges.",
+      "output": "art-src/phase3/tile_meadow.png",
+      "transparent": false
+    }
+  ]
+}

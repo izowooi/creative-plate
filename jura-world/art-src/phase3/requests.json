@@ -1,0 +1,1514 @@
+[
+  {
+    "id": "character_anni_base",
+    "kind": "character_pose",
+    "description": "애니(토끼), 승인된 characters/anni/sprite.png 그대로 사용; 재생성 없음",
+    "usage": "인게임 이동·대기",
+    "spec": "기존 콘텐츠 높이256+여백4px, 1장; 화면64~80px",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "portrait_anni",
+    "kind": "portrait",
+    "description": "애니의 귀·볼·의상 보존; base.png에서 얼굴 중심으로 크롭, 아리는 날개를 자르지 않음",
+    "usage": "캐릭터 선택·해금 토스트",
+    "spec": "256×256, 1장; P0는 기존 base 재사용",
+    "transparent": "예",
+    "priority": "P1"
+  },
+  {
+    "id": "character_anni_hurt",
+    "kind": "character_pose",
+    "description": "애니, 몸을 조금 오므리고 놀란 눈; 상처·눈물 없음",
+    "usage": "피격 반응; 기본은 코드 squash·점멸",
+    "spec": "기존 base와 같은 캔버스·피벗, 1장",
+    "transparent": "예",
+    "priority": "P2"
+  },
+  {
+    "id": "character_anni_win",
+    "kind": "character_pose",
+    "description": "애니, 즐겁게 손 들기",
+    "usage": "결과·클리어; 기본은 base 통통 트윈",
+    "spec": "기존 base와 같은 캔버스·피벗, 1장",
+    "transparent": "예",
+    "priority": "P2"
+  },
+  {
+    "id": "character_mongi_base",
+    "kind": "character_pose",
+    "description": "몽이(원숭이), 승인된 characters/mongi/sprite.png 그대로 사용; 재생성 없음",
+    "usage": "인게임 이동·대기",
+    "spec": "기존 콘텐츠 높이256+여백4px, 1장; 화면64~80px",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "portrait_mongi",
+    "kind": "portrait",
+    "description": "몽이의 귀·볼·의상 보존; base.png에서 얼굴 중심으로 크롭, 아리는 날개를 자르지 않음",
+    "usage": "캐릭터 선택·해금 토스트",
+    "spec": "256×256, 1장; P0는 기존 base 재사용",
+    "transparent": "예",
+    "priority": "P1"
+  },
+  {
+    "id": "character_mongi_hurt",
+    "kind": "character_pose",
+    "description": "몽이, 몸을 조금 오므리고 놀란 눈; 상처·눈물 없음",
+    "usage": "피격 반응; 기본은 코드 squash·점멸",
+    "spec": "기존 base와 같은 캔버스·피벗, 1장",
+    "transparent": "예",
+    "priority": "P2"
+  },
+  {
+    "id": "character_mongi_win",
+    "kind": "character_pose",
+    "description": "몽이, 즐겁게 손 들기",
+    "usage": "결과·클리어; 기본은 base 통통 트윈",
+    "spec": "기존 base와 같은 캔버스·피벗, 1장",
+    "transparent": "예",
+    "priority": "P2"
+  },
+  {
+    "id": "character_blue_base",
+    "kind": "character_pose",
+    "description": "블루(강아지), 승인된 characters/blue/sprite.png 그대로 사용; 재생성 없음",
+    "usage": "인게임 이동·대기",
+    "spec": "기존 콘텐츠 높이256+여백4px, 1장; 화면64~80px",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "portrait_blue",
+    "kind": "portrait",
+    "description": "블루의 귀·볼·의상 보존; base.png에서 얼굴 중심으로 크롭, 아리는 날개를 자르지 않음",
+    "usage": "캐릭터 선택·해금 토스트",
+    "spec": "256×256, 1장; P0는 기존 base 재사용",
+    "transparent": "예",
+    "priority": "P1"
+  },
+  {
+    "id": "character_blue_hurt",
+    "kind": "character_pose",
+    "description": "블루, 몸을 조금 오므리고 놀란 눈; 상처·눈물 없음",
+    "usage": "피격 반응; 기본은 코드 squash·점멸",
+    "spec": "기존 base와 같은 캔버스·피벗, 1장",
+    "transparent": "예",
+    "priority": "P2"
+  },
+  {
+    "id": "character_blue_win",
+    "kind": "character_pose",
+    "description": "블루, 즐겁게 손 들기",
+    "usage": "결과·클리어; 기본은 base 통통 트윈",
+    "spec": "기존 base와 같은 캔버스·피벗, 1장",
+    "transparent": "예",
+    "priority": "P2"
+  },
+  {
+    "id": "character_mickey_base",
+    "kind": "character_pose",
+    "description": "믹키(생쥐), 승인된 characters/mickey/sprite.png 그대로 사용; 재생성 없음",
+    "usage": "인게임 이동·대기",
+    "spec": "기존 콘텐츠 높이256+여백4px, 1장; 화면64~80px",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "portrait_mickey",
+    "kind": "portrait",
+    "description": "믹키의 귀·볼·의상 보존; base.png에서 얼굴 중심으로 크롭, 아리는 날개를 자르지 않음",
+    "usage": "캐릭터 선택·해금 토스트",
+    "spec": "256×256, 1장; P0는 기존 base 재사용",
+    "transparent": "예",
+    "priority": "P1"
+  },
+  {
+    "id": "character_mickey_hurt",
+    "kind": "character_pose",
+    "description": "믹키, 몸을 조금 오므리고 놀란 눈; 상처·눈물 없음",
+    "usage": "피격 반응; 기본은 코드 squash·점멸",
+    "spec": "기존 base와 같은 캔버스·피벗, 1장",
+    "transparent": "예",
+    "priority": "P2"
+  },
+  {
+    "id": "character_mickey_win",
+    "kind": "character_pose",
+    "description": "믹키, 즐겁게 손 들기",
+    "usage": "결과·클리어; 기본은 base 통통 트윈",
+    "spec": "기존 base와 같은 캔버스·피벗, 1장",
+    "transparent": "예",
+    "priority": "P2"
+  },
+  {
+    "id": "character_ari_base",
+    "kind": "character_pose",
+    "description": "아리(날아다니는 병아리 · 다리와 두건 없음), 승인된 characters/ari/sprite.png 그대로 사용; 재생성 없음",
+    "usage": "인게임 이동·대기",
+    "spec": "기존 콘텐츠 높이256+여백4px, 1장; 화면64~80px",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "portrait_ari",
+    "kind": "portrait",
+    "description": "아리의 귀·볼·의상 보존; base.png에서 얼굴 중심으로 크롭, 아리는 날개를 자르지 않음",
+    "usage": "캐릭터 선택·해금 토스트",
+    "spec": "256×256, 1장; P0는 기존 base 재사용",
+    "transparent": "예",
+    "priority": "P1"
+  },
+  {
+    "id": "character_ari_hurt",
+    "kind": "character_pose",
+    "description": "아리, 몸을 조금 오므리고 놀란 눈; 상처·눈물 없음; 아리의 다리·두건 금지",
+    "usage": "피격 반응; 기본은 코드 squash·점멸",
+    "spec": "기존 base와 같은 캔버스·피벗, 1장",
+    "transparent": "예",
+    "priority": "P2"
+  },
+  {
+    "id": "character_ari_win",
+    "kind": "character_pose",
+    "description": "아리, 즐겁게 손 들기; 아리는 날개만 올리고 공중 유지",
+    "usage": "결과·클리어; 기본은 base 통통 트윈",
+    "spec": "기존 base와 같은 캔버스·피벗, 1장",
+    "transparent": "예",
+    "priority": "P2"
+  },
+  {
+    "id": "character_lucy_base",
+    "kind": "character_pose",
+    "description": "루시(고양이), 승인된 characters/lucy/sprite.png 그대로 사용; 재생성 없음",
+    "usage": "인게임 이동·대기",
+    "spec": "기존 콘텐츠 높이256+여백4px, 1장; 화면64~80px",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "portrait_lucy",
+    "kind": "portrait",
+    "description": "루시의 귀·볼·의상 보존; base.png에서 얼굴 중심으로 크롭, 아리는 날개를 자르지 않음",
+    "usage": "캐릭터 선택·해금 토스트",
+    "spec": "256×256, 1장; P0는 기존 base 재사용",
+    "transparent": "예",
+    "priority": "P1"
+  },
+  {
+    "id": "character_lucy_hurt",
+    "kind": "character_pose",
+    "description": "루시, 몸을 조금 오므리고 놀란 눈; 상처·눈물 없음",
+    "usage": "피격 반응; 기본은 코드 squash·점멸",
+    "spec": "기존 base와 같은 캔버스·피벗, 1장",
+    "transparent": "예",
+    "priority": "P2"
+  },
+  {
+    "id": "character_lucy_win",
+    "kind": "character_pose",
+    "description": "루시, 즐겁게 손 들기",
+    "usage": "결과·클리어; 기본은 base 통통 트윈",
+    "spec": "기존 base와 같은 캔버스·피벗, 1장",
+    "transparent": "예",
+    "priority": "P2"
+  },
+  {
+    "id": "character_mao_base",
+    "kind": "character_pose",
+    "description": "마오(판다), 승인된 characters/mao/sprite.png 그대로 사용; 재생성 없음",
+    "usage": "인게임 이동·대기",
+    "spec": "기존 콘텐츠 높이256+여백4px, 1장; 화면64~80px",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "portrait_mao",
+    "kind": "portrait",
+    "description": "마오의 귀·볼·의상 보존; base.png에서 얼굴 중심으로 크롭, 아리는 날개를 자르지 않음",
+    "usage": "캐릭터 선택·해금 토스트",
+    "spec": "256×256, 1장; P0는 기존 base 재사용",
+    "transparent": "예",
+    "priority": "P1"
+  },
+  {
+    "id": "character_mao_hurt",
+    "kind": "character_pose",
+    "description": "마오, 몸을 조금 오므리고 놀란 눈; 상처·눈물 없음",
+    "usage": "피격 반응; 기본은 코드 squash·점멸",
+    "spec": "기존 base와 같은 캔버스·피벗, 1장",
+    "transparent": "예",
+    "priority": "P2"
+  },
+  {
+    "id": "character_mao_win",
+    "kind": "character_pose",
+    "description": "마오, 즐겁게 손 들기",
+    "usage": "결과·클리어; 기본은 base 통통 트윈",
+    "spec": "기존 base와 같은 캔버스·피벗, 1장",
+    "transparent": "예",
+    "priority": "P2"
+  },
+  {
+    "id": "raccoon",
+    "kind": "enemy",
+    "description": "도토리 너구리: 갈색 꼬리띠, 둥근 도토리 주머니; 둥근 무해한 얼굴, 소멸 잔해 없음",
+    "usage": "일반 웨이브",
+    "spec": "256×256, 1포즈; 화면높이36~72px",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "mole",
+    "kind": "enemy",
+    "description": "땅콩 두더지: 분홍 코, 흙 묻은 둥근 장갑; 둥근 무해한 얼굴, 소멸 잔해 없음",
+    "usage": "일반 웨이브",
+    "spec": "256×256, 1포즈; 화면높이36~72px",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "crow",
+    "kind": "enemy",
+    "description": "리본 까마귀: 보랏빛 몸, 둥근 부리, 작은 리본; 둥근 무해한 얼굴, 소멸 잔해 없음",
+    "usage": "일반 웨이브",
+    "spec": "256×256, 1포즈; 화면높이36~72px",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "bee",
+    "kind": "enemy",
+    "description": "꿀방울 벌: 노랑 줄무늬, 둥근 날개, 침 없음; 둥근 무해한 얼굴, 소멸 잔해 없음",
+    "usage": "일반 웨이브",
+    "spec": "256×256, 1포즈; 화면높이36~72px",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "hedgehog",
+    "kind": "enemy",
+    "description": "솔방울 고슴도치: 뾰족하지 않은 솔방울 등, 작은 발; 둥근 무해한 얼굴, 소멸 잔해 없음",
+    "usage": "일반 웨이브",
+    "spec": "256×256, 1포즈; 화면높이36~72px",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "boar",
+    "kind": "enemy",
+    "description": "쪼르르 아기멧돼지: 장밋빛 코와 짧은 꼬리, 송곳니 없음; 둥근 무해한 얼굴, 소멸 잔해 없음",
+    "usage": "일반 웨이브",
+    "spec": "256×256, 1포즈; 화면높이36~72px",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "lamb",
+    "kind": "enemy",
+    "description": "몽실 양: 둥근 크림 털구름과 갈색 귀; 둥근 무해한 얼굴, 소멸 잔해 없음",
+    "usage": "일반 웨이브",
+    "spec": "256×256, 1포즈; 화면높이36~72px",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "squirrel",
+    "kind": "enemy",
+    "description": "밤송 다람쥐: 큰 밤색 꼬리, 볼에 밤 한 알; 둥근 무해한 얼굴, 소멸 잔해 없음",
+    "usage": "일반 웨이브",
+    "spec": "256×256, 1포즈; 화면높이36~72px",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "otter",
+    "kind": "enemy",
+    "description": "물방울 수달: 푸른 배, 조개 대신 비누 접시; 둥근 무해한 얼굴, 소멸 잔해 없음",
+    "usage": "일반 웨이브",
+    "spec": "256×256, 1포즈; 화면높이36~72px",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "elite_raccoon",
+    "kind": "enemy",
+    "description": "소풍대장 너구리: 잎 왕관과 크림 배지, 금색 점선 링; 둥근 무해한 얼굴, 소멸 잔해 없음",
+    "usage": "상자 지급 엘리트",
+    "spec": "256×256, 1포즈; 화면높이36~72px",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "elite_hedgehog",
+    "kind": "enemy",
+    "description": "리본대장 고슴도치: 민트 리본과 둥근 솔방울 등, 점선 링; 둥근 무해한 얼굴, 소멸 잔해 없음",
+    "usage": "상자 지급 엘리트",
+    "spec": "256×256, 1포즈; 화면높이36~72px",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "elite_otter",
+    "kind": "enemy",
+    "description": "비눗방울 대장 수달: 하늘색 큰 수건, 별 배지, 점선 링; 둥근 무해한 얼굴, 소멸 잔해 없음",
+    "usage": "상자 지급 엘리트",
+    "spec": "256×256, 1포즈; 화면높이36~72px",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "boss_capybara",
+    "kind": "boss",
+    "description": "낮잠왕 카피바라: 잎 왕관, 목욕 공, 졸린 미소의 큰 갈색 카피바라; 둥근 무해한 얼굴, 소멸 잔해 없음",
+    "usage": "보스전",
+    "spec": "512×512, 1~2포즈; 화면높이128px",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "elite_ring",
+    "kind": "effect",
+    "description": "금색 점선 원+작은 별; 적 그림에 굽지 않음",
+    "usage": "모든 엘리트 공통 배지",
+    "spec": "128×128, 1장; 코드 회전",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "boss_ring_projectile",
+    "kind": "projectile",
+    "description": "크림 테두리의 투명 비눗방울, 안쪽 작은 잎, 붉은 위험색 없음",
+    "usage": "카피바라 링 공격",
+    "spec": "64×64, 1장; 화면24px",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "danger_arrow",
+    "kind": "effect",
+    "description": "노랑 점선 화살표와 둥근 끝; 색 외에 진행 방향을 명확히 표시",
+    "usage": "벌·멧돼지·보스 달리기 예고",
+    "spec": "256×64, 1장; 코드 길이·알파 트윈",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "danger_ring",
+    "kind": "effect",
+    "description": "빈틈이 읽히는 점선 호; 원본은 한 조각, 코드로100도 비움",
+    "usage": "보스 링 예고",
+    "spec": "128×128, 1장",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "weapon_petal",
+    "kind": "projectile",
+    "description": "분홍 꽃 모양 단추, 가운데 둥근 구멍2개",
+    "usage": "꽃단추 팡팡 기본 공격",
+    "spec": "128×128, 1장; 코드 회전·이동",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "evolution_bloom_parade",
+    "kind": "effect",
+    "description": "꽃수첩 퍼레이드: 꽃단추가 꽃도장으로 바뀌어 가까운 여섯 친구에게 차례로 팡!; 원본 주색+크림·별 장식, 플레이어보다 낮은 알파",
+    "usage": "진화 후 지속 공격; 코드로 개체 복제·궤적 표시",
+    "spec": "256×256, 1~2장; 선/장판/궤도는 코드 변형",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "weapon_hoop",
+    "kind": "projectile",
+    "description": "갈색 도토리 요요, 짧은 크림 끈",
+    "usage": "도토리 요요 기본 공격",
+    "spec": "128×128, 1장; 코드 회전·이동",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "evolution_acorn_picnic",
+    "kind": "effect",
+    "description": "도토리 소풍길: 돌아온 요요가 세 곳의 도토리 돗자리로 펼쳐진다.; 원본 주색+크림·별 장식, 플레이어보다 낮은 알파",
+    "usage": "진화 후 지속 공격; 코드로 개체 복제·궤적 표시",
+    "spec": "256×256, 1~2장; 선/장판/궤도는 코드 변형",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "weapon_bubble_ball",
+    "kind": "projectile",
+    "description": "하늘색 투명 비눗방울 공, 둥근 흰 빛",
+    "usage": "비눗방울 공 기본 공격",
+    "spec": "128×128, 1장; 코드 회전·이동",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "evolution_bubble_cuddle",
+    "kind": "effect",
+    "description": "방울 안아주기: 튕기던 방울이 몸 주변의 포근한 동그라미로 모인다.; 원본 주색+크림·별 장식, 플레이어보다 낮은 알파",
+    "usage": "진화 후 지속 공격; 코드로 개체 복제·궤적 표시",
+    "spec": "256×256, 1~2장; 선/장판/궤도는 코드 변형",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "weapon_puddle",
+    "kind": "effect",
+    "description": "라임 젤리 점프판, 둥근 네모와 점선 중심",
+    "usage": "젤리 점프판 기본 공격",
+    "spec": "256×256, 1장; 장판 중심·판정 외곽 일치",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "evolution_jelly_constellation",
+    "kind": "effect",
+    "description": "젤리 별자리: 점프판이 별 모양 젤리 네 개가 되어 주위를 돈다.; 원본 주색+크림·별 장식, 플레이어보다 낮은 알파",
+    "usage": "진화 후 지속 공격; 코드로 개체 복제·궤적 표시",
+    "spec": "256×256, 1~2장; 선/장판/궤도는 코드 변형",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "weapon_cloud_nest",
+    "kind": "projectile",
+    "description": "노랑 가장자리의 흰 솜구름 덩어리",
+    "usage": "구름 둥지 기본 공격",
+    "spec": "128×128, 1장; 코드 회전·이동",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "evolution_cloud_post",
+    "kind": "effect",
+    "description": "구름 우편놀이: 구름이 접힌 편지가 되어 가까운 친구에게 다섯 갈래로 간다.; 원본 주색+크림·별 장식, 플레이어보다 낮은 알파",
+    "usage": "진화 후 지속 공격; 코드로 개체 복제·궤적 표시",
+    "spec": "256×256, 1~2장; 선/장판/궤도는 코드 변형",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "weapon_glitter_string",
+    "kind": "effect",
+    "description": "은보라 반짝 실, 짧은 점선 고리; 선은 코드로 이어 붙임",
+    "usage": "반짝 실뜨기 기본 공격",
+    "spec": "256×256, 1장; 장판 중심·판정 외곽 일치",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "evolution_ribbon_dance",
+    "kind": "effect",
+    "description": "리본 원무: 실을 접은 리본 세 개가 나갔다 돌아오며 넓은 길을 만든다.; 원본 주색+크림·별 장식, 플레이어보다 낮은 알파",
+    "usage": "진화 후 지속 공격; 코드로 개체 복제·궤적 표시",
+    "spec": "256×256, 1~2장; 선/장판/궤도는 코드 변형",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "weapon_bamboo_clap",
+    "kind": "effect",
+    "description": "초록 대나무 장난감 손바닥, 끝이 둥근 박수 파동",
+    "usage": "대나무 박수 기본 공격",
+    "spec": "256×256, 1장; 장판 중심·판정 외곽 일치",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "evolution_bamboo_playground",
+    "kind": "effect",
+    "description": "대나무 놀이터: 박수 손이 네 곳에 둥근 대나무 놀이매트를 펼친다.; 원본 주색+크림·별 장식, 플레이어보다 낮은 알파",
+    "usage": "진화 후 지속 공격; 코드로 개체 복제·궤적 표시",
+    "spec": "256×256, 1~2장; 선/장판/궤도는 코드 변형",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "weapon_blanket",
+    "kind": "effect",
+    "description": "분홍 담요의 부드러운 체크 원무늬, 외곽선이 투명하게 사라짐",
+    "usage": "포근 담요 기본 공격",
+    "spec": "256×256, 1장; 장판 중심·판정 외곽 일치",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "weapon_paper_glider",
+    "kind": "projectile",
+    "description": "민트 잎사귀 종이비행기, 날카롭지 않은 둥근 꼭지",
+    "usage": "새싹 종이비행기 기본 공격",
+    "spec": "128×128, 1장; 코드 회전·이동",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "weapon_popcorn",
+    "kind": "projectile",
+    "description": "노랑·크림 팝콘 한 알, 둥근 세 갈래",
+    "usage": "옥수수 팝콘 기본 공격",
+    "spec": "128×128, 1장; 코드 회전·이동",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "weapon_pudding",
+    "kind": "effect",
+    "description": "보라 접시와 커스터드 푸딩, 원형 바닥 무늬",
+    "usage": "푸딩 소풍 기본 공격",
+    "spec": "256×256, 1장; 장판 중심·판정 외곽 일치",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "weapon_marshmallow",
+    "kind": "projectile",
+    "description": "크림 마시멜로 한 알, 작은 웃는 얼굴",
+    "usage": "마시멜로 행진 기본 공격",
+    "spec": "128×128, 1장; 코드 회전·이동",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "weapon_beach_ball",
+    "kind": "projectile",
+    "description": "민트·크림 줄무늬의 큰 방울 공",
+    "usage": "방울 비치볼 기본 공격",
+    "spec": "128×128, 1장; 코드 회전·이동",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "weapon_ribbon_wheel",
+    "kind": "projectile",
+    "description": "살구 리본 바람개비, 네 개의 둥근 잎",
+    "usage": "리본 바람개비 기본 공격",
+    "spec": "128×128, 1장; 코드 회전·이동",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "icon_weapon_petal",
+    "kind": "icon",
+    "description": "꽃단추 팡팡: 분홍 꽃 모양 단추, 가운데 둥근 구멍2개; 효과 배경 없는 단일 실루엣",
+    "usage": "무기 슬롯·카드·도감",
+    "spec": "128×128, 1장; 화면32~64px",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "icon_evolution_bloom_parade",
+    "kind": "icon",
+    "description": "꽃수첩 퍼레이드의 변경된 패턴을 보여주는 간식·놀이 소품; 작은 꽃 테두리",
+    "usage": "진화 상자·결과·도감",
+    "spec": "128×128, 1장",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "icon_weapon_hoop",
+    "kind": "icon",
+    "description": "도토리 요요: 갈색 도토리 요요, 짧은 크림 끈; 효과 배경 없는 단일 실루엣",
+    "usage": "무기 슬롯·카드·도감",
+    "spec": "128×128, 1장; 화면32~64px",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "icon_evolution_acorn_picnic",
+    "kind": "icon",
+    "description": "도토리 소풍길의 변경된 패턴을 보여주는 간식·놀이 소품; 작은 꽃 테두리",
+    "usage": "진화 상자·결과·도감",
+    "spec": "128×128, 1장",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "icon_weapon_bubble_ball",
+    "kind": "icon",
+    "description": "비눗방울 공: 하늘색 투명 비눗방울 공, 둥근 흰 빛; 효과 배경 없는 단일 실루엣",
+    "usage": "무기 슬롯·카드·도감",
+    "spec": "128×128, 1장; 화면32~64px",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "icon_evolution_bubble_cuddle",
+    "kind": "icon",
+    "description": "방울 안아주기의 변경된 패턴을 보여주는 간식·놀이 소품; 작은 꽃 테두리",
+    "usage": "진화 상자·결과·도감",
+    "spec": "128×128, 1장",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "icon_weapon_puddle",
+    "kind": "icon",
+    "description": "젤리 점프판: 라임 젤리 점프판, 둥근 네모와 점선 중심; 효과 배경 없는 단일 실루엣",
+    "usage": "무기 슬롯·카드·도감",
+    "spec": "128×128, 1장; 화면32~64px",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "icon_evolution_jelly_constellation",
+    "kind": "icon",
+    "description": "젤리 별자리의 변경된 패턴을 보여주는 간식·놀이 소품; 작은 꽃 테두리",
+    "usage": "진화 상자·결과·도감",
+    "spec": "128×128, 1장",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "icon_weapon_cloud_nest",
+    "kind": "icon",
+    "description": "구름 둥지: 노랑 가장자리의 흰 솜구름 덩어리; 효과 배경 없는 단일 실루엣",
+    "usage": "무기 슬롯·카드·도감",
+    "spec": "128×128, 1장; 화면32~64px",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "icon_evolution_cloud_post",
+    "kind": "icon",
+    "description": "구름 우편놀이의 변경된 패턴을 보여주는 간식·놀이 소품; 작은 꽃 테두리",
+    "usage": "진화 상자·결과·도감",
+    "spec": "128×128, 1장",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "icon_weapon_glitter_string",
+    "kind": "icon",
+    "description": "반짝 실뜨기: 은보라 반짝 실, 짧은 점선 고리; 선은 코드로 이어 붙임; 효과 배경 없는 단일 실루엣",
+    "usage": "무기 슬롯·카드·도감",
+    "spec": "128×128, 1장; 화면32~64px",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "icon_evolution_ribbon_dance",
+    "kind": "icon",
+    "description": "리본 원무의 변경된 패턴을 보여주는 간식·놀이 소품; 작은 꽃 테두리",
+    "usage": "진화 상자·결과·도감",
+    "spec": "128×128, 1장",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "icon_weapon_bamboo_clap",
+    "kind": "icon",
+    "description": "대나무 박수: 초록 대나무 장난감 손바닥, 끝이 둥근 박수 파동; 효과 배경 없는 단일 실루엣",
+    "usage": "무기 슬롯·카드·도감",
+    "spec": "128×128, 1장; 화면32~64px",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "icon_evolution_bamboo_playground",
+    "kind": "icon",
+    "description": "대나무 놀이터의 변경된 패턴을 보여주는 간식·놀이 소품; 작은 꽃 테두리",
+    "usage": "진화 상자·결과·도감",
+    "spec": "128×128, 1장",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "icon_weapon_blanket",
+    "kind": "icon",
+    "description": "포근 담요: 분홍 담요의 부드러운 체크 원무늬, 외곽선이 투명하게 사라짐; 효과 배경 없는 단일 실루엣",
+    "usage": "무기 슬롯·카드·도감",
+    "spec": "128×128, 1장; 화면32~64px",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "icon_weapon_paper_glider",
+    "kind": "icon",
+    "description": "새싹 종이비행기: 민트 잎사귀 종이비행기, 날카롭지 않은 둥근 꼭지; 효과 배경 없는 단일 실루엣",
+    "usage": "무기 슬롯·카드·도감",
+    "spec": "128×128, 1장; 화면32~64px",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "icon_weapon_popcorn",
+    "kind": "icon",
+    "description": "옥수수 팝콘: 노랑·크림 팝콘 한 알, 둥근 세 갈래; 효과 배경 없는 단일 실루엣",
+    "usage": "무기 슬롯·카드·도감",
+    "spec": "128×128, 1장; 화면32~64px",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "icon_weapon_pudding",
+    "kind": "icon",
+    "description": "푸딩 소풍: 보라 접시와 커스터드 푸딩, 원형 바닥 무늬; 효과 배경 없는 단일 실루엣",
+    "usage": "무기 슬롯·카드·도감",
+    "spec": "128×128, 1장; 화면32~64px",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "icon_weapon_marshmallow",
+    "kind": "icon",
+    "description": "마시멜로 행진: 크림 마시멜로 한 알, 작은 웃는 얼굴; 효과 배경 없는 단일 실루엣",
+    "usage": "무기 슬롯·카드·도감",
+    "spec": "128×128, 1장; 화면32~64px",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "icon_weapon_beach_ball",
+    "kind": "icon",
+    "description": "방울 비치볼: 민트·크림 줄무늬의 큰 방울 공; 효과 배경 없는 단일 실루엣",
+    "usage": "무기 슬롯·카드·도감",
+    "spec": "128×128, 1장; 화면32~64px",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "icon_weapon_ribbon_wheel",
+    "kind": "icon",
+    "description": "리본 바람개비: 살구 리본 바람개비, 네 개의 둥근 잎; 효과 배경 없는 단일 실루엣",
+    "usage": "무기 슬롯·카드·도감",
+    "spec": "128×128, 1장; 화면32~64px",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "icon_passive_sprout",
+    "kind": "icon",
+    "description": "새싹 수첩: 초록 새싹이 꽂힌 크림 수첩",
+    "usage": "패시브 슬롯·카드·도감",
+    "spec": "128×128, 1장",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "icon_passive_knot",
+    "kind": "icon",
+    "description": "느긋한 매듭: 보라색 느슨한 끈매듭",
+    "usage": "패시브 슬롯·카드·도감",
+    "spec": "128×128, 1장",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "icon_passive_pad",
+    "kind": "icon",
+    "description": "폭신 무릎패드: 하늘색 둥근 무릎패드",
+    "usage": "패시브 슬롯·카드·도감",
+    "spec": "128×128, 1장",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "icon_passive_picnic",
+    "kind": "icon",
+    "description": "소풍 보자기: 민트 체크 소풍 보자기",
+    "usage": "패시브 슬롯·카드·도감",
+    "spec": "128×128, 1장",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "icon_passive_pinwheel",
+    "kind": "icon",
+    "description": "바람개비 핀: 노란 네 잎 바람개비 핀",
+    "usage": "패시브 슬롯·카드·도감",
+    "spec": "128×128, 1장",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "icon_passive_metronome",
+    "kind": "icon",
+    "description": "통통 박자추: 분홍 둥근 박자추",
+    "usage": "패시브 슬롯·카드·도감",
+    "spec": "128×128, 1장",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "icon_passive_pocket",
+    "kind": "icon",
+    "description": "나눔 주머니: 크림색 열린 작은 주머니",
+    "usage": "패시브 슬롯·카드·도감",
+    "spec": "128×128, 1장",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "icon_passive_cushion",
+    "kind": "icon",
+    "description": "하트 방석: 분홍 하트 방석",
+    "usage": "패시브 슬롯·카드·도감",
+    "spec": "128×128, 1장",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "icon_passive_tea",
+    "kind": "icon",
+    "description": "따뜻한 보리차: 갈색 보리차와 둥근 머그",
+    "usage": "패시브 슬롯·카드·도감",
+    "spec": "128×128, 1장",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "icon_passive_shoes",
+    "kind": "icon",
+    "description": "사뿐 운동화: 민트 운동화 한 켤레",
+    "usage": "패시브 슬롯·카드·도감",
+    "spec": "128×128, 1장",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "icon_passive_bell",
+    "kind": "icon",
+    "description": "웃음 방울: 노랑 웃는 둥근 방울",
+    "usage": "패시브 슬롯·카드·도감",
+    "spec": "128×128, 1장",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "icon_passive_basket",
+    "kind": "icon",
+    "description": "블록 바구니: 파랑 손잡이의 블록 바구니",
+    "usage": "패시브 슬롯·카드·도감",
+    "spec": "128×128, 1장",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "icon_upgrade_wellness",
+    "kind": "icon",
+    "description": "든든한 도시락을 표현하는 둥근 소풍 소품; 기존 패시브와 같은 테두리",
+    "usage": "영구 상점",
+    "spec": "128×128, 1장",
+    "transparent": "예",
+    "priority": "P1"
+  },
+  {
+    "id": "icon_upgrade_padding",
+    "kind": "icon",
+    "description": "폭신 연습복을 표현하는 둥근 소풍 소품; 기존 패시브와 같은 테두리",
+    "usage": "영구 상점",
+    "spec": "128×128, 1장",
+    "transparent": "예",
+    "priority": "P1"
+  },
+  {
+    "id": "icon_upgrade_footwork",
+    "kind": "icon",
+    "description": "가벼운 산책을 표현하는 둥근 소풍 소품; 기존 패시브와 같은 테두리",
+    "usage": "영구 상점",
+    "spec": "128×128, 1장",
+    "transparent": "예",
+    "priority": "P1"
+  },
+  {
+    "id": "icon_upgrade_wide_picnic",
+    "kind": "icon",
+    "description": "넓은 돗자리을 표현하는 둥근 소풍 소품; 기존 패시브와 같은 테두리",
+    "usage": "영구 상점",
+    "spec": "128×128, 1장",
+    "transparent": "예",
+    "priority": "P1"
+  },
+  {
+    "id": "icon_upgrade_breeze",
+    "kind": "icon",
+    "description": "산들바람 교실을 표현하는 둥근 소풍 소품; 기존 패시브와 같은 테두리",
+    "usage": "영구 상점",
+    "spec": "128×128, 1장",
+    "transparent": "예",
+    "priority": "P1"
+  },
+  {
+    "id": "icon_upgrade_long_play",
+    "kind": "icon",
+    "description": "느긋한 놀이을 표현하는 둥근 소풍 소품; 기존 패시브와 같은 테두리",
+    "usage": "영구 상점",
+    "spec": "128×128, 1장",
+    "transparent": "예",
+    "priority": "P1"
+  },
+  {
+    "id": "icon_upgrade_extra_share",
+    "kind": "icon",
+    "description": "한 줌 더을 표현하는 둥근 소풍 소품; 기존 패시브와 같은 테두리",
+    "usage": "영구 상점",
+    "spec": "128×128, 1장",
+    "transparent": "예",
+    "priority": "P1"
+  },
+  {
+    "id": "icon_upgrade_rhythm",
+    "kind": "icon",
+    "description": "통통 리듬 연습을 표현하는 둥근 소풍 소품; 기존 패시브와 같은 테두리",
+    "usage": "영구 상점",
+    "spec": "128×128, 1장",
+    "transparent": "예",
+    "priority": "P1"
+  },
+  {
+    "id": "icon_upgrade_smile",
+    "kind": "icon",
+    "description": "행운 인사을 표현하는 둥근 소풍 소품; 기존 패시브와 같은 테두리",
+    "usage": "영구 상점",
+    "spec": "128×128, 1장",
+    "transparent": "예",
+    "priority": "P1"
+  },
+  {
+    "id": "icon_upgrade_study",
+    "kind": "icon",
+    "description": "블록 관찰을 표현하는 둥근 소풍 소품; 기존 패시브와 같은 테두리",
+    "usage": "영구 상점",
+    "spec": "128×128, 1장",
+    "transparent": "예",
+    "priority": "P1"
+  },
+  {
+    "id": "icon_upgrade_collect",
+    "kind": "icon",
+    "description": "바구니 손잡이을 표현하는 둥근 소풍 소품; 기존 패시브와 같은 테두리",
+    "usage": "영구 상점",
+    "spec": "128×128, 1장",
+    "transparent": "예",
+    "priority": "P1"
+  },
+  {
+    "id": "icon_upgrade_encore",
+    "kind": "icon",
+    "description": "다시 소풍을 표현하는 둥근 소풍 소품; 기존 패시브와 같은 테두리",
+    "usage": "영구 상점",
+    "spec": "128×128, 1장",
+    "transparent": "예",
+    "priority": "P1"
+  },
+  {
+    "id": "icon_upgrade_coin_ribbon",
+    "kind": "icon",
+    "description": "알뜰 리본을 표현하는 둥근 소풍 소품; 기존 패시브와 같은 테두리",
+    "usage": "영구 상점",
+    "spec": "128×128, 1장",
+    "transparent": "예",
+    "priority": "P1"
+  },
+  {
+    "id": "icon_upgrade_choices",
+    "kind": "icon",
+    "description": "골라 담기 연습을 표현하는 둥근 소풍 소품; 기존 패시브와 같은 테두리",
+    "usage": "영구 상점",
+    "spec": "128×128, 1장",
+    "transparent": "예",
+    "priority": "P1"
+  },
+  {
+    "id": "pickup_xp_small",
+    "kind": "pickup",
+    "description": "파랑 네모 블록, 가운데 점1개",
+    "usage": "필드 픽업·상자 보관칸",
+    "spec": "64×64, 1장; chest만128×128·2장",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "pickup_xp_medium",
+    "kind": "pickup",
+    "description": "민트 둥근 네모 블록, 점2개",
+    "usage": "필드 픽업·상자 보관칸",
+    "spec": "64×64, 1장; chest만128×128·2장",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "pickup_xp_large",
+    "kind": "pickup",
+    "description": "노랑 꽃 블록, 점3개",
+    "usage": "필드 픽업·상자 보관칸",
+    "spec": "64×64, 1장; chest만128×128·2장",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "pickup_heal",
+    "kind": "pickup",
+    "description": "딸기 샌드, 분홍 하트 표식",
+    "usage": "필드 픽업·상자 보관칸",
+    "spec": "64×64, 1장; chest만128×128·2장",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "pickup_magnet",
+    "kind": "pickup",
+    "description": "하늘색 U자 리본 자석",
+    "usage": "필드 픽업·상자 보관칸",
+    "spec": "64×64, 1장; chest만128×128·2장",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "pickup_bomb",
+    "kind": "pickup",
+    "description": "살구 별 풍선, 둥근 별 파동; 실제 폭발물 표현 없음",
+    "usage": "필드 픽업·상자 보관칸",
+    "spec": "64×64, 1장; chest만128×128·2장",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "pickup_chest",
+    "kind": "pickup",
+    "description": "크림 선물상자와 분홍 꽃 잠금쇠, 닫힘/열림2포즈",
+    "usage": "필드 픽업·상자 보관칸",
+    "spec": "64×64, 1장; chest만128×128·2장",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "pickup_coin",
+    "kind": "pickup",
+    "description": "노랑 동전과 가운데 꽃무늬",
+    "usage": "필드 픽업·상자 보관칸",
+    "spec": "64×64, 1장; chest만128×128·2장",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "fx_hit",
+    "kind": "effect",
+    "description": "작은 크림 별과 둥근 짧은 선",
+    "usage": "공통 피드백",
+    "spec": "64×64, 1프레임; 코드 트윈",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "fx_pop",
+    "kind": "effect",
+    "description": "별·하트·솜 연기가 퍼졌다 사라짐; 몸 잔해 없음",
+    "usage": "공통 피드백",
+    "spec": "128×128, 3프레임; 부족 시1장+코드 트윈 대체",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "fx_levelup",
+    "kind": "effect",
+    "description": "작은 블록4개가 꽃 모양으로 팡, 얼굴 중앙 비움",
+    "usage": "공통 피드백",
+    "spec": "256×256, 4프레임; 부족 시1장+코드 트윈 대체",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "fx_evolve",
+    "kind": "effect",
+    "description": "보유 무기의 주색 리본과 별, 전체 화면 번쩍임 없음",
+    "usage": "공통 피드백",
+    "spec": "256×256, 4프레임; 부족 시1장+코드 트윈 대체",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "fx_heal",
+    "kind": "effect",
+    "description": "분홍 하트1개가 위로 둥실",
+    "usage": "공통 피드백",
+    "spec": "64×64, 1프레임; 코드 트윈",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "fx_magnet",
+    "kind": "effect",
+    "description": "파랑 점선 고리가 블록 쪽으로 향함",
+    "usage": "공통 피드백",
+    "spec": "128×128, 1프레임; 코드 트윈",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "fx_bomb",
+    "kind": "effect",
+    "description": "살구 별의 둥근 외곽 파동",
+    "usage": "공통 피드백",
+    "spec": "256×256, 1프레임; 코드 트윈",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "fx_revive",
+    "kind": "effect",
+    "description": "크림 하트와 초록 잎 원형 링",
+    "usage": "공통 피드백",
+    "spec": "256×256, 1프레임; 코드 트윈",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "ui_title_logo",
+    "kind": "ui",
+    "description": "둥근 꽃·블록 로고 틀; 제목 글자는 코드 렌더",
+    "usage": "타이틀",
+    "spec": "768×256, 1프레임",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "ui_button",
+    "kind": "ui",
+    "description": "크림·살구 둥근 버튼, 보통/선택/비활성 상태",
+    "usage": "메뉴 공통",
+    "spec": "256×80, 3장·9-slice 안전여백16px",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "ui_panel",
+    "kind": "ui",
+    "description": "크림 바탕, 민트 외곽선, 장식은 모서리에만",
+    "usage": "선택·상점·도감",
+    "spec": "256×256, 1장·9-slice24px",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "ui_level_card",
+    "kind": "ui",
+    "description": "무기·패시브 구분 가능한 상단 작은 탭, 중앙 넓게 비움",
+    "usage": "레벨업 3~4카드",
+    "spec": "256×384, 1장·9-slice24px",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "ui_recommend_badge",
+    "kind": "ui",
+    "description": "작은 꽃+체크 실루엣, 텍스트 없는 칩",
+    "usage": "진화 재료·보유 강화 추천",
+    "spec": "128×48, 1프레임",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "ui_hp_frame",
+    "kind": "ui",
+    "description": "분홍 하트 끝장식, 중앙 수치 공간",
+    "usage": "HUD HP",
+    "spec": "320×40, 1프레임",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "ui_xp_frame",
+    "kind": "ui",
+    "description": "민트 블록 끝장식, 반짝임 절제",
+    "usage": "HUD XP",
+    "spec": "320×24, 1프레임",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "ui_pause_icon",
+    "kind": "ui",
+    "description": "둥근 두 막대",
+    "usage": "HUD 일시정지",
+    "spec": "64×64, 1프레임",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "ui_lock",
+    "kind": "ui",
+    "description": "둥근 꽃 자물쇠",
+    "usage": "잠긴 캐릭터",
+    "spec": "64×64, 1프레임",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "ui_choice_actions",
+    "kind": "ui",
+    "description": "리롤 원화살표·스킵 앞으로·봉인 닫힌상자, 각기 다른 실루엣",
+    "usage": "레벨업 보조",
+    "spec": "64×64, 각1장 총3장",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "ui_joystick",
+    "kind": "ui",
+    "description": "민트 얇은 링과 크림 손잡이, 손 밑 배경 안 가림",
+    "usage": "모바일 드래그",
+    "spec": "128×128, 링/손잡이 각1장",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "ui_result",
+    "kind": "ui",
+    "description": "소풍 성공 꽃 화환/소풍 마침 찻잔, 잔혹 표식 없음",
+    "usage": "결과",
+    "spec": "256×192, 각1장",
+    "transparent": "예",
+    "priority": "P0"
+  },
+  {
+    "id": "tile_meadow",
+    "kind": "tile",
+    "description": "낮은 대비의 민트 풀밭, 촘촘한 세부 무늬 금지, 가장자리 모든 방향 seamless",
+    "usage": "무한 들판 바닥",
+    "spec": "256×256, 1장",
+    "transparent": "아니오",
+    "priority": "P0"
+  },
+  {
+    "id": "tile_path",
+    "kind": "tile",
+    "description": "크림색 흙길 섞인 풀밭, 경계 장식 없음, 사방 seamless",
+    "usage": "변주 바닥; 단독 반복 우선",
+    "spec": "256×256, 1장",
+    "transparent": "아니오",
+    "priority": "P1"
+  },
+  {
+    "id": "deco_flowers",
+    "kind": "tile",
+    "description": "작은 둥근 꽃무리, 낮은 채도",
+    "usage": "충돌 없는 바닥 장식; 캐릭터와 겹칠 때 낮은 알파",
+    "spec": "256×256, 1장",
+    "transparent": "예",
+    "priority": "P1"
+  },
+  {
+    "id": "deco_stump",
+    "kind": "tile",
+    "description": "동글 나무 그루터기와 잎",
+    "usage": "충돌 없는 바닥 장식; 캐릭터와 겹칠 때 낮은 알파",
+    "spec": "256×256, 1장",
+    "transparent": "예",
+    "priority": "P1"
+  },
+  {
+    "id": "deco_picnic",
+    "kind": "tile",
+    "description": "접힌 소풍 돗자리와 작은 바구니",
+    "usage": "충돌 없는 바닥 장식; 캐릭터와 겹칠 때 낮은 알파",
+    "spec": "256×256, 1장",
+    "transparent": "예",
+    "priority": "P1"
+  },
+  {
+    "id": "bgm_title",
+    "kind": "bgm",
+    "description": "장난감 피아노와 작은 방울, 편안한 기대감",
+    "usage": "타이틀",
+    "spec": "60~75초·약90BPM; stereo, 48kHz master WAV + OGG",
+    "transparent": "해당 없음",
+    "priority": "P0"
+  },
+  {
+    "id": "bgm_meadow",
+    "kind": "bgm",
+    "description": "나무 타악·가벼운 휘파람·소풍 리듬, 조급하지 않음",
+    "usage": "스테이지",
+    "spec": "90~120초·약110BPM; stereo, 48kHz master WAV + OGG",
+    "transparent": "해당 없음",
+    "priority": "P0"
+  },
+  {
+    "id": "bgm_boss",
+    "kind": "bgm",
+    "description": "명랑한 행진과 통통 베이스, 공포·긴장 비명 없음",
+    "usage": "보스",
+    "spec": "60~90초·약125BPM; stereo, 48kHz master WAV + OGG",
+    "transparent": "해당 없음",
+    "priority": "P0"
+  },
+  {
+    "id": "sfx_hit",
+    "kind": "sfx",
+    "description": "작은 나무 장난감 톡",
+    "usage": "공통 이벤트 / hit",
+    "spec": "0.12초 내외; mono, 48kHz master WAV + OGG, 1종",
+    "transparent": "해당 없음",
+    "priority": "P0"
+  },
+  {
+    "id": "sfx_pop",
+    "kind": "sfx",
+    "description": "별·솜 연기의 부드러운 퐁",
+    "usage": "공통 이벤트 / pop",
+    "spec": "0.25초 내외; mono, 48kHz master WAV + OGG, 1종",
+    "transparent": "해당 없음",
+    "priority": "P0"
+  },
+  {
+    "id": "sfx_block",
+    "kind": "sfx",
+    "description": "블록 딸랑; 저/중/고3음",
+    "usage": "공통 이벤트 / block",
+    "spec": "0.12초 내외; mono, 48kHz master WAV + OGG, 1종×3음",
+    "transparent": "해당 없음",
+    "priority": "P0"
+  },
+  {
+    "id": "sfx_levelup",
+    "kind": "sfx",
+    "description": "기분 좋은 팡 상승음",
+    "usage": "공통 이벤트 / levelup",
+    "spec": "0.7초 내외; mono, 48kHz master WAV + OGG, 1종",
+    "transparent": "해당 없음",
+    "priority": "P0"
+  },
+  {
+    "id": "sfx_evolve",
+    "kind": "sfx",
+    "description": "꽃 리본이 펴지는 반짝 팡",
+    "usage": "공통 이벤트 / evolve",
+    "spec": "1.2초 내외; mono, 48kHz master WAV + OGG, 1종",
+    "transparent": "해당 없음",
+    "priority": "P0"
+  },
+  {
+    "id": "sfx_chest",
+    "kind": "sfx",
+    "description": "종이 선물상자 톡·반짝",
+    "usage": "공통 이벤트 / chest",
+    "spec": "0.8초 내외; mono, 48kHz master WAV + OGG, 1종",
+    "transparent": "해당 없음",
+    "priority": "P0"
+  },
+  {
+    "id": "sfx_button",
+    "kind": "sfx",
+    "description": "말랑 버튼 똑",
+    "usage": "공통 이벤트 / button",
+    "spec": "0.08초 내외; mono, 48kHz master WAV + OGG, 1종",
+    "transparent": "해당 없음",
+    "priority": "P0"
+  },
+  {
+    "id": "sfx_hurt",
+    "kind": "sfx",
+    "description": "낮은 말랑 푹; 비명 없음",
+    "usage": "공통 이벤트 / hurt",
+    "spec": "0.22초 내외; mono, 48kHz master WAV + OGG, 1종",
+    "transparent": "해당 없음",
+    "priority": "P0"
+  },
+  {
+    "id": "sfx_heal",
+    "kind": "sfx",
+    "description": "짧고 따뜻한 하트 음",
+    "usage": "공통 이벤트 / heal",
+    "spec": "0.3초 내외; mono, 48kHz master WAV + OGG, 1종",
+    "transparent": "해당 없음",
+    "priority": "P0"
+  },
+  {
+    "id": "sfx_magnet",
+    "kind": "sfx",
+    "description": "부드러운 슈루룩",
+    "usage": "공통 이벤트 / magnet",
+    "spec": "0.5초 내외; mono, 48kHz master WAV + OGG, 1종",
+    "transparent": "해당 없음",
+    "priority": "P0"
+  },
+  {
+    "id": "sfx_bomb",
+    "kind": "sfx",
+    "description": "풍선 팡·별 퍼짐; 저음 폭발 없음",
+    "usage": "공통 이벤트 / bomb",
+    "spec": "0.45초 내외; mono, 48kHz master WAV + OGG, 1종",
+    "transparent": "해당 없음",
+    "priority": "P0"
+  },
+  {
+    "id": "sfx_coin",
+    "kind": "sfx",
+    "description": "작은 코인 땡",
+    "usage": "공통 이벤트 / coin",
+    "spec": "0.12초 내외; mono, 48kHz master WAV + OGG, 1종",
+    "transparent": "해당 없음",
+    "priority": "P0"
+  },
+  {
+    "id": "sfx_unlock",
+    "kind": "sfx",
+    "description": "새 친구를 반기는 세 음",
+    "usage": "공통 이벤트 / unlock",
+    "spec": "0.9초 내외; mono, 48kHz master WAV + OGG, 1종",
+    "transparent": "해당 없음",
+    "priority": "P0"
+  },
+  {
+    "id": "sfx_telegraph",
+    "kind": "sfx",
+    "description": "작은 휘슬 두 음, 위험 읽기",
+    "usage": "공통 이벤트 / telegraph",
+    "spec": "0.35초 내외; mono, 48kHz master WAV + OGG, 1종",
+    "transparent": "해당 없음",
+    "priority": "P0"
+  },
+  {
+    "id": "sfx_boss",
+    "kind": "sfx",
+    "description": "우스운 낮잠 하품과 행진 시작",
+    "usage": "공통 이벤트 / boss",
+    "spec": "1.1초 내외; mono, 48kHz master WAV + OGG, 1종",
+    "transparent": "해당 없음",
+    "priority": "P0"
+  },
+  {
+    "id": "sfx_revive",
+    "kind": "sfx",
+    "description": "하트가 다시 통통",
+    "usage": "공통 이벤트 / revive",
+    "spec": "0.7초 내외; mono, 48kHz master WAV + OGG, 1종",
+    "transparent": "해당 없음",
+    "priority": "P0"
+  },
+  {
+    "id": "sfx_clear",
+    "kind": "sfx",
+    "description": "밝은 축하 징글",
+    "usage": "공통 이벤트 / clear",
+    "spec": "2.5초 내외; mono, 48kHz master WAV + OGG, 1종",
+    "transparent": "해당 없음",
+    "priority": "P0"
+  },
+  {
+    "id": "sfx_gameover",
+    "kind": "sfx",
+    "description": "다음 소풍을 기대하는 포근한 끝음",
+    "usage": "공통 이벤트 / gameover",
+    "spec": "1.8초 내외; mono, 48kHz master WAV + OGG, 1종",
+    "transparent": "해당 없음",
+    "priority": "P0"
+  },
+  {
+    "id": "sfx_combo",
+    "kind": "sfx",
+    "description": "팡/팡팡/팡팡팡 세 높이, 소멸음 대체 가능",
+    "usage": "공통 이벤트 / combo",
+    "spec": "0.3초 내외; mono, 48kHz master WAV + OGG, 1종×3음",
+    "transparent": "해당 없음",
+    "priority": "P0"
+  }
+]

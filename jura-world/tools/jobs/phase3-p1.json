@@ -1,0 +1,47 @@
+{
+  "defaults": {
+    "model": "sunburst",
+    "quality": "high",
+    "size": "1024x1024",
+    "transparent": true,
+    "style": false
+  },
+  "jobs": [
+    {
+      "mode": "generate",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  Transparent production sprite sheet, EXACT 3 columns by 2 rows equal cells. Each object is isolated INSIDE THE MIDDLE 65 percent of its cell, large clear transparent gutters. No visible grid, frames, labels, shadows, or backgrounds. Consistent scale and line weight across all cells. Cell row 1 column 1: 든든한 도시락을 표현하는 둥근 소풍 소품; 기존 패시브와 같은 테두리. Cell row 1 column 2: 폭신 연습복을 표현하는 둥근 소풍 소품; 기존 패시브와 같은 테두리. Cell row 1 column 3: 가벼운 산책을 표현하는 둥근 소풍 소품; 기존 패시브와 같은 테두리. Cell row 2 column 1: 넓은 돗자리을 표현하는 둥근 소풍 소품; 기존 패시브와 같은 테두리. Cell row 2 column 2: 산들바람 교실을 표현하는 둥근 소풍 소품; 기존 패시브와 같은 테두리. Cell row 2 column 3: 느긋한 놀이을 표현하는 둥근 소풍 소품; 기존 패시브와 같은 테두리. ",
+      "output": "art-src/phase3/upgrades-1.png"
+    },
+    {
+      "mode": "generate",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  Transparent production sprite sheet, EXACT 3 columns by 2 rows equal cells. Each object is isolated INSIDE THE MIDDLE 65 percent of its cell, large clear transparent gutters. No visible grid, frames, labels, shadows, or backgrounds. Consistent scale and line weight across all cells. Cell row 1 column 1: 한 줌 더을 표현하는 둥근 소풍 소품; 기존 패시브와 같은 테두리. Cell row 1 column 2: 통통 리듬 연습을 표현하는 둥근 소풍 소품; 기존 패시브와 같은 테두리. Cell row 1 column 3: 행운 인사을 표현하는 둥근 소풍 소품; 기존 패시브와 같은 테두리. Cell row 2 column 1: 블록 관찰을 표현하는 둥근 소풍 소품; 기존 패시브와 같은 테두리. Cell row 2 column 2: 바구니 손잡이을 표현하는 둥근 소풍 소품; 기존 패시브와 같은 테두리. Cell row 2 column 3: 다시 소풍을 표현하는 둥근 소풍 소품; 기존 패시브와 같은 테두리. ",
+      "output": "art-src/phase3/upgrades-2.png"
+    },
+    {
+      "mode": "generate",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  Transparent production sprite sheet, EXACT 3 columns by 2 rows equal cells. Each object is isolated INSIDE THE MIDDLE 65 percent of its cell, large clear transparent gutters. No visible grid, frames, labels, shadows, or backgrounds. Consistent scale and line weight across all cells. Cell row 1 column 1: 알뜰 리본을 표현하는 둥근 소풍 소품; 기존 패시브와 같은 테두리. Cell row 1 column 2: 골라 담기 연습을 표현하는 둥근 소풍 소품; 기존 패시브와 같은 테두리. Cell row 1 column 3: EMPTY transparent. Cell row 2 column 1: EMPTY transparent. Cell row 2 column 2: EMPTY transparent. Cell row 2 column 3: EMPTY transparent. ",
+      "output": "art-src/phase3/upgrades-3.png"
+    },
+    {
+      "mode": "generate",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  Flat top-down seamless pale cream soil and sage grass texture. Low contrast, no boundary, path edge, objects, border, vignette, shadows or perspective. Even lighting across square.",
+      "output": "art-src/phase3/tile_path.png",
+      "transparent": false
+    },
+    {
+      "mode": "generate",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  One isolated centered fully visible subject with 14 percent transparent margin. 작은 둥근 꽃무리, 낮은 채도",
+      "output": "art-src/phase3/deco_flowers.png"
+    },
+    {
+      "mode": "generate",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  One isolated centered fully visible subject with 14 percent transparent margin. 동글 나무 그루터기와 잎",
+      "output": "art-src/phase3/deco_stump.png"
+    },
+    {
+      "mode": "generate",
+      "prompt": "Hand-drawn 2D Korean casual puzzle game illustration, matte soft airbrush gradients, thin darker local-color outlines, rounded friendly shapes, top-left light. No 3D, plastic, photorealism, blood, wounds, blades, text, labels, letters, watermark, ground shadow.  One isolated centered fully visible subject with 14 percent transparent margin. 접힌 소풍 돗자리와 작은 바구니",
+      "output": "art-src/phase3/deco_picnic.png"
+    }
+  ]
+}
