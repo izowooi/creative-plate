@@ -49,7 +49,11 @@
           "enemySpeedMultiplier": 0.85,
           "spawnMultiplier": 0.9,
           "bonusRevivals": 1,
-          "xpMultiplier": 1.25
+          "xpMultiplier": 1.25,
+          "bossHpMultiplier": 0.35,
+          "threatGrowthStartSeconds": 180,
+          "normalHpGrowthPerMinute": 0,
+          "normalSpeedGrowthPerMinute": 0
         },
         {
           "id": "normal",
@@ -58,7 +62,11 @@
           "enemyDamageMultiplier": 1,
           "enemySpeedMultiplier": 1,
           "spawnMultiplier": 1,
-          "bonusRevivals": 0
+          "bonusRevivals": 0,
+          "bossHpMultiplier": 1.5,
+          "threatGrowthStartSeconds": 180,
+          "normalHpGrowthPerMinute": 0,
+          "normalSpeedGrowthPerMinute": 0.005
         },
         {
           "id": "challenge",
@@ -67,7 +75,11 @@
           "enemyDamageMultiplier": 1.2,
           "enemySpeedMultiplier": 1.1,
           "spawnMultiplier": 1.1,
-          "bonusRevivals": 0
+          "bonusRevivals": 0,
+          "bossHpMultiplier": 2.5,
+          "threatGrowthStartSeconds": 180,
+          "normalHpGrowthPerMinute": 0,
+          "normalSpeedGrowthPerMinute": 0.0075
         }
       ],
       "selection": {
@@ -92,7 +104,7 @@
         "fallbackCoinReward": 5
       },
       "chest": {
-        "coinReward": 55,
+        "coinReward": 40,
         "fallbackHealFraction": 0.25,
         "eligibleEvolutionGuaranteed": true,
         "selection": "playerChoice",
@@ -167,7 +179,7 @@
       "economy": {
         "coinValue": 3,
         "coinsPerActiveMinute": 16,
-        "popsPerCoin": 25,
+        "popsPerCoin": 45,
         "clearBonus": 150,
         "greedAppliesTo": "pickupCoinsOnly",
         "refundFraction": 1

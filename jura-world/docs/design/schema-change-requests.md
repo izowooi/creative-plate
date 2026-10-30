@@ -1,8 +1,8 @@
 # 2단계 스키마·구현 연결 요청
 
-> 2026-10-31 · 애니팡 서바이버 / 팡팡 소풍 들판. 현재 JSON과 PD 결정에 맞춘 구현 계약이다. 미연결 설명은 과거 인계 이력이며 이번 작업에서는 엔진의 현재 지원 상태를 재검증하지 않았다.
+> 2026-10-31 · 애니팡 서바이버 / 팡팡 소풍 들판. 현재 JSON과 PD 결정에 맞춘 구현 계약이다. 기존 2b 미연결 설명은 과거 인계 이력이다. 현재 라운드2의 확인 결과와 추가 연결 요청은 이 문서 마지막 절 및 [balance-r2.md](balance-r2.md)를 우선한다.
 
-2026-10-31 · 기획 → 프로그래머. `docs/design/`만 수정했다. JSON·schema.ts·로더·게임 코드는 변경하지 않았다. 아래 계약과 현재 구현 완료 여부는 별개이며 필수 필드·기존 enum은 유지한다.
+2026-10-31 · 기획 → 프로그래머. 기존 2b 인계는 문서 작업이었다. 라운드2에서는 `src/data/*.json`과 `docs/design/`를 갱신하고 실측했으며 schema.ts·로더·게임 코드는 수정하지 않았다. 아래 계약과 현재 구현 완료 여부는 별개이며 필수 필드·기존 enum은 유지한다.
 
 ## 우선순위와 단위
 
@@ -98,10 +98,10 @@ rules는 선택 객체이며 현재 데이터가 지정한 아래 값이 첫 스
 | invulnerabilitySeconds / reviveInvulnerabilitySeconds | 0.7 / 3, 모든 접촉·방울 공격 공통 |
 | evolutionMinSeconds | 300; weapon.evolution.minSeconds와 함께 max값을 사용 |
 | selection | ownedWeight3/newWeight1, startingWeaponOfferLevels, materialOfferLevels, fourthCardChancePerLuckBonus0.35/cap0.35, skipXpFraction0.2, fallbackCoinReward5 |
-| chest | coinReward55, fallbackHealFraction0.25, eligibleEvolutionGuaranteed=true, selection=playerChoice, normalReward=oneOwnedLevel, preserveUntilCollected=true, storageSlots1, rewardCountWeights={one:80,two:18,three:2} |
+| chest | coinReward40, fallbackHealFraction0.25, eligibleEvolutionGuaranteed=true, selection=playerChoice, normalReward=oneOwnedLevel, preserveUntilCollected=true, storageSlots1, rewardCountWeights={one:80,two:18,three:2} |
 | pickups | healFraction0.25, bombDamage150/bombRadius420/bombBossDamage150, normalDropChance0.025, dropWeights, luckDropChanceCap0.06, healGuaranteeSeconds90, lowHpThreshold0.35/lowHpHealCooldownSeconds45 |
 | scheduledPickups | `{at:number,kind:'heal' \| 'magnet'}`배열, 절대 초, 매 판 한 번 처리 |
-| economy | coinValue3, coinsPerActiveMinute16, popsPerCoin25, clearBonus150, greedAppliesTo=pickupCoinsOnly, refundFraction1 |
+| economy | coinValue3, coinsPerActiveMinute16, popsPerCoin45, clearBonus150, greedAppliesTo=pickupCoinsOnly, refundFraction1 |
 | statCaps | armor7, minCooldown0.60, area2.5, duration2, amount4; 합성 직후 한 번 적용 |
 | combo | windowSeconds2, thresholds[5,12,24], reward=visualOnly |
 | save | schemaVersion2, storage=local, checkpointSeconds30, allowRunResume=false, persistUnlocksImmediately=true |
@@ -119,7 +119,7 @@ scheduledPickups의 `at`는 절대 초, 매 판 한 번 처리한다. 사용하�
 1. 모든 id 유일, 캐릭터 무기/진화 패시브/웨이브 적/stage boss 참조 유효. 7캐릭터·14무기·12패시브·7진화·13적·14상점·1스테이지.
 2. 저장 없는 첫 실행 애니만 선택 가능. 120초/100퐁 달성 직후 해당 무료해금이 유지됨.
 3. 시작 무기 카드5회+재료1회로L14에 준비, 299초 상자는 진화 불가, 300초부터 가능한 진화 확정. 두 후보 중 선택·원본 교체·슬롯 수 보존.
-4. 새 stage 로드와 normal/relaxed/challenge 배율 중복 없음. 이벤트 최종HP는500/1100/1800/16000이며 난이도만 한 번 곱함.
+4. 새 stage 로드와 normal/relaxed/challenge 배율 중복 없음. 이벤트 최종HP는500/1100/1800/13500이며 난이도만 한 번 곱함.
 5. 900초에 보스가 나오고 일반 스폰이 멈춤. 보스를 쓰러뜨리지 않으면 결과창 없음. 퐁 시 결과 한 번, 정산 한 번.
 6. area/amount/duration에 따라 대응 무기만 변하고 오라 중첩·재설치로 재적중 제한을 우회하지 않음.
 7. 상점 구매·100%환불·저장 복원·v1→v2 마이그레이션, 체크포인트와 결과 중복 지급 없음.
@@ -155,7 +155,7 @@ scheduledPickups의 `at`는 절대 초, 매 판 한 번 처리한다. 사용하�
 
 - 공통 진화 최저시각과7무기 `minSeconds`는 모두300초. 수용검사도299초 불가/300초 가능으로 갱신한다. 모든 문서·수용검사는299/300초 경계를 사용한다.
 - 기본리롤2/스킵1/봉인1, 행운 카드계수0.35/cap0.35, 픽업cap0.06, 간식0.25, 기본회복0.1. 가격 배열은 `floor(B×1.6^ℓ+.5)`의 사전 계산값이며 전체 구매 수와 무관하다.
-- 적 cap240은엘리트·보스 포함.15분 일반 스폰정지/퇴장/보스 공간확보 계약은 유지. 이벤트HP는500/1,100/1,800/**16,000**, 난이도만 한 번 적용한다.
+- 적 cap240은엘리트·보스 포함.15분 일반 스폰정지/퇴장/보스 공간확보 계약은 유지. 이벤트HP는500/1,100/1,800/**13,500**, 난이도만 한 번 적용한다.
 - 금화는coinValue3/분16/25퐁당1/상자55/완주150. 탐욕은픽업만, 보스전 시간은분정산 제외. 한 상자 여러 칸에55씩 지급하지 않는다.
 - **보관함2칸 보류:** 과거 인계에서 validator의 `storageSlots===1`과GameScene의단일boolean 제약을 확인했다(이번 코드 재검증 아님). 데이터는1칸을 유지해 부팅을 보존한다. 추후2칸 구현 시 정수 보관수·HUD·다중 상자 수집·정산을 함께 변경한 뒤 값2를 적용한다. 새가짜필드를 추가하지 않았다.
 - 콤보magnetPulse와 담요knockback은보류. 기존reward enum을유지하고 담요의밀기약속은설명에서제거했다.
@@ -176,3 +176,11 @@ scheduledPickups의 `at`는 절대 초, 매 판 한 번 처리한다. 사용하�
 - 보스 등장90초 전인 **13:30(810초)에 안내 배너를 한 번** 표시한다. 일반전 활동 시계가 기준이며 선택창·일시정지 시간을 더하지 않는다. 900초 스폰 및 보스전90초 경과 도움말과 분리한다.
 - 보스가 등장한 뒤 화면 밖이면 화면 가장자리의 **보스 방향 화살표**가 실제 위치를 추적한다. 화면 안 복귀 또는 퐁 시 숨기며 돌진 바닥 예고 화살표와 구분한다. 보스 생성 전 가짜 위치를 표시하지 않는다.
 - 배너·화살표는 데이터에 없는 UI 상태 계약이다. 이번 동기화에서 새 JSON 필드를 추가하지 않았다. 수용검사는810초 전/도달/모달 복귀에서 배너 중복 없음, 화면 네 방향·화면비 전환·보스 퐁에서 화살표 표시/숨김을 확인한다.
+
+## 라운드2 추가 요청 — B-18·B-20·B-21·B-23
+
+[balance-r2.md](balance-r2.md)의 구현 요청과 최종 변경표를 우선한다. JSON에 추가한 `bossHpMultiplier`, `threatGrowthStartSeconds`, `normalHpGrowthPerMinute`, `normalSpeedGrowthPerMinute`는 기존 schema·실행 코드에서 아직 소비하지 않는다. 보스전용 HP는 일반 배율을 대체, 시간 성장은3분 이후 일반 적 생성에만 선형 적용한다.
+
+- Combat의 `kills % 25` 금화 원장을 `economy.popsPerCoin`(45)에 연결해 실제 정산과 일치시킨다.
+- Progression의 카드 생성에서 soloRepeat 부연을 중복으로 붙이지 않는다. 반짝 실뜨기 JSON의 표준 문구 **“대상이 하나뿐이면 남은 연쇄를 50% 세기로 반복”**를 정확히 한 번 표시한다. 일반 적에도 적용되는 실행 규칙은 유지한다.
+- 검증: 보스 hp/maxHp 각각 예상값, 첫3분 기존HP 유지, 느긋 시간성장0, 시간계수 중복적용 없음(특히 dashSpeed), 정산 원장합=실지급, 카드 본문 표준문구1회.

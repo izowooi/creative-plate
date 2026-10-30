@@ -1,5 +1,7 @@
 # 2b QA 텔레메트리 요구사항
 
+> 라운드2 정산 계약은 45퐁당1금화·상자40이다. 실제 정산은 반영됐으나 Combat 원장의25퐁 고정값은 코드 연결 요청이다. 실측과 차이는 [balance-r2.md](balance-r2.md)를 따른다.
+
 2026-10-31 · 기획 → 프로그래머/QA. 노출은 **`window.__ANI_DEBUG__` 내부, 브라우저 메모리만** 사용한다. 외부 전송·자동 다운로드·계정/이메일/URL·로컬 파일 경로·저장 원문을 넣지 않는다. 기존 `getState()`와 디버그 명령은 유지하고 아래 읽기 API를 추가한다. 이 문서는 요구사항이며 구현 완료 보고가 아니다.
 
 ## API와 지원 여부
@@ -57,8 +59,8 @@ window.__ANI_DEBUG__.getTelemetryCapabilities()
 | `pickupBase` | 수집 묶음 수×coinValue3 |
 | `pickupGreedBonus` | 수집당 기본 가치×greedBonus의 실수 누적 |
 | `activeMinutes` | 완료한 일반전 분마다16, 최대240 |
-| `popMilestones` | 누적25퐁 경계를 넘을 때1. 분별 floor(그 분 퐁수/25) 금지 |
-| `chest` | 상자 개봉 완료당55. 칸 수와 독립 |
+| `popMilestones` | 누적45퐁 경계(`economy.popsPerCoin` 사용)를 넘을 때1. 분별 floor(그 분 퐁수/45) 금지 |
+| `chest` | 상자 개봉 완료당40. 칸 수와 독립 |
 | `levelChoice` | 후보 고갈 금화 카드당5 |
 | `clear` | 보스 실제 처치 후150, 한 번 |
 | `pickupRounding` | 결과 floor 적용의 음수 차이 |

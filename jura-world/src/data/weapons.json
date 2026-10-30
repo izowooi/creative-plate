@@ -17,7 +17,7 @@
         "pierce": 1
       },
       {
-        "damage": 19.6,
+        "damage": 22.0,
         "cooldown": 0.81,
         "speed": 368.0,
         "duration": 1.64,
@@ -82,7 +82,7 @@
       "passiveId": "sprout",
       "pattern": "chain",
       "stats": {
-        "damage": 63,
+        "damage": 70,
         "cooldown": 0.72,
         "speed": 0,
         "duration": 0.3,
@@ -299,16 +299,16 @@
       "passiveId": "pad",
       "pattern": "aura",
       "stats": {
-        "damage": 64,
+        "damage": 80,
         "cooldown": 0.65,
         "speed": 0,
         "duration": 1.0,
         "amount": 1,
         "radius": 32,
-        "range": 160,
+        "range": 240,
         "pierce": 99
       },
-      "description": "몸 주변 160px를 안아 주는 원. 개수·지속·탄속 보너스는 원의 피해로 이어지며 원거리 공격은 다른 놀이로 보완한다.",
+      "description": "몸 주변 240px를 안아 주는 원. 개수·지속·탄속 보너스는 원의 피해로 이어지며 원거리 공격은 다른 놀이로 보완한다.",
       "minSeconds": 300,
       "scaling": {
         "amount": false,
@@ -407,16 +407,16 @@
       "passiveId": "picnic",
       "pattern": "orbit",
       "stats": {
-        "damage": 76,
+        "damage": 110,
         "cooldown": 0.7,
         "speed": 1.8,
-        "duration": 3,
-        "amount": 4,
-        "radius": 25,
-        "range": 105,
+        "duration": 4.2,
+        "amount": 6,
+        "radius": 55,
+        "range": 140,
         "pierce": 99
       },
-      "description": "점프판이 별 모양 젤리 네 개가 되어 주위를 돈다.",
+      "description": "점프판이 넓은 별 모양 젤리 여섯 개가 되어 주위를 돈다.",
       "minSeconds": 300,
       "scaling": {
         "amount": true,
@@ -598,7 +598,7 @@
         "pierce": 1
       }
     ],
-    "description": "가까운 서로 다른 친구를 잇고, 혼자인 대장에게는 남은 실이 50% 세기로 다시 팡!",
+    "description": "대상이 하나뿐이면 남은 연쇄를 50% 세기로 반복",
     "scaling": {
       "amount": true,
       "area": false,
@@ -613,16 +613,16 @@
       "passiveId": "metronome",
       "pattern": "boomerang",
       "stats": {
-        "damage": 58,
+        "damage": 70,
         "cooldown": 1.2,
         "speed": 250,
         "duration": 2.2,
-        "amount": 3,
-        "radius": 24,
+        "amount": 4,
+        "radius": 30,
         "range": 480,
         "pierce": 6
       },
-      "description": "실을 접은 리본 세 개가 나갔다 돌아오며 넓은 길을 만든다.",
+      "description": "실을 접은 리본 네 개가 나갔다 돌아오며 넓은 길을 만든다.",
       "minSeconds": 300,
       "scaling": {
         "amount": true,
