@@ -1,0 +1,9 @@
+[
+  {"id":"anni","name":"애니","animal":"토끼","color":16756416,"weapon":"petal","modifier":{"add":{"maxHp":10}}},
+  {"id":"mongi","name":"몽이","animal":"원숭이","color":12748130,"weapon":"hoop","modifier":{"multiply":{"moveSpeed":1.1}}},
+  {"id":"blue","name":"블루","animal":"강아지","color":7450095,"weapon":"petal","modifier":{"add":{"armor":1}}},
+  {"id":"mickey","name":"믹키","animal":"생쥐","color":13023231,"weapon":"puddle","modifier":{"multiply":{"growth":1.1}}},
+  {"id":"ari","name":"아리","animal":"날아다니는 병아리 · 다리와 두건 없음","color":16769130,"weapon":"petal","modifier":{"multiply":{"magnet":1.2}}},
+  {"id":"lucy","name":"루시","animal":"고양이","color":15245544,"weapon":"hoop","modifier":{"multiply":{"cooldown":0.9}}},
+  {"id":"mao","name":"마오","animal":"판다","color":15003118,"weapon":"puddle","modifier":{"add":{"maxHp":20}}}
+]

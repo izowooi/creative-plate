@@ -1,0 +1,5 @@
+[
+ {"minute":0,"weights":{"puff":8,"bean":2},"minAlive":25,"interval":0.8,"batch":4,"events":[]},
+ {"minute":1,"weights":{"puff":4,"bean":5,"cloud":1},"minAlive":70,"interval":0.6,"batch":6,"events":[{"at":90,"enemyId":"cloud","kind":"elite"}]},
+ {"minute":2,"weights":{"puff":2,"bean":5,"cloud":3},"minAlive":130,"interval":0.45,"batch":8,"events":[{"at":179,"enemyId":"cloud","kind":"boss"}]}
+]

@@ -1,0 +1,15 @@
+[
+ {"id":"petal","name":"꽃잎 단추","icon":"✿","color":16753349,"pattern":"projectile","levels":[
+  {"damage":14,"cooldown":0.65,"speed":420,"duration":2,"amount":1,"radius":8,"range":620,"pierce":1},
+  {"damage":22,"cooldown":0.58,"speed":440,"duration":2,"amount":2,"radius":9,"range":640,"pierce":1},
+  {"damage":32,"cooldown":0.48,"speed":460,"duration":2,"amount":3,"radius":10,"range":660,"pierce":2}],
+  "evolution":{"passiveId":"sprout","name":"꽃잎 축제 (예시)","pattern":"chain","stats":{"damage":45,"cooldown":0.65,"speed":450,"duration":0.3,"amount":5,"radius":14,"range":700,"pierce":3}}},
+ {"id":"hoop","name":"별 고리","icon":"☆","color":16769130,"pattern":"orbit","levels":[
+  {"damage":10,"cooldown":0.7,"speed":2,"duration":1,"amount":2,"radius":15,"range":90,"pierce":99},
+  {"damage":17,"cooldown":0.6,"speed":2.3,"duration":1,"amount":3,"radius":18,"range":110,"pierce":99},
+  {"damage":24,"cooldown":0.5,"speed":2.6,"duration":1,"amount":4,"radius":21,"range":130,"pierce":99}]},
+ {"id":"puddle","name":"비눗방울 정원","icon":"◉","color":7988718,"pattern":"area_drop","levels":[
+  {"damage":8,"cooldown":1.8,"speed":0,"duration":2,"amount":2,"radius":60,"range":220,"pierce":99},
+  {"damage":14,"cooldown":1.6,"speed":0,"duration":2.5,"amount":3,"radius":70,"range":250,"pierce":99},
+  {"damage":20,"cooldown":1.4,"speed":0,"duration":3,"amount":4,"radius":80,"range":280,"pierce":99}]}
+]

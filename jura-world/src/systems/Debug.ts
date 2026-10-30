@@ -1,0 +1,58 @@
+import Phaser from 'phaser';
+import { patterns, type Pattern } from '../data/schema';
+import type { GameScene } from '../scenes/Game';
+import type { LevelUp } from '../scenes/Menus';
+import type { PickupKind } from './Pickups';
+export function installDebug(game: Phaser.Game) {
+  const current = (): GameScene | undefined => {
+    const scene = game.scene.getScene('Game') as GameScene | null;
+    return scene?.player && !scene.ended && (game.scene.isActive('Game') || game.scene.isPaused('Game')) ? scene : undefined;
+  };
+  return {
+    getState: () => {
+      const g = current();
+      return {
+        scene: game.scene.getScenes(true).map(s => s.scene.key).filter(key => key !== 'HUD').at(-1) ?? 'Boot',
+        fps: game.loop.actualFps, enemies: g?.enemies.pool.count ?? 0, projectiles: g?.weapons.pool.count ?? 0, gems: g?.gems.pool.count ?? 0,
+        playerStats: g ? { ...g.player.stats } : null,
+        player: g ? { x: g.player.x, y: g.player.y, hp: g.player.hp, stats: { ...g.player.stats } } : null,
+        level: g?.progression.level ?? 0, xp: g?.progression.xp ?? 0, time: g?.elapsed ?? 0, duration: g?.duration ?? 0,
+        kills: g?.combat.kills ?? 0, timeScale: g?.timeScale ?? 1, invincible: g?.combat.invincible ?? false,
+        paused: game.scene.isPaused('Game'), weapons: g?.progression.weapons.map(w => ({ id: w.data.id, level: w.level, evolved: w.evolved, pattern: w.evolved ? w.data.evolution!.pattern : w.data.pattern })) ?? [],
+        passives: g ? Object.fromEntries(g.progression.passives) : {},
+      };
+    },
+    setInvincible: (value = true): void => { const g = current(); if (g) g.combat.invincible = Boolean(value); },
+    setTimeScale: (value: number): void => { const g = current(); if (g && Number.isFinite(value)) g.timeScale = Phaser.Math.Clamp(value, 0.1, 30); },
+    levelUp: (count = 1): void => {
+      const g = current(); if (!g || !Number.isFinite(count)) return;
+      for (let i = 0; i < Math.min(100, Math.max(1, Math.floor(count))); i++) g.progression.gain(g.progression.requiredXp - g.progression.xp);
+      g.openLevelUp();
+    },
+    chooseUpgrade: (index = 0): boolean => game.scene.isActive('LevelUp') && (game.scene.getScene('LevelUp') as LevelUp).choose(index),
+    giveWeapon: (id: string): boolean => current()?.progression.giveWeapon(id) ?? false,
+    givePassive: (id: string): boolean => {
+      const g = current(), p = g?.progression.data.passives.find(p => p.id === id); if (!g || !p) return false;
+      const oldHp = g.player.stats.maxHp;
+      g.progression.passives.set(id, Math.min(p.levels.length, (g.progression.passives.get(id) ?? 0) + 1));
+      g.player.stats = g.progression.stats(); g.player.hp = Math.min(g.player.stats.maxHp, g.player.hp + Math.max(0, g.player.stats.maxHp - oldHp)); return true;
+    },
+    setWeaponPattern: (id: string, pattern: Pattern): boolean => {
+      const weapon = current()?.progression.weapons.find(w => w.data.id === id); if (!weapon || !patterns.includes(pattern)) return false;
+      weapon.data = { ...weapon.data, pattern }; weapon.evolved = false; weapon.clock = 0; return true;
+    },
+    spawnEnemies: (count: number, radius?: number): void => {
+      const g = current(); if (!g || !Number.isFinite(count)) return;
+      for (let i = 0; i < Math.min(g.enemies.pool.capacity, Math.max(0, Math.floor(count))); i++) {
+        if (radius !== undefined && Number.isFinite(radius)) {
+          const a = Math.random() * Math.PI * 2, r = Math.sqrt(Math.random()) * Phaser.Math.Clamp(radius, 25, 2000);
+          g.enemies.spawn(g.progression.data.enemies[0], g.player.x + Math.cos(a) * r, g.player.y + Math.sin(a) * r);
+        } else g.spawner.spawn(g.player, g.scale.width, g.scale.height);
+      }
+    },
+    spawnPickup: (kind: PickupKind): boolean => { const g = current(); if (!g || !['heal','magnet','bomb','chest'].includes(kind)) return false; g.pickups.drop(kind, g.player.x, g.player.y); return true; },
+    setDuration: (seconds: number): void => { const g = current(); if (g && Number.isFinite(seconds)) g.duration = Phaser.Math.Clamp(seconds, 1, 1800); },
+  };
+}
+export type AniDebug = ReturnType<typeof installDebug>;
+declare global { interface Window { __ANI_DEBUG__: AniDebug } }
