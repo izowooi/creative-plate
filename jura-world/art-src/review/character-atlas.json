@@ -1,0 +1,155 @@
+{
+  "frames": {
+    "anni": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 355,
+        "h": 260
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 355,
+        "h": 260
+      },
+      "sourceSize": {
+        "w": 355,
+        "h": 260
+      }
+    },
+    "mongi": {
+      "frame": {
+        "x": 355,
+        "y": 0,
+        "w": 355,
+        "h": 260
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 355,
+        "h": 260
+      },
+      "sourceSize": {
+        "w": 355,
+        "h": 260
+      }
+    },
+    "blue": {
+      "frame": {
+        "x": 710,
+        "y": 0,
+        "w": 355,
+        "h": 260
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 355,
+        "h": 260
+      },
+      "sourceSize": {
+        "w": 355,
+        "h": 260
+      }
+    },
+    "mickey": {
+      "frame": {
+        "x": 1065,
+        "y": 0,
+        "w": 355,
+        "h": 260
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 355,
+        "h": 260
+      },
+      "sourceSize": {
+        "w": 355,
+        "h": 260
+      }
+    },
+    "ari": {
+      "frame": {
+        "x": 0,
+        "y": 260,
+        "w": 355,
+        "h": 260
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 355,
+        "h": 260
+      },
+      "sourceSize": {
+        "w": 355,
+        "h": 260
+      }
+    },
+    "lucy": {
+      "frame": {
+        "x": 355,
+        "y": 260,
+        "w": 355,
+        "h": 260
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 355,
+        "h": 260
+      },
+      "sourceSize": {
+        "w": 355,
+        "h": 260
+      }
+    },
+    "mao": {
+      "frame": {
+        "x": 710,
+        "y": 260,
+        "w": 355,
+        "h": 260
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 355,
+        "h": 260
+      },
+      "sourceSize": {
+        "w": 355,
+        "h": 260
+      }
+    }
+  },
+  "meta": {
+    "app": "jura-world/tools/postprocess.py",
+    "version": "1",
+    "image": "character-atlas.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 1420,
+      "h": 520
+    },
+    "scale": "1"
+  }
+}

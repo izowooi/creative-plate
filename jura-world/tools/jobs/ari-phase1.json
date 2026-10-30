@@ -1,0 +1,28 @@
+{
+  "defaults": {
+    "mode": "edit",
+    "model": "gpt-image-2.5-sunburst",
+    "size": "1024x1024",
+    "quality": "high",
+    "transparent": true,
+    "references": [
+      "references/_generated/v2/ari-chick__sunburst.png",
+      "references/ari-chick/ap3__official__01.png",
+      "references/ari-chick/ap2__official__02.png"
+    ]
+  },
+  "jobs": [
+    {
+      "prompt_file": "tools/prompts/ari-01.txt",
+      "output": "art-src/characters/ari/candidates/ari-01.png"
+    },
+    {
+      "prompt_file": "tools/prompts/ari-02.txt",
+      "output": "art-src/characters/ari/candidates/ari-02.png"
+    },
+    {
+      "prompt_file": "tools/prompts/ari-03.txt",
+      "output": "art-src/characters/ari/candidates/ari-03.png"
+    }
+  ]
+}

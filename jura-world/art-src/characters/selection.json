@@ -1,0 +1,135 @@
+[
+  {
+    "id": "anni",
+    "source": "references/_generated/v2/anni-rabbit__sunburst.png",
+    "model": "gpt-image-2.5-sunburst",
+    "original_size": [
+      1024,
+      1536
+    ],
+    "alpha_threshold": 4,
+    "base_size": [
+      343,
+      512
+    ],
+    "sprite_size": [
+      179,
+      264
+    ],
+    "content_height": 256
+  },
+  {
+    "id": "mongi",
+    "source": "references/_generated/v2/mongi-monkey__flare.png",
+    "model": "gpt-image-2.5-flare",
+    "original_size": [
+      1024,
+      1536
+    ],
+    "alpha_threshold": 4,
+    "base_size": [
+      377,
+      512
+    ],
+    "sprite_size": [
+      197,
+      264
+    ],
+    "content_height": 256
+  },
+  {
+    "id": "blue",
+    "source": "references/_generated/v2/blue-dog__flare.png",
+    "model": "gpt-image-2.5-flare",
+    "original_size": [
+      1024,
+      1536
+    ],
+    "alpha_threshold": 4,
+    "base_size": [
+      399,
+      512
+    ],
+    "sprite_size": [
+      207,
+      264
+    ],
+    "content_height": 256
+  },
+  {
+    "id": "mickey",
+    "source": "references/_generated/v2/mickey-mouse__flare.png",
+    "model": "gpt-image-2.5-flare",
+    "original_size": [
+      1024,
+      1536
+    ],
+    "alpha_threshold": 4,
+    "base_size": [
+      424,
+      512
+    ],
+    "sprite_size": [
+      220,
+      264
+    ],
+    "content_height": 256
+  },
+  {
+    "id": "ari",
+    "source": "art-src/characters/ari/candidates/ari-03.png",
+    "model": "gpt-image-2.5-sunburst",
+    "original_size": [
+      1024,
+      1024
+    ],
+    "alpha_threshold": 4,
+    "base_size": [
+      512,
+      370
+    ],
+    "sprite_size": [
+      362,
+      264
+    ],
+    "content_height": 256
+  },
+  {
+    "id": "lucy",
+    "source": "references/_generated/v2/lucy-cat__flare.png",
+    "model": "gpt-image-2.5-flare",
+    "original_size": [
+      1024,
+      1536
+    ],
+    "alpha_threshold": 4,
+    "base_size": [
+      345,
+      512
+    ],
+    "sprite_size": [
+      181,
+      264
+    ],
+    "content_height": 256
+  },
+  {
+    "id": "mao",
+    "source": "references/_generated/v2/mao-panda__flare.png",
+    "model": "gpt-image-2.5-flare",
+    "original_size": [
+      1024,
+      1536
+    ],
+    "alpha_threshold": 4,
+    "base_size": [
+      386,
+      512
+    ],
+    "sprite_size": [
+      201,
+      264
+    ],
+    "content_height": 256
+  }
+]
