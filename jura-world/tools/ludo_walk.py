@@ -23,12 +23,12 @@ WADDLE = 'slow heavy waddling walk in place, facing the same direction'
 
 # id: (원본 경로, 동작 프롬프트, 원본이 바라보는 방향 right|left|front, 내보낼 스프라이트 크기)
 TARGETS = {
-    'anni': ('characters/anni/sprite.png', WALK, 'right', 192),
-    'mongi': ('characters/mongi/sprite.png', WALK, 'front', 192),
+    'anni': ('characters/anni/sprite.png', WALK, 'left', 192),
+    'mongi': ('characters/mongi/sprite.png', WALK, 'left', 192),
     'blue': ('characters/blue/sprite.png', WALK, 'front', 192),
     'mickey': ('characters/mickey/sprite.png', WALK, 'front', 192),
     'lucy': ('characters/lucy/sprite.png', WALK, 'left', 192),
-    'mao': ('characters/mao/sprite.png', WALK, 'front', 192),
+    'mao': ('characters/mao/sprite.png', WALK, 'left', 192),
     'ari': ('characters/ari/sprite.png', HOVER, 'front', 192),
     'hedgehog': ('enemies/hedgehog.png', WALK, 'left', 192),
     'mole': ('enemies/mole.png', WALK, 'front', 192),
@@ -42,7 +42,7 @@ TARGETS = {
     'elite_hedgehog': ('enemies/elite_hedgehog.png', WALK, 'left', 192),
     'elite_otter': ('enemies/elite_otter.png', WALK, 'left', 192),
     'elite_raccoon': ('enemies/elite_raccoon.png', WALK, 'left', 192),
-    'boss_capybara': ('bosses/boss_capybara.png', WADDLE, 'front', 384),
+    'boss_capybara': ('bosses/boss_capybara.png', WADDLE, 'left', 384),
 }
 
 

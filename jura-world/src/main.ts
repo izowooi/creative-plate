@@ -6,6 +6,7 @@ import { Title, CharacterSelect, StageSelect, LevelUp, Chest, Revive, Pause, Res
 import { GameScene } from './scenes/Game';
 import { HUD } from './scenes/HUD';
 import { installDebug } from './systems/Debug';
+import { detectCheat } from './systems/Cheat';
 const game = new Phaser.Game({
   type: Phaser.AUTO, parent: 'game', backgroundColor: '#172f35', banner: false,
   scale: { mode: Phaser.Scale.RESIZE, width: viewport.value.width, height: viewport.value.height, autoCenter: Phaser.Scale.CENTER_BOTH },
@@ -16,3 +17,4 @@ const game = new Phaser.Game({
 // Apply the committed viewport before scene cameras; Phaser's parent polling can lag a rotation.
 viewport.addEventListener('change',()=>{const v=viewport.value;if(game.scale.width!==v.width || game.scale.height!==v.height)game.scale.setParentSize(v.width,v.height);});
 if(import.meta.env.DEV || new URLSearchParams(location.search).get('debug')==='1')window.__ANI_DEBUG__ = installDebug(game);
+void detectCheat();

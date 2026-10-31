@@ -32,7 +32,7 @@ for(const size of [{width:1280,height:720},{width:390,height:844}])for(const id 
     expect(moving.rotation).toBe(0);expect(moving.radius).toBe(idle.radius);
     expect(Math.abs(moving.height-idle.height)/idle.height).toBeLessThanOrEqual(.100001);
     expect(moving.height*await page.evaluate(()=>window.__ANI_DEBUG__.getState().layout.camera.zoom)).toBeGreaterThanOrEqual(size.width===1280?64:44);
-    expect(moving.flip).toBe(id==='lucy');
+    expect(moving.flip).toBe(['anni','mongi','lucy','mao'].includes(id));
     if(id!=='ari')expect(moving.offset).toBe(0);else expect(moving.offset).toBeGreaterThanOrEqual(-11);
     if(id==='anni'){
       await page.evaluate(()=>{for(const [id,x,y]of [['otter',-130,40],['lamb',120,70],['mole',-80,-110],['raccoon',130,-100]] as const)window.__ANI_DEBUG__.spawnEnemy(id,x,y);});
@@ -81,7 +81,7 @@ test('enemy facing follows velocity on either side of camera, holds vertically, 
     g.enemies.pool.release(e);const pooled=g.enemies.spawn(g.progression.data.enemies.find((d:any)=>d.id==='mole'),100,30);g.enemies.render();
     return {directions,frames,idle,pooled:{same:e===pooled,playing:pooled.sprite.anims.isPlaying,asset:pooled.sprite.getData('assetKey')}};
   });
-  for(const d of r.directions){expect(d.right).toBe(d.id==='otter');expect(d.left).toBe(d.id!=='otter');expect(d.heldRight).toBe(d.right);expect(d.flickerHeld).toBe(true);expect(d.heldLeft).toBe(d.left);expect(d.radius).toBe(d.afterRadius);expect(Math.abs(d.height/d.initial-1)).toBeLessThanOrEqual(.100001);}
+  for(const d of r.directions){expect(d.right).toBe(d.id!=='mole');expect(d.left).toBe(d.id==='mole');expect(d.heldRight).toBe(d.right);expect(d.flickerHeld).toBe(true);expect(d.heldLeft).toBe(d.left);expect(d.radius).toBe(d.afterRadius);expect(Math.abs(d.height/d.initial-1)).toBeLessThanOrEqual(.100001);}
   expect(new Set(r.frames).size).toBeGreaterThan(1);expect(r.idle).toEqual({key:'play-atlas',frame:'otter',playing:false});expect(r.pooled).toEqual({same:true,playing:false,asset:'mole'});
   // Exercise the actual simulation velocity as well as renderer direction, including a held dash heading.
   const simulated=await page.evaluate(()=>{
@@ -157,6 +157,6 @@ test('moving portrait player reflows and resumes in landscape',async({page})=>{
   await expect(page.locator('[data-resume]')).toBeEnabled();await page.locator('[data-resume]').click();
   await expect.poll(async()=>(await player(page)).key).toBe('character_anni_base');
   await page.keyboard.down('ArrowLeft');await expect.poll(async()=>(await player(page)).key).toBe('move_anni');
-  expect((await player(page)).flip).toBe(true);expect((await player(page)).height*await page.evaluate(()=>window.__ANI_DEBUG__.getState().layout.camera.zoom)).toBeGreaterThanOrEqual(44);
+  expect((await player(page)).flip).toBe(false);expect((await player(page)).height*await page.evaluate(()=>window.__ANI_DEBUG__.getState().layout.camera.zoom)).toBeGreaterThanOrEqual(44);
   await page.screenshot({path:'test-results/move-anim/moving-844x390.png'});await page.keyboard.up('ArrowLeft');
 });
