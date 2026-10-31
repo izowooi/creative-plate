@@ -25,12 +25,12 @@ for(const difficulty of ['relaxed','normal','challenge'])test(`R5 first elite: $
     const second=g.spawner.spawn(p,1280,720,elite.id,'event');
     const b=g.spawner.spawn(p,1280,720,boss.id,'boss');
     const d=g.difficulty;
-    return {first:{hp:first.hp,max:first.maxHp,distance:Math.hypot(first.x-p.x,first.y-p.y),dx:Math.abs(first.x-p.x),dy:Math.abs(first.y-p.y)},catchUp:first.catchUpXp,secondCatchUp:second.catchUpXp,second:second.hp,secondDistance:Math.hypot(second.x-p.x,second.y-p.y),expected:elite.hp*d.enemyHpMultiplier,boss:b.hp,expectedBoss:boss.hp*(d.bossHpMultiplier??d.enemyHpMultiplier)};
+    return {first:{hp:first.hp,max:first.maxHp,distance:Math.hypot(first.x-p.x,first.y-p.y),dx:Math.abs(first.x-p.x),dy:Math.abs(first.y-p.y)},catchUp:first.catchUpXp,secondCatchUp:second.catchUpXp,second:second.hp,secondDistance:Math.hypot(second.x-p.x,second.y-p.y),secondX:Math.abs(second.x-p.x),secondY:Math.abs(second.y-p.y),expected:elite.hp*d.enemyHpMultiplier,boss:b.hp,expectedBoss:boss.hp*(d.bossHpMultiplier??d.enemyHpMultiplier)};
   });
   expect(result.first.hp).toBeCloseTo(result.expected*.7);expect(result.first.max).toBeCloseTo(result.expected*.7);
   expect(result.first.distance).toBeGreaterThanOrEqual(360);expect(result.first.distance).toBeLessThanOrEqual(460);
   expect(result.first.dx).toBeLessThanOrEqual(592);expect(result.first.dy).toBeLessThanOrEqual(312);
-  expect(result.second).toBe(result.expected);expect(result.secondDistance).toBeGreaterThan(800);
+  expect(result.second).toBe(result.expected);expect(result.secondX>640+36 || result.secondY>360+36).toBe(true);
   expect(result.boss).toBe(result.expectedBoss);expect(result.catchUp).toBe(difficulty==='normal'?250:0);expect(result.secondCatchUp).toBe(0);
 });
 

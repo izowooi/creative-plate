@@ -89,13 +89,13 @@ test('R4 loader: rejects invalid difficulty caps, release times and drift settin
 
 test('R4 S4: mobile lock labels, opaque title and debug clears boss badge',async({page})=>{
   await page.setViewportSize({width:390,height:844});await start(page);
-  expect(await page.locator('.brand').evaluate(e=>getComputedStyle(e).backgroundColor)).toBe('rgb(22, 50, 55)');
+  expect(await page.locator('.hp').evaluate(e=>getComputedStyle(e).backgroundColor)).toBe('rgb(22, 50, 55)');
   await page.evaluate(()=>{const d=window.__ANI_DEBUG__;d.setElapsed(900);d.advance(1/60);d.movePlayer(3000,3000);});
   await expect(page.locator('.boss-direction')).toBeVisible();
   const a=await page.locator('.boss-direction').boundingBox(),b=await page.locator('.debug').boundingBox();
   expect(a && b && a.x<b.x+b.width && a.x+a.width>b.x && a.y<b.y+b.height && a.y+a.height>b.y).toBe(false);
   await page.screenshot({path:'test-results/fix-r4/mobile-boss.png'});
   await page.goto('/?debug=1');await page.getByTestId('start').click();
-  expect(await page.locator('.character small').first().evaluate(e=>({wordBreak:getComputedStyle(e).wordBreak,wrap:getComputedStyle(e).overflowWrap}))).toEqual({wordBreak:'keep-all',wrap:'normal'});
+  expect(await page.locator('.character strong').first().evaluate(e=>({wordBreak:getComputedStyle(e).wordBreak,wrap:getComputedStyle(e).overflowWrap}))).toEqual({wordBreak:'keep-all',wrap:'normal'});
   await page.screenshot({path:'test-results/fix-r4/mobile-character-select.png'});
 });

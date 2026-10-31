@@ -19,6 +19,7 @@ export function createPlayer(scene: Phaser.Scene, character: CharacterData, stat
   return {x:0,y:0,radius:16,hp:stats.maxHp,stats,sprite,invulnerability:0,revivalsUsed:0};
 }
 export class Enemies {
+  telegraphVersion=0;
   telemetry?:Telemetry;
   readonly pool: Pool<Enemy>; readonly hazards: Pool<Hazard>; readonly grid=new SpatialGrid<Enemy>(64); private nextId=0; private guides: Phaser.GameObjects.Graphics;
   constructor(private scene: Phaser.Scene, capacity: number, readonly difficulty: Difficulty=normalDifficulty, private random:()=>number=()=>Math.random(), private stageSeconds:()=>number=()=>0) {
@@ -47,7 +48,7 @@ export class Enemies {
       if(behavior==='dash_pause' || behavior==='boss_picnic'){
         e.stateClock-=dt;
         if(e.stateClock<=0){
-          if(e.state==='chase'){e.state='telegraph';e.stateClock=p.telegraphSeconds ?? 1;e.heading=Math.atan2(dy,dx);e.cycle++;e.ring=behavior==='boss_picnic' && e.hp/e.maxHp<=(p.phaseHpFraction ?? .5) && e.cycle%2===0;e.telegraphId++;audio.sfx('telegraph');}
+          if(e.state==='chase'){this.telegraphVersion++;e.state='telegraph';e.stateClock=p.telegraphSeconds ?? 1;e.heading=Math.atan2(dy,dx);e.cycle++;e.ring=behavior==='boss_picnic' && e.hp/e.maxHp<=(p.phaseHpFraction ?? .5) && e.cycle%2===0;e.telegraphId++;audio.sfx('telegraph');}
           else if(e.state==='telegraph'){e.state='dash';e.stateClock=p.dashSeconds ?? .6;if(e.ring)this.ring(e);}
           else if(e.state==='dash'){e.state='rest';e.stateClock=p.restSeconds ?? 1.6;}
           else {e.state='chase';e.stateClock=behavior==='boss_picnic'?Math.max(.1,(p.cycleSeconds ?? 10)-(p.telegraphSeconds ?? 1.4)-(p.dashSeconds ?? 1)-(p.restSeconds ?? 2)):2;}

@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { viewport } from '../viewport';
 import { save } from '../store';
 import { data } from '../data';
 import { telemetryCapabilities } from './Telemetry';
@@ -13,6 +14,7 @@ export function installDebug(game: Phaser.Game) {
     return scene?.player && !scene.ended && (game.scene.isActive('Game') || game.scene.isPaused('Game')) ? scene : undefined;
   };
   const api = {
+    refreshViewport:():void=>viewport.refresh(),
     setSeed: (seed:number):void=>{if(!Number.isFinite(seed))return;const g=game.scene.getScene('Game') as GameScene;g?.setSeed(seed);},
     setManualStep: (value=true):void=>{const g=game.scene.getScene('Game') as GameScene;if(g)g.manualStep=Boolean(value);},
     getTelemetry: () => (game.scene.getScene('Game') as GameScene | null)?.telemetry?.snapshot() ?? null,
@@ -24,6 +26,7 @@ export function installDebug(game: Phaser.Game) {
     getState: () => {
       const g = current();
       return {
+        layout:viewport.value,settling:viewport.settling,pauseReasons:g?[...g.pauseReasons]:[],camera:g?{...g.view,centerX:g.player.x,centerY:g.player.y}:null,
         autopilot:g?.autopilotEnabled ?? false,damageNumbers:g?.effects.debugNumbers() ?? [],display:g?{player:g.player.sprite.displayHeight,enemies:g.enemies.pool.items.filter(e=>e.active).map(e=>({role:e.data.role,size:e.sprite.displayHeight})),gems:g.gems.pool.items.filter(e=>e.active).map(e=>({value:e.value,size:e.sprite.displayHeight})),pickups:g.pickups.pool.items.filter(e=>e.active).map(e=>({kind:e.kind,size:e.sprite.displayHeight})),decorations:g.children.list.filter(e=>e instanceof Phaser.GameObjects.Image && e.depth===-5).map(e=>({x:(e as Phaser.GameObjects.Image).x,y:(e as Phaser.GameObjects.Image).y}))}:null,
         scene: game.scene.getScenes(true).map(s => s.scene.key).filter(key => key !== 'HUD').at(-1) ?? 'Boot',
         characterId:g?.progression.character.id, difficulty:g?.difficulty.id, bossStarted:g?.bossStarted ?? false,bossElapsedSeconds:g?.bossElapsedSeconds ?? 0,modal:g?.modal,storedChest:g?.storedChest ?? false, coins:g?.coins() ?? 0, resources:g?{reroll:g.rerolls,skip:g.skips,banish:g.banishes}:null,lowSpec:g?.effects.lowSpec ?? false, hazards:g?.enemies.hazards.count ?? 0,
@@ -64,7 +67,7 @@ export function installDebug(game: Phaser.Game) {
         if (radius !== undefined && Number.isFinite(radius)) {
           const a = g.random.next() * Math.PI * 2, r = Math.sqrt(g.random.next()) * Phaser.Math.Clamp(radius, 25, 2000);
           const enemy=g.enemies.spawn(g.progression.data.enemies[0], g.player.x + Math.cos(a) * r, g.player.y + Math.sin(a) * r); if(enemy && hp!==undefined && Number.isFinite(hp) && hp>0)enemy.hp=enemy.maxHp=hp;
-        } else g.spawner.spawn(g.player, g.scale.width, g.scale.height);
+        } else g.spawner.spawn(g.player, g.view.worldWidth, g.view.worldHeight);
       }
     },
     spawnPickup: (kind: PickupKind): boolean => { const g = current(); if (!g || !['heal','magnet','bomb','chest','coin'].includes(kind)) return false; g.pickups.drop(kind, g.player.x, g.player.y); return true; },

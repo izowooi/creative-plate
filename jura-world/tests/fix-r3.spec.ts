@@ -90,7 +90,7 @@ for(const viewport of [{width:1280,height:650},{width:1280,height:720},{width:39
       await page.locator('[data-scene="LevelUp"]').waitFor({state:'detached'});
     }
     await expect(page.locator('[data-upgrade]')).toHaveCount(4);
-    for(const control of await page.locator('[data-upgrade],[data-reroll],[data-skip],[data-banish]').all())await reachable(control);
+    for(const control of await page.locator('[data-upgrade]').all()){await control.scrollIntoViewIfNeeded();await reachable(control);}for(const control of await page.locator('[data-reroll],[data-skip],[data-seal]').all())await reachable(control);
     if(viewport.height===650)await page.screenshot({path:'test-results/fix-r3/four-cards-1280x650.png'});
     await page.locator('[data-reroll]').click();await expect(page.locator('[data-reroll]')).toContainText('(1)');
     await page.locator('[data-skip]').click();await expect(page.locator('[data-scene="LevelUp"]')).toHaveCount(0);
@@ -108,7 +108,7 @@ for(const viewport of [{width:1280,height:650},{width:1280,height:720},{width:39
     // Escape must return from settings to Pause without also resuming the game.
     await page.getByTestId('start').click();await page.getByTestId('play').click();
     await page.evaluate(()=>window.__ANI_DEBUG__.setManualStep());await page.getByTestId('depart').click();
-    await page.getByRole('button',{name:'일시정지',exact:true}).click();await page.locator('.pause [data-settings]').click();
+    await page.locator('[data-pause]').click();await page.locator('.pause [data-settings]').click();
     await page.keyboard.press('Escape');await expect(page.locator('[data-resume]')).toBeVisible();
     await page.keyboard.press('Escape');await expect(page.locator('[data-resume]')).toHaveCount(0);
   });
@@ -117,7 +117,7 @@ for(const viewport of [{width:1280,height:650},{width:1280,height:720},{width:39
 test('R3 B27: smaller window scrolls inside the levelup panel',async({page})=>{
   await page.setViewportSize({width:390,height:400});await start(page);
   await page.evaluate(()=>window.__ANI_DEBUG__.levelUp());
-  const panel=page.locator('.levelup .modal-card');await panel.waitFor();
+  const panel=page.locator('.levelup .upgrades');await panel.waitFor();
   expect(await panel.evaluate(e=>e.scrollHeight>e.clientHeight && getComputedStyle(e).overflowY==='auto')).toBe(true);
   await page.locator('[data-skip]').scrollIntoViewIfNeeded();await reachable(page.locator('[data-skip]'));await page.locator('[data-skip]').click();
 });

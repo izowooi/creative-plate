@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import './style.css';
+import { viewport } from './viewport';
 import { Boot } from './scenes/Boot';
 import { Title, CharacterSelect, StageSelect, LevelUp, Chest, Revive, Pause, Result, Shop, Settings, Codex } from './scenes/Menus';
 import { GameScene } from './scenes/Game';
@@ -7,7 +8,7 @@ import { HUD } from './scenes/HUD';
 import { installDebug } from './systems/Debug';
 const game = new Phaser.Game({
   type: Phaser.AUTO, parent: 'game', backgroundColor: '#172f35', banner: false,
-  scale: { mode: Phaser.Scale.RESIZE, width: window.innerWidth, height: window.innerHeight, autoCenter: Phaser.Scale.CENTER_BOTH },
+  scale: { mode: Phaser.Scale.RESIZE, width: viewport.value.width, height: viewport.value.height, autoCenter: Phaser.Scale.CENTER_BOTH },
   render: { antialias: true, roundPixels: true, powerPreference: 'high-performance' },
   input: { activePointers: 3 }, fps: { target: 60 },
   scene: [Boot, Title, CharacterSelect, GameScene, HUD, LevelUp, Chest, Revive, Pause, Result, StageSelect, Shop, Settings, Codex],

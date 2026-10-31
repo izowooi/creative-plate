@@ -1,16 +1,19 @@
+import { enemySpawnStats } from './Stats';
 import type { Telemetry } from './Telemetry';
 import type { Difficulty, GameData } from '../data/schema';
 import { Enemies, type Enemy, type Player } from './Entities';
 export class Spawner {
   telemetry?:Telemetry;
   private firstEliteSpawned=false;
-  private clock=0; private fired=new Set<string>(); eventLabel=''; stopped=false;
+  private stageSeconds=0;private clock=0; private fired=new Set<string>(); eventLabel=''; stopped=false;
   constructor(private data: GameData,private enemies: Enemies,private difficulty: Difficulty=enemies.difficulty, private random:()=>number=()=>Math.random(),private playerLevel:()=>number=()=>Infinity) {}
   spawn(player: Player,width: number,height: number,id?: string,reason='debug'): Enemy | undefined {
     const a=this.random()*Math.PI*2,roll=this.random();
     const enemy=this.data.enemies.find(e=>e.id===id) ?? this.data.enemies[0];
     const first=enemy.role==='elite' && !this.firstEliteSpawned?this.data.config.firstElite:undefined;
-    let r=Math.hypot(width,height)/2+90+roll*100,x=Math.cos(a)*r,y=Math.sin(a)*r;
+    const speed=enemySpawnStats(enemy,this.difficulty,this.stageSeconds).speed,er=Math.max(enemy.radius,enemy.role==='boss'?90:enemy.role==='elite'?36:28),m=er+Math.max(64,speed);
+    const dx=Math.cos(a),dy=Math.sin(a),edge=Math.min((width/2+m)/Math.max(1e-12,Math.abs(dx)),(height/2+m)/Math.max(1e-12,Math.abs(dy)));
+    let r=edge+roll*speed*.5,x=dx*r,y=dy*r;
     if(first){
       const halfW=Math.max(0,width/2-48),halfH=Math.max(0,height/2-48);
       r=Math.min(first.spawnDistance[0]+roll*(first.spawnDistance[1]-first.spawnDistance[0]),Math.hypot(halfW,halfH));
@@ -30,7 +33,7 @@ export class Spawner {
     return spawned;
   }
   update(dt: number,time: number,player: Player,width: number,height: number): void {
-    const wave=[...this.data.waves].reverse().find(w=>w.minute*60<=time) ?? this.data.waves[0];this.clock-=dt;
+    this.stageSeconds=time;const wave=[...this.data.waves].reverse().find(w=>w.minute*60<=time) ?? this.data.waves[0];this.clock-=dt;
     const cap=this.data.config.earlySoftCap;
     const initial=cap?(typeof cap.maxAlive==='number'?cap.maxAlive:cap.maxAlive[this.difficulty.id] ?? cap.maxAlive.default):this.data.config.maxEnemies;
     const release=cap?.releaseUntilSeconds ?? cap?.untilSeconds ?? 0;

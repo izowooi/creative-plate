@@ -16,21 +16,26 @@ import { Telemetry } from '../systems/Telemetry';
 import { steerAutopilot } from '../systems/Autopilot';
 import { RunRandom, querySeed } from '../systems/Random';
 import { Spawner } from '../systems/Spawner';
+import { viewport } from '../viewport';
+export type PauseReason='user'|'rotation'|'resize'|'hidden'|'levelup'|'chest'|'revive';
+const modalReason:Record<string,PauseReason>={Pause:'user',LevelUp:'levelup',Chest:'chest',Revive:'revive'};
 export class GameScene extends Phaser.Scene {
   player!:Player;enemies!:Enemies;gems!:Gems;effects!:Effects;combat!:Combat;progression!:Progression;weapons!:Weapons;spawner!:Spawner;pickups!:Pickups;movement!:MovementInput;
   telemetry!:Telemetry;autopilotEnabled=false;manualStep=false;random=new RunRandom();private seedOverride:number|null=null;private decorations:Phaser.GameObjects.Image[]=[];private chestEvolved=false;
-  stage!:StageData;difficulty!:Difficulty;
+  stage!:StageData;difficulty!:Difficulty;readonly pauseReasons=new Set<PauseReason>();
+  get view(){return viewport.value.camera;}
   elapsed=0;stageActivitySeconds=0;simulationTime=0;bossElapsedSeconds=0;bossStarted=false;bossDefeated=false;timeScale=1;duration=900;rerolls=1;skips=1;banishes=0;ended=false;modal='';message='';messageUntil=0;storedChest=false;openedChests=0;chestRemaining=0;private chestMode:'normal'|'evolution'='normal';private chestHadUpgrade=false;pickupCoins=0;cardCoins=0;combo=0;runId='';newUnlocks:string[]=[];
-  private greed=0;private accumulator=0;private floor!:Phaser.GameObjects.TileSprite;private shadow!:Phaser.GameObjects.Ellipse;private checkpointAt=30;private scheduled=new Set<number>();private lastHeal=0;private guaranteedHealPending=false;private lastLowHeal=-45;private comboTimes:number[]=[];private slowSeconds=0;private lastHp=0;private hurtUntil=0;
+  private greed=0;private accumulator=0;private skipFrame=false;private floor!:Phaser.GameObjects.TileSprite;private shadow!:Phaser.GameObjects.Ellipse;private checkpointAt=30;private scheduled=new Set<number>();private lastHeal=0;private guaranteedHealPending=false;private lastLowHeal=-45;private comboTimes:number[]=[];private slowSeconds=0;private lastHp=0;private hurtUntil=0;
   constructor(){super('Game');}
   create(payload:{characterId?:string;stageId?:string;difficultyId?:string}):void{
     this.stage=data.stages.find(s=>s.id===payload.stageId) ?? data.stages[0];this.difficulty=this.stage.rules.difficultyOptions.find(d=>d.id===(payload.difficultyId ?? save.value.difficulty)) ?? this.stage.rules.difficultyOptions[0];
-    Object.assign(this,{elapsed:0,stageActivitySeconds:0,simulationTime:0,bossElapsedSeconds:0,bossStarted:false,bossDefeated:false,timeScale:1,duration:this.stage.durationMinutes*60,ended:false,modal:'',message:'',messageUntil:0,storedChest:false,openedChests:0,chestRemaining:0,chestMode:'normal',chestHadUpgrade:false,pickupCoins:0,cardCoins:0,combo:0,accumulator:0,checkpointAt:this.stage.rules.save.checkpointSeconds,lastHeal:0,guaranteedHealPending:false,lastLowHeal:-45,slowSeconds:0,hurtUntil:0});
+    Object.assign(this,{elapsed:0,stageActivitySeconds:0,simulationTime:0,bossElapsedSeconds:0,bossStarted:false,bossDefeated:false,timeScale:1,duration:this.stage.durationMinutes*60,ended:false,modal:'',message:'',messageUntil:0,storedChest:false,openedChests:0,chestRemaining:0,chestMode:'normal',chestHadUpgrade:false,pickupCoins:0,cardCoins:0,combo:0,accumulator:0,skipFrame:false,checkpointAt:this.stage.rules.save.checkpointSeconds,lastHeal:0,guaranteedHealPending:false,lastLowHeal:-45,slowSeconds:0,hurtUntil:0});
+    this.pauseReasons.clear();
     this.random=new RunRandom(this.seedOverride ?? querySeed());
     this.autopilotEnabled=false;this.chestEvolved=false;this.decorations=[];this.runId=crypto.randomUUID();this.scheduled.clear();this.comboTimes=[];this.newUnlocks=[];
     const character=data.characters.find(c=>c.id===payload.characterId && save.isUnlocked(c.id)) ?? data.characters[0],meta=save.meta(),r=this.stage.rules;
     this.greed=meta.greed;this.rerolls=r.baseResources.reroll+meta.resources.reroll;this.skips=r.baseResources.skip+meta.resources.skip;this.banishes=r.baseResources.banish+meta.resources.banish;
-    this.floor=this.add.tileSprite(0,0,this.scale.width,this.scale.height,texture(this,this.stage.tileIds,'floor')).setOrigin(0).setScrollFactor(0).setDepth(-10);
+    this.floor=this.add.tileSprite(0,0,this.scale.width,this.scale.height,texture(this,this.stage.tileIds,'floor')).setOrigin(0).setDepth(-10);
     for(let i=0;i<28;i++){const key=texture(this,[this.stage.decorationIds[i%this.stage.decorationIds.length]],'');if(key)this.decorations.push(this.add.image((i%7-3)*320+(i%3)*38,(Math.floor(i/7)-2)*340,key).setDisplaySize(70,70).setDepth(-5));}
     this.progression=new Progression(data,character,r,[...meta.modifiers,{add:{revival:this.difficulty.bonusRevivals}}],this.random.next);this.player=createPlayer(this,character,this.progression.stats());this.lastHp=this.player.hp;save.discover(character.weapon);
     this.shadow=this.add.ellipse(0,17,36,12,0x15352d,.25).setDepth(0);
@@ -39,19 +44,38 @@ export class GameScene extends Phaser.Scene {
     this.pickups=new Pickups(this,(kind,value)=>this.collectPickup(kind,value));this.combat=new Combat(this.enemies,this.gems,this.effects,e=>this.onPop(e),r.invulnerabilitySeconds,r.economy.popsPerCoin);
     this.weapons=new Weapons(this,data.config.maxProjectiles,this.enemies,this.combat.damage,this.random.next);this.spawner=new Spawner(data,this.enemies,this.difficulty,this.random.next,()=>this.progression.level);this.movement=new MovementInput(this);
     this.telemetry=new Telemetry(this);for(const system of [this.progression,this.enemies,this.gems,this.pickups,this.combat,this.weapons,this.spawner])system.telemetry=this.telemetry;
-    this.cameras.main.startFollow(this.player.sprite,true,1,1);audio.music(this.stage.bgmIds.stage);
-    const resize=()=>{this.floor.setSize(this.scale.width,this.scale.height);this.movement.reset();};this.scale.on('resize',resize);
-    const resume=()=>{this.modal='';this.movement.reset();this.accumulator=0;};this.events.on('resume',resume);
-    const hidden=()=>{if(document.hidden){this.checkpoint();this.pauseGame();}};document.addEventListener('visibilitychange',hidden);
+    this.applyViewport();audio.music(this.stage.bgmIds.stage);
+    const changed=()=>this.applyViewport();viewport.addEventListener('change',changed);
+    const interrupt=(event:Event)=>this.pauseFor((event as CustomEvent).detail);viewport.addEventListener('interrupt',interrupt);
+    const resume=()=>{this.movement.reset();this.accumulator=0;this.skipFrame=true;};this.events.on('resume',resume);
+    const hidden=()=>{if(document.hidden){this.checkpoint();this.pauseFor('hidden');}};document.addEventListener('visibilitychange',hidden);
     const unload=()=>this.checkpoint();window.addEventListener('pagehide',unload);
-    this.events.once('shutdown',()=>{this.scale.off('resize',resize);this.events.off('resume',resume);document.removeEventListener('visibilitychange',hidden);window.removeEventListener('pagehide',unload);this.scene.stop('HUD');});
-    this.input.keyboard!.on('keydown-ESC',()=>this.pauseGame());this.input.keyboard!.on('keydown-P',()=>this.pauseGame());this.scene.launch('HUD',{game:this});
+    this.events.once('shutdown',()=>{viewport.removeEventListener('change',changed);viewport.removeEventListener('interrupt',interrupt);this.events.off('resume',resume);document.removeEventListener('visibilitychange',hidden);window.removeEventListener('pagehide',unload);this.scene.stop('HUD');});
+    this.input.keyboard!.on('keydown-ESC',(event:KeyboardEvent)=>{if(!event.repeat)this.pauseGame();});this.input.keyboard!.on('keydown-P',(event:KeyboardEvent)=>{if(!event.repeat)this.pauseGame();});this.scene.launch('HUD',{game:this});
   }
   toast(message:string,seconds=3):void{this.message=message;this.messageUntil=this.simulationTime+seconds;}
-  openModal(name:string,payload:Record<string,unknown>={}):boolean{
-    if(this.ended || this.modal)return false;this.modal=name;this.movement.reset();this.accumulator=0;this.scene.launch(name,{game:this,...payload});this.scene.pause();return true;
+  applyViewport():void{
+    const v=this.view,c=this.cameras.main;c.setViewport(v.x,v.y,v.width,v.height).setZoom(v.zoom).centerOn(this.player.x,this.player.y);
+    this.floor.setSize(v.worldWidth+4,v.worldHeight+4).setPosition(this.player.x-v.worldWidth/2-2,this.player.y-v.worldHeight/2-2);
+    this.movement.reflow();
   }
-  pauseGame():void{this.openModal('Pause');}
+  pauseFor(reason:PauseReason):void{
+    if(this.ended)return;this.pauseReasons.add(reason);this.movement.reset();this.accumulator=0;
+    if(!this.modal){this.modal='Pause';this.scene.launch('Pause',{game:this});this.scene.pause();}
+  }
+  openModal(name:string,payload:Record<string,unknown>={}):boolean{
+    if(this.ended || this.modal)return false;this.pauseReasons.add(modalReason[name]);this.modal=name;this.movement.reset();this.accumulator=0;this.scene.launch(name,{game:this,...payload});this.scene.pause();return true;
+  }
+  completeModal(name:string):void{
+    this.pauseReasons.delete(modalReason[name]);this.scene.stop(name);this.modal='';this.movement.reset();this.accumulator=0;
+    if(this.pauseReasons.size){this.modal='Pause';this.scene.launch('Pause',{game:this});}else this.scene.resume();
+  }
+  resumePlay():boolean{
+    if(viewport.settling || viewport.pointers.size || document.hidden)return false;
+    for(const reason of ['user','rotation','resize','hidden'] as const)this.pauseReasons.delete(reason);
+    this.completeModal('Pause');return true;
+  }
+  pauseGame():void{this.pauseFor('user');}
   openLevelUp():void{if(this.progression.pending>0 && this.openModal('LevelUp'))audio.sfx('levelup');}
   openChest():void{if(this.storedChest)this.openModal('Chest');}
   get collectionRadius():number{
@@ -113,7 +137,7 @@ export class GameScene extends Phaser.Scene {
   private startBoss():void{
     if(this.bossStarted)return;this.elapsed=Math.min(this.duration,this.stage.rules.stopNormalSpawnsAtSeconds);this.telemetry.stageSeconds=this.elapsed;this.telemetry.closeBoundary();this.telemetry.boss();this.bossStarted=true;this.spawner.stopped=true;
     if(this.stage.rules.clearExistingNormalsOnBoss)for(const e of this.enemies.pool.items)if(e.active){if(e.data.role==='elite'){this.telemetry.inc('despawns.transitionReward');this.gems.drop(e.x,e.y,e.xp,'transition');this.pickups.drop('chest',e.x,e.y);}this.telemetry.inc('despawns.bossTransition');this.enemies.pool.release(e);}
-    const boss=this.enemies.spawn(data.enemies.find(e=>e.id===this.stage.bossId)!,this.player.x+Math.min(300,this.scale.width*.35),this.player.y-80,'boss');
+    const boss=this.enemies.spawn(data.enemies.find(e=>e.id===this.stage.bossId)!,this.player.x+Math.min(300,this.view.worldWidth*.35),this.player.y-80,'boss');
     if(!boss)throw new Error('보스 생성 공간을 확보하지 못했습니다');this.toast('낮잠왕 등장! 퐁 보내면 소풍 성공',5);audio.music(this.stage.bgmIds.boss);audio.sfx('boss');
   }
   revive():void{
@@ -140,7 +164,7 @@ export class GameScene extends Phaser.Scene {
     const beforeMinute=Math.floor((this.stageActivitySeconds+1e-7)/60);
     this.simulationTime+=dt;if(this.bossStarted)this.bossElapsedSeconds+=dt;else {this.elapsed=Math.min(this.duration,this.elapsed+dt);this.stageActivitySeconds+=dt;}
     if(!this.bossStarted && Math.floor((this.stageActivitySeconds+1e-7)/60)>beforeMinute)this.telemetry.coin('activeMinutes',this.stage.rules.economy.coinsPerActiveMinute);
-    const p=this.player,w=this.scale.width,h=this.scale.height;p.x+=this.movement.direction.x*p.stats.moveSpeed*dt;p.y+=this.movement.direction.y*p.stats.moveSpeed*dt;
+    const p=this.player,w=this.view.worldWidth,h=this.view.worldHeight;p.x+=this.movement.direction.x*p.stats.moveSpeed*dt;p.y+=this.movement.direction.y*p.stats.moveSpeed*dt;
     this.spawner.update(dt,this.elapsed,p,w,h);this.enemies.update(dt,p,Math.hypot(w,h)/2+150);this.weapons.update(dt,p,this.progression.weapons,this.movement.facing,w,h);
     if(this.bossDefeated){this.finish(true);return;}
     this.progression.update(dt);this.gems.update(dt,p,w,h,this.collectionRadius,data.config.earlyGemDrift && this.elapsed<data.config.earlyGemDrift.untilSeconds?data.config.earlyGemDrift:undefined,this.difficulty.id); this.pickups.update(p,dt);this.effects.update(dt);
@@ -161,6 +185,7 @@ export class GameScene extends Phaser.Scene {
     if(!this.ended)this.update(0,0);
   }
   update(_time:number,delta:number):void{
+    if(this.skipFrame && delta>0){this.skipFrame=false;this.accumulator=0;return;}
     if(this.ended || this.modal || this.manualStep && delta>0)return;if(this.progression.pending>0){this.openLevelUp();return;}
     this.telemetry.frame(delta);this.movement.update();this.accumulator+=Math.min(delta/1000,.1)*this.timeScale;const dt=1/60;let steps=0;
     while(this.accumulator>=dt && steps++<Math.ceil(this.timeScale)*4 && !this.ended && !this.modal){this.accumulator-=dt;this.step(dt);}
@@ -177,7 +202,7 @@ export class GameScene extends Phaser.Scene {
       while(x<p.x-1120)x+=2240;while(x>p.x+1120)x-=2240;while(y<p.y-680)y+=1360;while(y>p.y+680)y-=1360;
       decoration.setPosition(x,y);
     }
-    this.enemies.render();this.floor.tilePositionX=p.x-this.scale.width/2;this.floor.tilePositionY=p.y-this.scale.height/2;if(this.simulationTime>this.messageUntil)this.message='';
+    this.enemies.render();this.cameras.main.centerOn(p.x,p.y);this.floor.setPosition(p.x-this.view.worldWidth/2-2,p.y-this.view.worldHeight/2-2);this.floor.tilePositionX=p.x-this.view.worldWidth/2;this.floor.tilePositionY=p.y-this.view.worldHeight/2;if(this.simulationTime>this.messageUntil)this.message='';
   }
   finish(won:boolean):void{
     if(this.ended)return;this.telemetry.coin('pickupRounding',Math.floor(this.pickupCoins)-this.pickupCoins);this.checkpoint(true,won);this.telemetry.finish(won);this.ended=true;

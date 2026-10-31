@@ -39,7 +39,7 @@ test('B14 e2e: staggered magnet arrivals preserve raw and deferred modified XP a
   const xp=t.totals.xp,end=t.minutes.at(-1).endState;
   expect(xp.rawGenerated-xp.rawAbsorbed-end.rawXpOnGround).toBeCloseTo(0);
   expect(xp.modifiedAbsorbed).toBeCloseTo(data.config.baseXp*2+data.config.xpStep+end.xpInLevel+end.deferredXp);
-  await drain(page);await page.getByRole('button',{name:'일시정지',exact:true}).click();
+  await drain(page);await page.locator('[data-pause]').click();
   const before=await page.evaluate(()=>window.__ANI_DEBUG__.getTelemetry());await page.waitForTimeout(120);
   expect(await page.evaluate(()=>window.__ANI_DEBUG__.getTelemetry())).toEqual(before);
   await page.locator('[data-resume]').click();await page.locator('[data-scene="Pause"]').waitFor({state:'detached'});await page.evaluate(()=>window.__ANI_DEBUG__.advance(2));
@@ -72,7 +72,7 @@ for(const [label,size] of Object.entries({desktop:{width:1280,height:720},mobile
   for(const [x,y] of [[2400,2400],[-2400,2400],[2400,-2400],[-2400,-2400],[0,2400],[2400,0]]){
     await page.evaluate(({x,y})=>{window.__ANI_DEBUG__.movePlayer(x,y);window.__ANI_DEBUG__.advance(0);},{x,y});
     const arrow=page.locator('.boss-direction');await expect(arrow).toBeVisible();
-    await expect.poll(async()=>{const a=await arrow.boundingBox(),hud=await page.locator('.hud-top').boundingBox();return !!a && !!hud && (a.x>=hud.x+hud.width || a.x+a.width<=hud.x || a.y>=hud.y+hud.height || a.y+a.height<=hud.y);}).toBe(true);
+    await expect.poll(()=>page.evaluate(()=>{const a=document.querySelector('.boss-direction')!.getBoundingClientRect();return Array.from(document.querySelectorAll<HTMLElement>('.hud .hp,.hud .xp-row,.hud [data-equipment],.hud [data-pause],.hud .run-row,.hud .boss-hud,.hud .hud-bottom')).filter(e=>e.getClientRects().length).every(e=>{const b=e.getBoundingClientRect();return a.right<=b.left||a.left>=b.right||a.bottom<=b.top||a.top>=b.bottom;});})).toBe(true);
     for(const box of await page.locator('.pickup-directions > span').evaluateAll(nodes=>nodes.map(n=>{const r=n.getBoundingClientRect();return {x:r.x,y:r.y,right:r.right,bottom:r.bottom};}))){expect(box.x).toBeGreaterThanOrEqual(0);expect(box.y).toBeGreaterThanOrEqual(0);expect(box.right).toBeLessThanOrEqual(size.width);expect(box.bottom).toBeLessThanOrEqual(size.height);}
     await expect.poll(async()=>(await page.locator('.danger-arrow').boundingBox())?.width ?? 0).toBeGreaterThanOrEqual(28);await expect(arrow).toContainText('보스');
     await expect.poll(()=>page.evaluate(()=>{const boss=document.querySelector('.boss-direction'),pickup=document.querySelector('.pickup-direction');return !!boss && !!pickup && Number(getComputedStyle(boss).zIndex)>Number(getComputedStyle(pickup).zIndex);})).toBe(true);
@@ -88,7 +88,7 @@ test('B22 e2e: bosses and elites use a short soft tint, flashes can be disabled'
     if(role==='boss')await page.screenshot({path:'test-results/fix-r2/desktop-boss-hit.png'});
     await page.evaluate(()=>window.__ANI_DEBUG__.advance(.067));expect((await page.evaluate(()=>window.__ANI_DEBUG__.getState().enemyDetails[0])).flash).toBe(0);
   }
-  await page.getByRole('button',{name:'일시정지',exact:true}).click();await page.locator('[data-settings]').click();await page.getByLabel('피격 플래시',{exact:true}).uncheck();await page.locator('[data-close]').click();await page.locator('[data-resume]').click();
+  await page.locator('[data-pause]').click();await page.locator('[data-settings]').click();await page.getByLabel('피격 플래시',{exact:true}).uncheck();await page.locator('[data-close]').click();await page.locator('[data-resume]').click();
   await page.evaluate(()=>{const d=window.__ANI_DEBUG__;d.damageEnemies(1);d.advance(0);});expect((await page.evaluate(()=>window.__ANI_DEBUG__.getState().enemyDetails[0])).tintFill).toBe(false);expect((await page.evaluate(()=>window.__ANI_DEBUG__.getState().enemyDetails[0])).tint).not.toBe(0xffe5db);
 });
 
