@@ -1,0 +1,90 @@
+{
+ "D1280x720 title→start via keyboard Enter": {
+  "scene": "Title"
+ },
+ "D1280x720 keyboard move": {
+  "arrowRightDx": 101,
+  "sDownDy": 66
+ },
+ "D1280x720 diagonal speed ratio vs straight": {
+  "ratio": 1.03
+ },
+ "D1280x720 Esc pauses": {
+  "scene": "Pause",
+  "paused": true
+ },
+ "D1280x720 Esc again resumes": {
+  "scene": "Game",
+  "paused": false
+ },
+ "D1280x720 P pauses": {
+  "paused": true
+ },
+ "D1280x720 settings Esc → back to pause only": {
+  "scene": "Pause",
+  "pauseVisible": true
+ },
+ "D1280x720 pause Tab focus stays inside (12 tabs)": {
+  "allInside": true,
+  "inside": "truetruetruetruetruetruetruetruetruetruetruetrue"
+ },
+ "D1280x720 levelup Esc does not decide": {
+  "scene": "LevelUp",
+  "same": true,
+  "pending": 1
+ },
+ "D1280x720 levelup Tab trap": {
+  "allInside": true
+ },
+ "D1280x720 levelup Enter picks": {
+  "scene": "Game"
+ },
+ "D1280x720 mouse click pause button": {
+  "paused": true
+ },
+ "D1280x720 console": [],
+ "P390x844+keyboard title→start via keyboard Enter": {
+  "scene": "Title"
+ },
+ "P390x844+keyboard keyboard move": {
+  "arrowRightDx": 117,
+  "sDownDy": 76
+ },
+ "P390x844+keyboard diagonal speed ratio vs straight": {
+  "ratio": 1
+ },
+ "P390x844+keyboard Esc pauses": {
+  "scene": "Pause",
+  "paused": true
+ },
+ "P390x844+keyboard Esc again resumes": {
+  "scene": "Game",
+  "paused": false
+ },
+ "P390x844+keyboard P pauses": {
+  "paused": true
+ },
+ "P390x844+keyboard settings Esc → back to pause only": {
+  "scene": "Pause",
+  "pauseVisible": true
+ },
+ "P390x844+keyboard pause Tab focus stays inside (12 tabs)": {
+  "allInside": true,
+  "inside": "truetruetruetruetruetruetruetruetruetruetruetrue"
+ },
+ "P390x844+keyboard levelup Esc does not decide": {
+  "scene": "LevelUp",
+  "same": true,
+  "pending": 1
+ },
+ "P390x844+keyboard levelup Tab trap": {
+  "allInside": true
+ },
+ "P390x844+keyboard levelup Enter picks": {
+  "scene": "Game"
+ },
+ "P390x844+keyboard mouse click pause button": {
+  "paused": true
+ },
+ "P390x844+keyboard console": []
+}

@@ -1,0 +1,10 @@
+import {launch,st,D,G} from './lib.mjs';
+const {browser,page,logs}=await launch({width:1280,height:720,touch:false});
+await page.getByTestId('start').click();await page.getByTestId('play').click();await page.getByTestId('depart').click();await page.locator('.hud').waitFor();await D(page,'setInvincible',true);await page.waitForTimeout(500);
+const probe=async(label)=>{const r=await page.evaluate(async()=>{const ids=[];const e0=document.querySelector('[data-resume]');let swaps=0,last=e0;for(let i=0;i<30;i++){await new Promise(r=>setTimeout(r,50));const e=document.querySelector('[data-resume]');if(e!==last){swaps++;last=e;}}return {has:!!e0,swaps,pauseRoots:document.querySelectorAll('.pause').length};});
+  console.log(label,JSON.stringify(r),JSON.stringify(await st(page).then(s=>({scene:s.scene,paused:s.paused,reasons:s.pauseReasons}))));};
+await page.keyboard.press('Escape');await page.waitForTimeout(300);await probe('after Esc#1');
+await page.keyboard.press('Escape');await page.waitForTimeout(300);await probe('after Esc#2');
+await page.keyboard.press('Escape');await page.waitForTimeout(300);await probe('after Esc#3');
+console.log(logs.filter(l=>!/GPU stall/.test(l)));
+await browser.close();

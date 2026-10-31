@@ -1,0 +1,553 @@
+{
+ "P390x844": {
+  "mode": "phone-portrait",
+  "inZone": [
+   184,
+   0,
+   700
+  ],
+  "afterRelease": 0,
+  "outZoneMiddle": [
+   0,
+   0,
+   700
+  ],
+  "outZoneTop": [
+   0,
+   0,
+   700
+  ],
+  "zoneEdgeJustAbove": [
+   0,
+   0,
+   700
+  ],
+  "zoneEdgeJustBelow": [
+   180,
+   0,
+   700
+  ],
+  "leftHand": [
+   182,
+   0,
+   700
+  ],
+  "rightHand": [
+   -184,
+   0,
+   700
+  ],
+  "deadzone3px": [
+   0,
+   0,
+   700
+  ],
+  "px8": [
+   20,
+   0,
+   700
+  ],
+  "px34": [
+   169,
+   0,
+   700
+  ],
+  "px120": [
+   197,
+   0,
+   700
+  ],
+  "diag34": [
+   120,
+   120,
+   700
+  ],
+  "diag120": [
+   141,
+   141,
+   700
+  ],
+  "straightSpeed": 0.2814285714285714,
+  "diagSpeed": 0.28486301756372345,
+  "joystick": {
+   "display": "block",
+   "rect": [
+    139,
+    688,
+    112,
+    112
+   ],
+   "opacity": "1",
+   "knob": 44
+  },
+  "secondFingerAuxPause": {
+   "pausedAfter": false,
+   "reasons": []
+  },
+  "secondFingerSteal": {
+   "dx": 139
+  },
+  "afterCancelDrift": 0,
+  "auxTapPaused": true,
+  "hudButtons": [
+   {
+    "n": "일시정지",
+    "vis": true,
+    "x": 330,
+    "y": 32,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "n": "보관 상자 열기",
+    "vis": true,
+    "x": 274,
+    "y": 784,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "n": "일시정지",
+    "vis": true,
+    "x": 330,
+    "y": 784,
+    "w": 48,
+    "h": 48
+   }
+  ],
+  "logs": [
+   "ERROR Ignored attempt to cancel a touchcancel event with cancelable=false, for example because scrolling is in progress and cannot be interrupted."
+  ]
+ },
+ "P360x740": {
+  "mode": "phone-portrait",
+  "inZone": [
+   185,
+   0,
+   700
+  ],
+  "afterRelease": 0,
+  "outZoneMiddle": [
+   0,
+   0,
+   700
+  ],
+  "outZoneTop": [
+   0,
+   0,
+   700
+  ],
+  "zoneEdgeJustAbove": [
+   0,
+   0,
+   700
+  ],
+  "zoneEdgeJustBelow": [
+   180,
+   0,
+   700
+  ],
+  "leftHand": [
+   180,
+   0,
+   700
+  ],
+  "rightHand": [
+   -180,
+   0,
+   700
+  ],
+  "deadzone3px": [
+   0,
+   0,
+   700
+  ],
+  "px8": [
+   20,
+   0,
+   700
+  ],
+  "px34": [
+   167,
+   0,
+   700
+  ],
+  "px120": [
+   200,
+   0,
+   700
+  ],
+  "diag34": [
+   118,
+   118,
+   700
+  ],
+  "diag120": [
+   139,
+   139,
+   700
+  ],
+  "straightSpeed": 0.2857142857142857,
+  "diagSpeed": 0.2808224073855146,
+  "joystick": {
+   "display": "block",
+   "rect": [
+    124,
+    584,
+    112,
+    112
+   ],
+   "opacity": "1",
+   "knob": 44
+  },
+  "secondFingerAuxPause": {
+   "pausedAfter": false,
+   "reasons": []
+  },
+  "secondFingerSteal": {
+   "dx": 139
+  },
+  "afterCancelDrift": 0,
+  "auxTapPaused": true,
+  "hudButtons": [
+   {
+    "n": "일시정지",
+    "vis": true,
+    "x": 300,
+    "y": 32,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "n": "보관 상자 열기",
+    "vis": true,
+    "x": 244,
+    "y": 680,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "n": "일시정지",
+    "vis": true,
+    "x": 300,
+    "y": 680,
+    "w": 48,
+    "h": 48
+   }
+  ],
+  "logs": [
+   "ERROR Ignored attempt to cancel a touchcancel event with cancelable=false, for example because scrolling is in progress and cannot be interrupted."
+  ]
+ },
+ "L844x390": {
+  "mode": "phone-landscape",
+  "leftBottom": [
+   180,
+   0,
+   700
+  ],
+  "rightBottom": [
+   0,
+   0,
+   700
+  ],
+  "leftTop": [
+   0,
+   0,
+   700
+  ],
+  "zoneRightEdge": [
+   0,
+   0,
+   700
+  ],
+  "deadzone3px": [
+   0,
+   0,
+   700
+  ],
+  "px8": [
+   20,
+   0,
+   700
+  ],
+  "px34": [
+   167,
+   0,
+   700
+  ],
+  "px120": [
+   197,
+   0,
+   700
+  ],
+  "diag34": [
+   118,
+   118,
+   700
+  ],
+  "diag120": [
+   139,
+   139,
+   700
+  ],
+  "straightSpeed": 0.2814285714285714,
+  "diagSpeed": 0.2808224073855146,
+  "joystick": {
+   "display": "block",
+   "rect": [
+    71,
+    254,
+    112,
+    112
+   ],
+   "opacity": "1",
+   "knob": 44
+  },
+  "secondFingerAuxPause": {
+   "pausedAfter": false,
+   "reasons": []
+  },
+  "secondFingerSteal": {
+   "dx": 139
+  },
+  "afterCancelDrift": 0,
+  "auxTapPaused": true,
+  "hudButtons": [
+   {
+    "n": "일시정지",
+    "vis": true,
+    "x": 784,
+    "y": 32,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "n": "보관 상자 열기",
+    "vis": true,
+    "x": 728,
+    "y": 330,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "n": "일시정지",
+    "vis": true,
+    "x": 784,
+    "y": 330,
+    "w": 48,
+    "h": 48
+   }
+  ],
+  "logs": [
+   "ERROR Ignored attempt to cancel a touchcancel event with cancelable=false, for example because scrolling is in progress and cannot be interrupted."
+  ]
+ },
+ "L740x360": {
+  "mode": "phone-landscape",
+  "leftBottom": [
+   180,
+   0,
+   700
+  ],
+  "rightBottom": [
+   0,
+   0,
+   700
+  ],
+  "leftTop": [
+   0,
+   0,
+   700
+  ],
+  "zoneRightEdge": [
+   0,
+   0,
+   700
+  ],
+  "deadzone3px": [
+   0,
+   0,
+   700
+  ],
+  "px8": [
+   20,
+   0,
+   700
+  ],
+  "px34": [
+   170,
+   0,
+   700
+  ],
+  "px120": [
+   197,
+   0,
+   700
+  ],
+  "diag34": [
+   120,
+   120,
+   700
+  ],
+  "diag120": [
+   139,
+   139,
+   700
+  ],
+  "straightSpeed": 0.2814285714285714,
+  "diagSpeed": 0.2808224073855146,
+  "joystick": {
+   "display": "block",
+   "rect": [
+    55,
+    224,
+    112,
+    112
+   ],
+   "opacity": "1",
+   "knob": 44
+  },
+  "secondFingerAuxPause": {
+   "pausedAfter": false,
+   "reasons": []
+  },
+  "secondFingerSteal": {
+   "dx": 139
+  },
+  "afterCancelDrift": 0,
+  "auxTapPaused": true,
+  "hudButtons": [
+   {
+    "n": "일시정지",
+    "vis": true,
+    "x": 680,
+    "y": 32,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "n": "보관 상자 열기",
+    "vis": true,
+    "x": 624,
+    "y": 300,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "n": "일시정지",
+    "vis": true,
+    "x": 680,
+    "y": 300,
+    "w": 48,
+    "h": 48
+   }
+  ],
+  "logs": [
+   "ERROR Ignored attempt to cancel a touchcancel event with cancelable=false, for example because scrolling is in progress and cannot be interrupted."
+  ]
+ },
+ "D1024x768": {
+  "mode": "desktop",
+  "leftBottom": [
+   161,
+   0,
+   700
+  ],
+  "rightBottom": [
+   0,
+   0,
+   700
+  ],
+  "leftTop": [
+   0,
+   0,
+   700
+  ],
+  "zoneRightEdge": [
+   0,
+   0,
+   700
+  ],
+  "deadzone3px": [
+   0,
+   0,
+   700
+  ],
+  "px8": [
+   20,
+   0,
+   700
+  ],
+  "px34": [
+   178,
+   0,
+   700
+  ],
+  "px120": [
+   224,
+   0,
+   700
+  ],
+  "diag34": [
+   123,
+   123,
+   700
+  ],
+  "diag120": [
+   159,
+   159,
+   700
+  ],
+  "straightSpeed": 0.32,
+  "diagSpeed": 0.32122850916760304,
+  "joystick": {
+   "display": "block",
+   "rect": [
+    98,
+    558,
+    112,
+    112
+   ],
+   "opacity": "1",
+   "knob": 44
+  },
+  "secondFingerAuxPause": {
+   "pausedAfter": false,
+   "reasons": []
+  },
+  "secondFingerSteal": {
+   "dx": 136
+  },
+  "afterCancelDrift": 0,
+  "hudButtons": [
+   {
+    "n": "일시정지",
+    "vis": true,
+    "x": 952,
+    "y": 44,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "n": "보관 상자 열기",
+    "vis": true,
+    "x": 952,
+    "y": 696,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "n": "일시정지",
+    "vis": false,
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   }
+  ],
+  "logs": [
+   "ERROR Ignored attempt to cancel a touchcancel event with cancelable=false, for example because scrolling is in progress and cannot be interrupted."
+  ]
+ }
+}

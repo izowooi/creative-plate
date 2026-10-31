@@ -1,0 +1,152 @@
+{
+ "1.combat P→L": {
+  "reasons": [
+   "rotation"
+  ],
+  "mode": "phone-landscape",
+  "paused": true,
+  "diffBeforeAfterRotate": {},
+  "driftWhilePaused1_5s": {},
+  "resumeVisible": true,
+  "resumeEnabled": true,
+  "cameraL": {
+   "x": 0,
+   "y": 0,
+   "width": 844,
+   "height": 390,
+   "zoom": 0.5976298673370779,
+   "worldWidth": 1412.2453480457718,
+   "worldHeight": 652.577826703615
+  }
+ },
+ "1b.resume": {
+  "paused": false,
+  "reasons": [],
+  "elapsedAdvance": 1.08,
+  "hp": [
+   115,
+   115
+  ],
+  "enemiesBeforeAfter": [
+   10,
+   12
+  ]
+ },
+ "2.rapid×6 final P": {
+  "mode": "phone-portrait",
+  "paused": true,
+  "reasons": [
+   "rotation",
+   "resize"
+  ],
+  "diff": {},
+  "resume": 1
+ },
+ "2b.after resume": {
+  "paused": false,
+  "reasons": []
+ },
+ "3.small resize 844→790": {
+  "paused": false,
+  "reasons": [],
+  "mode": "phone-portrait"
+ },
+ "3b.big resize 390x844→300x560": {
+  "paused": true,
+  "reasons": [
+   "resize"
+  ],
+  "mode": "phone-portrait"
+ },
+ "4.180° (emulated orientationchange, same size)": {
+  "paused": true,
+  "reasons": [
+   "rotation"
+  ]
+ },
+ "console": [],
+ "5.finger held through P→L (finger still down, no new touch)": {
+  "displacedWhileHeldBefore": 91.8,
+  "pausedMotion": true,
+  "afterResumeMoved": 0,
+  "note": "moved>0 after resume means old finger still drives"
+ },
+ "6.levelup P→L": {
+  "sameCards": true,
+  "stateDiff": {},
+  "resumeShown": 0,
+  "reasons": [
+   "levelup",
+   "rotation"
+  ],
+  "scene": "LevelUp"
+ },
+ "6b.levelup L→P back": {
+  "sameCards": true
+ },
+ "6c.pick in L": {
+  "scene": "Pause",
+  "reasons": [
+   "rotation"
+  ],
+  "resumeShown": 1
+ },
+ "6d.resumed": {
+  "paused": false,
+  "reasons": []
+ },
+ "7.chest(closed) P→L": {
+  "same": true,
+  "diff": {},
+  "open": 1
+ },
+ "7b.chest(opened) L→P": {
+  "same": true,
+  "diff": {},
+  "textSample": "소풍 상자 · 남은 1개 | 🎁 | 꽃단추 팡팡 2/6 + 새싹 수첩 미보유 · 5분 이후 | 5분 전 상자도 보관할 수 있어요. · 금화 40 | ✦ 보유 무기 강화 | 꽃단추 팡팡 Lv.3 | 가까운 친구를 향해 꽃단추를 펼쳐 쏜다. | 피해 22 → 23.2 · 간격 0.77초 "
+ },
+ "7c.chest done": {
+  "scene": "Pause",
+  "reasons": [
+   "rotation"
+  ],
+  "chestRemaining": 0
+ },
+ "8.revive rotate": {
+  "sameText": false,
+  "diff": {}
+ },
+ "8b.revive click once": {
+  "revivals": 1,
+  "hp": 115
+ },
+ "9.pause→settings rotate": {
+  "before": true,
+  "after": true,
+  "scene": "Settings"
+ },
+ "9b.pause→codex detail rotate": {
+  "same": false,
+  "len": 77
+ },
+ "10.characters selection survives rotation": {
+  "before": "lucy",
+  "after": "lucy",
+  "text": "루시 · 고양이\n\n재빠른 리듬: 공격 간격 -8%\n\n시작 놀이: 반짝 실"
+ },
+ "10b.shop refund-confirm rotation": {
+  "confirmBefore": false,
+  "confirmAfter": false,
+  "coins": [
+   900,
+   900
+  ],
+  "selected": "footwork"
+ },
+ "10c.result rotation ×3 (settle once)": {
+  "coinsBefore": 900,
+  "afterResult": 1050,
+  "afterRotations": 1050,
+  "sameValues": true
+ }
+}
