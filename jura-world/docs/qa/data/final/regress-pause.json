@@ -1,0 +1,224 @@
+{
+ "pause-buttons": [
+  {
+   "size": "360x740",
+   "layout": "phone-portrait",
+   "pauseVisible": 1,
+   "pause": [
+    {
+     "attrs": "aria-label,data-pause",
+     "label": "일시정지",
+     "r": [
+      300,
+      680,
+      48,
+      48
+     ]
+    }
+   ],
+   "hudButtons": [
+    "보관 상자 열기@244,680,48,48",
+    "일시정지@300,680,48,48"
+   ],
+   "logs": []
+  },
+  {
+   "size": "390x844",
+   "layout": "phone-portrait",
+   "pauseVisible": 1,
+   "pause": [
+    {
+     "attrs": "aria-label,data-pause",
+     "label": "일시정지",
+     "r": [
+      330,
+      784,
+      48,
+      48
+     ]
+    }
+   ],
+   "hudButtons": [
+    "보관 상자 열기@274,784,48,48",
+    "일시정지@330,784,48,48"
+   ],
+   "logs": []
+  },
+  {
+   "size": "430x932",
+   "layout": "phone-portrait",
+   "pauseVisible": 1,
+   "pause": [
+    {
+     "attrs": "aria-label,data-pause",
+     "label": "일시정지",
+     "r": [
+      370,
+      872,
+      48,
+      48
+     ]
+    }
+   ],
+   "hudButtons": [
+    "보관 상자 열기@314,872,48,48",
+    "일시정지@370,872,48,48"
+   ],
+   "logs": []
+  },
+  {
+   "size": "390x400",
+   "layout": "phone-portrait",
+   "pauseVisible": 1,
+   "pause": [
+    {
+     "attrs": "aria-label,data-pause",
+     "label": "일시정지",
+     "r": [
+      330,
+      340,
+      48,
+      48
+     ]
+    }
+   ],
+   "hudButtons": [
+    "보관 상자 열기@274,340,48,48",
+    "일시정지@330,340,48,48"
+   ],
+   "logs": []
+  },
+  {
+   "size": "740x360",
+   "layout": "phone-landscape",
+   "pauseVisible": 1,
+   "pause": [
+    {
+     "attrs": "aria-label,data-pause",
+     "label": "일시정지",
+     "r": [
+      680,
+      32,
+      48,
+      48
+     ]
+    }
+   ],
+   "hudButtons": [
+    "일시정지@680,32,48,48",
+    "보관 상자 열기@680,300,48,48"
+   ],
+   "logs": []
+  },
+  {
+   "size": "844x390",
+   "layout": "phone-landscape",
+   "pauseVisible": 1,
+   "pause": [
+    {
+     "attrs": "aria-label,data-pause",
+     "label": "일시정지",
+     "r": [
+      784,
+      32,
+      48,
+      48
+     ]
+    }
+   ],
+   "hudButtons": [
+    "일시정지@784,32,48,48",
+    "보관 상자 열기@784,330,48,48"
+   ],
+   "logs": []
+  },
+  {
+   "size": "932x430",
+   "layout": "phone-landscape",
+   "pauseVisible": 1,
+   "pause": [
+    {
+     "attrs": "aria-label,data-pause",
+     "label": "일시정지",
+     "r": [
+      872,
+      32,
+      48,
+      48
+     ]
+    }
+   ],
+   "hudButtons": [
+    "일시정지@872,32,48,48",
+    "보관 상자 열기@872,370,48,48"
+   ],
+   "logs": []
+  },
+  {
+   "size": "1024x768",
+   "layout": "desktop",
+   "pauseVisible": 1,
+   "pause": [
+    {
+     "attrs": "aria-label,data-pause",
+     "label": "일시정지",
+     "r": [
+      952,
+      44,
+      48,
+      48
+     ]
+    }
+   ],
+   "hudButtons": [
+    "일시정지@952,44,48,48",
+    "보관 상자 열기@952,696,48,48"
+   ],
+   "logs": []
+  },
+  {
+   "size": "1280x720",
+   "layout": "desktop",
+   "pauseVisible": 1,
+   "pause": [
+    {
+     "attrs": "aria-label,data-pause",
+     "label": "일시정지",
+     "r": [
+      1208,
+      44,
+      48,
+      48
+     ]
+    }
+   ],
+   "hudButtons": [
+    "일시정지@1208,44,48,48",
+    "보관 상자 열기@1208,648,48,48"
+   ],
+   "logs": []
+  },
+  {
+   "size": "1920x1080",
+   "layout": "desktop",
+   "pauseVisible": 1,
+   "pause": [
+    {
+     "attrs": "aria-label,data-pause",
+     "label": "일시정지",
+     "r": [
+      1848,
+      44,
+      48,
+      48
+     ]
+    }
+   ],
+   "hudButtons": [
+    "일시정지@1848,44,48,48",
+    "보관 상자 열기@1848,1008,48,48"
+   ],
+   "logs": []
+  }
+ ]
+}

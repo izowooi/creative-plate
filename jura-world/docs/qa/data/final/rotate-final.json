@@ -1,0 +1,257 @@
+[
+ {
+  "k": "start P",
+  "state": {
+   "elapsed": 8.05,
+   "level": 2,
+   "xp": 6.35,
+   "hp": 115,
+   "px": -71,
+   "py": -109.6,
+   "enemies": 12,
+   "eHash": -15232,
+   "kills": 9,
+   "rng": 2391884101,
+   "weapons": "petal:2",
+   "passives": "",
+   "coins": 0,
+   "chest": false
+  },
+  "canvas": {
+   "css": [
+    390,
+    844
+   ],
+   "attr": [
+    390,
+    844
+   ],
+   "vw": [
+    390,
+    844
+   ],
+   "cssMatchesViewport": true
+  },
+  "mode": "phone-portrait"
+ },
+ {
+  "k": "rotate→L",
+  "mode": "phone-landscape",
+  "paused": true,
+  "reasons": [
+   "rotation"
+  ],
+  "resumeVisible": 1,
+  "diffAtRotate": {},
+  "driftWhilePaused": {},
+  "canvas": {
+   "css": [
+    844,
+    390
+   ],
+   "attr": [
+    844,
+    390
+   ],
+   "vw": [
+    844,
+    390
+   ],
+   "cssMatchesViewport": true
+  }
+ },
+ {
+  "k": "resumed L",
+  "paused": false,
+  "reasons": [],
+  "elapsedAdvance": 2.95,
+  "levelMonotonic": true,
+  "killsMonotonic": true,
+  "weaponsSame": true,
+  "weapons": [
+   "petal:2",
+   "petal:2"
+  ],
+  "canvas": {
+   "css": [
+    844,
+    390
+   ],
+   "attr": [
+    844,
+    390
+   ],
+   "vw": [
+    844,
+    390
+   ],
+   "cssMatchesViewport": true
+  }
+ },
+ {
+  "k": "rotate→P",
+  "mode": "phone-portrait",
+  "paused": true,
+  "reasons": [
+   "rotation"
+  ],
+  "resumeVisible": 1,
+  "diffAtRotate": {},
+  "driftWhilePaused": {},
+  "canvas": {
+   "css": [
+    390,
+    844
+   ],
+   "attr": [
+    390,
+    844
+   ],
+   "vw": [
+    390,
+    844
+   ],
+   "cssMatchesViewport": true
+  }
+ },
+ {
+  "k": "resumed P",
+  "paused": false,
+  "reasons": [],
+  "elapsedAdvance": 2.95,
+  "levelMonotonic": true,
+  "killsMonotonic": true,
+  "weaponsSame": true,
+  "weapons": [
+   "petal:2",
+   "petal:2"
+  ],
+  "canvas": {
+   "css": [
+    390,
+    844
+   ],
+   "attr": [
+    390,
+    844
+   ],
+   "vw": [
+    390,
+    844
+   ],
+   "cssMatchesViewport": true
+  }
+ },
+ {
+  "k": "rotate→L",
+  "mode": "phone-landscape",
+  "paused": true,
+  "reasons": [
+   "rotation"
+  ],
+  "resumeVisible": 1,
+  "diffAtRotate": {},
+  "driftWhilePaused": {},
+  "canvas": {
+   "css": [
+    844,
+    390
+   ],
+   "attr": [
+    844,
+    390
+   ],
+   "vw": [
+    844,
+    390
+   ],
+   "cssMatchesViewport": true
+  }
+ },
+ {
+  "k": "resumed L",
+  "paused": false,
+  "reasons": [],
+  "elapsedAdvance": 2.75,
+  "levelMonotonic": true,
+  "killsMonotonic": true,
+  "weaponsSame": true,
+  "weapons": [
+   "petal:2",
+   "petal:2"
+  ],
+  "canvas": {
+   "css": [
+    844,
+    390
+   ],
+   "attr": [
+    844,
+    390
+   ],
+   "vw": [
+    844,
+    390
+   ],
+   "cssMatchesViewport": true
+  }
+ },
+ {
+  "k": "rotate→P",
+  "mode": "phone-portrait",
+  "paused": true,
+  "reasons": [
+   "rotation"
+  ],
+  "resumeVisible": 1,
+  "diffAtRotate": {},
+  "driftWhilePaused": {},
+  "canvas": {
+   "css": [
+    390,
+    844
+   ],
+   "attr": [
+    390,
+    844
+   ],
+   "vw": [
+    390,
+    844
+   ],
+   "cssMatchesViewport": true
+  }
+ },
+ {
+  "k": "resumed P",
+  "paused": false,
+  "reasons": [],
+  "elapsedAdvance": 2.97,
+  "levelMonotonic": true,
+  "killsMonotonic": true,
+  "weaponsSame": true,
+  "weapons": [
+   "petal:2",
+   "petal:2"
+  ],
+  "canvas": {
+   "css": [
+    390,
+    844
+   ],
+   "attr": [
+    390,
+    844
+   ],
+   "vw": [
+    390,
+    844
+   ],
+   "cssMatchesViewport": true
+  }
+ },
+ {
+  "k": "console",
+  "logs": []
+ }
+]

@@ -1,0 +1,236 @@
+{
+ "character-px": [
+  {
+   "size": "360x740",
+   "zoom": 0.538,
+   "player": 44,
+   "n": 30,
+   "enemyMin": 34,
+   "enemyMax": 34
+  },
+  {
+   "size": "390x844",
+   "zoom": 0.598,
+   "player": 44,
+   "n": 30,
+   "enemyMin": 34,
+   "enemyMax": 34
+  },
+  {
+   "size": "430x932",
+   "zoom": 0.659,
+   "player": 44,
+   "n": 30,
+   "enemyMin": 34,
+   "enemyMax": 34
+  },
+  {
+   "size": "390x400",
+   "zoom": 0.411,
+   "player": 44,
+   "n": 30,
+   "enemyMin": 34,
+   "enemyMax": 34
+  },
+  {
+   "size": "740x360",
+   "zoom": 0.538,
+   "player": 44,
+   "n": 30,
+   "enemyMin": 34,
+   "enemyMax": 34
+  },
+  {
+   "size": "844x390",
+   "zoom": 0.598,
+   "player": 44,
+   "n": 30,
+   "enemyMin": 34,
+   "enemyMax": 34
+  },
+  {
+   "size": "932x430",
+   "zoom": 0.659,
+   "player": 44,
+   "n": 30,
+   "enemyMin": 34,
+   "enemyMax": 34
+  },
+  {
+   "size": "1024x768",
+   "zoom": 0.924,
+   "player": 59.1,
+   "n": 30,
+   "enemyMin": 40.6,
+   "enemyMax": 40.6
+  },
+  {
+   "size": "1280x720",
+   "zoom": 1,
+   "player": 64,
+   "n": 30,
+   "enemyMin": 44,
+   "enemyMax": 44
+  },
+  {
+   "size": "1920x1080",
+   "zoom": 1.5,
+   "player": 96,
+   "n": 30,
+   "enemyMin": 66,
+   "enemyMax": 66
+  }
+ ],
+ "title": [
+  {
+   "size": "360x740",
+   "scene": {
+    "y": 12,
+    "b": 545,
+    "h": 533
+   },
+   "mark": {
+    "y": 96,
+    "b": 203,
+    "h": 107
+   },
+   "friends": {
+    "y": 215,
+    "b": 401,
+    "h": 186
+   },
+   "tagline": {
+    "y": 413,
+    "b": 461,
+    "h": 48
+   },
+   "menu": {
+    "y": 557,
+    "b": 728,
+    "h": 171
+   },
+   "gapSceneToMenu": 96,
+   "innerH": 740
+  },
+  {
+   "size": "390x844",
+   "scene": {
+    "y": 12,
+    "b": 649,
+    "h": 637
+   },
+   "mark": {
+    "y": 136,
+    "b": 243,
+    "h": 107
+   },
+   "friends": {
+    "y": 255,
+    "b": 465,
+    "h": 211
+   },
+   "tagline": {
+    "y": 477,
+    "b": 525,
+    "h": 48
+   },
+   "menu": {
+    "y": 661,
+    "b": 832,
+    "h": 171
+   },
+   "gapSceneToMenu": 136,
+   "innerH": 844
+  },
+  {
+   "size": "430x932",
+   "scene": {
+    "y": 12,
+    "b": 737,
+    "h": 725
+   },
+   "mark": {
+    "y": 169,
+    "b": 276,
+    "h": 107
+   },
+   "friends": {
+    "y": 288,
+    "b": 520,
+    "h": 232
+   },
+   "tagline": {
+    "y": 532,
+    "b": 580,
+    "h": 48
+   },
+   "menu": {
+    "y": 749,
+    "b": 920,
+    "h": 171
+   },
+   "gapSceneToMenu": 169,
+   "innerH": 932
+  },
+  {
+   "size": "844x390",
+   "scene": {
+    "y": 69,
+    "b": 321,
+    "h": 251
+   },
+   "mark": {
+    "y": 69,
+    "b": 163,
+    "h": 93
+   },
+   "friends": {
+    "y": 171,
+    "b": 271,
+    "h": 100
+   },
+   "tagline": {
+    "y": 279,
+    "b": 321,
+    "h": 42
+   },
+   "menu": {
+    "y": 78,
+    "b": 312,
+    "h": 234
+   },
+   "gapSceneToMenu": -243,
+   "innerH": 390
+  },
+  {
+   "size": "1280x720",
+   "scene": {
+    "y": 139,
+    "b": 581,
+    "h": 443
+   },
+   "mark": {
+    "y": 139,
+    "b": 285,
+    "h": 147
+   },
+   "friends": {
+    "y": 305,
+    "b": 513,
+    "h": 208
+   },
+   "tagline": {
+    "y": 533,
+    "b": 581,
+    "h": 48
+   },
+   "menu": {
+    "y": 209,
+    "b": 512,
+    "h": 303
+   },
+   "gapSceneToMenu": -372,
+   "innerH": 720
+  }
+ ]
+}

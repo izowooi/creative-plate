@@ -1,0 +1,21 @@
+// usage: PORT=4173 node rotate-text.mjs — what exactly differs in modal text across P↔L (revive, opened chest, codex detail)
+import {launch,st,D,G} from '../orientation/lib.mjs';
+const P={width:390,height:844},L={width:844,height:390};
+const settle=async(page,size)=>{await page.setViewportSize(size);await page.waitForTimeout(700);};
+const norm=t=>t.replace(/\s+/g,' ').trim();
+const {browser,page,logs}=await launch({...P,touch:true});
+await page.getByTestId('start').click();await page.getByTestId('play').click();await page.getByTestId('depart').click();await page.locator('.hud').waitFor();await D(page,'setInvincible',true);await page.waitForTimeout(300);
+await G(page,g=>{g.player.stats.revival=2;g.player.hp=0;g.openModal('Revive');});await page.locator('[data-revive]').waitFor();
+const a=norm(await page.locator('.revive').innerText());await settle(page,L);const b=norm(await page.locator('.revive').innerText());console.log('REVIVE P:',a);console.log('REVIVE L:',b);
+await page.locator('[data-revive]').click();await page.waitForTimeout(200);for(let i=0;i<3;i++)await page.locator('[data-resume]').first().click({timeout:500}).catch(()=>{});
+await settle(page,P);for(let i=0;i<2;i++)await page.locator('[data-resume]').first().click({timeout:500}).catch(()=>{});
+await G(page,g=>{g.storedChest=true;g.openChest();});await page.locator('.chest').waitFor();await page.locator('[data-open]').click();await page.waitForTimeout(400);
+const c=norm(await page.locator('.chest').innerText());await settle(page,L);const d=norm(await page.locator('.chest').innerText());console.log('CHEST P:',c);console.log('CHEST L:',d);
+console.log('logs',logs.filter(l=>!/GPU stall/.test(l)));await browser.close();
+const r2=await launch({...P,touch:true});const page2=r2.page;
+await page2.getByTestId('start').click();await page2.getByTestId('play').click();await page2.getByTestId('depart').click();await page2.locator('.hud').waitFor();await D(page2,'setInvincible',true);await page2.waitForTimeout(300);
+await page2.locator('[data-pause]').first().click();await page2.locator('[data-resume]').waitFor();await page2.locator('.pause [data-codex]').click();await page2.locator('[data-tab="enemies"]').click();await page2.locator('[data-entry="9"]').click();await page2.waitForTimeout(300);
+const e=norm(await page2.locator('.codex').innerText());const e1=await page2.evaluate(()=>[...document.querySelectorAll('.codex button')].filter(b=>b.getBoundingClientRect().width>1).map(b=>(b.innerText||'').trim()).filter(Boolean));await settle(page2,L);
+const f=norm(await page2.locator('.codex').innerText());const f1=await page2.evaluate(()=>[...document.querySelectorAll('.codex button')].filter(b=>b.getBoundingClientRect().width>1).map(b=>(b.innerText||'').trim()).filter(Boolean));
+console.log('CODEX P:',e);console.log('CODEX L:',f);console.log('CODEX buttons P:',JSON.stringify(e1));console.log('CODEX buttons L:',JSON.stringify(f1));
+console.log('logs',r2.logs.filter(l=>!/GPU stall/.test(l)));await r2.browser.close();

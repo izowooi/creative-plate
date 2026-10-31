@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
-const shots='docs/qa/shots/fix-orientation';
+const shots='test-results/fix-orientation';
 async function boot(page:Page){
   await page.route('**/assets/index-*.js',async route=>{const response=await route.fetch();const body=(await response.text()).replace(/\(window\.__ANI_DEBUG__=([$\w]+)\(([$\w]+)\)\)/,'(window.__ANI_DEBUG__=$1($2),window.__GAME=$2)');await route.fulfill({response,body});});
   await page.goto('/?debug=1&seed=101');await page.getByTestId('start').waitFor();

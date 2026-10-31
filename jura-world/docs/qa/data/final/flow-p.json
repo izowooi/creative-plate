@@ -1,0 +1,163 @@
+{
+ "mode": "p",
+ "steps": [
+  {
+   "k": "fresh profile",
+   "coins": 0,
+   "unlocked": [
+    "anni"
+   ],
+   "upgrades": {}
+  },
+  {
+   "k": "settings changed",
+   "bgm": 0.3,
+   "damageNumbers": [
+    true,
+    true
+   ]
+  },
+  {
+   "k": "codex opened",
+   "entries": 14
+  },
+  {
+   "k": "characters",
+   "chars": [
+    "anni",
+    "mongi",
+    "blue",
+    "mickey",
+    "ari",
+    "lucy",
+    "mao"
+   ]
+  },
+  {
+   "k": "locked character tapped",
+   "second": "mongi",
+   "lockedText": "몽이 · 원숭이 장난꾸러기 발걸음: 이동속도 +10% 시작 놀이: 도토리 요요 — 도토리 장난감이 나갔다가 돌아오며 길을 연다. “내 요요 따라와 봐!” 한 판 2분 생존 (최고 0분)",
+   "playEnabled": false
+  },
+  {
+   "k": "level-up tapped",
+   "cards": 3,
+   "rec": 0
+  },
+  {
+   "k": "pause tapped",
+   "paused": true,
+   "scene": "Pause"
+  },
+  {
+   "k": "resumed",
+   "paused": false
+  },
+  {
+   "k": "level-up tapped",
+   "cards": 3,
+   "rec": 0
+  },
+  {
+   "k": "real touch play done",
+   "moved": 133,
+   "levelUps": 2,
+   "state": {
+    "time": 24.1,
+    "level": 3,
+    "hp": 51,
+    "kills": 24,
+    "fps": 58
+   }
+  },
+  {
+   "k": "result",
+   "scene": "Result",
+   "resultText": "소풍 성공! 생존 시간 15:00 퐁 보낸 친구 7161 레벨 62 획득 금화 +1093 보스전 00:20 기존 잔액 0 · 이번 금화 +1093 새 잔액 1093 새 친구: 블루 · 몽이 · 아리 · 루시 꽃단추 팡팡 → 꽃수첩 퍼레이드 유효 피해 128419 · DPS 139.4 점유율 36.0% · 퐁 기여 3044 기본 16927 / 진화 111492 비눗방울 공 → 방울 안아주기 유효 피해 138522 · DPS 156.9 점유율 38.8% · 퐁 기여",
+   "coins": 1093,
+   "ctx": {
+    "levelups": 62,
+    "chests": 8,
+    "revives": 0
+   },
+   "telResult": {
+    "won": true,
+    "awardedThisRun": 1093
+   },
+   "wallSec": 44,
+   "unlocked": [
+    "anni",
+    "blue",
+    "mongi",
+    "ari",
+    "lucy"
+   ]
+  },
+  {
+   "k": "shop purchase",
+   "products": 14,
+   "balance": [
+    "1093",
+    "773"
+   ],
+   "bought": [
+    "wellness",
+    "padding",
+    "footwork"
+   ],
+   "upgrades": {
+    "wellness": 1,
+    "padding": 1,
+    "footwork": 1
+   },
+   "coinsSave": 773
+  },
+  {
+   "k": "after reload",
+   "coins": 773,
+   "upgrades": {
+    "wellness": 1,
+    "padding": 1,
+    "footwork": 1
+   },
+   "unlocked": [
+    "anni",
+    "blue",
+    "mongi",
+    "ari",
+    "lucy"
+   ],
+   "bgm": 0.3,
+   "damageNumbers": true,
+   "coinsMatch": true,
+   "upgradesMatch": true,
+   "settingsMatch": true
+  },
+  {
+   "k": "shop after reload",
+   "balance": "773",
+   "firstProduct": "든든한 도시락 1/4 현재: 최대 HP +10 · 초당 회복 +0.05 다음: 최대 HP +20 · 초당 회복 +0.1 금화 128"
+  },
+  {
+   "k": "settings after reload",
+   "bgmSlider": "0.3"
+  },
+  {
+   "k": "codex after reload",
+   "entries": 14
+  },
+  {
+   "k": "characters after clear",
+   "chars": [
+    "anni",
+    "mongi",
+    "blue",
+    "mickey",
+    "ari",
+    "lucy",
+    "mao"
+   ]
+  }
+ ],
+ "logs": []
+}

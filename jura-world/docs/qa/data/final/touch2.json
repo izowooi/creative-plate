@@ -1,0 +1,206 @@
+[
+ {
+  "label": "P390x844",
+  "tests": [
+   {
+    "sel": "[data-pause]",
+    "events": "pointerdown,pointerup",
+    "scene": "Pause",
+    "paused": true,
+    "reasons": [
+     "user"
+    ],
+    "movedPx": 87,
+    "modal": "Pause",
+    "afterClose": {
+     "scene": "Game",
+     "paused": false
+    }
+   },
+   {
+    "sel": "[data-chest]",
+    "events": "pointerdown,pointerup",
+    "scene": "Chest",
+    "paused": true,
+    "reasons": [
+     "chest"
+    ],
+    "movedPx": 87,
+    "modal": "Chest",
+    "afterClose": {
+     "scene": "Game",
+     "paused": false
+    }
+   },
+   {
+    "sel": "[data-pause]",
+    "events": "pointerdown,pointerup",
+    "scene": "Pause",
+    "paused": true,
+    "reasons": [
+     "user"
+    ],
+    "movedPx": 87,
+    "modal": "Pause",
+    "afterClose": {
+     "scene": "Game",
+     "paused": false
+    }
+   }
+  ],
+  "logs": []
+ },
+ {
+  "label": "P360x740",
+  "tests": [
+   {
+    "sel": "[data-pause]",
+    "events": "pointerdown,pointerup",
+    "scene": "Pause",
+    "paused": true,
+    "reasons": [
+     "user"
+    ],
+    "movedPx": 87,
+    "modal": "Pause",
+    "afterClose": {
+     "scene": "Game",
+     "paused": false
+    }
+   },
+   {
+    "sel": "[data-chest]",
+    "events": "pointerdown,pointerup",
+    "scene": "Chest",
+    "paused": true,
+    "reasons": [
+     "chest"
+    ],
+    "movedPx": 87,
+    "modal": "Chest",
+    "afterClose": {
+     "scene": "Game",
+     "paused": false
+    }
+   },
+   {
+    "sel": "[data-pause]",
+    "events": "pointerdown,pointerup",
+    "scene": "Pause",
+    "paused": true,
+    "reasons": [
+     "user"
+    ],
+    "movedPx": 87,
+    "modal": "Pause",
+    "afterClose": {
+     "scene": "Game",
+     "paused": false
+    }
+   }
+  ],
+  "logs": []
+ },
+ {
+  "label": "L844x390",
+  "tests": [
+   {
+    "sel": "[data-pause]",
+    "events": "pointerdown,pointerup",
+    "scene": "Pause",
+    "paused": true,
+    "reasons": [
+     "user"
+    ],
+    "movedPx": 84,
+    "modal": "Pause",
+    "afterClose": {
+     "scene": "Game",
+     "paused": false
+    }
+   },
+   {
+    "sel": "[data-chest]",
+    "events": "pointerdown,pointerup",
+    "scene": "Chest",
+    "paused": true,
+    "reasons": [
+     "chest"
+    ],
+    "movedPx": 84,
+    "modal": "Chest",
+    "afterClose": {
+     "scene": "Game",
+     "paused": false
+    }
+   },
+   {
+    "sel": "[data-pause]",
+    "events": "pointerdown,pointerup",
+    "scene": "Pause",
+    "paused": true,
+    "reasons": [
+     "user"
+    ],
+    "movedPx": 90,
+    "modal": "Pause",
+    "afterClose": {
+     "scene": "Game",
+     "paused": false
+    }
+   }
+  ],
+  "logs": []
+ },
+ {
+  "label": "L740x360",
+  "tests": [
+   {
+    "sel": "[data-pause]",
+    "events": "pointerdown,pointerup",
+    "scene": "Pause",
+    "paused": true,
+    "reasons": [
+     "user"
+    ],
+    "movedPx": 87,
+    "modal": "Pause",
+    "afterClose": {
+     "scene": "Game",
+     "paused": false
+    }
+   },
+   {
+    "sel": "[data-chest]",
+    "events": "pointerdown,pointerup",
+    "scene": "Chest",
+    "paused": true,
+    "reasons": [
+     "chest"
+    ],
+    "movedPx": 84,
+    "modal": "Chest",
+    "afterClose": {
+     "scene": "Game",
+     "paused": false
+    }
+   },
+   {
+    "sel": "[data-pause]",
+    "events": "pointerdown,pointerup",
+    "scene": "Pause",
+    "paused": true,
+    "reasons": [
+     "user"
+    ],
+    "movedPx": 84,
+    "modal": "Pause",
+    "afterClose": {
+     "scene": "Game",
+     "paused": false
+    }
+   }
+  ],
+  "logs": []
+ }
+]
