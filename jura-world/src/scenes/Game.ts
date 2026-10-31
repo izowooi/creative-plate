@@ -16,6 +16,7 @@ import { Telemetry } from '../systems/Telemetry';
 import { steerAutopilot } from '../systems/Autopilot';
 import { RunRandom, querySeed } from '../systems/Random';
 import { Spawner } from '../systems/Spawner';
+import { faceMovement, moveHeightScale, moveSheets, playMove, stopMove } from '../systems/MoveAnimations';
 import { viewport } from '../viewport';
 export type PauseReason='user'|'rotation'|'resize'|'hidden'|'levelup'|'chest'|'revive';
 const modalReason:Record<string,PauseReason>={Pause:'user',LevelUp:'levelup',Chest:'chest',Revive:'revive'};
@@ -58,7 +59,7 @@ export class GameScene extends Phaser.Scene {
     const v=this.view,c=this.cameras.main;c.setViewport(v.x,v.y,v.width,v.height).setZoom(v.zoom).centerOn(this.player.x,this.player.y);
     this.floor.setSize(v.worldWidth+4,v.worldHeight+4).setPosition(this.player.x-v.worldWidth/2-2,this.player.y-v.worldHeight/2-2);
     this.movement.reflow();
-    const h=displayHeight(64,44);this.player.sprite.setDisplaySize(h*this.player.sprite.width/this.player.sprite.height,h);this.enemies.reflow();
+    const h=displayHeight(64,44);this.player.sprite.setDisplaySize(h*moveHeightScale(this.player.sprite,this.progression.character.id)*this.player.sprite.width/this.player.sprite.height,h*moveHeightScale(this.player.sprite,this.progression.character.id));this.enemies.reflow();
   }
   pauseFor(reason:PauseReason):void{
     if(this.ended)return;this.pauseReasons.add(reason);this.movement.reset();this.accumulator=0;
@@ -194,8 +195,12 @@ export class GameScene extends Phaser.Scene {
     if(this.game.loop.actualFps<48)this.slowSeconds+=delta/1000;else this.slowSeconds=Math.max(0,this.slowSeconds-delta/1000);if(this.slowSeconds>4)this.effects.lowSpec=true;
     const p=this.player,c=this.progression.character,s=save.value.settings;if(p.hp<this.lastHp)this.hurtUntil=this.simulationTime+.16;this.lastHp=p.hp;
     const hurt=this.simulationTime<this.hurtUntil,key=texture(this,[...(hurt?[`character_${c.id}_hurt`]:[]),`character_${c.id}_base`,`character_${c.id}_sprite`],'friend');
-    p.sprite.setTexture(key);const moving=this.movement.direction.lengthSq()>.01,reduced=s.reducedMotion,bounce=reduced?0:c.id==='ari'?Math.sin(this.simulationTime*3)*5-9:moving?-Math.abs(Math.sin(this.simulationTime*11))*5:0,height=displayHeight(64,44/(hurt?.88:1));
-    p.sprite.setDisplaySize(height*p.sprite.width/p.sprite.height*(hurt?1.08:1),height*(hurt?.88:1)).setPosition(p.x,p.y+bounce).setFlipX(this.movement.facing.x<0).setRotation(reduced?0:moving?Math.sin(this.simulationTime*11)*.035:0).setAlpha(p.invulnerability>0?.75:1);
+    const moving=this.movement.direction.lengthSq()>.01,reduced=s.reducedMotion,hover=moveSheets.get(c.id)?.kind==='hover';
+    const animated=!reduced && !hurt && (moving || hover) && playMove(p.sprite,c.id,(moving?this.movement.direction.length():1)*p.stats.moveSpeed/data.config.baseStats.moveSpeed);
+    if(!animated){stopMove(p.sprite);if(p.sprite.texture.key!==key)p.sprite.setTexture(key);}
+    const bounce=reduced?0:c.id==='ari'?Math.sin(this.simulationTime*3)*(animated?2:5)-9:animated?0:moving?-Math.abs(Math.sin(this.simulationTime*11))*5:0,height=displayHeight(64,44/(hurt?.88:1))*moveHeightScale(p.sprite,c.id);
+    faceMovement(p.sprite,c.id,this.movement.direction.x*p.stats.moveSpeed);
+    p.sprite.setDisplaySize(height*p.sprite.width/p.sprite.height*(hurt?1.08:1),height*(hurt?.88:1)).setPosition(p.x,p.y+bounce).setRotation(reduced || animated?0:moving?Math.sin(this.simulationTime*11)*.035:0).setAlpha(p.invulnerability>0?.75:1);
     if(hurt && s.flashes)p.sprite.setTintFill(0xffffff);else if(key==='friend')p.sprite.setTint(c.color);else p.sprite.clearTint();this.shadow.setPosition(p.x,p.y+22);
     for(const [i,decoration]of this.decorations.entries()){
       const col=i%7,row=Math.floor(i/7),cx=Math.floor(p.x/2240)*2240,cy=Math.floor(p.y/1360)*1360;

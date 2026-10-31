@@ -1,5 +1,6 @@
 import type Phaser from 'phaser';
 import { escape } from '../ui';
+import { moveSheets } from './MoveAnimations';
 export interface AssetEntry { key: string; path: string; type: 'image' | 'spritesheet' | 'atlas' | 'audio'; frameWidth?: number; frameHeight?: number; frames?: number; scale?: number; usage?: string; atlasPath?: string; dataPath?: string }
 declare const __ASSET_FILES__: string[];
 const files=new Set(__ASSET_FILES__);
@@ -22,6 +23,7 @@ export function assetPath(path: string): string { return path.startsWith('/') ? 
 function present(path: string): boolean { return files.has(`/public${assetPath(path)}`); }
 export function loadAssets(scene: Phaser.Scene): void {
   assetEntries.splice(0,assetEntries.length,...parseManifest(Object.values(manifests)[0]));
+  for(const sheet of moveSheets.values())if(!assetEntries.some(e=>e.key===sheet.key))assetEntries.push({...sheet,type:'spritesheet'});
   for (const row of assetEntries) {
     if (!present(row.path)) continue;
     const path=assetPath(row.path);

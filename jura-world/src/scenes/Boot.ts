@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { loadAssets, preloadUiIcons } from '../systems/Assets';
+import { createMoveAnimations } from '../systems/MoveAnimations';
 import { packPlayAtlas } from '../systems/Atlas';
 import { audio } from '../systems/Audio';
 export class Boot extends Phaser.Scene {
@@ -22,6 +23,7 @@ export class Boot extends Phaser.Scene {
     g.fillPoints(points, true); g.generateTexture('star', 24, 24); g.clear();
     g.fillStyle(0x23464a); g.fillRect(0, 0, 96, 96); g.lineStyle(1, 0x2b5053); g.strokeRect(0, 0, 96, 96);
     g.fillStyle(0x31575a); g.fillCircle(24, 25, 2); g.fillCircle(73, 72, 2); g.generateTexture('floor', 96, 96); g.destroy();
+    createMoveAnimations(this);
     packPlayAtlas(this);
     audio.attach(this.game); audio.music('bgm_title');
     await preloadUiIcons();

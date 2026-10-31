@@ -2,7 +2,7 @@ import type Phaser from 'phaser';
 import { assetEntries } from './Assets';
 const key='play-atlas';
 export function packPlayAtlas(scene:Phaser.Scene):void{
-  const candidates=assetEntries.filter(e=>e.type!=='audio' && !e.key.startsWith('character_') && !e.key.startsWith('portrait_') && !e.key.startsWith('ui_') && !e.key.startsWith('icon_') && !e.key.startsWith('tile_') && !e.key.startsWith('deco_') && scene.textures.exists(e.key));
+  const candidates=assetEntries.filter(e=>e.type!=='audio' && !e.key.startsWith('move_') && !e.key.startsWith('character_') && !e.key.startsWith('portrait_') && !e.key.startsWith('ui_') && !e.key.startsWith('icon_') && !e.key.startsWith('tile_') && !e.key.startsWith('deco_') && scene.textures.exists(e.key));
   if(!candidates.length || scene.textures.exists(key))return;
   const atlas=scene.textures.createCanvas(key,2048,2048);if(!atlas)return;
   const cell=132,columns=Math.floor(2048/cell);
