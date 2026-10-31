@@ -44,10 +44,10 @@ async function runOne(vp,safe){
     // levelup 3
     await T('levelup3',async()=>{await D(page,'levelUp');await page.locator('.levelup').waitFor();await rec('levelup3');});
     // pick to get out, build 4-card luck state
-    await D(page,'chooseUpgrade',0).catch(()=>{});await page.waitForTimeout(150);
+    await D(page,'chooseUpgrade',0);await page.locator('.levelup').waitFor({state:'detached'});
     await page.locator('[data-resume]').click({timeout:1500}).catch(()=>{});
     await T('levelup4',async()=>{for(let i=0;i<9;i++)await D(page,'givePassive','bell');let ok=false;
-      for(let i=0;i<70&&!ok;i++){await D(page,'levelUp');await page.waitForTimeout(110);const n=await page.locator('[data-upgrade]').count();if(n>=4){ok=true;break;}if((await st(page)).scene==='LevelUp'){await D(page,'chooseUpgrade',0);await page.waitForTimeout(60);await page.locator('[data-resume]').click({timeout:300}).catch(()=>{});}}
+      for(let i=0;i<70&&!ok;i++){await D(page,'levelUp');await page.locator('.levelup').waitFor();const n=await page.locator('[data-upgrade]').count();if(n>=4){ok=true;break;}if((await st(page)).scene==='LevelUp'){await D(page,'chooseUpgrade',0);await page.locator('.levelup').waitFor({state:'detached'});await page.locator('[data-resume]').click({timeout:300}).catch(()=>{});}}
       if(!ok)throw new Error('no 4 cards');await rec('levelup4');
       // seal mode on 4
       const seal=page.locator('[data-seal]').first();if(await seal.count()){await seal.click().catch(()=>{});await page.waitForTimeout(200);out['levelup4-seal']={...(await audit(page,true))};await shot(page,`${name}-levelup4-seal`,key);}

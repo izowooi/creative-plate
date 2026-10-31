@@ -108,7 +108,7 @@ for(const viewport of [{width:1280,height:650},{width:1280,height:720},{width:39
     // Escape must return from settings to Pause without also resuming the game.
     await page.getByTestId('start').click();await page.getByTestId('play').click();
     await page.evaluate(()=>window.__ANI_DEBUG__.setManualStep());await page.getByTestId('depart').click();
-    await page.locator('[data-pause]').click();await page.locator('.pause [data-settings]').click();
+    await page.locator('[data-pause]').click();await page.locator('.pause [data-settings]').click();await page.locator('.settings').waitFor();
     await page.keyboard.press('Escape');await expect(page.locator('[data-resume]')).toBeVisible();
     await page.keyboard.press('Escape');await expect(page.locator('[data-resume]')).toHaveCount(0);
   });
@@ -117,7 +117,7 @@ for(const viewport of [{width:1280,height:650},{width:1280,height:720},{width:39
 test('R3 B27: smaller window scrolls inside the levelup panel',async({page})=>{
   await page.setViewportSize({width:390,height:400});await start(page);
   await page.evaluate(()=>window.__ANI_DEBUG__.levelUp());
-  const panel=page.locator('.levelup .upgrades');await panel.waitFor();
+  const panel=page.locator('.levelup .choice-content');await panel.waitFor();
   expect(await panel.evaluate(e=>e.scrollHeight>e.clientHeight && getComputedStyle(e).overflowY==='auto')).toBe(true);
   await page.locator('[data-skip]').scrollIntoViewIfNeeded();await reachable(page.locator('[data-skip]'));await page.locator('[data-skip]').click();
 });

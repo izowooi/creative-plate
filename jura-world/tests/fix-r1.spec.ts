@@ -18,7 +18,7 @@ for(const [label,size]of Object.entries({desktop:{width:1280,height:720},mobile:
   // Leave the collected chest stored and keep the remaining drops for measurements.
   if(await page.locator('[data-store]').isVisible())await page.locator('[data-store]').click();
   await page.evaluate(()=>window.__ANI_DEBUG__.advance(.1));
-  const display=await page.evaluate(()=>window.__ANI_DEBUG__.getState().display!);expect(display.player).toBe(64);for(const gem of display.gems)expect(gem.size).toBeLessThan(44);for(const enemy of display.enemies)expect(enemy.size).toBeGreaterThanOrEqual(44);
+  const display=await page.evaluate(()=>window.__ANI_DEBUG__.getState().display!);const zoom=await page.evaluate(()=>window.__ANI_DEBUG__.getState().camera!.zoom);expect(display.player).toBeCloseTo(label==='mobile'?Math.max(64,44/zoom):64,5);for(const gem of display.gems)expect(gem.size).toBeLessThan(44);for(const enemy of display.enemies)expect(enemy.size).toBeGreaterThanOrEqual(44);
   const equipment=await page.locator('[data-equipment]').boundingBox();expect(equipment!.x).toBeLessThan(label==='mobile'?25:300);expect(equipment!.y+equipment!.height).toBeLessThan(size.height*.45);await expect(page.locator('.hud-bottom')).toHaveCount(1);expect(equipment!.y+equipment!.height).toBeLessThan(150);await expect(page.locator('.hud')).not.toContainText('보관 상자 없음');
   await page.evaluate(()=>{const d=window.__ANI_DEBUG__;d.giveWeapon('petal');d.autopilot(true);});await until(page,300);await page.evaluate(()=>window.__ANI_DEBUG__.autopilot(false));
   await expect(page.locator('.control-hint')).toBeHidden();await expect(page.locator('[data-time]')).toHaveText(/^05:0/);await page.screenshot({path:`test-results/fix-r1/${label}-game-5min.png`});

@@ -42,7 +42,7 @@ for(const m of MODES){
   res.joystick=await page.evaluate(()=>{const j=document.querySelector('.joystick'),k=document.querySelector('.joystick-knob');const q=j.getBoundingClientRect(),c=getComputedStyle(j);return {display:c.display,rect:[q.x,q.y,q.width,q.height].map(Math.round),opacity:c.opacity,knob:k.getBoundingClientRect().width};});
   await page.screenshot({path:`${SHOTS}/touch-${m.n}-stick-held.png`});
   // second finger on aux pause while first moves (id 2)
-  const aux=await page.locator('[data-aux-pause]').first().boundingBox().catch(()=>null);
+  const aux=await page.locator('[data-pause]').first().boundingBox().catch(()=>null);
   const chest=await page.locator('[data-chest]').first().boundingBox().catch(()=>null);
   const pBefore=await pos();
   if(aux){await T('touchStart',[[sx+28,sy-10,1],[aux.x+aux.width/2,aux.y+aux.height/2,2]]);await page.waitForTimeout(60);await T('touchEnd',[[sx+28,sy-10,1]]);await page.waitForTimeout(250);}
@@ -58,7 +58,7 @@ for(const m of MODES){
   await quiet();await T('touchStart',[[sx,sy]]);await page.waitForTimeout(50);await T('touchMove',[[sx+34,sy]]);await page.waitForTimeout(150);await T('touchCancel',[]);await page.waitForTimeout(150);
   const c0=await pos();await page.waitForTimeout(350);const c1=await pos();res.afterCancelDrift=Math.round(Math.hypot(c1[0]-c0[0],c1[1]-c0[1]));
   // chest/aux button taps do not start a stick
-  const pb=await pos();if(aux){await T('touchStart',[[aux.x+aux.width/2,aux.y+aux.height/2]]);await page.waitForTimeout(60);await T('touchEnd',[]);await page.waitForTimeout(250);res.auxTapPaused=(await st(page)).paused;if((await st(page)).paused){await page.locator('[data-resume]').click().catch(()=>{});await page.waitForTimeout(200);}}
+  const pb=await pos();if(aux){await T('touchStart',[[aux.x+aux.width/2,aux.y+aux.height/2]]);await page.waitForTimeout(60);await T('touchEnd',[]);await page.waitForTimeout(250);res.pauseTapPaused=(await st(page)).paused;if((await st(page)).paused){await page.locator('[data-resume]').click().catch(()=>{});await page.waitForTimeout(200);}}
   // rect sizes of HUD controls
   res.hudButtons=await page.evaluate(()=>[...document.querySelectorAll('.hud button')].map(b=>{const r=b.getBoundingClientRect();return {n:b.getAttribute('aria-label')||b.dataset.chest!==undefined&&'chest'||'?',vis:!b.hidden&&r.width>0,x:Math.round(r.x),y:Math.round(r.y),w:Math.round(r.width),h:Math.round(r.height)};}));
   // stick region vs bottom-HUD: any HUD button inside the allowed stick zone?

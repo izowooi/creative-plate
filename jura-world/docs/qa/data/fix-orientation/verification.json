@@ -1,0 +1,22 @@
+{
+  "build": "passed",
+  "e2e": {
+    "passed": 131,
+    "retries": 0,
+    "durationMinutes": 4.9,
+    "crowd240MeanFps": 59.6
+  },
+  "qa": {
+    "viewports": 21,
+    "safeInsetCases": 3,
+    "font200Cases": 2,
+    "screens": 437,
+    "failures": 0,
+    "notes": 0
+  },
+  "serversStopped": [
+    4173,
+    4174
+  ],
+  "gitCommandsUsed": false
+}

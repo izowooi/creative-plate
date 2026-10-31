@@ -6,6 +6,7 @@ export function mount(scene:Phaser.Scene,className:string,html:string):HTMLEleme
   const orderActions=()=>{
     const active=document.activeElement as HTMLElement|null,portrait=viewport.value.mode==='phone-portrait',controls=element.querySelector('.pause-controls'),resumeButton=controls?.querySelector('[data-resume]'),actions=controls?.querySelector('.actions');
     if(controls && resumeButton && actions){if(portrait)controls.insertBefore(actions,resumeButton);else controls.insertBefore(resumeButton,actions);}
+    if(className==='hud'){const pause=element.querySelector('[data-pause]'),parent=element.querySelector(portrait?'.hud-bottom':'.hud-top');if(pause && parent)parent.append(pause);}
     if(className.split(' ').includes('shop')){const footer=element.querySelector('.screen-footer'),detail=element.querySelector('.shop-detail'),purchase=element.querySelector('[data-purchase]'),friend=element.querySelector('[data-character]'),header=element.querySelector('.screen-header');if(footer && detail && purchase){if(portrait)footer.prepend(purchase);else detail.append(purchase);}if(footer && friend && header){if(portrait)footer.append(friend);else header.append(friend);}}
     if(className.includes('revive')){const footer=element.querySelector('.screen-footer'),primary=footer?.querySelector('[data-revive]'),end=footer?.querySelector('[data-end]');if(footer && primary && end)footer.insertBefore(portrait?primary:end,portrait?end:primary);}
     if(active && element.contains(active))active.focus({preventScroll:true});

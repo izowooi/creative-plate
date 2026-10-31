@@ -1,0 +1,115 @@
+{
+  "viewports": 21,
+  "safeInsetCases": 3,
+  "font200Cases": 2,
+  "cases": 26,
+  "screens": 437,
+  "failures": [],
+  "notes": [],
+  "runs": [
+    {
+      "case": "survey-d1024x768-safe0",
+      "screens": 17
+    },
+    {
+      "case": "survey-d1180x820-safe0",
+      "screens": 17
+    },
+    {
+      "case": "survey-d1280x720-safe0",
+      "screens": 17
+    },
+    {
+      "case": "survey-d1366x650-safe0",
+      "screens": 17
+    },
+    {
+      "case": "survey-d1920x1080-safe0",
+      "screens": 16
+    },
+    {
+      "case": "survey-d2560x1080-safe0",
+      "screens": 17
+    },
+    {
+      "case": "survey-l650x540-safe0",
+      "screens": 16
+    },
+    {
+      "case": "survey-l740x360-safe0-f200",
+      "screens": 17
+    },
+    {
+      "case": "survey-l740x360-safe0",
+      "screens": 17
+    },
+    {
+      "case": "survey-l800x360-safe0",
+      "screens": 16
+    },
+    {
+      "case": "survey-l800x600-safe0",
+      "screens": 16
+    },
+    {
+      "case": "survey-l844x390-safe0",
+      "screens": 17
+    },
+    {
+      "case": "survey-l844x390-safeLL",
+      "screens": 17
+    },
+    {
+      "case": "survey-l844x390-safeLR",
+      "screens": 17
+    },
+    {
+      "case": "survey-l932x360-safe0",
+      "screens": 17
+    },
+    {
+      "case": "survey-l932x430-safe0",
+      "screens": 17
+    },
+    {
+      "case": "survey-p360x740-safe0-f200",
+      "screens": 17
+    },
+    {
+      "case": "survey-p360x740-safe0",
+      "screens": 17
+    },
+    {
+      "case": "survey-p360x800-safe0",
+      "screens": 16
+    },
+    {
+      "case": "survey-p360x932-safe0",
+      "screens": 17
+    },
+    {
+      "case": "survey-p390x400-safe0",
+      "screens": 17
+    },
+    {
+      "case": "survey-p390x844-safe0",
+      "screens": 17
+    },
+    {
+      "case": "survey-p390x844-safeP",
+      "screens": 17
+    },
+    {
+      "case": "survey-p430x932-safe0",
+      "screens": 17
+    },
+    {
+      "case": "survey-p768x1024-safe0",
+      "screens": 17
+    },
+    {
+      "case": "survey-p820x1180-safe0",
+      "screens": 17
+    }
+  ]
+}

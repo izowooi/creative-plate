@@ -13,4 +13,6 @@ const game = new Phaser.Game({
   input: { activePointers: 3 }, fps: { target: 60 },
   scene: [Boot, Title, CharacterSelect, GameScene, HUD, LevelUp, Chest, Revive, Pause, Result, StageSelect, Shop, Settings, Codex],
 });
+// Apply the committed viewport before scene cameras; Phaser's parent polling can lag a rotation.
+viewport.addEventListener('change',()=>{const v=viewport.value;if(game.scale.width!==v.width || game.scale.height!==v.height)game.scale.setParentSize(v.width,v.height);});
 if(import.meta.env.DEV || new URLSearchParams(location.search).get('debug')==='1')window.__ANI_DEBUG__ = installDebug(game);

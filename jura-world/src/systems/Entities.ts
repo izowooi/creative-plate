@@ -8,13 +8,23 @@ import { texture } from './Assets';
 import { save } from '../store';
 import { audio } from './Audio';
 import { enemySpawnStats } from './Stats';
+import { viewport } from '../viewport';
+
+// CSS-pixel floors change presentation only; collision radii stay in world units.
+export function displayHeight(base:number,minimum:number):number {
+  const v=viewport.value;return v.mode==='desktop'?base:Math.max(base,minimum/v.camera.zoom);
+}
+export function enemyDisplayHeight(data:EnemyData):number {
+  const base=data.role==='boss'?180:data.role==='elite'?72:Math.max(44,Math.min(56,data.radius*3));
+  return data.role==='boss'?base:displayHeight(base,34);
+}
 export interface Player { x: number; y: number; radius: number; hp: number; stats: Stats; sprite: Phaser.GameObjects.Image; invulnerability: number; revivalsUsed: number }
 export interface Enemy extends SpatialEntity { sprite: Phaser.GameObjects.Image; data: EnemyData; hp: number; maxHp: number; damage: number; speed: number; speedMultiplier: number; xp: number; catchUpXp: number; flash: number; color: number; elite: boolean; age: number; centerX: number; centerY: number; offsetX: number; offsetY: number; state: 'chase'|'telegraph'|'dash'|'rest'; stateClock: number; heading: number; cycle: number; ring: boolean; telegraphId: number }
 interface Hazard { active: boolean; x: number; y: number; vx: number; vy: number; radius: number; life: number; damage: number; sprite: Phaser.GameObjects.Image }
 export const normalDifficulty: Difficulty={id:'normal',name:'보통',enemyHpMultiplier:1,enemyDamageMultiplier:1,enemySpeedMultiplier:1,spawnMultiplier:1,bonusRevivals:0};
 export function createPlayer(scene: Phaser.Scene, character: CharacterData, stats: Stats): Player {
   const key=texture(scene,[`character_${character.id}_base`,`character_${character.id}_sprite`],'friend');
-  const sprite=scene.add.image(0,0,key).setDepth(5), h=64;
+  const sprite=scene.add.image(0,0,key).setDepth(5), h=displayHeight(64,44);
   sprite.setDisplaySize(h*sprite.width/sprite.height,h); if (key==='friend') sprite.setTint(character.color);
   return {x:0,y:0,radius:16,hp:stats.maxHp,stats,sprite,invulnerability:0,revivalsUsed:0};
 }
@@ -32,9 +42,10 @@ export class Enemies {
     const e=this.pool.acquire();this.telemetry?.spawn(data.id,data.role ?? 'normal',reason,!!e);if(!e)return;
     Object.assign(e,{id:++this.nextId,data,x,y,centerX:x,centerY:y,offsetX:0,offsetY:0,radius:data.radius,...enemySpawnStats(data,this.difficulty,this.stageSeconds()),damage:data.damage*this.difficulty.enemyDamageMultiplier,xp:data.xp,catchUpXp:0,flash:0,color:data.color,elite:!!data.role && data.role!=='normal',age:0,state:'chase',stateClock:2+(this.nextId%17)/10,heading:0,cycle:0,ring:false,telegraphId:0});
     const key=texture(this.scene,[`enemy_${data.id}`,`boss_${data.id}`,data.id],'friend');
-    bindTexture(this.scene,e.sprite,key).setPosition(x,y).setDisplaySize(data.role==='boss'?180:e.elite?72:Math.max(44,Math.min(56,e.radius*3)),data.role==='boss'?180:e.elite?72:Math.max(44,Math.min(56,e.radius*3))).setAlpha(1).setVisible(true).setRotation(0).setFlipX(false).clearTint();if(key==='friend')e.sprite.setTint(e.color);
+    bindTexture(this.scene,e.sprite,key).setPosition(x,y).setDisplaySize(enemyDisplayHeight(data),enemyDisplayHeight(data)).setAlpha(1).setVisible(true).setRotation(0).setFlipX(false).clearTint();if(key==='friend')e.sprite.setTint(e.color);
     save.discover(data.id);return e;
   }
+  reflow():void {for(const e of this.pool.items)if(e.active){const h=enemyDisplayHeight(e.data);e.sprite.setDisplaySize(h,h);}}
   private ring(e: Enemy): void {
     const p=e.data.behaviorParams!, gap=(p.ringGapDegrees ?? 100)*Math.PI/180, count=p.ringProjectileCount ?? 10;
     for(let i=0;i<count;i++){const h=this.hazards.acquire();if(!h)break;const a=e.heading+gap/2+(Math.PI*2-gap)*(i+.5)/count,s=(p.ringProjectileSpeed ?? 70)*this.difficulty.enemySpeedMultiplier;Object.assign(h,{x:e.x,y:e.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,radius:p.ringProjectileRadius ?? 12,life:p.ringProjectileDuration ?? 4,damage:(p.ringProjectileDamage ?? 12)*this.difficulty.enemyDamageMultiplier});h.sprite.setPosition(h.x,h.y).setDisplaySize(h.radius*2,h.radius*2).setTint(0xffda91).setAlpha(.8).setVisible(true);}

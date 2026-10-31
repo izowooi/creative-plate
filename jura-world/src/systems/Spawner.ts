@@ -1,7 +1,7 @@
 import { enemySpawnStats } from './Stats';
 import type { Telemetry } from './Telemetry';
 import type { Difficulty, GameData } from '../data/schema';
-import { Enemies, type Enemy, type Player } from './Entities';
+import { enemyDisplayHeight, Enemies, type Enemy, type Player } from './Entities';
 export class Spawner {
   telemetry?:Telemetry;
   private firstEliteSpawned=false;
@@ -11,7 +11,7 @@ export class Spawner {
     const a=this.random()*Math.PI*2,roll=this.random();
     const enemy=this.data.enemies.find(e=>e.id===id) ?? this.data.enemies[0];
     const first=enemy.role==='elite' && !this.firstEliteSpawned?this.data.config.firstElite:undefined;
-    const speed=enemySpawnStats(enemy,this.difficulty,this.stageSeconds).speed,er=Math.max(enemy.radius,enemy.role==='boss'?90:enemy.role==='elite'?36:28),m=er+Math.max(64,speed);
+    const speed=enemySpawnStats(enemy,this.difficulty,this.stageSeconds).speed,er=Math.max(enemy.radius,enemyDisplayHeight(enemy)/2),m=er+Math.max(64,speed);
     const dx=Math.cos(a),dy=Math.sin(a),edge=Math.min((width/2+m)/Math.max(1e-12,Math.abs(dx)),(height/2+m)/Math.max(1e-12,Math.abs(dy)));
     let r=edge+roll*speed*.5,x=dx*r,y=dy*r;
     if(first){
