@@ -1,0 +1,182 @@
+{
+ "anni": {
+  "file": "assets/anim/anni_move.webp",
+  "frameWidth": 136,
+  "frameHeight": 205,
+  "frames": 16,
+  "columns": 4,
+  "facing": "right",
+  "kind": "walk"
+ },
+ "ari": {
+  "file": "assets/anim/ari_move.webp",
+  "frameWidth": 202,
+  "frameHeight": 155,
+  "frames": 16,
+  "columns": 4,
+  "facing": "front",
+  "kind": "hover"
+ },
+ "bee": {
+  "file": "assets/anim/bee_move.webp",
+  "frameWidth": 207,
+  "frameHeight": 206,
+  "frames": 16,
+  "columns": 4,
+  "facing": "left",
+  "kind": "hover"
+ },
+ "blue": {
+  "file": "assets/anim/blue_move.webp",
+  "frameWidth": 182,
+  "frameHeight": 214,
+  "frames": 16,
+  "columns": 4,
+  "facing": "front",
+  "kind": "walk"
+ },
+ "boar": {
+  "file": "assets/anim/boar_move.webp",
+  "frameWidth": 179,
+  "frameHeight": 191,
+  "frames": 16,
+  "columns": 4,
+  "facing": "left",
+  "kind": "walk"
+ },
+ "boss_capybara": {
+  "file": "assets/anim/boss_capybara_move.webp",
+  "frameWidth": 311,
+  "frameHeight": 397,
+  "frames": 16,
+  "columns": 4,
+  "facing": "front",
+  "kind": "walk"
+ },
+ "crow": {
+  "file": "assets/anim/crow_move.webp",
+  "frameWidth": 249,
+  "frameHeight": 211,
+  "frames": 16,
+  "columns": 4,
+  "facing": "left",
+  "kind": "hover"
+ },
+ "elite_hedgehog": {
+  "file": "assets/anim/elite_hedgehog_move.webp",
+  "frameWidth": 188,
+  "frameHeight": 202,
+  "frames": 16,
+  "columns": 4,
+  "facing": "left",
+  "kind": "walk"
+ },
+ "elite_otter": {
+  "file": "assets/anim/elite_otter_move.webp",
+  "frameWidth": 194,
+  "frameHeight": 206,
+  "frames": 16,
+  "columns": 4,
+  "facing": "left",
+  "kind": "walk"
+ },
+ "elite_raccoon": {
+  "file": "assets/anim/elite_raccoon_move.webp",
+  "frameWidth": 185,
+  "frameHeight": 204,
+  "frames": 16,
+  "columns": 4,
+  "facing": "left",
+  "kind": "walk"
+ },
+ "hedgehog": {
+  "file": "assets/anim/hedgehog_move.webp",
+  "frameWidth": 162,
+  "frameHeight": 208,
+  "frames": 16,
+  "columns": 4,
+  "facing": "left",
+  "kind": "walk"
+ },
+ "lamb": {
+  "file": "assets/anim/lamb_move.webp",
+  "frameWidth": 192,
+  "frameHeight": 201,
+  "frames": 16,
+  "columns": 4,
+  "facing": "left",
+  "kind": "walk"
+ },
+ "lucy": {
+  "file": "assets/anim/lucy_move.webp",
+  "frameWidth": 125,
+  "frameHeight": 197,
+  "frames": 16,
+  "columns": 4,
+  "facing": "left",
+  "kind": "walk"
+ },
+ "mao": {
+  "file": "assets/anim/mao_move.webp",
+  "frameWidth": 181,
+  "frameHeight": 202,
+  "frames": 16,
+  "columns": 4,
+  "facing": "front",
+  "kind": "walk"
+ },
+ "mickey": {
+  "file": "assets/anim/mickey_move.webp",
+  "frameWidth": 182,
+  "frameHeight": 200,
+  "frames": 16,
+  "columns": 4,
+  "facing": "front",
+  "kind": "walk"
+ },
+ "mole": {
+  "file": "assets/anim/mole_move.webp",
+  "frameWidth": 137,
+  "frameHeight": 206,
+  "frames": 16,
+  "columns": 4,
+  "facing": "front",
+  "kind": "walk"
+ },
+ "mongi": {
+  "file": "assets/anim/mongi_move.webp",
+  "frameWidth": 162,
+  "frameHeight": 210,
+  "frames": 16,
+  "columns": 4,
+  "facing": "front",
+  "kind": "walk"
+ },
+ "otter": {
+  "file": "assets/anim/otter_move.webp",
+  "frameWidth": 194,
+  "frameHeight": 202,
+  "frames": 16,
+  "columns": 4,
+  "facing": "left",
+  "kind": "walk"
+ },
+ "raccoon": {
+  "file": "assets/anim/raccoon_move.webp",
+  "frameWidth": 189,
+  "frameHeight": 202,
+  "frames": 16,
+  "columns": 4,
+  "facing": "left",
+  "kind": "walk"
+ },
+ "squirrel": {
+  "file": "assets/anim/squirrel_move.webp",
+  "frameWidth": 207,
+  "frameHeight": 210,
+  "frames": 16,
+  "columns": 4,
+  "facing": "left",
+  "kind": "walk"
+ }
+}
