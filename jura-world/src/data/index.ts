@@ -77,7 +77,14 @@ export function validateData(d: GameData): GameData {
     if(cap.releaseUntilSeconds!==undefined)check(finite(cap.releaseUntilSeconds) && cap.releaseUntilSeconds>cap.untilSeconds,'early soft cap release');
   }
   const drift=d.config.earlyGemDrift;
-  if(drift)check(finite(drift.untilSeconds) && finite(drift.radius,0.01) && finite(drift.speed,0.01),'early gem drift');
+  if(drift){
+    const radii=typeof drift.radius==='number'?[drift.radius]:Object.values(drift.radius);
+    check(finite(drift.untilSeconds) && radii.length>0 && radii.every(n=>finite(n,0.01)) && finite(drift.speed,0.01),'early gem drift');
+    if(typeof drift.radius!=='number')check('default' in drift.radius && Object.keys(drift.radius).every(id=>id==='default' || d.stages.some(s=>s.rules.difficultyOptions.some(v=>v.id===id))),'early gem drift difficulty');
+  }
+  const first=d.config.firstElite;
+  if(first)check(finite(first.hpMultiplier,0.01) && Array.isArray(first.spawnDistance) && first.spawnDistance.length===2 && first.spawnDistance.every(n=>finite(n,0.01)) && first.spawnDistance[0]<=first.spawnDistance[1],'first elite');
+  if(first?.catchUpXp){const c=first.catchUpXp;check(d.stages.some(s=>s.rules.difficultyOptions.some(v=>v.id===c.difficultyId)) && Number.isInteger(c.belowLevel) && c.belowLevel>1 && finite(c.bonus,0.01),'first elite catch-up XP');}
   if(collection)check(finite(collection.untilSeconds) && finite(collection.baseRadiusFraction),'early collection bonus');
   check([3, 4].includes(d.config.upgradeChoices), 'upgrade choices must be 3 or 4');
   for (const u of d.upgrades) {

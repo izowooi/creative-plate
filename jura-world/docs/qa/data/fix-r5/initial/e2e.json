@@ -1,0 +1,14 @@
+{
+  "passed": 89,
+  "failed": 0,
+  "newTests": 9,
+  "duration": "2.4m",
+  "crowdFpsMean": 59.6,
+  "existingShots": 307,
+  "changedShots": [],
+  "initialRun": {
+    "passed": 87,
+    "failed": 2,
+    "reason": "R4 drift test used the old challenge radius; boss hint fixture allowed unrelated transition chests to interrupt simulation. Tests now isolate the intended conditions."
+  }
+}

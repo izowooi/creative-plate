@@ -1,0 +1,53 @@
+{
+  "durationMinutes": 15,
+  "maxEnemies": 240,
+  "maxProjectiles": 600,
+  "maxGems": 600,
+  "maxWeapons": 6,
+  "maxPassives": 6,
+  "upgradeChoices": 3,
+  "baseXp": 4,
+  "xpStep": 10,
+  "baseStats": {
+    "maxHp": 100,
+    "recovery": 0.1,
+    "armor": 0,
+    "moveSpeed": 190,
+    "area": 1,
+    "projectileSpeed": 1,
+    "duration": 1,
+    "amount": 0,
+    "cooldown": 1,
+    "luck": 1,
+    "growth": 1,
+    "magnet": 85,
+    "revival": 0
+  },
+  "earlySoftCap": {
+    "untilSeconds": 360,
+    "releaseUntilSeconds": 480,
+    "maxAlive": {
+      "default": 160,
+      "challenge": 130
+    }
+  },
+  "earlyCollectionBonus": {
+    "untilSeconds": 300,
+    "baseRadiusFraction": 0.5
+  },
+  "earlyGemDrift": {
+    "untilSeconds": 360,
+    "radius": {
+      "default": 420,
+      "challenge": 600
+    },
+    "speed": 45
+  },
+  "firstElite": {
+    "hpMultiplier": 0.7,
+    "spawnDistance": [
+      360,
+      460
+    ]
+  }
+}

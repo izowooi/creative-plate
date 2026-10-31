@@ -43,7 +43,14 @@ test('B03 telemetry: minute increments, pause, XP/coin conservation, boss bounda
 });
 
 test('B04: boss warning 90 seconds before, offscreen arrow and 90-second guidance',async({page})=>{
-  await start(page);await idleArena(page);await page.evaluate(()=>{const d=window.__ANI_DEBUG__;d.setElapsed(810);});await expect(page.locator('.toast')).toContainText('90초');await page.evaluate(()=>{const d=window.__ANI_DEBUG__;d.setElapsed(900);d.advance(.1);d.movePlayer(-2000,0);});await expect(page.locator('[aria-label="보스 방향"]')).toBeVisible();await expect(page.locator('.danger-arrow')).toBeVisible();await page.evaluate(()=>{const d=window.__ANI_DEBUG__;d.advance(60);d.advance(31);});await expect(page.locator('.toast')).toContainText('보스 옆을 둥글게 걸어 보세요');
+  await page.route('**/assets/index-*.js',async route=>{
+    const response=await route.fetch();
+    const body=(await response.text()).replace(/\(window\.__ANI_DEBUG__=([$\w]+)\(([$\w]+)\)\)/,'(window.__ANI_DEBUG__=$1($2),window.__GAME=$2)');
+    await route.fulfill({response,body});
+  });
+  await start(page);await idleArena(page);
+  // Clock jumps must not leave transition chests that interrupt the 90-second boss hint.
+  await page.evaluate(()=>{const g=(window as any).__GAME.scene.getScene('Game');g.spawner.fired=new Set(g.progression.data.waves.flatMap((w:any)=>(w.events??[]).map((_:any,i:number)=>`${w.minute}:${i}`)));});await page.evaluate(()=>{const d=window.__ANI_DEBUG__;d.setElapsed(810);});await expect(page.locator('.toast')).toContainText('90초');await page.evaluate(()=>{const d=window.__ANI_DEBUG__;d.setElapsed(900);d.advance(.1);d.movePlayer(-2000,0);});await expect(page.locator('[aria-label="보스 방향"]')).toBeVisible();await expect(page.locator('.danger-arrow')).toBeVisible();await page.evaluate(()=>{const d=window.__ANI_DEBUG__;d.advance(60);d.advance(31);});await expect(page.locator('.toast')).toContainText('보스 옆을 둥글게 걸어 보세요');
 });
 
 test('2b chest: lucky three-slot evolution, fresh owned choices and one coin/heal settlement',async({page})=>{
@@ -71,9 +78,9 @@ test('B01/B02: evolving petal and puddle increases moving boss and swarm DPS by 
 
  test('B15: production play works without installing debug APIs',async({page})=>{await page.goto('/');await page.getByTestId('start').click();await page.getByTestId('play').click();await page.getByTestId('depart').click();await page.locator('[data-scene="HUD"]').waitFor();expect(await page.evaluate(()=>typeof window.__ANI_DEBUG__)).toBe('undefined');await expect(page.getByTestId('debug-overlay')).toHaveCount(0);});
 
-test('2b XP: raw 4 remains conserved and relaxed growth applies 1.32 × 1.25 exactly once',async({page})=>{
+test('2b XP: raw 4 stays conserved and growth applies the configured difficulty exactly once',async({page})=>{
   await start(page);await idleArena(page);await page.evaluate(()=>{const d=window.__ANI_DEBUG__;for(let i=0;i<4;i++)d.givePassive('sprout');d.spawnEnemy('hedgehog',0,0);d.damageEnemies(1e9,'normal');d.advance(.1);});
-  const t:any=await page.evaluate(()=>window.__ANI_DEBUG__.getTelemetry());expect(t.totals.xp.rawGenerated).toBe(4);expect(t.totals.xp.rawAbsorbed).toBe(4);expect(t.totals.xp.modifiedAbsorbed).toBeCloseTo(6.6);expect(await page.evaluate(()=>window.__ANI_DEBUG__.getState().xp)).toBeCloseTo(6.6-data.config.baseXp);
+  const t:any=await page.evaluate(()=>window.__ANI_DEBUG__.getTelemetry());expect(t.totals.xp.rawGenerated).toBe(4);expect(t.totals.xp.rawAbsorbed).toBe(4);const expected=4*1.32*(data.stages[0].rules.difficultyOptions.find(v=>v.id===data.stages[0].rules.defaultDifficultyId)!.xpMultiplier??1);expect(t.totals.xp.modifiedAbsorbed).toBeCloseTo(expected);expect(await page.evaluate(()=>window.__ANI_DEBUG__.getState().xp)).toBeCloseTo(expected-data.config.baseXp);
 });
 
 test('B05/B01: normal and boss solo chains repeat once per emission and evolution damage is classified',async({page})=>{

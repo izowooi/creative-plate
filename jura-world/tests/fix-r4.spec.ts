@@ -54,7 +54,7 @@ for(const difficulty of ['relaxed','normal','challenge'])test(`R4 B26/B37: ${dif
 });
 
 test('R4 B26: 45px/s drift radius, exact cutoff, old-first after pool reuse, XP conserved on merge',async({page})=>{
-  await start(page);
+  await start(page,'normal');
   const r=await page.evaluate(()=>{
     const g=(window as any).__GAME.scene.getScene('Game'),d=window.__ANI_DEBUG__,p=g.player;
     g.spawner.stopped=true;g.weapons.update=()=>{};g.gems.pool.clear();

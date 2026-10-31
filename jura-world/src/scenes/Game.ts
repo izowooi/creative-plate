@@ -37,7 +37,7 @@ export class GameScene extends Phaser.Scene {
     this.enemies=new Enemies(this,data.config.maxEnemies,this.difficulty,this.random.next,()=>this.elapsed);this.effects=new Effects(this);this.effects.lowSpec=save.value.settings.lowSpec;
     this.gems=new Gems(this,data.config.maxGems,(xp,batch)=>{this.progression.gain(xp,batch);audio.sfx(xp>=10?'block_high':xp>=3?'block_mid':'block_low');},this.difficulty.xpMultiplier ?? 1,batch=>this.progression.endBatch(batch));
     this.pickups=new Pickups(this,(kind,value)=>this.collectPickup(kind,value));this.combat=new Combat(this.enemies,this.gems,this.effects,e=>this.onPop(e),r.invulnerabilitySeconds,r.economy.popsPerCoin);
-    this.weapons=new Weapons(this,data.config.maxProjectiles,this.enemies,this.combat.damage,this.random.next);this.spawner=new Spawner(data,this.enemies,this.difficulty,this.random.next);this.movement=new MovementInput(this);
+    this.weapons=new Weapons(this,data.config.maxProjectiles,this.enemies,this.combat.damage,this.random.next);this.spawner=new Spawner(data,this.enemies,this.difficulty,this.random.next,()=>this.progression.level);this.movement=new MovementInput(this);
     this.telemetry=new Telemetry(this);for(const system of [this.progression,this.enemies,this.gems,this.pickups,this.combat,this.weapons,this.spawner])system.telemetry=this.telemetry;
     this.cameras.main.startFollow(this.player.sprite,true,1,1);audio.music(this.stage.bgmIds.stage);
     const resize=()=>{this.floor.setSize(this.scale.width,this.scale.height);this.movement.reset();};this.scale.on('resize',resize);
@@ -99,6 +99,7 @@ export class GameScene extends Phaser.Scene {
   }
   private onPop(e:Enemy):void{
     if(e.data.role==='boss'){this.bossDefeated=true;this.telemetry.coin('clear',this.stage.rules.economy.clearBonus);this.telemetry.inc('xp.bySource.bossResultOnly',e.xp);return;}
+    if(e.catchUpXp>0){this.gems.drop(this.player.x,this.player.y,e.catchUpXp,'elite');this.telemetry.event('firstEliteCatchUp',{xp:e.catchUpXp});}
     if(e.elite)this.pickups.drop('chest',e.x,e.y);
     else{
       const r=this.stage.rules.pickups,low=this.player.hp/this.player.stats.maxHp<r.lowHpThreshold && this.simulationTime-this.lastLowHeal>=r.lowHpHealCooldownSeconds;
@@ -142,7 +143,7 @@ export class GameScene extends Phaser.Scene {
     const p=this.player,w=this.scale.width,h=this.scale.height;p.x+=this.movement.direction.x*p.stats.moveSpeed*dt;p.y+=this.movement.direction.y*p.stats.moveSpeed*dt;
     this.spawner.update(dt,this.elapsed,p,w,h);this.enemies.update(dt,p,Math.hypot(w,h)/2+150);this.weapons.update(dt,p,this.progression.weapons,this.movement.facing,w,h);
     if(this.bossDefeated){this.finish(true);return;}
-    this.progression.update(dt);this.gems.update(dt,p,w,h,this.collectionRadius,data.config.earlyGemDrift && this.elapsed<data.config.earlyGemDrift.untilSeconds?data.config.earlyGemDrift:undefined); this.pickups.update(p);this.effects.update(dt);
+    this.progression.update(dt);this.gems.update(dt,p,w,h,this.collectionRadius,data.config.earlyGemDrift && this.elapsed<data.config.earlyGemDrift.untilSeconds?data.config.earlyGemDrift:undefined,this.difficulty.id); this.pickups.update(p,dt);this.effects.update(dt);
     for(const [i,event]of this.stage.rules.scheduledPickups.entries())if(!this.scheduled.has(i) && this.elapsed>=event.at){this.scheduled.add(i);this.pickups.drop(event.kind,p.x+this.movement.facing.x*70,p.y+this.movement.facing.y*70);}
     if(this.modal)return;
     const state=this.combat.update(dt,p);if(state==='over'){this.finish(false);return;}if(state==='revive'){this.openModal('Revive');return;}

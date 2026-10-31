@@ -37,7 +37,22 @@
   },
   "earlyGemDrift": {
     "untilSeconds": 360,
-    "radius": 420,
+    "radius": {
+      "default": 420,
+      "challenge": 600
+    },
     "speed": 45
+  },
+  "firstElite": {
+    "hpMultiplier": 0.7,
+    "spawnDistance": [
+      360,
+      460
+    ],
+    "catchUpXp": {
+      "difficultyId": "normal",
+      "belowLevel": 9,
+      "bonus": 250
+    }
   }
 }

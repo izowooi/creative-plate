@@ -3,11 +3,31 @@ import type { Difficulty, GameData } from '../data/schema';
 import { Enemies, type Enemy, type Player } from './Entities';
 export class Spawner {
   telemetry?:Telemetry;
+  private firstEliteSpawned=false;
   private clock=0; private fired=new Set<string>(); eventLabel=''; stopped=false;
-  constructor(private data: GameData,private enemies: Enemies,private difficulty: Difficulty=enemies.difficulty, private random:()=>number=()=>Math.random()) {}
+  constructor(private data: GameData,private enemies: Enemies,private difficulty: Difficulty=enemies.difficulty, private random:()=>number=()=>Math.random(),private playerLevel:()=>number=()=>Infinity) {}
   spawn(player: Player,width: number,height: number,id?: string,reason='debug'): Enemy | undefined {
-    const a=this.random()*Math.PI*2,r=Math.hypot(width,height)/2+90+this.random()*100;
-    return this.enemies.spawn(this.data.enemies.find(e=>e.id===id) ?? this.data.enemies[0],player.x+Math.cos(a)*r,player.y+Math.sin(a)*r,reason);
+    const a=this.random()*Math.PI*2,roll=this.random();
+    const enemy=this.data.enemies.find(e=>e.id===id) ?? this.data.enemies[0];
+    const first=enemy.role==='elite' && !this.firstEliteSpawned?this.data.config.firstElite:undefined;
+    let r=Math.hypot(width,height)/2+90+roll*100,x=Math.cos(a)*r,y=Math.sin(a)*r;
+    if(first){
+      const halfW=Math.max(0,width/2-48),halfH=Math.max(0,height/2-48);
+      r=Math.min(first.spawnDistance[0]+roll*(first.spawnDistance[1]-first.spawnDistance[0]),Math.hypot(halfW,halfH));
+      // Preserve the sampled quadrant and distance while keeping the sprite inside the view.
+      y=Math.sign(Math.sin(a))*Math.min(Math.abs(Math.sin(a)*r),halfH);
+      x=Math.sign(Math.cos(a))*Math.sqrt(Math.max(0,r*r-y*y));
+      if(Math.abs(x)>halfW){x=Math.sign(x)*halfW;y=Math.sign(Math.sin(a))*Math.sqrt(Math.max(0,r*r-x*x));}
+    }
+    const spawned=this.enemies.spawn(enemy,player.x+x,player.y+y,reason);
+    if(spawned && enemy.role==='elite'){
+      if(first){spawned.hp*=first.hpMultiplier;spawned.maxHp*=first.hpMultiplier;
+        const catchUp=first.catchUpXp;
+        if(catchUp && this.difficulty.id===catchUp.difficultyId && this.playerLevel()<catchUp.belowLevel)spawned.catchUpXp=catchUp.bonus;
+      }
+      this.firstEliteSpawned=true;
+    }
+    return spawned;
   }
   update(dt: number,time: number,player: Player,width: number,height: number): void {
     const wave=[...this.data.waves].reverse().find(w=>w.minute*60<=time) ?? this.data.waves[0];this.clock-=dt;

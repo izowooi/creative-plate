@@ -1,0 +1,28 @@
+{
+  "b26Passed": true,
+  "normalHistoricalBandPreserved": false,
+  "normalBandMisses": [
+    {
+      "file": "h-normal-101.json",
+      "lv5": 12
+    }
+  ],
+  "autoHistoricalBandPreserved": false,
+  "autoBandMisses": [
+    {
+      "file": "s-relaxed-101.json",
+      "lv5": 18
+    },
+    {
+      "file": "s-relaxed-104.json",
+      "lv5": 18
+    }
+  ],
+  "allRequestedLevelBandsPreserved": false,
+  "humanChallenge": 7,
+  "humanNormal": 3,
+  "autopilot": 12,
+  "existingShotsUnchanged": 307,
+  "buildUnchanged": true,
+  "normalBossMedian": 75.21666666659826
+}

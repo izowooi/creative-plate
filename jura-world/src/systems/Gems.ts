@@ -28,7 +28,8 @@ export class Gems {
     const batch=++this.nextBatch;this.batches.add(batch);
     for (const g of this.pool.items) if (g.active) { g.attracted=true;g.batch ??=batch; }
   }
-  update(dt: number, p: Player, width: number, height: number, collectionRadius=p.stats.magnet, drift?: Config['earlyGemDrift']): void {
+  update(dt: number, p: Player, width: number, height: number, collectionRadius=p.stats.magnet, drift?: Config['earlyGemDrift'], difficultyId='default'): void {
+    const driftRadius=drift?(typeof drift.radius==='number'?drift.radius:drift.radius[difficultyId] ?? drift.radius.default):0;
     const collected=new Map<number|undefined,number>();
     // Pool slots are recycled; creation order keeps older blocks first after reuse.
     const blocks=drift?this.pool.items.filter(g=>g.active).sort((a,b)=>a.order-b.order):this.pool.items;
@@ -43,7 +44,7 @@ export class Gems {
         if (distance > 0) { g.x += dx / distance * move; g.y += dy / distance * move; }
         if (distance - move <= p.radius + 6) { const xp = g.value; this.pool.release(g); this.rawCollected+=xp;this.telemetry?.event('firstXp',{},true);this.telemetry?.inc('xp.rawAbsorbed',xp);this.telemetry?.inc('xp.modifiedAbsorbed',xp*p.stats.growth*this.xpMultiplier); this.modifiedCollected+=xp*p.stats.growth*this.xpMultiplier; collected.set(g.batch,(collected.get(g.batch) ?? 0)+xp*p.stats.growth*this.xpMultiplier); continue; }
       }
-      if (!g.attracted && drift && distance<=drift.radius && distance>0) {
+      if (!g.attracted && drift && distance<=driftRadius && distance>0) {
         const move=Math.min(distance,drift.speed*dt);
         g.x+=dx/distance*move;g.y+=dy/distance*move;
       }
