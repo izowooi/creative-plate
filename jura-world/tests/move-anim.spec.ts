@@ -71,8 +71,8 @@ test('enemy facing follows velocity on either side of camera, holds vertically, 
       window.__ANI_DEBUG__.spawnEnemy(id,180,80);const e=g.enemies.pool.items.find((e:any)=>e.active&&e.data.id===id);
       const radius=e.radius,initial=e.sprite.displayHeight;e.vx=40;e.vy=0;g.enemies.render();
       const right=e.sprite.flipX,height=e.sprite.displayHeight;e.vx=0;g.enemies.render();const heldRight=e.sprite.flipX;
-      e.x=g.player.x-180;e.vx=-40;g.enemies.render();const left=e.sprite.flipX;e.vx=.01;g.enemies.render();
-      return {id,right,heldRight,left,heldLeft:e.sprite.flipX,radius,afterRadius:e.radius,initial,height};
+      const flickerHeld=(e.sprite.setData('flippedAt',e.sprite.scene.time.now),e.vx=-40,g.enemies.render(),e.sprite.flipX===right);e.sprite.setData('flippedAt',-1e9);e.x=g.player.x-180;e.vx=-40;g.enemies.render();const left=e.sprite.flipX;e.vx=.01;g.enemies.render();
+      return {id,right,heldRight,flickerHeld,left,heldLeft:e.sprite.flipX,radius,afterRadius:e.radius,initial,height};
     });
     g.enemies.pool.clear();for(let i=0;i<24;i++)window.__ANI_DEBUG__.spawnEnemy('otter',80+i*5,50);
     const enemies=g.enemies.pool.items.filter((e:any)=>e.active);for(const e of enemies){e.vx=40;e.vy=0;}g.enemies.render();
@@ -81,14 +81,14 @@ test('enemy facing follows velocity on either side of camera, holds vertically, 
     g.enemies.pool.release(e);const pooled=g.enemies.spawn(g.progression.data.enemies.find((d:any)=>d.id==='mole'),100,30);g.enemies.render();
     return {directions,frames,idle,pooled:{same:e===pooled,playing:pooled.sprite.anims.isPlaying,asset:pooled.sprite.getData('assetKey')}};
   });
-  for(const d of r.directions){expect(d.right).toBe(d.id==='otter');expect(d.left).toBe(d.id!=='otter');expect(d.heldRight).toBe(d.right);expect(d.heldLeft).toBe(d.left);expect(d.radius).toBe(d.afterRadius);expect(Math.abs(d.height/d.initial-1)).toBeLessThanOrEqual(.100001);}
+  for(const d of r.directions){expect(d.right).toBe(d.id==='otter');expect(d.left).toBe(d.id!=='otter');expect(d.heldRight).toBe(d.right);expect(d.flickerHeld).toBe(true);expect(d.heldLeft).toBe(d.left);expect(d.radius).toBe(d.afterRadius);expect(Math.abs(d.height/d.initial-1)).toBeLessThanOrEqual(.100001);}
   expect(new Set(r.frames).size).toBeGreaterThan(1);expect(r.idle).toEqual({key:'play-atlas',frame:'otter',playing:false});expect(r.pooled).toEqual({same:true,playing:false,asset:'mole'});
   // Exercise the actual simulation velocity as well as renderer direction, including a held dash heading.
   const simulated=await page.evaluate(()=>{
     const g=(window as any).__GAME.scene.getScene('Game');g.enemies.pool.clear();window.__ANI_DEBUG__.spawnEnemy('bee',150,0);
     const e=g.enemies.pool.items.find((e:any)=>e.active);e.state='dash';e.stateClock=.6;e.heading=0;
     g.enemies.update(1/60,g.player,1000);g.enemies.render();const right=e.sprite.flipX,vx=e.vx;
-    e.heading=Math.PI;g.enemies.update(1/60,g.player,1000);g.enemies.render();return {right,vx,left:e.sprite.flipX,leftVx:e.vx};
+    e.sprite.setData('flippedAt',-1e9);e.heading=Math.PI;g.enemies.update(1/60,g.player,1000);g.enemies.render();return {right,vx,left:e.sprite.flipX,leftVx:e.vx};
   });
   expect(simulated.vx).toBeGreaterThan(0);expect(simulated.right).toBe(true);expect(simulated.leftVx).toBeLessThan(0);expect(simulated.left).toBe(false);
 });

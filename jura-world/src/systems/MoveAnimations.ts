@@ -48,9 +48,13 @@ export function stopMove(sprite:Phaser.GameObjects.Sprite):void {
   if(sprite.anims.isPaused)sprite.anims.resume();
   if(sprite.anims.isPlaying)sprite.anims.stop();
 }
-export function faceMovement(sprite:Phaser.GameObjects.Sprite,id:string,vx:number):void {
-  if(Math.abs(vx)<.5)return;
-  sprite.setFlipX(moveSheets.get(id)?.facing==='left'?vx>0:vx<0);
+export function faceMovement(sprite:Phaser.GameObjects.Sprite,id:string,vx:number,holdMs=250):void {
+  if(Math.abs(vx)<12)return;
+  const flip=moveSheets.get(id)?.facing==='left'?vx>0:vx<0,now=sprite.scene.time.now;
+  if(flip===sprite.flipX)return;
+  // Enemies jittering around a standing player swap sides every frame; hold each facing briefly.
+  if(now-(sprite.getData('flippedAt') ?? -Infinity)<holdMs)return;
+  sprite.setData('flippedAt',now).setFlipX(flip);
 }
 export function moveHeightScale(sprite:Phaser.GameObjects.Sprite,id:string):number {
   const sheet=moveSheets.get(id);return sheet && sprite.texture.key===sheet.key?sheet.heightScale:1;

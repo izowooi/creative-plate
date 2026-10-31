@@ -21,7 +21,7 @@ flowchart LR
   G -->|빌드| Q
   Q -->|버그 리포트| G
   R -.->|독립 검토| P
-  PD -->|검수 통과| SHIP[(gh 커밋 → cf 배포<br/>anisurvivor.zowoo.uk)]
+  PD -->|검수 통과| SHIP[(gh 커밋 → cf 배포<br/>as.zowoo.uk)]
 ```
 
 ## 기계(엔진) 배치

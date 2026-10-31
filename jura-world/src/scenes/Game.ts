@@ -199,7 +199,7 @@ export class GameScene extends Phaser.Scene {
     const animated=!reduced && !hurt && (moving || hover) && playMove(p.sprite,c.id,(moving?this.movement.direction.length():1)*p.stats.moveSpeed/data.config.baseStats.moveSpeed);
     if(!animated){stopMove(p.sprite);if(p.sprite.texture.key!==key)p.sprite.setTexture(key);}
     const bounce=reduced?0:c.id==='ari'?Math.sin(this.simulationTime*3)*(animated?2:5)-9:animated?0:moving?-Math.abs(Math.sin(this.simulationTime*11))*5:0,height=displayHeight(64,44/(hurt?.88:1))*moveHeightScale(p.sprite,c.id);
-    faceMovement(p.sprite,c.id,this.movement.direction.x*p.stats.moveSpeed);
+    faceMovement(p.sprite,c.id,this.movement.direction.x*p.stats.moveSpeed,0);
     p.sprite.setDisplaySize(height*p.sprite.width/p.sprite.height*(hurt?1.08:1),height*(hurt?.88:1)).setPosition(p.x,p.y+bounce).setRotation(reduced || animated?0:moving?Math.sin(this.simulationTime*11)*.035:0).setAlpha(p.invulnerability>0?.75:1);
     if(hurt && s.flashes)p.sprite.setTintFill(0xffffff);else if(key==='friend')p.sprite.setTint(c.color);else p.sprite.clearTint();this.shadow.setPosition(p.x,p.y+22);
     for(const [i,decoration]of this.decorations.entries()){

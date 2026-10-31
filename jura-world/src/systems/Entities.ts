@@ -43,7 +43,7 @@ export class Enemies {
     const e=this.pool.acquire();this.telemetry?.spawn(data.id,data.role ?? 'normal',reason,!!e);if(!e)return;
     Object.assign(e,{id:++this.nextId,vx:0,vy:0,moveFrame:Math.floor(Math.random()*(moveSheets.get(data.id)?.frames ?? 1)),data,x,y,centerX:x,centerY:y,offsetX:0,offsetY:0,radius:data.radius,...enemySpawnStats(data,this.difficulty,this.stageSeconds()),damage:data.damage*this.difficulty.enemyDamageMultiplier,xp:data.xp,catchUpXp:0,flash:0,color:data.color,elite:!!data.role && data.role!=='normal',age:0,state:'chase',stateClock:2+(this.nextId%17)/10,heading:0,cycle:0,ring:false,telegraphId:0});
     const key=texture(this.scene,[`enemy_${data.id}`,`boss_${data.id}`,data.id],'friend');
-    stopMove(e.sprite);e.staticKey=key;e.sprite.setData('assetKey',null);
+    stopMove(e.sprite);e.staticKey=key;e.sprite.setData('assetKey',null).setData('flippedAt',undefined);
     bindTexture(this.scene,e.sprite,key).setPosition(x,y).setDisplaySize(enemyDisplayHeight(data),enemyDisplayHeight(data)).setAlpha(1).setVisible(true).setRotation(0).setFlipX(false).clearTint();if(key==='friend')e.sprite.setTint(e.color);
     save.discover(data.id);return e;
   }

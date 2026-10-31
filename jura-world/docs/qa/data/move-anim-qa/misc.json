@@ -1,0 +1,249 @@
+{
+ "hurt": {
+  "seq": [
+   "move_anni:4:67.3x44.65:-",
+   "hurt:__BASE:56.32x46.87:-",
+   "hurt:__BASE:56.32x46.87:-",
+   "hurt:__BASE:56.32x46.87:-",
+   "move_anni:0:67.3x44.65:-",
+   "move_anni:0:67.3x44.65:-",
+   "move_anni:0:67.3x44.65:-",
+   "move_anni:0:67.3x44.65:-",
+   "move_anni:1:67.3x44.65:-",
+   "move_anni:1:67.3x44.65:-",
+   "move_anni:1:67.3x44.65:-",
+   "move_anni:2:67.3x44.65:-",
+   "move_anni:2:67.3x44.65:-",
+   "move_anni:2:67.3x44.65:-"
+  ]
+ },
+ "flash": {
+  "before": [
+   "hedgehog:fillfalse:move_hedgehog",
+   "elite_otter:fillfalse:move_elite_otter",
+   "otter:fillfalse:move_otter"
+  ],
+  "during": [
+   [
+    "hedgehog:fillfalse:fl0.1:move_hedg:f14",
+    "elite_otter:fillfalse:fl0.06:move_elit:f12",
+    "otter:fillfalse:fl0.1:move_otte:f15"
+   ],
+   [
+    "hedgehog:fillfalse:fl0:move_hedg:f15",
+    "elite_otter:fillfalse:fl0:move_elit:f13",
+    "otter:fillfalse:fl0:move_otte:f0"
+   ],
+   [
+    "hedgehog:fillfalse:fl0:move_hedg:f0",
+    "elite_otter:fillfalse:fl0:move_elit:f14",
+    "otter:fillfalse:fl0:move_otte:f1"
+   ],
+   [
+    "hedgehog:fillfalse:fl0:move_hedg:f1",
+    "elite_otter:fillfalse:fl0:move_elit:f15",
+    "otter:fillfalse:fl0:move_otte:f2"
+   ],
+   [
+    "hedgehog:fillfalse:fl0:move_hedg:f1",
+    "elite_otter:fillfalse:fl0:move_elit:f15",
+    "otter:fillfalse:fl0:move_otte:f2"
+   ],
+   [
+    "hedgehog:fillfalse:fl0:move_hedg:f2",
+    "elite_otter:fillfalse:fl0:move_elit:f0",
+    "otter:fillfalse:fl0:move_otte:f3"
+   ]
+  ],
+  "after": [
+   "hedgehog:fillfalse:tintffffff:move_hedgehog:playingtrue",
+   "elite_otter:fillfalse:tintffffff:move_elite_otter:playingtrue",
+   "otter:fillfalse:tintffffff:move_otter:playingtrue"
+  ]
+ },
+ "modal": {
+  "scene": "LevelUp",
+  "pauseReasons": [
+   "levelup"
+  ],
+  "samples": [
+   "Pe_anni:4:play E:10:play",
+   "Pe_anni:4:play E:10:play",
+   "Pe_anni:4:play E:10:play",
+   "Pe_anni:4:play E:10:play",
+   "Pe_anni:4:play E:10:play",
+   "Pe_anni:4:play E:10:play"
+  ]
+ },
+ "pause": {
+  "scene": "Pause",
+  "paused": true,
+  "samples": [
+   "Pe_anni:4:play E:4:play",
+   "Pe_anni:4:play E:4:play",
+   "Pe_anni:4:play E:4:play",
+   "Pe_anni:4:play E:4:play",
+   "Pe_anni:4:play E:4:play",
+   "Pe_anni:4:play E:4:play"
+  ]
+ },
+ "timescale4": {
+  "animTimeScale": 1,
+  "gameTimeScale": 4,
+  "moveSpeed": 190,
+  "anims": 1
+ },
+ "logs": [],
+ "reducedMotion": {
+  "ari": {
+   "key": "character_ari_base",
+   "playing": false,
+   "offY": 0,
+   "rot": 0,
+   "frame": [
+    "__BASE",
+    "__BASE"
+   ],
+   "h": 64
+  },
+  "enemies": [
+   "bee:play-atlas:playfalse:offY0:rot0",
+   "crow:play-atlas:playfalse:offY0:rot0",
+   "otter:play-atlas:playfalse:offY0:rot0",
+   "boss_capybara:play-atlas:playfalse:offY0:rot0"
+  ]
+ },
+ "reducedMotionOff": {
+  "ari": {
+   "key": "move_ari",
+   "playing": true
+  },
+  "enemies": [
+   "bee:move_bee:playtrue",
+   "crow:move_crow:playtrue",
+   "otter:move_otter:playtrue",
+   "boss_capybara:move_boss_capybara:playtrue"
+  ]
+ },
+ "rotate": [
+  {
+   "label": "portrait moving",
+   "layout": "phone-portrait",
+   "p": {
+    "key": "move_mao",
+    "playing": true,
+    "h": 77.43,
+    "zoom": 0.6,
+    "flip": false
+   },
+   "enemies": [
+    "otter:move_ott:playtrue:h59.5",
+    "crow:move_cro:playtrue:h62.4",
+    "boar:move_boa:playtrue:h60.3",
+    "elite_raccoon:move_eli:playtrue:h76.7"
+   ]
+  },
+  {
+   "label": "landscape after resize (held key)",
+   "layout": "phone-landscape",
+   "p": {
+    "key": "move_mao",
+    "playing": true,
+    "h": 77.43,
+    "zoom": 0.6,
+    "flip": false
+   },
+   "enemies": [
+    "otter:move_ott:playtrue:h59.5",
+    "crow:move_cro:playtrue:h62.4",
+    "boar:move_boa:playtrue:h60.3",
+    "elite_raccoon:move_eli:playtrue:h76.7"
+   ]
+  },
+  {
+   "label": "landscape resumed moving left",
+   "layout": "phone-landscape",
+   "p": {
+    "key": "move_mao",
+    "playing": true,
+    "h": 77.43,
+    "zoom": 0.6,
+    "flip": true
+   },
+   "enemies": [
+    "otter:move_ott:playtrue:h59.5",
+    "crow:move_cro:playtrue:h62.4",
+    "boar:move_boa:playtrue:h60.3",
+    "elite_raccoon:move_eli:playtrue:h76.7"
+   ]
+  },
+  {
+   "label": "portrait again moving",
+   "layout": "phone-portrait",
+   "p": {
+    "key": "move_mao",
+    "playing": true,
+    "h": 77.43,
+    "zoom": 0.6,
+    "flip": false
+   },
+   "enemies": [
+    "otter:play-atl:playfalse:h56.9",
+    "crow:move_cro:playtrue:h62.4",
+    "boar:play-atl:playfalse:h56.9",
+    "elite_raccoon:move_eli:playtrue:h76.7"
+   ]
+  }
+ ],
+ "rotateLogs": [],
+ "boss": {
+  "summ": {
+   "chase": {
+    "n": 64,
+    "movingAnim": 41,
+    "stillAnim": 0,
+    "static": 23
+   },
+   "telegraph": {
+    "n": 13,
+    "movingAnim": 0,
+    "stillAnim": 0,
+    "static": 13
+   },
+   "dash": {
+    "n": 11,
+    "movingAnim": 11,
+    "stillAnim": 0,
+    "static": 0
+   },
+   "rest": {
+    "n": 22,
+    "movingAnim": 0,
+    "stillAnim": 0,
+    "static": 22
+   }
+  },
+  "sample": [
+   "0.0s chase vx0 play-atlas playfalse flipfalse",
+   "1.2s chase vx-38 move_boss_ca playtrue fliptrue",
+   "2.4s chase vx-38 move_boss_ca playtrue fliptrue",
+   "3.6s telegraph vx0 play-atlas playfalse fliptrue",
+   "4.8s rest vx0 play-atlas playfalse fliptrue",
+   "6.0s rest vx0 play-atlas playfalse fliptrue",
+   "7.2s chase vx-38 move_boss_ca playtrue fliptrue",
+   "8.4s chase vx-38 move_boss_ca playtrue fliptrue",
+   "9.6s chase vx0 play-atlas playfalse fliptrue",
+   "10.8s chase vx0 play-atlas playfalse fliptrue",
+   "12.0s chase vx0 play-atlas playfalse fliptrue",
+   "13.2s telegraph vx0 play-atlas playfalse fliptrue",
+   "14.4s telegraph vx0 play-atlas playfalse fliptrue",
+   "15.6s dash vx115 move_boss_ca playtrue flipfalse",
+   "16.8s rest vx0 play-atlas playfalse flipfalse",
+   "18.0s chase vx-38 move_boss_ca playtrue fliptrue",
+   "19.2s chase vx-38 move_boss_ca playtrue fliptrue",
+   "20.4s chase vx-38 move_boss_ca playtrue fliptrue",
+   "21.6s chase vx-38 move_boss_ca playtrue fliptrue"
+  ]
+ },
+ "bossLogs": []
+}
