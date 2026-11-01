@@ -1,0 +1,578 @@
+{
+  "blanket": {
+    "flashOn": {
+      "frames": 201,
+      "whiteFrames": 42,
+      "whitePct": 20.9,
+      "runs": 9,
+      "maxRunMs": 158,
+      "meanRunMs": 84,
+      "maxWhiteIn120ms": 144,
+      "tints": [
+        16777215
+      ],
+      "hpDrop": 80
+    },
+    "flashOff": {
+      "frames": 181,
+      "whiteFrames": 0,
+      "whitePct": 0,
+      "runs": 0,
+      "maxRunMs": 0,
+      "meanRunMs": 0,
+      "maxWhiteIn120ms": 0,
+      "tints": [
+        16777215,
+        16771797
+      ],
+      "hpDrop": 70
+    }
+  },
+  "blanketTrace": [
+    [
+      610,
+      1,
+      0.07
+    ],
+    [
+      622,
+      1,
+      0.053
+    ],
+    [
+      640,
+      1,
+      0.037
+    ],
+    [
+      729,
+      1,
+      0.02
+    ],
+    [
+      753,
+      1,
+      0.003
+    ],
+    [
+      768,
+      0,
+      0
+    ],
+    [
+      782,
+      0,
+      0
+    ],
+    [
+      798,
+      0,
+      0
+    ],
+    [
+      812,
+      0,
+      0
+    ],
+    [
+      829,
+      0,
+      0
+    ],
+    [
+      844,
+      0,
+      0
+    ],
+    [
+      859,
+      0,
+      0
+    ],
+    [
+      874,
+      0,
+      0
+    ],
+    [
+      890,
+      0,
+      0
+    ],
+    [
+      906,
+      0,
+      0
+    ],
+    [
+      923,
+      0,
+      0
+    ],
+    [
+      940,
+      0,
+      0
+    ],
+    [
+      956,
+      0,
+      0
+    ],
+    [
+      973,
+      0,
+      0
+    ],
+    [
+      989,
+      0,
+      0
+    ],
+    [
+      1006,
+      0,
+      0
+    ],
+    [
+      1023,
+      0,
+      0
+    ],
+    [
+      1038,
+      0,
+      0
+    ],
+    [
+      1056,
+      0,
+      0
+    ],
+    [
+      1073,
+      0,
+      0
+    ],
+    [
+      1090,
+      1,
+      0.07
+    ],
+    [
+      1107,
+      1,
+      0.053
+    ],
+    [
+      1123,
+      1,
+      0.037
+    ],
+    [
+      1139,
+      1,
+      0.02
+    ],
+    [
+      1156,
+      1,
+      0.003
+    ],
+    [
+      1172,
+      0,
+      0
+    ],
+    [
+      1190,
+      0,
+      0
+    ],
+    [
+      1206,
+      0,
+      0
+    ],
+    [
+      1224,
+      0,
+      0
+    ],
+    [
+      1240,
+      0,
+      0
+    ],
+    [
+      1256,
+      0,
+      0
+    ],
+    [
+      1273,
+      0,
+      0
+    ],
+    [
+      1290,
+      0,
+      0
+    ],
+    [
+      1306,
+      0,
+      0
+    ],
+    [
+      1323,
+      0,
+      0
+    ],
+    [
+      1340,
+      0,
+      0
+    ],
+    [
+      1356,
+      0,
+      0
+    ],
+    [
+      1371,
+      0,
+      0
+    ],
+    [
+      1390,
+      0,
+      0
+    ],
+    [
+      1406,
+      0,
+      0
+    ],
+    [
+      1423,
+      0,
+      0
+    ],
+    [
+      1440,
+      0,
+      0
+    ],
+    [
+      1457,
+      0,
+      0
+    ],
+    [
+      1473,
+      0,
+      0
+    ],
+    [
+      1490,
+      1,
+      0.07
+    ],
+    [
+      1505,
+      1,
+      0.053
+    ],
+    [
+      1523,
+      1,
+      0.037
+    ],
+    [
+      1540,
+      1,
+      0.02
+    ],
+    [
+      1556,
+      1,
+      0.003
+    ],
+    [
+      1573,
+      0,
+      0
+    ],
+    [
+      1590,
+      0,
+      0
+    ],
+    [
+      1605,
+      0,
+      0
+    ],
+    [
+      1623,
+      0,
+      0
+    ],
+    [
+      1638,
+      0,
+      0
+    ],
+    [
+      1656,
+      0,
+      0
+    ],
+    [
+      1673,
+      0,
+      0
+    ],
+    [
+      1690,
+      0,
+      0
+    ],
+    [
+      1705,
+      0,
+      0
+    ],
+    [
+      1723,
+      0,
+      0
+    ],
+    [
+      1740,
+      0,
+      0
+    ],
+    [
+      1756,
+      0,
+      0
+    ],
+    [
+      1773,
+      0,
+      0
+    ],
+    [
+      1790,
+      0,
+      0
+    ],
+    [
+      1807,
+      0,
+      0
+    ],
+    [
+      1823,
+      0,
+      0
+    ],
+    [
+      1840,
+      0,
+      0
+    ],
+    [
+      1856,
+      0,
+      0
+    ],
+    [
+      1873,
+      0,
+      0
+    ],
+    [
+      1890,
+      0,
+      0
+    ],
+    [
+      1907,
+      1,
+      0.07
+    ],
+    [
+      1924,
+      1,
+      0.053
+    ],
+    [
+      1939,
+      1,
+      0.037
+    ],
+    [
+      1956,
+      1,
+      0.02
+    ],
+    [
+      1973,
+      1,
+      0.003
+    ],
+    [
+      1990,
+      0,
+      0
+    ],
+    [
+      2006,
+      0,
+      0
+    ],
+    [
+      2023,
+      0,
+      0
+    ],
+    [
+      2040,
+      0,
+      0
+    ],
+    [
+      2056,
+      0,
+      0
+    ],
+    [
+      2073,
+      0,
+      0
+    ],
+    [
+      2090,
+      0,
+      0
+    ],
+    [
+      2106,
+      0,
+      0
+    ],
+    [
+      2123,
+      0,
+      0
+    ],
+    [
+      2140,
+      0,
+      0
+    ],
+    [
+      2156,
+      0,
+      0
+    ]
+  ],
+  "puddle": {
+    "flashOn": {
+      "frames": 241,
+      "whiteFrames": 50,
+      "whitePct": 20.7,
+      "runs": 10,
+      "maxRunMs": 85,
+      "meanRunMs": 83,
+      "maxWhiteIn120ms": 85,
+      "tints": [
+        16777215
+      ],
+      "hpDrop": 90
+    },
+    "flashOff": {
+      "frames": 181,
+      "whiteFrames": 0,
+      "whitePct": 0,
+      "runs": 0,
+      "maxRunMs": 0,
+      "meanRunMs": 0,
+      "maxWhiteIn120ms": 0,
+      "tints": [
+        16777215,
+        16771797
+      ],
+      "hpDrop": 63
+    }
+  },
+  "pudding": {
+    "flashOn": {
+      "frames": 241,
+      "whiteFrames": 50,
+      "whitePct": 20.7,
+      "runs": 10,
+      "maxRunMs": 85,
+      "meanRunMs": 83,
+      "maxWhiteIn120ms": 85,
+      "tints": [
+        16777215
+      ],
+      "hpDrop": 130
+    }
+  },
+  "petal": {
+    "flashOn": {
+      "frames": 241,
+      "whiteFrames": 20,
+      "whitePct": 8.3,
+      "runs": 4,
+      "maxRunMs": 84,
+      "meanRunMs": 83,
+      "maxWhiteIn120ms": 84,
+      "tints": [
+        16777215
+      ],
+      "hpDrop": 64
+    }
+  },
+  "bamboo_clap": {
+    "flashOn": {
+      "frames": 241,
+      "whiteFrames": 10,
+      "whitePct": 4.1,
+      "runs": 2,
+      "maxRunMs": 83,
+      "meanRunMs": 83,
+      "maxWhiteIn120ms": 83,
+      "tints": [
+        16777215
+      ],
+      "hpDrop": 52
+    }
+  },
+  "flashCheckboxBefore": true,
+  "flashCheckboxAfter": false,
+  "saveFlashes": false,
+  "logs": [
+    {
+      "t": "warning",
+      "m": "[.WebGL-0x10c0043a200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "t": "warning",
+      "m": "[.WebGL-0x10c0043f000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "t": "warning",
+      "m": "[.WebGL-0x10c0043f000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "t": "warning",
+      "m": "[.WebGL-0x10c0043f000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+    }
+  ]
+}

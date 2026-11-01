@@ -1,0 +1,68 @@
+{
+  "coins": [
+    {
+      "swarm": false,
+      "coinsAtEnd": 0,
+      "coinsResult": 0,
+      "summary": "애니 · 느긋하게 · Lv.1 · 03:22 · 1퐁 · 금화 0",
+      "resultHead": "오늘도 즐거웠어요",
+      "modeTagOnResult": false,
+      "kills": 1,
+      "time": 202.0000000000016
+    },
+    {
+      "swarm": true,
+      "coinsAtEnd": 0,
+      "coinsResult": 0,
+      "summary": "애니 · 느긋하게 · 와글와글 모드 · Lv.1 · 03:22 · 1퐁 · 금화 0",
+      "resultHead": "오늘도 즐거웠어요 · 와글와글 모드",
+      "modeTagOnResult": true,
+      "kills": 1,
+      "time": 202.0000000000016
+    }
+  ],
+  "toggle": [
+    {
+      "vn": "desktop",
+      "before": false,
+      "on": true,
+      "saved": true,
+      "afterReload": true,
+      "toggleBox": {
+        "x": 688,
+        "y": 392,
+        "width": 552,
+        "height": 72
+      },
+      "insideViewport": true
+    },
+    {
+      "vn": "mobile",
+      "before": false,
+      "on": true,
+      "saved": true,
+      "afterReload": true,
+      "toggleBox": {
+        "x": 12,
+        "y": 548,
+        "width": 366,
+        "height": 72
+      },
+      "insideViewport": true
+    },
+    {
+      "vn": "mlandscape",
+      "before": false,
+      "on": true,
+      "saved": true,
+      "afterReload": true,
+      "toggleBox": {
+        "x": 352,
+        "y": 180,
+        "width": 480,
+        "height": 72
+      },
+      "insideViewport": true
+    }
+  ]
+}

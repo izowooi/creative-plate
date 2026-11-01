@@ -34,7 +34,7 @@ export class Weapons {
     }
     if (pattern === 'melee_arc') { p.life = Math.min(0.45, cooldown); p.radius = Math.max(20, radius); }
     bindTexture(this.scene,p.sprite,texture(this.scene,[`${owned.evolved?'evolution':'weapon'}_${owned.evolved ? owned.data.evolution?.id : owned.data.id}`,`projectile_${owned.evolved ? owned.data.evolution?.id : owned.data.id}`,`weapon_${owned.evolved ? owned.data.evolution?.id : owned.data.id}`],'orb'));
-    p.sprite.setPosition(p.x, p.y).setDisplaySize(p.radius*2, p.radius*2).setTint(p.sprite.texture.key==='orb'?color:0xffffff).setAlpha(['aura', 'area_drop'].includes(pattern) ? 0.24 : 0.9).setVisible(true);
+    p.sprite.setPosition(p.x, p.y).setDisplaySize(p.radius*2, p.radius*2).setTint(p.sprite.texture.key==='orb'?color:0xffffff).setAlpha(pattern==='aura' ? 0.5 : pattern==='area_drop' ? 0.42 : 0.9).setVisible(true);
   }
   private chain(player: Player, s: WeaponLevel, amount: number, owned: OwnedWeapon): void {
     const hit = new Set<number>(); let first:Enemy|undefined; let x = player.x, y = player.y;

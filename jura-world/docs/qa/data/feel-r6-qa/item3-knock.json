@@ -1,0 +1,395 @@
+[
+  {
+    "weapon": "beach_ball",
+    "role": "normal",
+    "frames": 188,
+    "startDistFromPlayer": 90,
+    "maxDisplacementFromStart": 60,
+    "maxPerFrameJump": 4.8,
+    "hits": 2,
+    "endDist": 150,
+    "maxDist": 150
+  },
+  {
+    "traceBeachBall": [
+      [
+        824,
+        90,
+        0
+      ],
+      [
+        997,
+        90,
+        0
+      ],
+      [
+        1088,
+        90,
+        0
+      ],
+      [
+        1187,
+        103,
+        0
+      ],
+      [
+        1287,
+        118,
+        0
+      ],
+      [
+        1387,
+        120,
+        0
+      ],
+      [
+        1487,
+        120,
+        0
+      ],
+      [
+        1587,
+        120,
+        0
+      ],
+      [
+        1687,
+        120,
+        0
+      ],
+      [
+        1788,
+        120,
+        0
+      ],
+      [
+        1887,
+        120,
+        0
+      ],
+      [
+        1987,
+        120,
+        0
+      ],
+      [
+        2087,
+        120,
+        0
+      ],
+      [
+        2187,
+        120,
+        0
+      ],
+      [
+        2287,
+        120,
+        0
+      ],
+      [
+        2387,
+        120,
+        0
+      ],
+      [
+        2487,
+        120,
+        0
+      ],
+      [
+        2587,
+        120,
+        0
+      ],
+      [
+        2687,
+        120,
+        0
+      ],
+      [
+        2787,
+        120,
+        0
+      ],
+      [
+        2887,
+        120,
+        0
+      ],
+      [
+        2987,
+        120,
+        0
+      ],
+      [
+        3087,
+        120,
+        0
+      ],
+      [
+        3187,
+        120,
+        0
+      ],
+      [
+        3287,
+        120,
+        0
+      ],
+      [
+        3387,
+        137,
+        0
+      ],
+      [
+        3487,
+        149,
+        0
+      ],
+      [
+        3587,
+        150,
+        0
+      ],
+      [
+        3687,
+        150,
+        0
+      ],
+      [
+        3787,
+        150,
+        0
+      ],
+      [
+        3887,
+        150,
+        0
+      ],
+      [
+        3987,
+        150,
+        0
+      ]
+    ]
+  },
+  {
+    "weapon": "beach_ball",
+    "role": "elite",
+    "frames": 241,
+    "startDistFromPlayer": 90,
+    "maxDisplacementFromStart": 30,
+    "maxPerFrameJump": 2.4,
+    "hits": 2,
+    "endDist": 120,
+    "maxDist": 120
+  },
+  {
+    "weapon": "beach_ball",
+    "role": "boss",
+    "frames": 241,
+    "startDistFromPlayer": 90,
+    "maxDisplacementFromStart": 2.5,
+    "maxPerFrameJump": 0.2,
+    "hits": 2,
+    "endDist": 93,
+    "maxDist": 93
+  },
+  {
+    "weapon": "hoop",
+    "role": "normal",
+    "frames": 241,
+    "startDistFromPlayer": 90,
+    "maxDisplacementFromStart": 66,
+    "maxPerFrameJump": 3.5,
+    "hits": 3,
+    "endDist": 156,
+    "maxDist": 156
+  },
+  {
+    "weapon": "bamboo_clap",
+    "role": "normal",
+    "frames": 241,
+    "startDistFromPlayer": 108,
+    "maxDisplacementFromStart": 9.5,
+    "maxPerFrameJump": 2.1,
+    "hits": 0,
+    "endDist": 118,
+    "maxDist": 118
+  },
+  {
+    "weapon": "bamboo_clap",
+    "role": "boss",
+    "frames": 241,
+    "startDistFromPlayer": 91,
+    "maxDisplacementFromStart": 4.7,
+    "maxPerFrameJump": 0.2,
+    "hits": 3,
+    "endDist": 96,
+    "maxDist": 96
+  },
+  {
+    "weapon": "pudding",
+    "role": "normal",
+    "frames": 241,
+    "startDistFromPlayer": 85,
+    "maxDisplacementFromStart": 3.7,
+    "maxPerFrameJump": 0.8,
+    "hits": 9,
+    "endDist": 83,
+    "maxDist": 85
+  },
+  {
+    "weapon": "bubble_ball",
+    "role": "normal",
+    "frames": 241,
+    "startDistFromPlayer": 90,
+    "maxDisplacementFromStart": 45,
+    "maxPerFrameJump": 2.4,
+    "hits": 3,
+    "endDist": 135,
+    "maxDist": 135
+  },
+  {
+    "weapon": "puddle",
+    "role": "normal",
+    "frames": 241,
+    "startDistFromPlayer": 98,
+    "maxDisplacementFromStart": 5.1,
+    "maxPerFrameJump": 1.1,
+    "hits": 9,
+    "endDist": 102,
+    "maxDist": 102
+  },
+  {
+    "weapon": "ribbon_wheel",
+    "role": "normal",
+    "frames": 241,
+    "startDistFromPlayer": 90,
+    "maxDisplacementFromStart": 37.7,
+    "maxPerFrameJump": 3,
+    "hits": 3,
+    "endDist": 128,
+    "maxDist": 128
+  },
+  {
+    "weapon": "petal",
+    "role": "normal",
+    "frames": 241,
+    "startDistFromPlayer": 90,
+    "maxDisplacementFromStart": 0,
+    "maxPerFrameJump": 0,
+    "hits": 5,
+    "endDist": 90,
+    "maxDist": 90
+  },
+  {
+    "weapon": "popcorn",
+    "role": "normal",
+    "frames": 241,
+    "startDistFromPlayer": 90,
+    "maxDisplacementFromStart": 0,
+    "maxPerFrameJump": 0,
+    "hits": 5,
+    "endDist": 90,
+    "maxDist": 90
+  },
+  {
+    "weapon": "paper_glider",
+    "role": "normal",
+    "frames": 241,
+    "startDistFromPlayer": 90,
+    "maxDisplacementFromStart": 0,
+    "maxPerFrameJump": 0,
+    "hits": 0,
+    "endDist": 90,
+    "maxDist": 90
+  },
+  {
+    "weapon": "blanket",
+    "role": "normal",
+    "frames": 241,
+    "startDistFromPlayer": 90,
+    "maxDisplacementFromStart": 0,
+    "maxPerFrameJump": 0,
+    "hits": 9,
+    "endDist": 90,
+    "maxDist": 90
+  },
+  {
+    "weapon": "glitter_string",
+    "role": "normal",
+    "frames": 241,
+    "startDistFromPlayer": 90,
+    "maxDisplacementFromStart": 0,
+    "maxPerFrameJump": 0,
+    "hits": 2,
+    "endDist": 90,
+    "maxDist": 90
+  },
+  {
+    "weapon": "cloud_nest",
+    "role": "normal",
+    "frames": 241,
+    "startDistFromPlayer": 90,
+    "maxDisplacementFromStart": 0,
+    "maxPerFrameJump": 0,
+    "hits": 2,
+    "endDist": 90,
+    "maxDist": 90
+  },
+  {
+    "weapon": "marshmallow",
+    "role": "normal",
+    "frames": 241,
+    "startDistFromPlayer": 90,
+    "maxDisplacementFromStart": 0,
+    "maxPerFrameJump": 0,
+    "hits": 0,
+    "endDist": 90,
+    "maxDist": 90
+  },
+  {
+    "case": "far",
+    "dx": 700,
+    "frames": 151,
+    "startDistFromPlayer": 700,
+    "maxDisplacementFromStart": 0,
+    "maxPerFrameJump": 0,
+    "hits": 0,
+    "endDist": 700,
+    "maxDist": 700
+  },
+  {
+    "case": "far",
+    "dx": 1500,
+    "frames": 151,
+    "startDistFromPlayer": 1500,
+    "maxDisplacementFromStart": 0,
+    "maxPerFrameJump": 0,
+    "hits": 0,
+    "endDist": 1500,
+    "maxDist": 1500
+  },
+  {
+    "logs": [
+      {
+        "t": "warning",
+        "m": "[.WebGL-0x12c00439c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+      },
+      {
+        "t": "warning",
+        "m": "[.WebGL-0x12c0043ea00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+      },
+      {
+        "t": "warning",
+        "m": "[.WebGL-0x12c0043ea00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+      },
+      {
+        "t": "warning",
+        "m": "[.WebGL-0x12c0043ea00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+      }
+    ]
+  }
+]

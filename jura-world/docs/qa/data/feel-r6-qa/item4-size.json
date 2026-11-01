@@ -1,0 +1,1155 @@
+[
+  {
+    "weapon": "petal",
+    "stage": "lv1",
+    "links": 0,
+    "n": 1,
+    "items": [
+      {
+        "pattern": "projectile",
+        "r": 14.8,
+        "disp": 29.7,
+        "dispH": 29.7,
+        "tex": "play-atlas",
+        "dist": 79
+      }
+    ],
+    "weapons": [
+      {
+        "id": "petal",
+        "level": 1,
+        "evolved": false,
+        "pattern": "projectile"
+      }
+    ]
+  },
+  {
+    "weapon": "petal",
+    "stage": "lvmax",
+    "links": 0,
+    "n": 3,
+    "items": [
+      {
+        "pattern": "projectile",
+        "r": 19.8,
+        "disp": 39.6,
+        "dispH": 39.6,
+        "tex": "play-atlas",
+        "dist": 88
+      },
+      {
+        "pattern": "projectile",
+        "r": 19.8,
+        "disp": 39.6,
+        "dispH": 39.6,
+        "tex": "play-atlas",
+        "dist": 88
+      },
+      {
+        "pattern": "projectile",
+        "r": 19.8,
+        "disp": 39.6,
+        "dispH": 39.6,
+        "tex": "play-atlas",
+        "dist": 88
+      }
+    ],
+    "weapons": [
+      {
+        "id": "petal",
+        "level": 6,
+        "evolved": false,
+        "pattern": "projectile"
+      }
+    ]
+  },
+  {
+    "weapon": "petal",
+    "stage": "evolved",
+    "links": 0,
+    "n": 0,
+    "items": [],
+    "weapons": [
+      {
+        "id": "petal",
+        "level": 6,
+        "evolved": true,
+        "pattern": "chain"
+      }
+    ]
+  },
+  {
+    "weapon": "hoop",
+    "stage": "lv1",
+    "links": 0,
+    "n": 1,
+    "items": [
+      {
+        "pattern": "boomerang",
+        "r": 23.1,
+        "disp": 46.2,
+        "dispH": 46.2,
+        "tex": "play-atlas",
+        "dist": 48
+      }
+    ],
+    "weapons": [
+      {
+        "id": "hoop",
+        "level": 1,
+        "evolved": false,
+        "pattern": "boomerang"
+      }
+    ]
+  },
+  {
+    "weapon": "hoop",
+    "stage": "lvmax",
+    "links": 0,
+    "n": 2,
+    "items": [
+      {
+        "pattern": "boomerang",
+        "r": 31.4,
+        "disp": 62.7,
+        "dispH": 62.7,
+        "tex": "play-atlas",
+        "dist": 57
+      },
+      {
+        "pattern": "boomerang",
+        "r": 31.4,
+        "disp": 62.7,
+        "dispH": 62.7,
+        "tex": "play-atlas",
+        "dist": 57
+      }
+    ],
+    "weapons": [
+      {
+        "id": "hoop",
+        "level": 6,
+        "evolved": false,
+        "pattern": "boomerang"
+      }
+    ]
+  },
+  {
+    "weapon": "hoop",
+    "stage": "evolved",
+    "links": 0,
+    "n": 3,
+    "items": [
+      {
+        "pattern": "area_drop",
+        "r": 100.8,
+        "disp": 201.6,
+        "dispH": 201.6,
+        "tex": "play-atlas",
+        "dist": 149
+      },
+      {
+        "pattern": "area_drop",
+        "r": 100.8,
+        "disp": 201.6,
+        "dispH": 201.6,
+        "tex": "play-atlas",
+        "dist": 112
+      },
+      {
+        "pattern": "area_drop",
+        "r": 100.8,
+        "disp": 201.6,
+        "dispH": 201.6,
+        "tex": "play-atlas",
+        "dist": 116
+      }
+    ],
+    "weapons": [
+      {
+        "id": "hoop",
+        "level": 6,
+        "evolved": true,
+        "pattern": "area_drop"
+      }
+    ]
+  },
+  {
+    "weapon": "bubble_ball",
+    "stage": "lv1",
+    "links": 0,
+    "n": 1,
+    "items": [
+      {
+        "pattern": "bounce",
+        "r": 21.4,
+        "disp": 42.9,
+        "dispH": 42.9,
+        "tex": "play-atlas",
+        "dist": 51
+      }
+    ],
+    "weapons": [
+      {
+        "id": "bubble_ball",
+        "level": 1,
+        "evolved": false,
+        "pattern": "bounce"
+      }
+    ]
+  },
+  {
+    "weapon": "bubble_ball",
+    "stage": "lvmax",
+    "links": 0,
+    "n": 3,
+    "items": [
+      {
+        "pattern": "bounce",
+        "r": 28.1,
+        "disp": 56.1,
+        "dispH": 56.1,
+        "tex": "play-atlas",
+        "dist": 59
+      },
+      {
+        "pattern": "bounce",
+        "r": 28.1,
+        "disp": 56.1,
+        "dispH": 56.1,
+        "tex": "play-atlas",
+        "dist": 59
+      },
+      {
+        "pattern": "bounce",
+        "r": 28.1,
+        "disp": 56.1,
+        "dispH": 56.1,
+        "tex": "play-atlas",
+        "dist": 59
+      }
+    ],
+    "weapons": [
+      {
+        "id": "bubble_ball",
+        "level": 6,
+        "evolved": false,
+        "pattern": "bounce"
+      }
+    ]
+  },
+  {
+    "weapon": "bubble_ball",
+    "stage": "evolved",
+    "links": 0,
+    "n": 1,
+    "items": [
+      {
+        "pattern": "aura",
+        "r": 336,
+        "disp": 672,
+        "dispH": 672,
+        "tex": "play-atlas",
+        "dist": 0
+      }
+    ],
+    "weapons": [
+      {
+        "id": "bubble_ball",
+        "level": 6,
+        "evolved": true,
+        "pattern": "aura"
+      }
+    ]
+  },
+  {
+    "weapon": "puddle",
+    "stage": "lv1",
+    "links": 0,
+    "n": 1,
+    "items": [
+      {
+        "pattern": "area_drop",
+        "r": 67.2,
+        "disp": 134.4,
+        "dispH": 134.4,
+        "tex": "play-atlas",
+        "dist": 116
+      }
+    ],
+    "weapons": [
+      {
+        "id": "puddle",
+        "level": 1,
+        "evolved": false,
+        "pattern": "area_drop"
+      }
+    ]
+  },
+  {
+    "weapon": "puddle",
+    "stage": "lvmax",
+    "links": 0,
+    "n": 2,
+    "items": [
+      {
+        "pattern": "area_drop",
+        "r": 92.4,
+        "disp": 184.8,
+        "dispH": 184.8,
+        "tex": "play-atlas",
+        "dist": 106
+      },
+      {
+        "pattern": "area_drop",
+        "r": 92.4,
+        "disp": 184.8,
+        "dispH": 184.8,
+        "tex": "play-atlas",
+        "dist": 115
+      }
+    ],
+    "weapons": [
+      {
+        "id": "puddle",
+        "level": 6,
+        "evolved": false,
+        "pattern": "area_drop"
+      }
+    ]
+  },
+  {
+    "weapon": "puddle",
+    "stage": "evolved",
+    "links": 0,
+    "n": 6,
+    "items": [
+      {
+        "pattern": "orbit",
+        "r": 97.3,
+        "disp": 194.6,
+        "dispH": 194.6,
+        "tex": "play-atlas",
+        "dist": 225
+      },
+      {
+        "pattern": "orbit",
+        "r": 97.3,
+        "disp": 194.6,
+        "dispH": 194.6,
+        "tex": "play-atlas",
+        "dist": 225
+      },
+      {
+        "pattern": "orbit",
+        "r": 97.3,
+        "disp": 194.6,
+        "dispH": 194.6,
+        "tex": "play-atlas",
+        "dist": 225
+      },
+      {
+        "pattern": "orbit",
+        "r": 97.3,
+        "disp": 194.6,
+        "dispH": 194.6,
+        "tex": "play-atlas",
+        "dist": 225
+      }
+    ],
+    "weapons": [
+      {
+        "id": "puddle",
+        "level": 6,
+        "evolved": true,
+        "pattern": "orbit"
+      }
+    ]
+  },
+  {
+    "weapon": "cloud_nest",
+    "stage": "lv1",
+    "links": 0,
+    "n": 2,
+    "items": [
+      {
+        "pattern": "orbit",
+        "r": 26.4,
+        "disp": 52.8,
+        "dispH": 52.8,
+        "tex": "play-atlas",
+        "dist": 114
+      },
+      {
+        "pattern": "orbit",
+        "r": 26.4,
+        "disp": 52.8,
+        "dispH": 52.8,
+        "tex": "play-atlas",
+        "dist": 114
+      }
+    ],
+    "weapons": [
+      {
+        "id": "cloud_nest",
+        "level": 1,
+        "evolved": false,
+        "pattern": "orbit"
+      }
+    ]
+  },
+  {
+    "weapon": "cloud_nest",
+    "stage": "lvmax",
+    "links": 0,
+    "n": 3,
+    "items": [
+      {
+        "pattern": "orbit",
+        "r": 36.3,
+        "disp": 72.6,
+        "dispH": 72.6,
+        "tex": "play-atlas",
+        "dist": 138
+      },
+      {
+        "pattern": "orbit",
+        "r": 36.3,
+        "disp": 72.6,
+        "dispH": 72.6,
+        "tex": "play-atlas",
+        "dist": 138
+      },
+      {
+        "pattern": "orbit",
+        "r": 36.3,
+        "disp": 72.6,
+        "dispH": 72.6,
+        "tex": "play-atlas",
+        "dist": 138
+      }
+    ],
+    "weapons": [
+      {
+        "id": "cloud_nest",
+        "level": 6,
+        "evolved": false,
+        "pattern": "orbit"
+      }
+    ]
+  },
+  {
+    "weapon": "cloud_nest",
+    "stage": "evolved",
+    "links": 0,
+    "n": 4,
+    "items": [
+      {
+        "pattern": "projectile",
+        "r": 23.1,
+        "disp": 46.2,
+        "dispH": 46.2,
+        "tex": "play-atlas",
+        "dist": 94
+      },
+      {
+        "pattern": "projectile",
+        "r": 23.1,
+        "disp": 46.2,
+        "dispH": 46.2,
+        "tex": "play-atlas",
+        "dist": 94
+      },
+      {
+        "pattern": "projectile",
+        "r": 23.1,
+        "disp": 46.2,
+        "dispH": 46.2,
+        "tex": "play-atlas",
+        "dist": 94
+      },
+      {
+        "pattern": "projectile",
+        "r": 23.1,
+        "disp": 46.2,
+        "dispH": 46.2,
+        "tex": "play-atlas",
+        "dist": 94
+      }
+    ],
+    "weapons": [
+      {
+        "id": "cloud_nest",
+        "level": 6,
+        "evolved": true,
+        "pattern": "projectile"
+      }
+    ]
+  },
+  {
+    "weapon": "glitter_string",
+    "stage": "lv1",
+    "links": 0,
+    "n": 0,
+    "items": [],
+    "weapons": [
+      {
+        "id": "glitter_string",
+        "level": 1,
+        "evolved": false,
+        "pattern": "chain"
+      }
+    ]
+  },
+  {
+    "weapon": "glitter_string",
+    "stage": "lvmax",
+    "links": 0,
+    "n": 0,
+    "items": [],
+    "weapons": [
+      {
+        "id": "glitter_string",
+        "level": 6,
+        "evolved": false,
+        "pattern": "chain"
+      }
+    ]
+  },
+  {
+    "weapon": "glitter_string",
+    "stage": "evolved",
+    "links": 0,
+    "n": 4,
+    "items": [
+      {
+        "pattern": "boomerang",
+        "r": 49.5,
+        "disp": 99,
+        "dispH": 99,
+        "tex": "play-atlas",
+        "dist": 55
+      },
+      {
+        "pattern": "boomerang",
+        "r": 49.5,
+        "disp": 99,
+        "dispH": 99,
+        "tex": "play-atlas",
+        "dist": 55
+      },
+      {
+        "pattern": "boomerang",
+        "r": 49.5,
+        "disp": 99,
+        "dispH": 99,
+        "tex": "play-atlas",
+        "dist": 55
+      },
+      {
+        "pattern": "boomerang",
+        "r": 49.5,
+        "disp": 99,
+        "dispH": 99,
+        "tex": "play-atlas",
+        "dist": 55
+      }
+    ],
+    "weapons": [
+      {
+        "id": "glitter_string",
+        "level": 6,
+        "evolved": true,
+        "pattern": "boomerang"
+      }
+    ]
+  },
+  {
+    "weapon": "bamboo_clap",
+    "stage": "lv1",
+    "links": 0,
+    "n": 1,
+    "items": [
+      {
+        "pattern": "melee_arc",
+        "r": 36.4,
+        "disp": 72.8,
+        "dispH": 72.8,
+        "tex": "play-atlas",
+        "dist": 90
+      }
+    ],
+    "weapons": [
+      {
+        "id": "bamboo_clap",
+        "level": 1,
+        "evolved": false,
+        "pattern": "melee_arc"
+      }
+    ]
+  },
+  {
+    "weapon": "bamboo_clap",
+    "stage": "lvmax",
+    "links": 0,
+    "n": 1,
+    "items": [
+      {
+        "pattern": "melee_arc",
+        "r": 50.4,
+        "disp": 100.8,
+        "dispH": 100.8,
+        "tex": "play-atlas",
+        "dist": 112
+      }
+    ],
+    "weapons": [
+      {
+        "id": "bamboo_clap",
+        "level": 6,
+        "evolved": false,
+        "pattern": "melee_arc"
+      }
+    ]
+  },
+  {
+    "weapon": "bamboo_clap",
+    "stage": "evolved",
+    "links": 0,
+    "n": 5,
+    "items": [
+      {
+        "pattern": "area_drop",
+        "r": 109.2,
+        "disp": 218.4,
+        "dispH": 218.4,
+        "tex": "play-atlas",
+        "dist": 174
+      },
+      {
+        "pattern": "area_drop",
+        "r": 109.2,
+        "disp": 218.4,
+        "dispH": 218.4,
+        "tex": "play-atlas",
+        "dist": 173
+      },
+      {
+        "pattern": "area_drop",
+        "r": 109.2,
+        "disp": 218.4,
+        "dispH": 218.4,
+        "tex": "play-atlas",
+        "dist": 147
+      },
+      {
+        "pattern": "area_drop",
+        "r": 109.2,
+        "disp": 218.4,
+        "dispH": 218.4,
+        "tex": "play-atlas",
+        "dist": 175
+      }
+    ],
+    "weapons": [
+      {
+        "id": "bamboo_clap",
+        "level": 6,
+        "evolved": true,
+        "pattern": "area_drop"
+      }
+    ]
+  },
+  {
+    "weapon": "blanket",
+    "stage": "lv1",
+    "links": 0,
+    "n": 1,
+    "items": [
+      {
+        "pattern": "aura",
+        "r": 105,
+        "disp": 210,
+        "dispH": 210,
+        "tex": "play-atlas",
+        "dist": 0
+      }
+    ],
+    "weapons": [
+      {
+        "id": "blanket",
+        "level": 1,
+        "evolved": false,
+        "pattern": "aura"
+      }
+    ]
+  },
+  {
+    "weapon": "blanket",
+    "stage": "lvmax",
+    "links": 0,
+    "n": 1,
+    "items": [
+      {
+        "pattern": "aura",
+        "r": 154,
+        "disp": 308,
+        "dispH": 308,
+        "tex": "play-atlas",
+        "dist": 0
+      }
+    ],
+    "weapons": [
+      {
+        "id": "blanket",
+        "level": 6,
+        "evolved": false,
+        "pattern": "aura"
+      }
+    ]
+  },
+  {
+    "weapon": "paper_glider",
+    "stage": "lv1",
+    "links": 0,
+    "n": 2,
+    "items": [
+      {
+        "pattern": "directional",
+        "r": 14.8,
+        "disp": 29.7,
+        "dispH": 29.7,
+        "tex": "play-atlas",
+        "dist": 75
+      },
+      {
+        "pattern": "directional",
+        "r": 14.8,
+        "disp": 29.7,
+        "dispH": 29.7,
+        "tex": "play-atlas",
+        "dist": 75
+      }
+    ],
+    "weapons": [
+      {
+        "id": "paper_glider",
+        "level": 1,
+        "evolved": false,
+        "pattern": "directional"
+      }
+    ]
+  },
+  {
+    "weapon": "paper_glider",
+    "stage": "lvmax",
+    "links": 0,
+    "n": 4,
+    "items": [
+      {
+        "pattern": "directional",
+        "r": 19.8,
+        "disp": 39.6,
+        "dispH": 39.6,
+        "tex": "play-atlas",
+        "dist": 86
+      },
+      {
+        "pattern": "directional",
+        "r": 19.8,
+        "disp": 39.6,
+        "dispH": 39.6,
+        "tex": "play-atlas",
+        "dist": 86
+      },
+      {
+        "pattern": "directional",
+        "r": 19.8,
+        "disp": 39.6,
+        "dispH": 39.6,
+        "tex": "play-atlas",
+        "dist": 86
+      },
+      {
+        "pattern": "directional",
+        "r": 19.8,
+        "disp": 39.6,
+        "dispH": 39.6,
+        "tex": "play-atlas",
+        "dist": 86
+      }
+    ],
+    "weapons": [
+      {
+        "id": "paper_glider",
+        "level": 6,
+        "evolved": false,
+        "pattern": "directional"
+      }
+    ]
+  },
+  {
+    "weapon": "popcorn",
+    "stage": "lv1",
+    "links": 0,
+    "n": 2,
+    "items": [
+      {
+        "pattern": "projectile",
+        "r": 16.5,
+        "disp": 33,
+        "dispH": 33,
+        "tex": "play-atlas",
+        "dist": 66
+      },
+      {
+        "pattern": "projectile",
+        "r": 16.5,
+        "disp": 33,
+        "dispH": 33,
+        "tex": "play-atlas",
+        "dist": 66
+      }
+    ],
+    "weapons": [
+      {
+        "id": "popcorn",
+        "level": 1,
+        "evolved": false,
+        "pattern": "projectile"
+      }
+    ]
+  },
+  {
+    "weapon": "popcorn",
+    "stage": "lvmax",
+    "links": 0,
+    "n": 3,
+    "items": [
+      {
+        "pattern": "projectile",
+        "r": 21.4,
+        "disp": 42.9,
+        "dispH": 42.9,
+        "tex": "play-atlas",
+        "dist": 77
+      },
+      {
+        "pattern": "projectile",
+        "r": 21.4,
+        "disp": 42.9,
+        "dispH": 42.9,
+        "tex": "play-atlas",
+        "dist": 77
+      },
+      {
+        "pattern": "projectile",
+        "r": 21.4,
+        "disp": 42.9,
+        "dispH": 42.9,
+        "tex": "play-atlas",
+        "dist": 77
+      }
+    ],
+    "weapons": [
+      {
+        "id": "popcorn",
+        "level": 6,
+        "evolved": false,
+        "pattern": "projectile"
+      }
+    ]
+  },
+  {
+    "weapon": "pudding",
+    "stage": "lv1",
+    "links": 0,
+    "n": 1,
+    "items": [
+      {
+        "pattern": "area_drop",
+        "r": 91,
+        "disp": 182,
+        "dispH": 182,
+        "tex": "play-atlas",
+        "dist": 173
+      }
+    ],
+    "weapons": [
+      {
+        "id": "pudding",
+        "level": 1,
+        "evolved": false,
+        "pattern": "area_drop"
+      }
+    ]
+  },
+  {
+    "weapon": "pudding",
+    "stage": "lvmax",
+    "links": 0,
+    "n": 2,
+    "items": [
+      {
+        "pattern": "area_drop",
+        "r": 119,
+        "disp": 238,
+        "dispH": 238,
+        "tex": "play-atlas",
+        "dist": 144
+      },
+      {
+        "pattern": "area_drop",
+        "r": 119,
+        "disp": 238,
+        "dispH": 238,
+        "tex": "play-atlas",
+        "dist": 165
+      }
+    ],
+    "weapons": [
+      {
+        "id": "pudding",
+        "level": 6,
+        "evolved": false,
+        "pattern": "area_drop"
+      }
+    ]
+  },
+  {
+    "weapon": "marshmallow",
+    "stage": "lv1",
+    "links": 0,
+    "n": 3,
+    "items": [
+      {
+        "pattern": "orbit",
+        "r": 23.1,
+        "disp": 46.2,
+        "dispH": 46.2,
+        "tex": "play-atlas",
+        "dist": 168
+      },
+      {
+        "pattern": "orbit",
+        "r": 23.1,
+        "disp": 46.2,
+        "dispH": 46.2,
+        "tex": "play-atlas",
+        "dist": 168
+      },
+      {
+        "pattern": "orbit",
+        "r": 23.1,
+        "disp": 46.2,
+        "dispH": 46.2,
+        "tex": "play-atlas",
+        "dist": 168
+      }
+    ],
+    "weapons": [
+      {
+        "id": "marshmallow",
+        "level": 1,
+        "evolved": false,
+        "pattern": "orbit"
+      }
+    ]
+  },
+  {
+    "weapon": "marshmallow",
+    "stage": "lvmax",
+    "links": 0,
+    "n": 5,
+    "items": [
+      {
+        "pattern": "orbit",
+        "r": 31.4,
+        "disp": 62.7,
+        "dispH": 62.7,
+        "tex": "play-atlas",
+        "dist": 203
+      },
+      {
+        "pattern": "orbit",
+        "r": 31.4,
+        "disp": 62.7,
+        "dispH": 62.7,
+        "tex": "play-atlas",
+        "dist": 203
+      },
+      {
+        "pattern": "orbit",
+        "r": 31.4,
+        "disp": 62.7,
+        "dispH": 62.7,
+        "tex": "play-atlas",
+        "dist": 203
+      },
+      {
+        "pattern": "orbit",
+        "r": 31.4,
+        "disp": 62.7,
+        "dispH": 62.7,
+        "tex": "play-atlas",
+        "dist": 202
+      }
+    ],
+    "weapons": [
+      {
+        "id": "marshmallow",
+        "level": 6,
+        "evolved": false,
+        "pattern": "orbit"
+      }
+    ]
+  },
+  {
+    "weapon": "beach_ball",
+    "stage": "lv1",
+    "links": 0,
+    "n": 1,
+    "items": [
+      {
+        "pattern": "bounce",
+        "r": 34.6,
+        "disp": 69.3,
+        "dispH": 69.3,
+        "tex": "play-atlas",
+        "dist": 36
+      }
+    ],
+    "weapons": [
+      {
+        "id": "beach_ball",
+        "level": 1,
+        "evolved": false,
+        "pattern": "bounce"
+      }
+    ]
+  },
+  {
+    "weapon": "beach_ball",
+    "stage": "lvmax",
+    "links": 0,
+    "n": 2,
+    "items": [
+      {
+        "pattern": "bounce",
+        "r": 46.2,
+        "disp": 92.4,
+        "dispH": 92.4,
+        "tex": "play-atlas",
+        "dist": 43
+      },
+      {
+        "pattern": "bounce",
+        "r": 46.2,
+        "disp": 92.4,
+        "dispH": 92.4,
+        "tex": "play-atlas",
+        "dist": 43
+      }
+    ],
+    "weapons": [
+      {
+        "id": "beach_ball",
+        "level": 6,
+        "evolved": false,
+        "pattern": "bounce"
+      }
+    ]
+  },
+  {
+    "weapon": "ribbon_wheel",
+    "stage": "lv1",
+    "links": 0,
+    "n": 2,
+    "items": [
+      {
+        "pattern": "boomerang",
+        "r": 26.4,
+        "disp": 52.8,
+        "dispH": 52.8,
+        "tex": "play-atlas",
+        "dist": 41
+      },
+      {
+        "pattern": "boomerang",
+        "r": 26.4,
+        "disp": 52.8,
+        "dispH": 52.8,
+        "tex": "play-atlas",
+        "dist": 41
+      }
+    ],
+    "weapons": [
+      {
+        "id": "ribbon_wheel",
+        "level": 1,
+        "evolved": false,
+        "pattern": "boomerang"
+      }
+    ]
+  },
+  {
+    "weapon": "ribbon_wheel",
+    "stage": "lvmax",
+    "links": 0,
+    "n": 3,
+    "items": [
+      {
+        "pattern": "boomerang",
+        "r": 34.6,
+        "disp": 69.3,
+        "dispH": 69.3,
+        "tex": "play-atlas",
+        "dist": 48
+      },
+      {
+        "pattern": "boomerang",
+        "r": 34.6,
+        "disp": 69.3,
+        "dispH": 69.3,
+        "tex": "play-atlas",
+        "dist": 48
+      },
+      {
+        "pattern": "boomerang",
+        "r": 34.6,
+        "disp": 69.3,
+        "dispH": 69.3,
+        "tex": "play-atlas",
+        "dist": 48
+      }
+    ],
+    "weapons": [
+      {
+        "id": "ribbon_wheel",
+        "level": 6,
+        "evolved": false,
+        "pattern": "boomerang"
+      }
+    ]
+  },
+  {
+    "logs": [
+      {
+        "t": "warning",
+        "m": "[.WebGL-0x11c00439c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+      },
+      {
+        "t": "warning",
+        "m": "[.WebGL-0x11c0043ea00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+      },
+      {
+        "t": "warning",
+        "m": "[.WebGL-0x11c0043ea00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+      },
+      {
+        "t": "warning",
+        "m": "[.WebGL-0x11c0043ea00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+      }
+    ]
+  }
+]

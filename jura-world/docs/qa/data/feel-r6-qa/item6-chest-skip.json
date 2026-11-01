@@ -1,0 +1,226 @@
+[
+  {
+    "name": "skip-tap-stage",
+    "before": {
+      "reveal": false,
+      "animating": true,
+      "claimDisabled": true,
+      "skipHidden": false,
+      "cards": 5,
+      "coin": "0",
+      "cls": "modal chest is-animating"
+    },
+    "after": {
+      "reveal": true,
+      "animating": false,
+      "claimDisabled": false,
+      "skipHidden": true,
+      "cards": 5,
+      "coin": "40",
+      "cls": "modal chest reveal-done"
+    },
+    "logs": []
+  },
+  {
+    "name": "skip-button",
+    "before": {
+      "reveal": false,
+      "animating": true,
+      "claimDisabled": true,
+      "skipHidden": false,
+      "cards": 5,
+      "coin": "0",
+      "cls": "modal chest is-animating"
+    },
+    "after": {
+      "reveal": true,
+      "animating": false,
+      "claimDisabled": false,
+      "skipHidden": true,
+      "cards": 5,
+      "coin": "40",
+      "cls": "modal chest reveal-done"
+    },
+    "logs": []
+  },
+  {
+    "name": "skip-space",
+    "before": {
+      "reveal": false,
+      "animating": true,
+      "claimDisabled": true,
+      "skipHidden": false,
+      "cards": 5,
+      "coin": "0",
+      "cls": "modal chest is-animating"
+    },
+    "after": {
+      "reveal": true,
+      "animating": false,
+      "claimDisabled": false,
+      "skipHidden": true,
+      "cards": 5,
+      "coin": "40",
+      "cls": "modal chest reveal-done"
+    },
+    "logs": []
+  },
+  {
+    "name": "skip-tap-touch-mobile",
+    "before": {
+      "reveal": false,
+      "animating": true,
+      "claimDisabled": true,
+      "skipHidden": false,
+      "cards": 5,
+      "coin": "0",
+      "cls": "modal chest is-animating"
+    },
+    "after": {
+      "reveal": true,
+      "animating": false,
+      "claimDisabled": false,
+      "skipHidden": true,
+      "cards": 5,
+      "coin": "40",
+      "cls": "modal chest reveal-done"
+    },
+    "logs": []
+  },
+  {
+    "name": "skip-tap-touch-landscape",
+    "before": {
+      "reveal": false,
+      "animating": true,
+      "claimDisabled": true,
+      "skipHidden": false,
+      "cards": 5,
+      "coin": "0",
+      "cls": "modal chest is-animating"
+    },
+    "after": {
+      "reveal": true,
+      "animating": false,
+      "claimDisabled": false,
+      "skipHidden": true,
+      "cards": 5,
+      "coin": "40",
+      "cls": "modal chest reveal-done"
+    },
+    "logs": []
+  },
+  {
+    "name": "reduced-setting",
+    "vn": "desktop",
+    "state120": {
+      "reveal": true,
+      "animating": false,
+      "claimDisabled": false,
+      "skipHidden": true,
+      "cards": 5,
+      "coin": "40",
+      "cls": "modal chest reduced-reveal reveal-done"
+    },
+    "anim": {
+      "lid": "none|0s",
+      "box": "none|0s",
+      "confettiDisplay": "none",
+      "confettiAnim": "none|0s"
+    }
+  },
+  {
+    "name": "reduced-setting",
+    "vn": "mobile",
+    "state120": {
+      "reveal": true,
+      "animating": false,
+      "claimDisabled": false,
+      "skipHidden": true,
+      "cards": 5,
+      "coin": "40",
+      "cls": "modal chest reduced-reveal reveal-done"
+    },
+    "anim": {
+      "lid": "none|0s",
+      "box": "none|0s",
+      "confettiDisplay": "none",
+      "confettiAnim": "none|0s"
+    }
+  },
+  {
+    "name": "reduced-os-media",
+    "vn": "desktop",
+    "state120": {
+      "reveal": false,
+      "animating": true,
+      "claimDisabled": true,
+      "skipHidden": false,
+      "cards": 5,
+      "coin": "0",
+      "cls": "modal chest is-animating"
+    },
+    "anim": {
+      "lid": "gift-lid|0.4s",
+      "box": "gift-bounce|0.65s",
+      "confettiDisplay": "block",
+      "confettiAnim": "gift-confetti|1.5s"
+    }
+  },
+  {
+    "name": "reduced-os-media",
+    "vn": "mobile",
+    "state120": {
+      "reveal": false,
+      "animating": true,
+      "claimDisabled": true,
+      "skipHidden": false,
+      "cards": 5,
+      "coin": "0",
+      "cls": "modal chest is-animating"
+    },
+    "anim": {
+      "lid": "gift-lid|0.4s",
+      "box": "gift-bounce|0.65s",
+      "confettiDisplay": "block",
+      "confettiAnim": "gift-confetti|1.5s"
+    }
+  },
+  {
+    "name": "normal-motion",
+    "vn": "desktop",
+    "state120": {
+      "reveal": false,
+      "animating": true,
+      "claimDisabled": true,
+      "skipHidden": false,
+      "cards": 5,
+      "coin": "0",
+      "cls": "modal chest is-animating"
+    },
+    "anim": {
+      "lid": "gift-lid|0.4s",
+      "box": "gift-bounce|0.65s",
+      "confettiDisplay": "block",
+      "confettiAnim": "gift-confetti|1.5s"
+    }
+  },
+  {
+    "name": "normal-motion",
+    "vn": "mobile",
+    "state120": {
+      "reveal": false,
+      "animating": true,
+      "claimDisabled": true,
+      "skipHidden": false,
+      "cards": 5,
+      "coin": "0",
+      "cls": "modal chest is-animating"
+    },
+    "anim": {
+      "lid": "gift-lid|0.4s",
+      "box": "gift-bounce|0.65s",
+      "confettiDisplay": "block",
+      "confettiAnim": "gift-confetti|1.5s"
+    }
+  }
+]

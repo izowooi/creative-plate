@@ -118,7 +118,7 @@ export class Enemies {
         else {stopMove(e.sprite);bindTexture(this.scene,e.sprite,e.staticKey);}
         this.size(e);faceMovement(e.sprite,e.data.id,e.vx);
         const bounce=reduced || animated?0:Math.sin(e.age*8+e.id)*2;e.sprite.setPosition(e.x,e.y+bounce).setRotation(0);
-        if(e.flash>0){if(save.value.settings.flashes)e.sprite.setTintFill(0xffffff);else e.sprite.setTint(0xffead5);}else if(e.sprite.texture.key==='friend')e.sprite.setTint(e.color);else e.sprite.clearTint();
+        if(e.flash>0){if(save.value.settings.flashes)e.sprite.setTintFill(0xffffff);else e.sprite.setTint(0xffc9a0);}else if(e.sprite.texture.key==='friend')e.sprite.setTint(e.color);else e.sprite.clearTint();
       }
       if(e.elite){this.guides.lineStyle(2,e.data.role==='boss'?0xffb499:0xffe59c,.8);this.guides.strokeCircle(e.x,e.y,e.radius+6);}
       if(e.state==='telegraph'){

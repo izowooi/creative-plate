@@ -75,7 +75,9 @@ export class HUD extends Phaser.Scene {
       const pos=place(Math.cos(d.angle),Math.sin(d.angle));
       directionHtml+=`<span class="pickup-direction" style="left:${pos.x}px;top:${pos.y}px">${d.kind==='chest'?'▣':d.kind==='heal'?'♥':d.kind==='magnet'?'U':'✦'} <i style="display:inline-block;transform:rotate(${d.angle}rad)">➜</i></span>`;
     }
-    for(const e of g.enemies.pool.items)if(e.active && e.state==='telegraph' && (Math.abs(e.x-p.x)>c.worldWidth/2-40 || Math.abs(e.y-p.y)>c.worldHeight/2-40)){
+    // Dense waves can telegraph dozens of dashes at once; only the most imminent few stay readable.
+    const threats=g.enemies.pool.items.filter(e=>e.active && e.state==='telegraph' && (Math.abs(e.x-p.x)>c.worldWidth/2-40 || Math.abs(e.y-p.y)>c.worldHeight/2-40)).sort((a,b)=>a.stateClock-b.stateClock).slice(0,3);
+    for(const e of threats){
       const pos=place(e.x-p.x,e.y-p.y);directionHtml+=`<span class="threat-direction" aria-label="달리기 예고 방향" style="left:${pos.x}px;top:${pos.y}px">⚠ ${Math.ceil(e.stateClock*10)/10}초 <i style="display:inline-block;transform:rotate(${Math.atan2(e.y-p.y,e.x-p.x)}rad)">➜</i></span>`;
     }
     if(directionHtml!==this.directionsHtml){this.directionsHtml=directionHtml;directions.innerHTML=directionHtml;}

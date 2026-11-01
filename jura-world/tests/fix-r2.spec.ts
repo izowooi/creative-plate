@@ -89,7 +89,7 @@ test('B22 e2e: bosses and elites use the R6 short white tint, flashes can be dis
     await page.evaluate(()=>window.__ANI_DEBUG__.advance(.0834));expect((await page.evaluate(()=>window.__ANI_DEBUG__.getState().enemyDetails[0])).flash).toBe(0);
   }
   await page.locator('[data-pause]').click();await page.locator('[data-settings]').click();await page.getByLabel('피격 플래시',{exact:true}).uncheck();await page.locator('[data-close]').click();await page.locator('[data-resume]').click();
-  await page.evaluate(()=>{const d=window.__ANI_DEBUG__;d.advance(.12);d.damageEnemies(1);d.advance(0);});expect((await page.evaluate(()=>window.__ANI_DEBUG__.getState().enemyDetails[0])).tintFill).toBe(false);expect((await page.evaluate(()=>window.__ANI_DEBUG__.getState().enemyDetails[0])).tint).toBe(0xffead5);
+  await page.evaluate(()=>{const d=window.__ANI_DEBUG__;d.advance(.12);d.damageEnemies(1);d.advance(0);});expect((await page.evaluate(()=>window.__ANI_DEBUG__.getState().enemyDetails[0])).tintFill).toBe(false);expect((await page.evaluate(()=>window.__ANI_DEBUG__.getState().enemyDetails[0])).tint).toBe(0xffc9a0);
 });
 
 test('B24 / luck e2e: four mobile cards fit 390x844 and all icons are decoded at insertion',async({page})=>{

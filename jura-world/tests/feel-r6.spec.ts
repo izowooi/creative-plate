@@ -32,7 +32,7 @@ test('R6 hit flash: 70ms white, 120ms retrigger gate, weak tint, pooled spawn re
   expect(r.reset).toEqual({flash:0,cooldown:0,x:0,y:0,time:0,knockCooldown:0,fill:false,flipped:null});
   // Reload the persisted weak-flash setting (the bootstrap keeps only initial lowSpec/reduced settings).
   await page.locator('[data-pause]').click();await page.locator('.pause [data-settings]').click();await page.getByLabel('피격 플래시',{exact:true}).uncheck();await page.locator('[data-close]').click();await page.locator('[data-resume]').click();
-  const weak=await page.evaluate(()=>{const g=(window as any).__GAME.scene.getScene('Game'),e=g.enemies.pool.items.find((e:any)=>e.active);g.combat.damage(e,1);g.enemies.render();return {fill:e.sprite.tintFill,tint:e.sprite.tintTopLeft};});expect(weak.fill).toBe(false);expect(weak.tint).toBe(0xffead5);
+  const weak=await page.evaluate(()=>{const g=(window as any).__GAME.scene.getScene('Game'),e=g.enemies.pool.items.find((e:any)=>e.active);g.combat.damage(e,1);g.enemies.render();return {fill:e.sprite.tintFill,tint:e.sprite.tintTopLeft};});expect(weak.fill).toBe(false);expect(weak.tint).toBe(0xffc9a0);
 });
 
 test('R6 weapon impacts push normals, half elites and 5% bosses; projectile has no push',async({page})=>{

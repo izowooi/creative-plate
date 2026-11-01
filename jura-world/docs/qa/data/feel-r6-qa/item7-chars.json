@@ -1,0 +1,211 @@
+{
+  "chars": [
+    {
+      "id": "anni",
+      "idle": {
+        "h": 64,
+        "w": 43.4,
+        "shadowY": 22,
+        "shadowScale": 1,
+        "spriteY": 0,
+        "shadowDispW": 36
+      },
+      "dirs": {
+        "right": {
+          "flipX": true,
+          "tex": "move_anni",
+          "frame": 6,
+          "anim": "move_anni",
+          "dx": 1
+        },
+        "left": {
+          "flipX": false,
+          "tex": "move_anni",
+          "frame": 6,
+          "anim": "move_anni",
+          "dx": -1
+        }
+      }
+    },
+    {
+      "id": "mongi",
+      "idle": {
+        "h": 64,
+        "w": 40.7,
+        "shadowY": 22,
+        "shadowScale": 1,
+        "spriteY": 0,
+        "shadowDispW": 36
+      },
+      "dirs": {
+        "right": {
+          "flipX": true,
+          "tex": "move_mongi",
+          "frame": 6,
+          "anim": "move_mongi",
+          "dx": 1
+        },
+        "left": {
+          "flipX": false,
+          "tex": "move_mongi",
+          "frame": 6,
+          "anim": "move_mongi",
+          "dx": -1
+        }
+      }
+    },
+    {
+      "id": "blue",
+      "idle": {
+        "h": 64,
+        "w": 46.5,
+        "shadowY": 22,
+        "shadowScale": 1,
+        "spriteY": 0,
+        "shadowDispW": 36
+      },
+      "dirs": {
+        "right": {
+          "flipX": true,
+          "tex": "move_blue",
+          "frame": 6,
+          "anim": "move_blue",
+          "dx": 1
+        },
+        "left": {
+          "flipX": false,
+          "tex": "move_blue",
+          "frame": 6,
+          "anim": "move_blue",
+          "dx": -1
+        }
+      }
+    },
+    {
+      "id": "mickey",
+      "idle": {
+        "h": 64,
+        "w": 47,
+        "shadowY": 22,
+        "shadowScale": 1,
+        "spriteY": 0,
+        "shadowDispW": 36
+      },
+      "dirs": {
+        "right": {
+          "flipX": true,
+          "tex": "move_mickey",
+          "frame": 6,
+          "anim": "move_mickey",
+          "dx": 1
+        },
+        "left": {
+          "flipX": false,
+          "tex": "move_mickey",
+          "frame": 6,
+          "anim": "move_mickey",
+          "dx": -1
+        }
+      }
+    },
+    {
+      "id": "ari",
+      "idle": {
+        "h": 35.2,
+        "w": 45.9,
+        "shadowY": 11,
+        "shadowScale": 0.5,
+        "spriteY": -3.5,
+        "shadowDispW": 18
+      },
+      "dirs": {
+        "right": {
+          "flipX": false,
+          "tex": "move_ari",
+          "frame": 15,
+          "anim": "move_ari",
+          "dx": 1
+        },
+        "left": {
+          "flipX": true,
+          "tex": "move_ari",
+          "frame": 8,
+          "anim": "move_ari",
+          "dx": -1
+        }
+      }
+    },
+    {
+      "id": "lucy",
+      "idle": {
+        "h": 64,
+        "w": 43.9,
+        "shadowY": 22,
+        "shadowScale": 1,
+        "spriteY": 0,
+        "shadowDispW": 36
+      },
+      "dirs": {
+        "right": {
+          "flipX": true,
+          "tex": "move_lucy",
+          "frame": 6,
+          "anim": "move_lucy",
+          "dx": 1
+        },
+        "left": {
+          "flipX": false,
+          "tex": "move_lucy",
+          "frame": 6,
+          "anim": "move_lucy",
+          "dx": -1
+        }
+      }
+    },
+    {
+      "id": "mao",
+      "idle": {
+        "h": 64,
+        "w": 48.7,
+        "shadowY": 22,
+        "shadowScale": 1,
+        "spriteY": 0,
+        "shadowDispW": 36
+      },
+      "dirs": {
+        "right": {
+          "flipX": true,
+          "tex": "move_mao",
+          "frame": 6,
+          "anim": "move_mao",
+          "dx": 1
+        },
+        "left": {
+          "flipX": false,
+          "tex": "move_mao",
+          "frame": 6,
+          "anim": "move_mao",
+          "dx": -1
+        }
+      }
+    }
+  ],
+  "charLogs": [
+    {
+      "t": "warning",
+      "m": "[.WebGL-0x10400439c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "t": "warning",
+      "m": "[.WebGL-0x1040043ea00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "t": "warning",
+      "m": "[.WebGL-0x1040043ea00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "t": "warning",
+      "m": "[.WebGL-0x1040043ea00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+    }
+  ]
+}
