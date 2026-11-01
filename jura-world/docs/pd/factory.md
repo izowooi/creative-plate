@@ -44,7 +44,7 @@ flowchart LR
 | Higgsfield CLI·MCP | 디자이너: BGM·효과음(Seed Audio, Sonilo Music) |
 | Playwright | 프로그래머·QA: 자동 플레이 테스트, 화면 캡처 |
 | gh CLI | PD: 커밋·푸시, 저장소 관리(비공개 전환) |
-| Cloudflare CLI (`cf`, `wrangler`) | PD: Workers 배포, 커스텀 도메인, Access(소유자 전용 차단) |
+| Cloudflare CLI (`cf`, `wrangler`) | PD: Workers 배포, 커스텀 도메인, Access(접근 정책, 현재 전체 공개) |
 
 ## 공정 순서와 검문소
 
@@ -54,7 +54,7 @@ flowchart LR
 | 2 | 기획(GDD, 데이터, 에셋 요청서) → 독립 검토 | sol → gemini | 비전 문서와 일치, 독창성 규칙 준수, JSON 유효 |
 | 3 | 에셋 제작 / 기획 구현·통합 (병렬) | sol ×2 | manifest 완성, 빌드와 e2e 통과 |
 | 4 | QA 플레이 → 버그 수정 반복 | sonnet → sol | 막히는 버그 0, 15분 클리어 가능, 콘솔 에러 0 |
-| 5 | 배포 | PD | Access 차단 확인, 실제 도메인에서 플레이 |
+| 5 | 배포 | PD | Access 정책 의도대로 동작 확인, 실제 도메인에서 플레이 |
 
 ## 사람과의 접점
 

@@ -21,12 +21,13 @@ TROT = 'cute trotting walk in place on four legs, facing the same direction'
 HOVER = 'hovering in place, wings flapping, gentle bobbing, facing the same direction'
 WADDLE = 'slow heavy waddling walk in place, facing the same direction'
 
+# 정면을 보는 캐릭터는 rotateSprite(카메라 -45도)로 만든 3/4 측면 정지 이미지(side.png)에서 걷기를 만든다.
 # id: (원본 경로, 동작 프롬프트, 원본이 바라보는 방향 right|left|front, 내보낼 스프라이트 크기)
 TARGETS = {
     'anni': ('characters/anni/sprite.png', WALK, 'left', 192),
-    'mongi': ('characters/mongi/sprite.png', WALK, 'left', 192),
-    'blue': ('characters/blue/sprite.png', WALK, 'front', 192),
-    'mickey': ('characters/mickey/sprite.png', WALK, 'front', 192),
+    'mongi': ('characters/mongi/side.png', WALK, 'left', 192),
+    'blue': ('characters/blue/side.png', WALK, 'left', 192),
+    'mickey': ('characters/mickey/side.png', WALK, 'left', 192),
     'lucy': ('characters/lucy/sprite.png', WALK, 'left', 192),
     'mao': ('characters/mao/sprite.png', WALK, 'left', 192),
     'ari': ('characters/ari/sprite.png', HOVER, 'front', 192),
@@ -88,7 +89,7 @@ def generate(tid):
         m = Mcp()
         job = m.tool('animateSprite', {'requestBody': {
             'initial_image': image, 'motion_prompt': prompt, 'model': 'hydra', 'duration': 3, 'frames': 16,
-            'frame_size': size, 'loop': True, 'gif': True, 'image_type': 'sprite', 'request_id': f'jura-move-v1-{tid}'}})
+            'frame_size': size, 'loop': True, 'gif': True, 'image_type': 'sprite', 'request_id': f'jura-move-v1-{tid}' if os.path.basename(src) == 'sprite.png' else f'jura-move-v2-{tid}'}})
         while job['status'] not in ('succeeded', 'failed', 'canceled'):
             job = m.tool('getApiJob', {'id': job['id'], 'wait': 55})
         json.dump(job, open(os.path.join(raw, 'job.json'), 'w'), indent=1)

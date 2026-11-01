@@ -49,7 +49,7 @@ export function validateData(d: GameData): GameData {
     if (w.evolution) { scaling(w.evolution.scaling); if (w.evolution.minSeconds !== undefined) check(finite(w.evolution.minSeconds), 'evolution time'); if (w.evolution.id) { check(!evoIds.has(w.evolution.id) && !d.weapons.some(x=>x.id===w.evolution!.id), 'evolution id'); evoIds.add(w.evolution.id); } }
     if (w.evolution) { check(d.passives.some(p => p.id === w.evolution!.passiveId) && patterns.includes(w.evolution.pattern), `evolution ${w.id}`); level(w.evolution.stats); }
   }
-  for (const c of d.characters) { check(d.weapons.some(w => w.id === c.weapon), `character weapon ${c.id}`); modifier(c.modifier); unlock(c.unlock); }
+  for (const c of d.characters) { check(d.weapons.some(w => w.id === c.weapon), `character weapon ${c.id}`); check(c.displayScale === undefined || c.displayScale > 0 && c.displayScale <= 2, `character displayScale ${c.id}`); modifier(c.modifier); unlock(c.unlock); }
   for (const p of d.passives) { check(p.levels.length, `passive ${p.id}`); p.levels.forEach(modifier); }
   for (const e of d.enemies) for (const k of ['hp', 'speed', 'damage', 'radius', 'xp'] as const) check(finite(e[k]) && (k !== 'radius' && k !== 'hp' || e[k] > 0), `enemy ${e.id}.${k}`);
   for (const e of d.enemies) {

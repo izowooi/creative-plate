@@ -77,7 +77,7 @@ export class Pause extends Phaser.Scene {
     this.ui.querySelector('[data-settings]')!.addEventListener('click',()=>utility(this,'Settings'));this.ui.querySelector('[data-codex]')!.addEventListener('click',()=>utility(this,'Codex'));
     bindUtilityEscape(this,()=>{if(this.confirm){this.confirm=false;this.ui.querySelector<HTMLElement>('[data-end-confirm]')!.hidden=true;this.ui.querySelector<HTMLElement>('[data-title]')!.focus();return;}if(!g.pauseReasons.has('rotation') && !g.pauseReasons.has('resize'))g.resumePlay();});this.input.keyboard!.on('keydown-P',(event:KeyboardEvent)=>{if(!event.repeat)g.resumePlay();});this.update();
   }
-  update():void{if(!this.ui)return;const changing=viewport.settling,rotated=this.target.pauseReasons.has('rotation')||this.target.pauseReasons.has('resize');this.ui.querySelector('[data-pause-message]')!.textContent=changing?'화면을 맞추고 있어요':rotated?'화면이 바뀌었어요':this.target.pauseReasons.has('hidden')?'돌아오셨군요. 준비되면 계속해요.':'';this.ui.querySelector<HTMLButtonElement>('[data-resume]')!.disabled=changing||viewport.pointers.size>0||document.hidden;}
+  update():void{if(!this.ui)return;const changing=viewport.settling,rotated=this.target.pauseReasons.has('rotation')||this.target.pauseReasons.has('resize');this.ui.querySelector('[data-pause-message]')!.textContent=changing?'화면을 맞추고 있어요':rotated?'화면이 바뀌었어요':this.target.pauseReasons.has('hidden')?'돌아오셨군요. 준비되면 계속해요.':'';this.ui.querySelector<HTMLButtonElement>('[data-resume]')!.disabled=changing||document.hidden;}
 }
 export class Revive extends Phaser.Scene {
   constructor(){super('Revive');}

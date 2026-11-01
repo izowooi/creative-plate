@@ -24,8 +24,8 @@ export interface Enemy extends SpatialEntity { sprite: Phaser.GameObjects.Sprite
 interface Hazard { active: boolean; x: number; y: number; vx: number; vy: number; radius: number; life: number; damage: number; sprite: Phaser.GameObjects.Image }
 export const normalDifficulty: Difficulty={id:'normal',name:'보통',enemyHpMultiplier:1,enemyDamageMultiplier:1,enemySpeedMultiplier:1,spawnMultiplier:1,bonusRevivals:0};
 export function createPlayer(scene: Phaser.Scene, character: CharacterData, stats: Stats): Player {
-  const key=texture(scene,[`character_${character.id}_base`,`character_${character.id}_sprite`],'friend');
-  const sprite=scene.add.sprite(0,0,key).setDepth(5), h=displayHeight(64,44);
+  const key=texture(scene,[`character_${character.id}_side`,`character_${character.id}_base`,`character_${character.id}_sprite`],'friend');
+  const sprite=scene.add.sprite(0,0,key).setDepth(5), h=displayHeight(64,44)*(character.displayScale ?? 1);
   sprite.setDisplaySize(h*sprite.width/sprite.height,h); if (key==='friend') sprite.setTint(character.color);
   return {x:0,y:0,radius:16,hp:stats.maxHp,stats,sprite,invulnerability:0,revivalsUsed:0};
 }

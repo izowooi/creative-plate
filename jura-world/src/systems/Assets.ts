@@ -32,8 +32,8 @@ export function loadAssets(scene: Phaser.Scene): void {
     else if (row.type==='atlas') { const json=row.atlasPath ?? row.dataPath ?? row.path.replace(/\.[^.]+$/,'.json'); if (safePath(json) && present(json)) scene.load.atlas(row.key,path,assetPath(json)); }
     else scene.load.image(row.key,path);
   }
-  for (const id of ['anni','mongi','blue','mickey','ari','lucy','mao']) for (const pose of ['sprite','base','hurt','win','portrait']) {
-    const path=`characters/${id}/${pose}.png`, key=pose==='sprite' || pose==='base' ? `character_${id}_${pose}` : pose==='portrait' ? `portrait_${id}`:`character_${id}_${pose}`;
+  for (const id of ['anni','mongi','blue','mickey','ari','lucy','mao']) for (const pose of ['sprite','base','side','hurt','win','portrait']) {
+    const path=`characters/${id}/${pose}.png`, key=pose==='sprite' || pose==='base' || pose==='side' ? `character_${id}_${pose}` : pose==='portrait' ? `portrait_${id}`:`character_${id}_${pose}`;
     if (!assetEntries.some(e=>e.key===key) && present(path)) scene.load.image(key,assetPath(path));
   }
 }

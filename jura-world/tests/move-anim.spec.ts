@@ -26,19 +26,19 @@ for(const size of [{width:1280,height:720},{width:390,height:844}])for(const id 
     },Object.keys(sheets));
     for(const sheet of loaded){expect(sheet.loaded,sheet.id).toBe(true);expect(sheet.frames).toBe(16);expect(sheet.rate).toBeCloseTo(16/1.1);}
     const idle=await player(page);expect(idle.radius).toBe(16);
-    expect(idle.key).toBe(id==='ari'?'move_ari':`character_${id}_base`);
+    const idleKey=id==='ari'?'move_ari':['mongi','blue','mickey'].includes(id)?`character_${id}_side`:`character_${id}_base`;expect(idle.key).toBe(idleKey);
     await page.keyboard.down('ArrowRight');await expect.poll(async()=>(await player(page)).key).toBe(`move_${id}`);
     const moving=await player(page);await expect.poll(async()=>(await player(page)).frame).not.toBe(moving.frame);
     expect(moving.rotation).toBe(0);expect(moving.radius).toBe(idle.radius);
     expect(Math.abs(moving.height-idle.height)/idle.height).toBeLessThanOrEqual(.100001);
-    expect(moving.height*await page.evaluate(()=>window.__ANI_DEBUG__.getState().layout.camera.zoom)).toBeGreaterThanOrEqual(size.width===1280?64:44);
-    expect(moving.flip).toBe(['anni','mongi','lucy','mao'].includes(id));
-    if(id!=='ari')expect(moving.offset).toBe(0);else expect(moving.offset).toBeGreaterThanOrEqual(-11);
+    expect(moving.height*await page.evaluate(()=>window.__ANI_DEBUG__.getState().layout.camera.zoom)).toBeGreaterThanOrEqual((size.width===1280?64:44)*(id==='ari'?.5:1));
+    expect(moving.flip).toBe(['anni','mongi','blue','mickey','lucy','mao'].includes(id));
+    if(id!=='ari')expect(moving.offset).toBe(0);else expect(moving.offset).toBeGreaterThanOrEqual(-11*.5);
     if(id==='anni'){
       await page.evaluate(()=>{for(const [id,x,y]of [['otter',-130,40],['lamb',120,70],['mole',-80,-110],['raccoon',130,-100]] as const)window.__ANI_DEBUG__.spawnEnemy(id,x,y);});
       await page.waitForTimeout(150);await page.screenshot({path:`test-results/move-anim/moving-${size.width}x${size.height}.png`});
     }
-    await page.keyboard.up('ArrowRight');await expect.poll(async()=>(await player(page)).key).toBe(id==='ari'?'move_ari':`character_${id}_base`);
+    await page.keyboard.up('ArrowRight');await expect.poll(async()=>(await player(page)).key).toBe(idleKey);
     const stopped=await player(page);expect(stopped.playing).toBe(id==='ari');
     if(id==='ari'){await expect.poll(async()=>(await player(page)).frame).not.toBe(stopped.frame);}
     else expect(Math.abs(moving.height-stopped.height)/stopped.height).toBeLessThanOrEqual(.100001);
@@ -57,7 +57,7 @@ for(const size of [{width:1280,height:720},{width:390,height:844}])for(const id 
       return a.frames.map((f:any)=>opaque(sheet.get(f.textureFrame))/base);
     });
     // For hover, idle already uses the sheet; its nominal static height follows the same viewport rule.
-    const nominal=id==='ari'?await page.evaluate(()=>{const v=window.__ANI_DEBUG__.getState().layout;return v.mode==='desktop'?64:Math.max(64,44/v.camera.zoom);}):idle.height;
+    const nominal=id==='ari'?await page.evaluate(()=>{const v=window.__ANI_DEBUG__.getState().layout;return (v.mode==='desktop'?64:Math.max(64,44/v.camera.zoom))*.5;}):idle.height;
     for(const fraction of heights)expect(Math.abs(fraction*moving.height/nominal-1)).toBeLessThanOrEqual(.1);
   });
 }

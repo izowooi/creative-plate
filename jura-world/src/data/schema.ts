@@ -4,7 +4,7 @@ export type Stats = Record<Stat, number>;
 export interface Modifier { add?: Partial<Stats>; multiply?: Partial<Stats> }
 export const patterns = ['projectile', 'directional', 'orbit', 'aura', 'area_drop', 'boomerang', 'bounce', 'chain', 'melee_arc'] as const;
 export type Pattern = typeof patterns[number];
-export interface CharacterData { id: string; name: string; animal: string; color: number; weapon: string; modifier: Modifier; trait?: string; quote?: string; unlock?: UnlockCondition }
+export interface CharacterData { id: string; name: string; animal: string; color: number; weapon: string; modifier: Modifier; trait?: string; quote?: string; unlock?: UnlockCondition; displayScale?: number }
 export interface WeaponLevel { damage: number; cooldown: number; speed: number; duration: number; amount: number; radius: number; range: number; pierce: number }
 export interface WeaponBonuses { soloRepeat?: { maxRepeats: number; damageFraction: number }; bonusDamageScaling?: Partial<Record<'amount' | 'duration' | 'projectileSpeed', number>> }
 export interface WeaponData extends WeaponBonuses { id: string; name: string; icon: string; color: number; pattern: Pattern; levels: WeaponLevel[]; description?: string; scaling?: ScalingFlags; hitIntervalSeconds?: number; soloRepeat?: { maxRepeats: number; damageFraction: number }; evolution?: WeaponBonuses & { id?: string; description?: string; minSeconds?: number; scaling?: ScalingFlags; passiveId: string; name: string; pattern: Pattern; stats: WeaponLevel } }

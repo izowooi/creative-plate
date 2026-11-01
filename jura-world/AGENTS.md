@@ -5,7 +5,7 @@
 ## 프로젝트
 
 - 애니팡 캐릭터로 만드는 **개인 소장용 서바이벌(survivors-like) 팬 게임**. 웹 브라우저용.
-- 배포: `https://as.zowoo.uk`, `https://anisurvivor.zowoo.uk` (Cloudflare Workers 정적 에셋 + Cloudflare Access로 지정한 사람만 접근).
+- 배포: `https://as.zowoo.uk`, `https://anisurvivor.zowoo.uk` (Cloudflare Workers 정적 에셋. Cloudflare Access 앱은 남아 있지만 2026-11-01부터 모두에게 공개 정책으로 열려 있다).
 - 스택: Phaser 3.90 + Vite + TypeScript. 정적 빌드 결과(`dist/`)만 배포한다.
 
 ## 팀 구조 (사람 = 사용자, PD = Claude Opus 5.5)

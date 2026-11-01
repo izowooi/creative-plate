@@ -28,11 +28,11 @@
  },
  "blue": {
   "file": "assets/anim/blue_move.webp",
-  "frameWidth": 182,
-  "frameHeight": 214,
+  "frameWidth": 160,
+  "frameHeight": 202,
   "frames": 16,
   "columns": 4,
-  "facing": "front",
+  "facing": "left",
   "kind": "walk"
  },
  "boar": {
@@ -127,11 +127,11 @@
  },
  "mickey": {
   "file": "assets/anim/mickey_move.webp",
-  "frameWidth": 182,
-  "frameHeight": 200,
+  "frameWidth": 166,
+  "frameHeight": 204,
   "frames": 16,
   "columns": 4,
-  "facing": "front",
+  "facing": "left",
   "kind": "walk"
  },
  "mole": {
@@ -145,8 +145,8 @@
  },
  "mongi": {
   "file": "assets/anim/mongi_move.webp",
-  "frameWidth": 162,
-  "frameHeight": 210,
+  "frameWidth": 140,
+  "frameHeight": 204,
   "frames": 16,
   "columns": 4,
   "facing": "left",
