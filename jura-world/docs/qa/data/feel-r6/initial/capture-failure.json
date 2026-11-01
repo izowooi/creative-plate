@@ -1,0 +1,3633 @@
+{
+  "layout": {
+    "width": 1280,
+    "height": 720,
+    "left": 0,
+    "top": 0,
+    "mode": "desktop",
+    "safe": {
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "left": 0
+    },
+    "padding": 24,
+    "camera": {
+      "x": 0,
+      "y": 0,
+      "width": 1280,
+      "height": 720,
+      "zoom": 1,
+      "worldWidth": 1280,
+      "worldHeight": 720
+    }
+  },
+  "settling": false,
+  "pauseReasons": [],
+  "camera": {
+    "x": 0,
+    "y": 0,
+    "width": 1280,
+    "height": 720,
+    "zoom": 1,
+    "worldWidth": 1280,
+    "worldHeight": 720,
+    "centerX": 1219.9821913802132,
+    "centerY": -2366.463428266007
+  },
+  "swarmMode": true,
+  "modeSpeed": 1.25,
+  "spawnDensity": 1.5,
+  "autopilot": true,
+  "damageNumbers": [],
+  "display": {
+    "player": 64,
+    "enemies": [
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 44
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 44
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 44
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 44
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 44
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 44
+      },
+      {
+        "role": "normal",
+        "size": 44
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 44
+      },
+      {
+        "role": "normal",
+        "size": 44
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 44
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 44
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 44
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 44
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 44
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 44
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 44
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 44
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 44
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 44
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 44
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 44
+      },
+      {
+        "role": "normal",
+        "size": 44
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 44
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 44
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 44
+      },
+      {
+        "role": "normal",
+        "size": 44
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 44
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 44
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 44
+      },
+      {
+        "role": "normal",
+        "size": 44
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 44
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 44
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 44
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 44
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 44
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 44
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 44
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 44
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 44
+      },
+      {
+        "role": "normal",
+        "size": 44
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 44
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 44
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 47.34704538034607
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 44
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 46.732829444627015
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 54
+      },
+      {
+        "role": "normal",
+        "size": 44
+      },
+      {
+        "role": "normal",
+        "size": 57.260235947258856
+      }
+    ],
+    "gems": [
+      {
+        "value": 7,
+        "size": 18
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 17,
+        "size": 24
+      },
+      {
+        "value": 2,
+        "size": 14
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 9,
+        "size": 18
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 2,
+        "size": 14
+      },
+      {
+        "value": 2,
+        "size": 14
+      },
+      {
+        "value": 2,
+        "size": 14
+      },
+      {
+        "value": 5,
+        "size": 18
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 20,
+        "size": 24
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 2,
+        "size": 14
+      },
+      {
+        "value": 2,
+        "size": 14
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 2,
+        "size": 14
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 2,
+        "size": 14
+      },
+      {
+        "value": 2,
+        "size": 14
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 10,
+        "size": 24
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 6,
+        "size": 18
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 7,
+        "size": 18
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 11,
+        "size": 18
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 2,
+        "size": 14
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 5,
+        "size": 14
+      },
+      {
+        "value": 13,
+        "size": 24
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 2,
+        "size": 14
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 2,
+        "size": 14
+      },
+      {
+        "value": 2,
+        "size": 14
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 2,
+        "size": 14
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 2,
+        "size": 14
+      },
+      {
+        "value": 8,
+        "size": 14
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 2,
+        "size": 14
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 2,
+        "size": 14
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 5,
+        "size": 18
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 2,
+        "size": 14
+      },
+      {
+        "value": 14,
+        "size": 18
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 2,
+        "size": 14
+      },
+      {
+        "value": 2,
+        "size": 14
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 4,
+        "size": 18
+      },
+      {
+        "value": 2,
+        "size": 14
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 2,
+        "size": 14
+      },
+      {
+        "value": 2,
+        "size": 14
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 2,
+        "size": 14
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 2,
+        "size": 14
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 2,
+        "size": 14
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 2,
+        "size": 14
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 2,
+        "size": 14
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 2,
+        "size": 14
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 2,
+        "size": 14
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 2,
+        "size": 14
+      },
+      {
+        "value": 2,
+        "size": 14
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 2,
+        "size": 14
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 2,
+        "size": 14
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 2,
+        "size": 14
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 2,
+        "size": 14
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 2,
+        "size": 14
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 3,
+        "size": 18
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 1,
+        "size": 14
+      },
+      {
+        "value": 3,
+        "size": 18
+      }
+    ],
+    "pickups": [
+      {
+        "kind": "bomb",
+        "size": 32
+      },
+      {
+        "kind": "coin",
+        "size": 18
+      },
+      {
+        "kind": "heal",
+        "size": 28
+      },
+      {
+        "kind": "heal",
+        "size": 28
+      },
+      {
+        "kind": "magnet",
+        "size": 32
+      },
+      {
+        "kind": "coin",
+        "size": 18
+      },
+      {
+        "kind": "coin",
+        "size": 18
+      },
+      {
+        "kind": "heal",
+        "size": 28
+      },
+      {
+        "kind": "heal",
+        "size": 28
+      },
+      {
+        "kind": "coin",
+        "size": 18
+      },
+      {
+        "kind": "coin",
+        "size": 18
+      },
+      {
+        "kind": "coin",
+        "size": 18
+      },
+      {
+        "kind": "coin",
+        "size": 18
+      },
+      {
+        "kind": "heal",
+        "size": 28
+      },
+      {
+        "kind": "coin",
+        "size": 18
+      },
+      {
+        "kind": "coin",
+        "size": 18
+      },
+      {
+        "kind": "heal",
+        "size": 28
+      },
+      {
+        "kind": "coin",
+        "size": 18
+      },
+      {
+        "kind": "coin",
+        "size": 18
+      },
+      {
+        "kind": "coin",
+        "size": 18
+      },
+      {
+        "kind": "coin",
+        "size": 18
+      },
+      {
+        "kind": "heal",
+        "size": 28
+      },
+      {
+        "kind": "heal",
+        "size": 28
+      },
+      {
+        "kind": "coin",
+        "size": 18
+      },
+      {
+        "kind": "coin",
+        "size": 18
+      },
+      {
+        "kind": "heal",
+        "size": 28
+      },
+      {
+        "kind": "coin",
+        "size": 18
+      },
+      {
+        "kind": "coin",
+        "size": 18
+      },
+      {
+        "kind": "heal",
+        "size": 28
+      },
+      {
+        "kind": "heal",
+        "size": 28
+      },
+      {
+        "kind": "magnet",
+        "size": 32
+      },
+      {
+        "kind": "magnet",
+        "size": 32
+      },
+      {
+        "kind": "heal",
+        "size": 28
+      },
+      {
+        "kind": "heal",
+        "size": 28
+      },
+      {
+        "kind": "magnet",
+        "size": 32
+      },
+      {
+        "kind": "magnet",
+        "size": 32
+      },
+      {
+        "kind": "heal",
+        "size": 28
+      },
+      {
+        "kind": "bomb",
+        "size": 32
+      },
+      {
+        "kind": "bomb",
+        "size": 32
+      },
+      {
+        "kind": "bomb",
+        "size": 32
+      },
+      {
+        "kind": "coin",
+        "size": 18
+      },
+      {
+        "kind": "coin",
+        "size": 18
+      },
+      {
+        "kind": "heal",
+        "size": 28
+      },
+      {
+        "kind": "coin",
+        "size": 18
+      },
+      {
+        "kind": "coin",
+        "size": 18
+      },
+      {
+        "kind": "coin",
+        "size": 18
+      },
+      {
+        "kind": "heal",
+        "size": 28
+      },
+      {
+        "kind": "coin",
+        "size": 18
+      },
+      {
+        "kind": "coin",
+        "size": 18
+      },
+      {
+        "kind": "coin",
+        "size": 18
+      },
+      {
+        "kind": "magnet",
+        "size": 32
+      },
+      {
+        "kind": "heal",
+        "size": 28
+      },
+      {
+        "kind": "coin",
+        "size": 18
+      },
+      {
+        "kind": "coin",
+        "size": 18
+      },
+      {
+        "kind": "heal",
+        "size": 28
+      },
+      {
+        "kind": "magnet",
+        "size": 32
+      },
+      {
+        "kind": "coin",
+        "size": 18
+      },
+      {
+        "kind": "magnet",
+        "size": 32
+      },
+      {
+        "kind": "heal",
+        "size": 28
+      },
+      {
+        "kind": "coin",
+        "size": 18
+      },
+      {
+        "kind": "coin",
+        "size": 18
+      },
+      {
+        "kind": "coin",
+        "size": 18
+      },
+      {
+        "kind": "coin",
+        "size": 18
+      },
+      {
+        "kind": "coin",
+        "size": 18
+      },
+      {
+        "kind": "coin",
+        "size": 18
+      },
+      {
+        "kind": "coin",
+        "size": 18
+      },
+      {
+        "kind": "bomb",
+        "size": 32
+      },
+      {
+        "kind": "heal",
+        "size": 28
+      },
+      {
+        "kind": "heal",
+        "size": 28
+      },
+      {
+        "kind": "bomb",
+        "size": 32
+      },
+      {
+        "kind": "coin",
+        "size": 18
+      },
+      {
+        "kind": "coin",
+        "size": 18
+      },
+      {
+        "kind": "coin",
+        "size": 18
+      },
+      {
+        "kind": "coin",
+        "size": 18
+      },
+      {
+        "kind": "coin",
+        "size": 18
+      },
+      {
+        "kind": "coin",
+        "size": 18
+      },
+      {
+        "kind": "coin",
+        "size": 18
+      },
+      {
+        "kind": "heal",
+        "size": 28
+      },
+      {
+        "kind": "coin",
+        "size": 18
+      },
+      {
+        "kind": "bomb",
+        "size": 32
+      },
+      {
+        "kind": "coin",
+        "size": 18
+      },
+      {
+        "kind": "coin",
+        "size": 18
+      },
+      {
+        "kind": "coin",
+        "size": 18
+      },
+      {
+        "kind": "coin",
+        "size": 18
+      },
+      {
+        "kind": "coin",
+        "size": 18
+      },
+      {
+        "kind": "coin",
+        "size": 18
+      },
+      {
+        "kind": "coin",
+        "size": 18
+      },
+      {
+        "kind": "coin",
+        "size": 18
+      },
+      {
+        "kind": "coin",
+        "size": 18
+      },
+      {
+        "kind": "heal",
+        "size": 28
+      },
+      {
+        "kind": "heal",
+        "size": 28
+      },
+      {
+        "kind": "coin",
+        "size": 18
+      },
+      {
+        "kind": "coin",
+        "size": 18
+      },
+      {
+        "kind": "heal",
+        "size": 28
+      },
+      {
+        "kind": "heal",
+        "size": 28
+      },
+      {
+        "kind": "heal",
+        "size": 28
+      }
+    ],
+    "decorations": [
+      {
+        "x": 1280,
+        "y": -2040
+      },
+      {
+        "x": 1638,
+        "y": -2040
+      },
+      {
+        "x": 1996,
+        "y": -2040
+      },
+      {
+        "x": 2240,
+        "y": -2040
+      },
+      {
+        "x": 358,
+        "y": -2040
+      },
+      {
+        "x": 716,
+        "y": -2040
+      },
+      {
+        "x": 960,
+        "y": -2040
+      },
+      {
+        "x": 1318,
+        "y": -1700
+      },
+      {
+        "x": 1676,
+        "y": -1700
+      },
+      {
+        "x": 1920,
+        "y": -1700
+      },
+      {
+        "x": 2278,
+        "y": -1700
+      },
+      {
+        "x": 396,
+        "y": -1700
+      },
+      {
+        "x": 640,
+        "y": -1700
+      },
+      {
+        "x": 998,
+        "y": -1700
+      },
+      {
+        "x": 1356,
+        "y": -2720
+      },
+      {
+        "x": 1600,
+        "y": -2720
+      },
+      {
+        "x": 1958,
+        "y": -2720
+      },
+      {
+        "x": 2316,
+        "y": -2720
+      },
+      {
+        "x": 320,
+        "y": -2720
+      },
+      {
+        "x": 678,
+        "y": -2720
+      },
+      {
+        "x": 1036,
+        "y": -2720
+      },
+      {
+        "x": 1280,
+        "y": -2380
+      },
+      {
+        "x": 1638,
+        "y": -2380
+      },
+      {
+        "x": 1996,
+        "y": -2380
+      },
+      {
+        "x": 2240,
+        "y": -2380
+      },
+      {
+        "x": 358,
+        "y": -2380
+      },
+      {
+        "x": 716,
+        "y": -2380
+      },
+      {
+        "x": 960,
+        "y": -2380
+      }
+    ]
+  },
+  "scene": "Game",
+  "characterId": "anni",
+  "difficulty": "challenge",
+  "bossStarted": false,
+  "bossElapsedSeconds": 0,
+  "modal": "",
+  "storedChest": false,
+  "coins": 826,
+  "resources": {
+    "reroll": 2,
+    "skip": 1,
+    "banish": 1
+  },
+  "lowSpec": false,
+  "hazards": 0,
+  "enemyDetails": [
+    {
+      "id": "raccoon",
+      "generation": 8836,
+      "hp": 21.599999999999998,
+      "maxHp": 21.599999999999998,
+      "flash": 0,
+      "flashCooldown": 0,
+      "knockX": 0,
+      "knockY": 0,
+      "knockTime": 0,
+      "tintFill": false,
+      "tint": 16777215,
+      "damage": 7.199999999999999,
+      "speed": 58.905274999999634,
+      "role": "normal",
+      "state": "chase",
+      "heading": 0,
+      "x": 1702.6459907538203,
+      "y": -2911.6719183007826
+    },
+    {
+      "id": "boar",
+      "generation": 8157,
+      "hp": 16.39999999999999,
+      "maxHp": 74.39999999999999,
+      "flash": 0,
+      "flashCooldown": 0,
+      "knockX": 0,
+      "knockY": 0,
+      "knockTime": 0,
+      "tintFill": false,
+      "tint": 16777215,
+      "damage": 12,
+      "speed": 74.66456249999963,
+      "role": "normal",
+      "state": "rest",
+      "heading": -2.374148793437035,
+      "x": 1713.7441995310405,
+      "y": -2406.246933859568
+    },
+    {
+      "id": "raccoon",
+      "generation": 8703,
+      "hp": 21.599999999999998,
+      "maxHp": 21.599999999999998,
+      "flash": 0,
+      "flashCooldown": 0,
+      "knockX": 0,
+      "knockY": 0,
+      "knockTime": 0,
+      "tintFill": false,
+      "tint": 16777215,
+      "damage": 7.199999999999999,
+      "speed": 58.89097499999964,
+      "role": "normal",
+      "state": "chase",
+      "heading": 0,
+      "x": 873.8828639967946,
+      "y": -2688.584166283966
+    },
+    {
+      "id": "bee",
+      "generation": 8585,
+      "hp": 26.4,
+      "maxHp": 26.4,
+      "flash": 0,
+      "flashCooldown": 0,
+      "knockX": 0,
+      "knockY": 0,
+      "knockTime": 0,
+      "tintFill": false,
+      "tint": 16777215,
+      "damage": 8.4,
+      "speed": 101.9019374999994,
+      "role": "normal",
+      "state": "chase",
+      "heading": 3.06296754171862,
+      "x": 2115.5940031553905,
+      "y": -2711.2277281949664
+    },
+    {
+      "id": "raccoon",
+      "generation": 8890,
+      "hp": 21.599999999999998,
+      "maxHp": 21.599999999999998,
+      "flash": 0,
+      "flashCooldown": 0,
+      "knockX": 0,
+      "knockY": 0,
+      "knockTime": 0,
+      "tintFill": false,
+      "tint": 16777215,
+      "damage": 7.199999999999999,
+      "speed": 58.912424999999615,
+      "role": "normal",
+      "state": "chase",
+      "heading": 0,
+      "x": 1929.8312692989318,
+      "y": -2740.3277168731547
+    },
+    {
+      "id": "boar",
+      "generation": 8756,
+      "hp": 74.39999999999999,
+      "maxHp": 74.39999999999999,
+      "flash": 0,
+      "flashCooldown": 0,
+      "knockX": 0,
+      "knockY": 0,
+      "knockTime": 0,
+      "tintFill": false,
+      "tint": 16777215,
+      "damage": 12,
+      "speed": 74.75531249999955,
+      "role": "normal",
+      "state": "telegraph",
+      "heading": -2.5769096734685846,
+      "x": 1523.570898542185,
+      "y": -2217.7552157824944
+    },
+    {
+      "id": "bee",
+      "generation": 8696,
+      "hp": 26.4,
+      "maxHp": 26.4,
+      "flash": 0,
+      "flashCooldown": 0,
+      "knockX": 0,
+      "knockY": 0,
+      "knockTime": 0,
+      "tintFill": false,
+      "tint": 16777215,
+      "damage": 8.4,
+      "speed": 101.92668749999939,
+      "role": "normal",
+      "state": "telegraph",
+      "heading": -0.459136260022468,
+      "x": 954.0380491379635,
+      "y": -2311.1547895123067
+    },
+    {
+      "id": "boar",
+      "generation": 8352,
+      "hp": 16.39999999999999,
+      "maxHp": 74.39999999999999,
+      "flash": 0,
+      "flashCooldown": 0,
+      "knockX": 0,
+      "knockY": 0,
+      "knockTime": 0,
+      "tintFill": false,
+      "tint": 16777215,
+      "damage": 12,
+      "speed": 74.6917874999996,
+      "role": "normal",
+      "state": "dash",
+      "heading": 2.9240278387859218,
+      "x": 1864.6987265635755,
+      "y": -2633.0532646503907
+    },
+    {
+      "id": "raccoon",
+      "generation": 8530,
+      "hp": 21.599999999999998,
+      "maxHp": 21.599999999999998,
+      "flash": 0,
+      "flashCooldown": 0,
+      "knockX": 0,
+      "knockY": 0,
+      "knockTime": 0,
+      "tintFill": false,
+      "tint": 16777215,
+      "damage": 7.199999999999999,
+      "speed": 58.86952499999967,
+      "role": "normal",
+      "state": "chase",
+      "heading": 0,
+      "x": 1733.4121301629345,
+      "y": -2772.129399935633
+    },
+    {
+      "id": "raccoon",
+      "generation": 8932,
+      "hp": 21.599999999999998,
+      "maxHp": 21.599999999999998,
+      "flash": 0,
+      "flashCooldown": 0,
+      "knockX": 0,
+      "knockY": 0,
+      "knockTime": 0,
+      "tintFill": false,
+      "tint": 16777215,
+      "damage": 7.199999999999999,
+      "speed": 58.912424999999615,
+      "role": "normal",
+      "state": "chase",
+      "heading": 0,
+      "x": 858.8646141495543,
+      "y": -2865.878916707377
+    },
+    {
+      "id": "boar",
+      "generation": 8577,
+      "hp": 74.39999999999999,
+      "maxHp": 74.39999999999999,
+      "flash": 0,
+      "flashCooldown": 0,
+      "knockX": 0,
+      "knockY": 0,
+      "knockTime": 0,
+      "tintFill": false,
+      "tint": 16777215,
+      "damage": 12,
+      "speed": 74.72808749999956,
+      "role": "normal",
+      "state": "rest",
+      "heading": -2.4066778887170552,
+      "x": 1646.249310712167,
+      "y": -2334.635027203101
+    },
+    {
+      "id": "raccoon",
+      "generation": 8688,
+      "hp": 21.599999999999998,
+      "maxHp": 21.599999999999998,
+      "flash": 0,
+      "flashCooldown": 0,
+      "knockX": 0,
+      "knockY": 0,
+      "knockTime": 0,
+      "tintFill": false,
+      "tint": 16777215,
+      "damage": 7.199999999999999,
+      "speed": 58.89097499999964,
+      "role": "normal",
+      "state": "chase",
+      "heading": 0,
+      "x": 1883.4034456090737,
+      "y": -2998.238481383289
+    },
+    {
+      "id": "bee",
+      "generation": 8694,
+      "hp": 26.4,
+      "maxHp": 26.4,
+      "flash": 0,
+      "flashCooldown": 0,
+      "knockX": 0,
+      "knockY": 0,
+      "knockTime": 0,
+      "tintFill": false,
+      "tint": 16777215,
+      "damage": 8.4,
+      "speed": 101.92668749999939,
+      "role": "normal",
+      "state": "telegraph",
+      "heading": 1.8995736619985533,
+      "x": 1377.5403230110408,
+      "y": -2880.6089802382003
+    },
+    {
+      "id": "boar",
+      "generation": 8772,
+      "hp": 74.39999999999999,
+      "maxHp": 74.39999999999999,
+      "flash": 0,
+      "flashCooldown": 0,
+      "knockX": 0,
+      "knockY": 0,
+      "knockTime": 0,
+      "tintFill": false,
+      "tint": 16777215,
+      "damage": 12,
+      "speed": 74.75531249999955,
+      "role": "normal",
+      "state": "telegraph",
+      "heading": -2.769037545506585,
+      "x": 1861.6450843713328,
+      "y": -2179.8512767956263
+    },
+    {
+      "id": "boar",
+      "generation": 8838,
+      "hp": 74.39999999999999,
+      "maxHp": 74.39999999999999,
+      "flash": 0,
+      "flashCooldown": 0,
+      "knockX": 0,
+      "knockY": 0,
+      "knockTime": 0,
+      "tintFill": false,
+      "tint": 16777215,
+      "damage": 12,
+      "speed": 74.76438749999953,
+      "role": "normal",
+      "state": "chase",
+      "heading": 0,
+      "x": 978.904733062542,
+      "y": -2119.185686052056
+    },
+    {
+      "id": "bee",
+      "generation": 8408,
+      "hp": 26.4,
+      "maxHp": 26.4,
+      "flash": 0,
+      "flashCooldown": 0,
+      "knockX": 0,
+      "knockY": 0,
+      "knockTime": 0,
+      "tintFill": false,
+      "tint": 16777215,
+      "damage": 8.4,
+      "speed": 101.86481249999945,
+      "role": "normal",
+      "state": "telegraph",
+      "heading": -2.8401218363896024,
+      "x": 1733.5543894444904,
+      "y": -2249.9321110051324
+    },
+    {
+      "id": "boar",
+      "generation": 8841,
+      "hp": 74.39999999999999,
+      "maxHp": 74.39999999999999,
+      "flash": 0,
+      "flashCooldown": 0,
+      "knockX": 0,
+      "knockY": 0,
+      "knockTime": 0,
+      "tintFill": false,
+      "tint": 16777215,
+      "damage": 12,
+      "speed": 74.76438749999953,
+      "role": "normal",
+      "state": "chase",
+      "heading": 0,
+      "x": 1640.9131049023847,
+      "y": -2926.8374006503673
+    },
+    {
+      "id": "raccoon",
+      "generation": 8329,
+      "hp": 21.599999999999998,
+      "maxHp": 21.599999999999998,
+      "flash": 0,
+      "flashCooldown": 0,
+      "knockX": 0,
+      "knockY": 0,
+      "knockTime": 0,
+      "tintFill": false,
+      "tint": 16777215,
+      "damage": 7.199999999999999,
+      "speed": 58.84807499999968,
+      "role": "normal",
+      "state": "chase",
+      "heading": 0,
+      "x": 1518.995861030462,
+      "y": -2327.1356215796486
+    },
+    {
+      "id": "boar",
+      "generation": 8788,
+      "hp": 74.39999999999999,
+      "maxHp": 74.39999999999999,
+      "flash": 0,
+      "flashCooldown": 0,
+      "knockX": 0,
+      "knockY": 0,
+      "knockTime": 0,
+      "tintFill": false,
+      "tint": 16777215,
+      "damage": 12,
+      "speed": 74.75531249999955,
+      "role": "normal",
+      "state": "chase",
+      "heading": 0,
+      "x": 1105.584401354615,
+      "y": -2929.1214848217382
+    },
+    {
+      "id": "boar",
+      "generation": 8534,
+      "hp": 74.39999999999999,
+      "maxHp": 74.39999999999999,
+      "flash": 0,
+      "flashCooldown": 0,
+      "knockX": 0,
+      "knockY": 0,
+      "knockTime": 0,
+      "tintFill": false,
+      "tint": 16777215,
+      "damage": 12,
+      "speed": 74.71901249999958,
+      "role": "normal",
+      "state": "chase",
+      "heading": 2.3366255466636616,
+      "x": 1646.813387752596,
+      "y": -2746.4475626873696
+    }
+  ],
+  "statistics": {
+    "petal": {
+      "damage": 53452.620000000265,
+      "pops": 1828,
+      "base": 27176.100000000122,
+      "evolved": 26276.52000000018
+    },
+    "blanket": {
+      "damage": 67248.49999999999,
+      "pops": 2003,
+      "base": 67248.49999999999,
+      "evolved": 0
+    },
+    "puddle": {
+      "damage": 55948.744000000064,
+      "pops": 1365,
+      "base": 55948.744000000064,
+      "evolved": 0
+    },
+    "beach_ball": {
+      "damage": 70396.23199999981,
+      "pops": 1769,
+      "base": 70396.23199999981,
+      "evolved": 0
+    },
+    "marshmallow": {
+      "damage": 77314.09600000003,
+      "pops": 833,
+      "base": 77314.09600000003,
+      "evolved": 0
+    },
+    "pickup": {
+      "damage": 22491.96800000008,
+      "pops": 502,
+      "base": 22491.96800000008,
+      "evolved": 0
+    },
+    "glitter_string": {
+      "damage": 8061.920000000016,
+      "pops": 196,
+      "base": 8061.920000000016,
+      "evolved": 0
+    }
+  },
+  "rawXp": {
+    "dropped": 16599,
+    "collected": 16089,
+    "modified": 17222.394399998997,
+    "onGround": 510
+  },
+  "assetCount": 194,
+  "fps": 40.08755153678595,
+  "enemies": 439,
+  "projectiles": 11,
+  "gems": 191,
+  "playerStats": {
+    "maxHp": 115,
+    "recovery": 1.1,
+    "armor": 0,
+    "moveSpeed": 190,
+    "area": 1.6,
+    "projectileSpeed": 1,
+    "duration": 1,
+    "amount": 2,
+    "cooldown": 1,
+    "luck": 1.8,
+    "growth": 1.32,
+    "magnet": 165,
+    "revival": 0
+  },
+  "player": {
+    "x": 1219.9821913802132,
+    "y": -2366.463428266007,
+    "hp": 115,
+    "stats": {
+      "maxHp": 115,
+      "recovery": 1.1,
+      "armor": 0,
+      "moveSpeed": 190,
+      "area": 1.6,
+      "projectileSpeed": 1,
+      "duration": 1,
+      "amount": 2,
+      "cooldown": 1,
+      "luck": 1.8,
+      "growth": 1.32,
+      "magnet": 165,
+      "revival": 0
+    }
+  },
+  "deferredXp": 0,
+  "pendingChoices": 0,
+  "level": 59,
+  "xp": 460.39440000003157,
+  "time": 419.9999999999467,
+  "duration": 900,
+  "kills": 8496,
+  "timeScale": 1,
+  "invincible": true,
+  "paused": false,
+  "weapons": [
+    {
+      "id": "petal",
+      "level": 6,
+      "evolved": true,
+      "pattern": "chain"
+    },
+    {
+      "id": "blanket",
+      "level": 6,
+      "evolved": false,
+      "pattern": "aura"
+    },
+    {
+      "id": "puddle",
+      "level": 6,
+      "evolved": false,
+      "pattern": "area_drop"
+    },
+    {
+      "id": "beach_ball",
+      "level": 6,
+      "evolved": false,
+      "pattern": "bounce"
+    },
+    {
+      "id": "marshmallow",
+      "level": 6,
+      "evolved": false,
+      "pattern": "orbit"
+    },
+    {
+      "id": "glitter_string",
+      "level": 6,
+      "evolved": false,
+      "pattern": "chain"
+    }
+  ],
+  "passives": {
+    "sprout": 4,
+    "tea": 4,
+    "picnic": 4,
+    "basket": 4,
+    "pocket": 2,
+    "bell": 4
+  }
+}

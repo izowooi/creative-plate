@@ -15,6 +15,7 @@ import { Weapons } from '../systems/Weapons';
 import { Telemetry } from '../systems/Telemetry';
 import { steerAutopilot } from '../systems/Autopilot';
 import { RunRandom, querySeed } from '../systems/Random';
+import { chestRoll } from '../systems/ChestRewards';
 import { Spawner } from '../systems/Spawner';
 import { faceMovement, moveHeightScale, moveSheets, playMove, stopMove } from '../systems/MoveAnimations';
 import { viewport } from '../viewport';
@@ -22,16 +23,18 @@ export type PauseReason='user'|'rotation'|'resize'|'hidden'|'levelup'|'chest'|'r
 const modalReason:Record<string,PauseReason>={Pause:'user',LevelUp:'levelup',Chest:'chest',Revive:'revive'};
 export class GameScene extends Phaser.Scene {
   player!:Player;enemies!:Enemies;gems!:Gems;effects!:Effects;combat!:Combat;progression!:Progression;weapons!:Weapons;spawner!:Spawner;pickups!:Pickups;movement!:MovementInput;
-  telemetry!:Telemetry;autopilotEnabled=false;manualStep=false;random=new RunRandom();private seedOverride:number|null=null;private decorations:Phaser.GameObjects.Image[]=[];private chestEvolved=false;
+  telemetry!:Telemetry;autopilotEnabled=false;manualStep=false;random=new RunRandom();private seedOverride:number|null=null;private decorations:Phaser.GameObjects.Image[]=[];private chestEvolved=false;swarmMode=false;chestResults:Upgrade[]=[];
+  get modeSpeed():number{return this.swarmMode?1.25:1;}
+  get coinMultiplier():number{return this.swarmMode?1.5:1;}
   stage!:StageData;difficulty!:Difficulty;readonly pauseReasons=new Set<PauseReason>();
   get view(){return viewport.value.camera;}
-  elapsed=0;stageActivitySeconds=0;simulationTime=0;bossElapsedSeconds=0;bossStarted=false;bossDefeated=false;timeScale=1;duration=900;rerolls=1;skips=1;banishes=0;ended=false;modal='';message='';messageUntil=0;storedChest=false;openedChests=0;chestRemaining=0;private chestMode:'normal'|'evolution'='normal';private chestHadUpgrade=false;pickupCoins=0;cardCoins=0;combo=0;runId='';newUnlocks:string[]=[];
+  elapsed=0;stageActivitySeconds=0;simulationTime=0;bossElapsedSeconds=0;bossStarted=false;bossDefeated=false;timeScale=1;duration=900;rerolls=1;skips=1;banishes=0;ended=false;modal='';message='';messageUntil=0;storedChest=false;openedChests=0;chestRemaining=0;private chestHadUpgrade=false;pickupCoins=0;cardCoins=0;combo=0;runId='';newUnlocks:string[]=[];
   private greed=0;private accumulator=0;private skipFrame=false;private floor!:Phaser.GameObjects.TileSprite;private shadow!:Phaser.GameObjects.Ellipse;private checkpointAt=30;private scheduled=new Set<number>();private lastHeal=0;private guaranteedHealPending=false;private lastLowHeal=-45;private comboTimes:number[]=[];private slowSeconds=0;private lastHp=0;private hurtUntil=0;
   constructor(){super('Game');}
   create(payload:{characterId?:string;stageId?:string;difficultyId?:string}):void{
     this.stage=data.stages.find(s=>s.id===payload.stageId) ?? data.stages[0];this.difficulty=this.stage.rules.difficultyOptions.find(d=>d.id===(payload.difficultyId ?? save.value.difficulty)) ?? this.stage.rules.difficultyOptions[0];
-    Object.assign(this,{elapsed:0,stageActivitySeconds:0,simulationTime:0,bossElapsedSeconds:0,bossStarted:false,bossDefeated:false,timeScale:1,duration:this.stage.durationMinutes*60,ended:false,modal:'',message:'',messageUntil:0,storedChest:false,openedChests:0,chestRemaining:0,chestMode:'normal',chestHadUpgrade:false,pickupCoins:0,cardCoins:0,combo:0,accumulator:0,skipFrame:false,checkpointAt:this.stage.rules.save.checkpointSeconds,lastHeal:0,guaranteedHealPending:false,lastLowHeal:-45,slowSeconds:0,hurtUntil:0});
-    this.pauseReasons.clear();
+    Object.assign(this,{elapsed:0,stageActivitySeconds:0,simulationTime:0,bossElapsedSeconds:0,bossStarted:false,bossDefeated:false,timeScale:1,duration:this.stage.durationMinutes*60,ended:false,modal:'',message:'',messageUntil:0,storedChest:false,openedChests:0,chestRemaining:0,chestHadUpgrade:false,pickupCoins:0,cardCoins:0,combo:0,accumulator:0,skipFrame:false,checkpointAt:this.stage.rules.save.checkpointSeconds,lastHeal:0,guaranteedHealPending:false,lastLowHeal:-45,slowSeconds:0,hurtUntil:0});
+    this.pauseReasons.clear();this.swarmMode=save.value.settings.swarmMode;this.chestResults=[];
     this.random=new RunRandom(this.seedOverride ?? querySeed());
     this.autopilotEnabled=false;this.chestEvolved=false;this.decorations=[];this.runId=crypto.randomUUID();this.scheduled.clear();this.comboTimes=[];this.newUnlocks=[];
     const character=data.characters.find(c=>c.id===payload.characterId && save.isUnlocked(c.id)) ?? data.characters[0],meta=save.meta(),r=this.stage.rules;
@@ -40,10 +43,10 @@ export class GameScene extends Phaser.Scene {
     for(let i=0;i<28;i++){const key=texture(this,[this.stage.decorationIds[i%this.stage.decorationIds.length]],'');if(key)this.decorations.push(this.add.image((i%7-3)*320+(i%3)*38,(Math.floor(i/7)-2)*340,key).setDisplaySize(70,70).setDepth(-5));}
     this.progression=new Progression(data,character,r,[...meta.modifiers,{add:{revival:this.difficulty.bonusRevivals}}],this.random.next);this.player=createPlayer(this,character,this.progression.stats());this.lastHp=this.player.hp;save.discover(character.weapon);
     this.shadow=this.add.ellipse(0,17,36,12,0x15352d,.25).setDepth(0);
-    this.enemies=new Enemies(this,data.config.maxEnemies,this.difficulty,this.random.next,()=>this.elapsed);this.effects=new Effects(this);this.effects.lowSpec=save.value.settings.lowSpec;
+    this.enemies=new Enemies(this,save.value.settings.lowSpec?(data.config.lowSpecMaxEnemies ?? data.config.maxEnemies):data.config.maxEnemies,this.difficulty,this.random.next,()=>this.elapsed);this.effects=new Effects(this);this.effects.lowSpec=save.value.settings.lowSpec;
     this.gems=new Gems(this,data.config.maxGems,(xp,batch)=>{this.progression.gain(xp,batch);audio.sfx(xp>=10?'block_high':xp>=3?'block_mid':'block_low');},this.difficulty.xpMultiplier ?? 1,batch=>this.progression.endBatch(batch));
     this.pickups=new Pickups(this,(kind,value)=>this.collectPickup(kind,value));this.combat=new Combat(this.enemies,this.gems,this.effects,e=>this.onPop(e),r.invulnerabilitySeconds,r.economy.popsPerCoin);
-    this.weapons=new Weapons(this,data.config.maxProjectiles,this.enemies,this.combat.damage,this.random.next);this.spawner=new Spawner(data,this.enemies,this.difficulty,this.random.next,()=>this.progression.level);this.movement=new MovementInput(this);
+    this.weapons=new Weapons(this,data.config.maxProjectiles,this.enemies,this.combat.damage,this.random.next);this.spawner=new Spawner(data,this.enemies,this.difficulty,this.random.next,()=>this.progression.level);this.spawner.densityMultiplier=this.swarmMode?1.5:1;this.movement=new MovementInput(this);
     this.telemetry=new Telemetry(this);for(const system of [this.progression,this.enemies,this.gems,this.pickups,this.combat,this.weapons,this.spawner])system.telemetry=this.telemetry;
     this.applyViewport();audio.music(this.stage.bgmIds.stage);
     const changed=()=>this.applyViewport();viewport.addEventListener('change',changed);
@@ -92,27 +95,31 @@ export class GameScene extends Phaser.Scene {
     this.refreshStats();for(const w of this.progression.weapons)if(!w.evolved && w.data.evolution && w.level===w.data.levels.length && this.progression.passives.has(w.data.evolution.passiveId))this.telemetry.event('materialReady',{id:w.data.id},true);this.maybeUnlock();
   }
   chestRewards():Upgrade[]{
-    const evolutions=this.progression.evolutionCandidates(this.elapsed);if(evolutions.length && !this.chestEvolved && (!this.chestRemaining || this.chestMode==='evolution'))return evolutions.map(w=>({kind:'evolution',id:w.data.id,name:w.data.evolution!.name,icon:w.data.icon,description:w.data.evolution!.description ?? '',recommended:'진화 준비 완료'}));
+    const evolutions=this.progression.evolutionCandidates(this.elapsed);if(evolutions.length)return evolutions.map(w=>({kind:'evolution',id:w.data.id,name:w.data.evolution!.name,icon:w.data.icon,description:w.data.evolution!.description ?? '',recommended:'진화 준비 완료'}));
     return this.progression.available(true).filter(o=>o.kind==='weapon' || o.kind==='passive');
   }
   beginChest():void {
-    if(this.chestRemaining)return;
-    this.chestMode=this.progression.evolutionCandidates(this.elapsed).length?'evolution':'normal';this.chestHadUpgrade=false;this.chestEvolved=false;
-    const weights=this.stage.rules.chest.rewardCountWeights ?? {one:1,two:0,three:0},luck=this.player.stats.luck,total=weights.one+(weights.two+weights.three)*luck,roll=this.random.next()*total;
-    this.chestRemaining=roll<weights.one?1:roll<weights.one+weights.two*luck?2:3;
-    this.telemetry.inc(`chests.rewardCounts.${['one','two','three'][this.chestRemaining-1]}`);this.telemetry.event('chestRewardRoll',{luck,probabilities:[weights.one/total,weights.two*luck/total,weights.three*luck/total],rewardCount:this.chestRemaining});
+    if(this.chestRemaining || !this.storedChest)return;
+    this.chestHadUpgrade=false;this.chestEvolved=false;
+    const luck=this.player.stats.luck,roll=chestRoll(this.stage.rules.chest.rewardCountWeights,luck,this.random.next);
+    this.chestRemaining=roll.count;this.chestResults=this.progression.chestRewards(this.elapsed,roll.count);
+    this.telemetry.inc(`chests.rewardCounts.${roll.count===1?'one':roll.count===3?'three':'five'}`);
+    this.telemetry.event('chestRewardRoll',{luck,probabilities:roll.probabilities,rewardCount:roll.count});
   }
-  claimChest(id?:string):boolean{
+  get chestCoins():number{return (this.stage.rules.chest.coinReward+this.chestResults.filter(o=>o.kind==='coin').length*this.stage.rules.selection.fallbackCoinReward)*this.coinMultiplier;}
+  claimChest():boolean{
     if(!this.storedChest)return false;if(!this.chestRemaining)this.beginChest();
-    const options=this.chestRewards(),chosen=options.find(o=>o.id===id);if(options.length && !chosen)return false;
-    if(chosen?.kind==='evolution'){
-      const name=this.progression.evolve(this.elapsed,chosen.id);if(!name)return false;this.chestEvolved=true;this.chestMode='normal';this.telemetry.inc('chests.evolutions');this.toast(`${name} 진화!`,4);save.discover(this.progression.weapons.find(w=>w.data.id===chosen.id)!.data.evolution!.id!);this.effects.burst('evolve',this.player.x,this.player.y);audio.sfx('evolve');
-    }else if(chosen){this.applyUpgrade(chosen,false);this.chestHadUpgrade=true;}
-    this.chestRemaining--;if(!options.length)this.chestRemaining=0;
-    if(!this.chestRemaining){
-      if(this.chestHadUpgrade && !this.chestEvolved)this.telemetry.heal('chest',this.player.stats.maxHp*this.stage.rules.chest.fallbackHealFraction);
-      this.storedChest=false;this.openedChests++;this.telemetry.inc('chests.opened');this.telemetry.coin('chest',this.stage.rules.chest.coinReward);this.telemetry.event('chestOpen');audio.sfx('chest');
+    for(const chosen of this.chestResults){
+      if(chosen.kind==='evolution'){
+        const name=this.progression.evolve(this.elapsed,chosen.id);if(!name)continue;
+        this.chestEvolved=true;this.telemetry.inc('chests.evolutions');this.toast(`${name} 진화!`,4);
+        save.discover(this.progression.weapons.find(w=>w.data.id===chosen.id)!.data.evolution!.id!);this.effects.burst('evolve',this.player.x,this.player.y);audio.sfx('evolve');
+      }else if(chosen.kind==='coin'){this.cardCoins+=this.stage.rules.selection.fallbackCoinReward;this.telemetry.coin('chest',this.stage.rules.selection.fallbackCoinReward);}
+      else {this.applyUpgrade(chosen,false);this.chestHadUpgrade=true;}
     }
+    if(this.chestHadUpgrade && !this.chestEvolved)this.telemetry.heal('chest',this.player.stats.maxHp*this.stage.rules.chest.fallbackHealFraction);
+    this.chestRemaining=0;this.storedChest=false;this.openedChests++;this.telemetry.inc('chests.opened');
+    this.telemetry.coin('chest',this.stage.rules.chest.coinReward);this.telemetry.event('chestOpen');audio.sfx('chest');
     this.maybeUnlock();return true;
   }
   collectPickup(kind:PickupKind,value=1):boolean{
@@ -148,7 +155,7 @@ export class GameScene extends Phaser.Scene {
     for(const e of this.enemies.pool.items)if(e.active && !e.elite && Math.hypot(e.x-p.x,e.y-p.y)<100){const a=Math.atan2(e.y-p.y,e.x-p.x);e.x=p.x+Math.cos(a)*(110+e.radius);e.y=p.y+Math.sin(a)*(110+e.radius);e.centerX=e.x;e.centerY=e.y;}
     audio.sfx('revive');this.toast('다시 신나는 소풍!');this.lastHp=p.hp;
   }
-  coins(won=false):number{const e=this.stage.rules.economy;return Math.floor(this.pickupCoins)+this.openedChests*this.stage.rules.chest.coinReward+this.cardCoins+Math.floor((Math.min(this.stageActivitySeconds,this.duration)+1e-7)/60)*e.coinsPerActiveMinute+Math.floor(this.combat.kills/e.popsPerCoin)+(won?e.clearBonus:0);}
+  coins(won=false):number{const e=this.stage.rules.economy;return Math.floor(this.coinMultiplier*(Math.floor(this.pickupCoins)+this.openedChests*this.stage.rules.chest.coinReward+this.cardCoins+Math.floor((Math.min(this.stageActivitySeconds,this.duration)+1e-7)/60)*e.coinsPerActiveMinute+Math.floor(this.combat.kills/e.popsPerCoin)+(won?e.clearBonus:0)));}
   checkpoint(finished=false,won=false):void{
     if(!this.runId || this.ended && !finished)return;const before=save.value.coins;const newly=save.checkpoint(this.runId,this.coins(won),this.combat.kills,this.elapsed,this.progression.level,this.progression.evolutions,finished);this.telemetry.coin('persistedDelta',save.value.coins-before);this.telemetry.event('checkpoint',{finished,awarded:save.value.coins-before});this.newUnlocks.push(...newly);if(newly.length){this.toast(newly.map(id=>data.characters.find(c=>c.id===id)!.name).join(' · ')+' 친구 해금!',5);audio.sfx('unlock');}
   }
@@ -190,8 +197,8 @@ export class GameScene extends Phaser.Scene {
   update(_time:number,delta:number):void{
     if(this.skipFrame && delta>0){this.skipFrame=false;this.accumulator=0;return;}
     if(this.ended || this.modal || this.manualStep && delta>0)return;if(this.progression.pending>0){this.openLevelUp();return;}
-    this.telemetry.frame(delta);this.movement.update();this.accumulator+=Math.min(delta/1000,.1)*this.timeScale;const dt=1/60;let steps=0;
-    while(this.accumulator>=dt && steps++<Math.ceil(this.timeScale)*4 && !this.ended && !this.modal){this.accumulator-=dt;this.step(dt);}
+    this.telemetry.frame(delta);this.movement.update();this.accumulator+=Math.min(delta/1000,.1)*this.timeScale*this.modeSpeed;const dt=1/60;let steps=0;
+    while(this.accumulator+1e-9>=dt && steps++<Math.ceil(6*this.timeScale*this.modeSpeed) && !this.ended && !this.modal){this.accumulator=Math.max(0,this.accumulator-dt);this.step(dt);}
     this.accumulator=Math.min(this.accumulator,Math.max(dt,.1*this.timeScale));if(this.ended)return;
     if(this.game.loop.actualFps<48)this.slowSeconds+=delta/1000;else this.slowSeconds=Math.max(0,this.slowSeconds-delta/1000);if(this.slowSeconds>4)this.effects.lowSpec=true;
     const p=this.player,c=this.progression.character,s=save.value.settings;if(p.hp<this.lastHp)this.hurtUntil=this.simulationTime+.16;this.lastHp=p.hp;
@@ -209,11 +216,11 @@ export class GameScene extends Phaser.Scene {
       while(x<p.x-1120)x+=2240;while(x>p.x+1120)x-=2240;while(y<p.y-680)y+=1360;while(y>p.y+680)y-=1360;
       decoration.setPosition(x,y);
     }
-    this.enemies.render();this.cameras.main.centerOn(p.x,p.y);this.floor.setPosition(p.x-this.view.worldWidth/2-2,p.y-this.view.worldHeight/2-2);this.floor.tilePositionX=p.x-this.view.worldWidth/2;this.floor.tilePositionY=p.y-this.view.worldHeight/2;if(this.simulationTime>this.messageUntil)this.message='';
+    this.effects.render();this.enemies.render();this.cameras.main.centerOn(p.x,p.y);this.floor.setPosition(p.x-this.view.worldWidth/2-2,p.y-this.view.worldHeight/2-2);this.floor.tilePositionX=p.x-this.view.worldWidth/2;this.floor.tilePositionY=p.y-this.view.worldHeight/2;if(this.simulationTime>this.messageUntil)this.message='';
   }
   finish(won:boolean):void{
-    if(this.ended)return;this.telemetry.coin('pickupRounding',Math.floor(this.pickupCoins)-this.pickupCoins);this.checkpoint(true,won);this.telemetry.finish(won);this.ended=true;
-    const result={seconds:this.elapsed,bossSeconds:this.bossElapsedSeconds,kills:this.combat.kills,level:this.progression.level,won,coins:this.coins(won),unlocks:[...this.newUnlocks],statistics:this.combat.statistics,weapons:this.progression.weapons.map(w=>({id:w.data.id,name:w.evolved?`${w.data.name} → ${w.data.evolution!.name}`:w.data.name,seconds:w.activeSeconds,evolved:w.evolved})),characterId:this.progression.character.id,rawXpDropped:this.gems.rawDropped+(won?data.enemies.find(e=>e.id===this.stage.bossId)!.xp:0),rawXpCollected:this.gems.rawCollected,modifiedXpCollected:this.gems.modifiedCollected};
+    if(this.ended)return;this.telemetry.coin('pickupRounding',Math.floor(this.pickupCoins)-this.pickupCoins);this.telemetry.settleCoins(this.coins(won));this.checkpoint(true,won);this.telemetry.finish(won);this.ended=true;
+    const result={swarmMode:this.swarmMode,seconds:this.elapsed,bossSeconds:this.bossElapsedSeconds,kills:this.combat.kills,level:this.progression.level,won,coins:this.coins(won),unlocks:[...this.newUnlocks],statistics:this.combat.statistics,weapons:this.progression.weapons.map(w=>({id:w.data.id,name:w.evolved?`${w.data.name} → ${w.data.evolution!.name}`:w.data.name,seconds:w.activeSeconds,evolved:w.evolved})),characterId:this.progression.character.id,rawXpDropped:this.gems.rawDropped+(won?data.enemies.find(e=>e.id===this.stage.bossId)!.xp:0),rawXpCollected:this.gems.rawCollected,modifiedXpCollected:this.gems.modifiedCollected};
     audio.sfx(won?'clear':'gameover');for(const key of ['HUD','LevelUp','Chest','Pause','Revive','Codex','Settings'])this.scene.stop(key);this.scene.start('Result',result);
   }
 }

@@ -57,7 +57,7 @@ test('R3 B26/B30: timed collection bonus, exact normal cap, event exemption, rel
     g.elapsed=299;g.gems.update(1/60,g.player,1280,720,g.collectionRadius);
     const after=g.gems.pool.items.find((p:any)=>p.active).attracted;
     g.enemies.pool.clear();g.spawner.stopped=false;
-    d.spawnEnemies(159,600,1e9);g.spawner.update(1/60,179.9,g.player,1280,720);
+    const cap=g.progression.data.config.earlySoftCap.maxAlive.default;d.spawnEnemies(cap-1,600,1e9);g.spawner.update(1/60,179.9,g.player,1280,720);
     const count=()=>g.enemies.pool.items.filter((e:any)=>e.active && (e.data.role??'normal')==='normal').length;
     const capped=count();g.spawner.update(10,180,g.player,1280,720);const held=count();
     const elite=g.enemies.pool.items.filter((e:any)=>e.active && e.data.role==='elite').length;
@@ -66,16 +66,16 @@ test('R3 B26/B30: timed collection bonus, exact normal cap, event exemption, rel
     g.spawner.difficulty=difficulty;g.spawner.fired=new Set(g.progression.data.waves.flatMap((w:any)=>(w.events??[]).map((_:any,i:number)=>`${w.minute}:${i}`)));
     const minimum=[179.99,180,899.99,900].map(t=>{
       g.enemies.pool.clear();g.spawner.clock=0;const wave=g.progression.data.waves.findLast((w:any)=>w.minute*60<=t);
-      const initial=Math.max(0,Math.round(wave.minAlive*.9)-2);d.spawnEnemies(initial,600,1e9);
+      const initial=Math.max(0,Math.round(wave.minAlive*difficulty.spawnMultiplier)-2);d.spawnEnemies(initial,600,1e9);
       g.spawner.update(1/60,t,g.player,1280,720);
       return {t,initial,actual:count(),wave:{minAlive:wave.minAlive,batch:wave.batch,stop:wave.stopNormalSpawns}};
     });
-    return {radii,boosted,base,before,after,capped,held,elite,released,minimum};
+    return {cap,spawnMultiplier:difficulty.spawnMultiplier,radii,boosted,base,before,after,capped,held,elite,released,minimum};
   });
   expect(result.radii).toEqual([127.5,127.5,85]);expect(result.boosted-result.base).toBeCloseTo(42.5);
   expect(result.before).toBe(false);expect(result.after).toBe(true);
-  expect(result.capped).toBe(160);expect(result.held).toBe(160);expect(result.elite).toBeGreaterThan(0);expect(result.released).toBeGreaterThan(160);
-  for(const r of result.minimum){const scale=r.t>=180 && r.t<900?1.25:1;expect(r.actual).toBe(r.initial+(r.wave.stop?0:Math.min(24,Math.max(1,Math.round(r.wave.batch*.9),Math.round(r.wave.minAlive*.9*scale)-r.initial))));}
+  expect(result.capped).toBe(result.cap);expect(result.held).toBe(result.cap);expect(result.elite).toBeGreaterThan(0);expect(result.released).toBeGreaterThan(result.cap);
+  for(const r of result.minimum){const scale=r.t>=180 && r.t<900?1.25:1;expect(r.actual).toBe(r.initial+(r.wave.stop?0:Math.min(r.t>=300?(data.config.lateSpawnBatch ?? 24):24,Math.max(1,Math.round(r.wave.batch*result.spawnMultiplier),Math.round(r.wave.minAlive*result.spawnMultiplier*scale)-r.initial))));}
 });
 
 for(const viewport of [{width:1280,height:650},{width:1280,height:720},{width:390,height:844}]){
@@ -136,7 +136,7 @@ test('R3 S4: minimum HP fraction survives maxHP upgrades; mobile boss notice cle
 });
 
 test('R3: loader rejects invalid optional early-game settings and relaxed population bounds',()=>{
-  for(const [key,value] of [['earlySoftCap',{untilSeconds:360,maxAlive:0}],['earlySoftCap',{untilSeconds:360,maxAlive:241}],['earlyCollectionBonus',{untilSeconds:300,baseRadiusFraction:-1}]]){
+  for(const [key,value] of [['earlySoftCap',{untilSeconds:360,maxAlive:0}],['earlySoftCap',{untilSeconds:360,maxAlive:data.config.maxEnemies+1}],['earlyCollectionBonus',{untilSeconds:300,baseRadiusFraction:-1}]]){
     const copy=structuredClone(data);Object.assign(copy.config,{[key as string]:value});expect(()=>validateData(copy)).toThrow();
   }
   const copy=structuredClone(data);copy.stages[0].rules.difficultyOptions[0].minAliveBoost={fromSeconds:180,untilSeconds:100,multiplier:1.25};expect(()=>validateData(copy)).toThrow();

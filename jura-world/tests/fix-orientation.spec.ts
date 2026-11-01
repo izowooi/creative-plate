@@ -82,7 +82,7 @@ test('O-5/O-6/O-7 short landscape shows scroll guidance and useful panel heights
   }
   await page.getByTestId('start').click();await page.getByTestId('play').click();await page.evaluate(()=>window.__ANI_DEBUG__.setManualStep());await page.getByTestId('depart').click();await page.locator('.hud').waitFor();await fourCards(page);await expect(page.locator('.scroll-hint')).toBeVisible();await shot(page,'740x360-levelup4');await cardsContainText(page);await page.locator('[data-upgrade]').last().click();
   await page.evaluate(()=>{const g=(window as any).__GAME.scene.getScene('Game');g.storedChest=true;g.openChest();});await page.locator('[data-open]').click();
-  const reward=(await page.locator('.chest .upgrades').boundingBox())!,body=(await page.locator('.chest-body').boundingBox())!;expect(reward.y).toBeLessThan(body.y+10);expect(Math.min(reward.height,body.height)).toBeGreaterThanOrEqual(152);await cardsContainText(page);await page.locator('.chest-body').evaluate(e=>e.scrollTop=0);await shot(page,'740x360-chest-open');
+  await page.keyboard.press('Space');const reward=(await page.locator('.chest-rewards').boundingBox())!,body=(await page.locator('.chest-show').boundingBox())!;expect(reward.y).toBeGreaterThanOrEqual(body.y);expect(reward.y+reward.height).toBeLessThanOrEqual(body.y+body.height+1);await expect(page.locator('[data-claim]')).toBeInViewport();await shot(page,'740x360-chest-open');
 });
 test('O-8 200% stage heading keeps Korean words together',async({page})=>{
   await page.setViewportSize({width:360,height:740});await boot(page);await page.evaluate(()=>document.documentElement.style.fontSize='32px');await page.getByTestId('start').click();await page.getByTestId('play').click();

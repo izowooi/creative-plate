@@ -5,7 +5,7 @@ import { enemyDisplayHeight, Enemies, type Enemy, type Player } from './Entities
 export class Spawner {
   telemetry?:Telemetry;
   private firstEliteSpawned=false;
-  private stageSeconds=0;private clock=0; private fired=new Set<string>(); eventLabel=''; stopped=false;
+  private stageSeconds=0;private clock=0; private fired=new Set<string>(); eventLabel=''; stopped=false; densityMultiplier=1;
   constructor(private data: GameData,private enemies: Enemies,private difficulty: Difficulty=enemies.difficulty, private random:()=>number=()=>Math.random(),private playerLevel:()=>number=()=>Infinity) {}
   spawn(player: Player,width: number,height: number,id?: string,reason='debug'): Enemy | undefined {
     const a=this.random()*Math.PI*2,roll=this.random();
@@ -39,14 +39,14 @@ export class Spawner {
     const release=cap?.releaseUntilSeconds ?? cap?.untilSeconds ?? 0;
     const early=cap && time<release;
     const progress=cap && release>cap.untilSeconds?Math.max(0,Math.min(1,(time-cap.untilSeconds)/(release-cap.untilSeconds))):0;
-    const limit=Math.floor(initial+(this.data.config.maxEnemies-initial)*progress+1e-8);
+    const limit=Math.min(this.enemies.pool.capacity,Math.floor((initial+(this.enemies.pool.capacity-initial)*progress)*this.densityMultiplier+1e-8));
     const normalAlive=early?this.enemies.pool.items.filter(e=>e.active && (e.data.role ?? 'normal')==='normal').length:0;
     const boost=this.difficulty.minAliveBoost,minAliveScale=boost && time>=boost.fromSeconds && time<boost.untilSeconds?boost.multiplier:1;
     if(!this.stopped && !wave.stopNormalSpawns && (!early || normalAlive<limit) && this.clock<=0){
-      this.clock=wave.interval;const deficit=Math.max(0,Math.round(wave.minAlive*minAliveScale*this.difficulty.spawnMultiplier)-this.enemies.pool.count),count=Math.min(24,Math.max(1,Math.round(wave.batch*this.difficulty.spawnMultiplier),deficit));
+      this.clock=wave.interval;const deficit=Math.max(0,Math.round(wave.minAlive*minAliveScale*this.difficulty.spawnMultiplier*this.densityMultiplier)-this.enemies.pool.count),count=Math.min(time>=300?(this.data.config.lateSpawnBatch ?? 24):24,Math.max(1,Math.round(wave.batch*this.difficulty.spawnMultiplier*this.densityMultiplier),deficit));
       const budget=early?Math.min(count,limit-normalAlive):count;
       const entries=Object.entries(wave.weights).filter(([id,n])=>n>0 && this.data.enemies.find(e=>e.id===id)?.role!=='boss' && this.data.enemies.find(e=>e.id===id)?.role!=='elite'),total=entries.reduce((s,[,n])=>s+n,0);
-      if(total>0)for(let i=0;i<budget;i++){let roll=this.random()*total,id=entries[0][0];for(const [key,weight]of entries){roll-=weight;if(roll<0){id=key;break;}}this.spawn(player,width,height,id,i<Math.round(wave.batch*this.difficulty.spawnMultiplier)?'timer':'minimumTopUp');}
+      if(total>0)for(let i=0;i<budget;i++){let roll=this.random()*total,id=entries[0][0];for(const [key,weight]of entries){roll-=weight;if(roll<0){id=key;break;}}this.spawn(player,width,height,id,i<Math.round(wave.batch*this.difficulty.spawnMultiplier*this.densityMultiplier)?'timer':'minimumTopUp');}
     }
     for(const w of this.data.waves)for(const [index,event]of(w.events ?? []).entries()){
       const key=`${w.minute}:${index}`;if(event.kind==='boss')continue;

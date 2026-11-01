@@ -80,16 +80,16 @@ for(const [label,size] of Object.entries({desktop:{width:1280,height:720},mobile
   }
 });
 
-test('B22 e2e: bosses and elites use a short soft tint, flashes can be disabled',async({page})=>{
+test('B22 e2e: bosses and elites use the R6 short white tint, flashes can be disabled',async({page})=>{
   await start(page);
   for(const role of ['boss','elite'] as const){
     await page.evaluate(role=>{const d=window.__ANI_DEBUG__;d.resetBuild();d.trainingTarget(1e9,role,150,0);d.damageEnemies(1);d.advance(0);},role);
-    const e=await page.evaluate(()=>window.__ANI_DEBUG__.getState().enemyDetails[0]);expect(e.flash).toBe(.06);expect(e.tintFill).toBe(false);expect(e.tint).toBe(0xffe5db);
+    const e=await page.evaluate(()=>window.__ANI_DEBUG__.getState().enemyDetails[0]);expect(e.flash).toBe(.07);expect(e.tintFill).toBe(true);expect(e.tint).toBe(0xffffff);
     if(role==='boss')await page.screenshot({path:'test-results/fix-r2/desktop-boss-hit.png'});
-    await page.evaluate(()=>window.__ANI_DEBUG__.advance(.067));expect((await page.evaluate(()=>window.__ANI_DEBUG__.getState().enemyDetails[0])).flash).toBe(0);
+    await page.evaluate(()=>window.__ANI_DEBUG__.advance(.0834));expect((await page.evaluate(()=>window.__ANI_DEBUG__.getState().enemyDetails[0])).flash).toBe(0);
   }
   await page.locator('[data-pause]').click();await page.locator('[data-settings]').click();await page.getByLabel('피격 플래시',{exact:true}).uncheck();await page.locator('[data-close]').click();await page.locator('[data-resume]').click();
-  await page.evaluate(()=>{const d=window.__ANI_DEBUG__;d.damageEnemies(1);d.advance(0);});expect((await page.evaluate(()=>window.__ANI_DEBUG__.getState().enemyDetails[0])).tintFill).toBe(false);expect((await page.evaluate(()=>window.__ANI_DEBUG__.getState().enemyDetails[0])).tint).not.toBe(0xffe5db);
+  await page.evaluate(()=>{const d=window.__ANI_DEBUG__;d.advance(.12);d.damageEnemies(1);d.advance(0);});expect((await page.evaluate(()=>window.__ANI_DEBUG__.getState().enemyDetails[0])).tintFill).toBe(false);expect((await page.evaluate(()=>window.__ANI_DEBUG__.getState().enemyDetails[0])).tint).toBe(0xffead5);
 });
 
 test('B24 / luck e2e: four mobile cards fit 390x844 and all icons are decoded at insertion',async({page})=>{
@@ -122,6 +122,8 @@ test('B02 e2e: evolved aura/orbit/boomerang consume radius, shared hit interval 
       d.setElapsed(300);d.evolve(id);d.setElapsed(0);
       const stats=d.getState().playerStats!,b=evo.bonusDamageScaling ?? {};
       const expected=evo.stats.damage*(1+(b.amount ?? 0)*stats.amount+(b.duration ?? 0)*(stats.duration-1)+(b.projectileSpeed ?? 0)*(stats.projectileSpeed-1));
+      // R6 widened orbit: put the target on the configured orbit, outside the new inner gap.
+      if(id==='puddle')d.trainingTarget(1e9,'normal',evo.stats.range*Math.sqrt(stats.area),0);
       const before:any=d.getTelemetry()!.totals.weapons[id];const beforeDamage=before?.evolved?.effectiveDamage ?? 0,beforeHits=before?.evolved?.hits ?? 0;
       d.advance(1/60);const first:any=d.getTelemetry()!.totals.weapons[id];const damage=(first?.evolved?.effectiveDamage ?? 0)-beforeDamage;
       d.advance(.35);const next:any=d.getTelemetry()!.totals.weapons[id];

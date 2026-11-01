@@ -1,6 +1,6 @@
 {
   "durationMinutes": 15,
-  "maxEnemies": 240,
+  "maxEnemies": 600,
   "maxProjectiles": 600,
   "maxGems": 600,
   "maxWeapons": 6,
@@ -24,11 +24,11 @@
     "revival": 0
   },
   "earlySoftCap": {
-    "untilSeconds": 360,
-    "releaseUntilSeconds": 480,
+    "untilSeconds": 300,
+    "releaseUntilSeconds": 360,
     "maxAlive": {
-      "default": 160,
-      "challenge": 130
+      "default": 190,
+      "challenge": 240
     }
   },
   "earlyCollectionBonus": {
@@ -54,5 +54,7 @@
       "belowLevel": 9,
       "bonus": 250
     }
-  }
+  },
+  "lowSpecMaxEnemies": 320,
+  "lateSpawnBatch": 64
 }

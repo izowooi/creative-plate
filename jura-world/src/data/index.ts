@@ -25,6 +25,7 @@ export function validateData(d: GameData): GameData {
   }
   const level = (l: GameData['weapons'][number]['levels'][number]) => {
     for (const key of ['damage', 'cooldown', 'speed', 'duration', 'amount', 'radius', 'range', 'pierce'] as const) check(finite(l[key]), `weapon ${key}`);
+    check(l.knockback===undefined || finite(l.knockback) && l.knockback<=500, 'weapon knockback');
     check(l.cooldown > 0 && l.duration > 0 && l.radius > 0 && Number.isInteger(l.amount) && l.amount > 0 && Number.isInteger(l.pierce) && l.pierce > 0, 'weapon level bounds');
   };
   const unlock = (u?: UnlockCondition) => {
@@ -68,6 +69,8 @@ export function validateData(d: GameData): GameData {
   });
   for (const key of ['durationMinutes','maxEnemies','maxProjectiles','maxGems','maxWeapons','maxPassives','upgradeChoices','baseXp','xpStep'] as const) check(finite(d.config[key],1), `config ${key}`);
   for (const key of ['maxEnemies','maxProjectiles','maxGems','maxWeapons','maxPassives','upgradeChoices'] as const) check(Number.isInteger(d.config[key]), `config integer ${key}`);
+  check(d.config.lateSpawnBatch===undefined || Number.isInteger(d.config.lateSpawnBatch) && d.config.lateSpawnBatch>0 && d.config.lateSpawnBatch<=128,'late spawn batch');
+  check(d.config.lowSpecMaxEnemies===undefined || Number.isInteger(d.config.lowSpecMaxEnemies) && d.config.lowSpecMaxEnemies>0 && d.config.lowSpecMaxEnemies<=d.config.maxEnemies,'low spec enemy cap');
   for (const key of statKeys) check(finite(d.config.baseStats[key]), `base stat ${key}`);
   const cap=d.config.earlySoftCap,collection=d.config.earlyCollectionBonus;
   if(cap){
@@ -102,8 +105,8 @@ export function validateData(d: GameData): GameData {
     check(r.schemaVersion===1 && r.endCondition==='bossDefeated' && r.bossClockMode==='freezeAtDuration' && r.bossTimeoutSeconds===null && r.eventStatsMode==='absolute', 'stage contract');
     check(r.save.schemaVersion===2 && r.save.storage==='local' && !r.save.allowRunResume && r.save.checkpointSeconds>0, 'save rules');
     check(r.economy.greedAppliesTo==='pickupCoinsOnly' && r.economy.popsPerCoin>0 && r.economy.refundFraction===1, 'economy');
-    if(r.chest.rewardCountWeights)check(Object.values(r.chest.rewardCountWeights).every(n=>finite(n)) && Object.values(r.chest.rewardCountWeights).reduce((a,b)=>a+b,0)>0,'chest reward weights');
-    check(r.chest.storageSlots===1 && r.chest.selection==='playerChoice' && r.chest.normalReward==='oneOwnedLevel', 'chest rules');
+    if(r.chest.rewardCountWeights)check(['one','three','five'].every(k=>finite(r.chest.rewardCountWeights![k as 'one'|'three'|'five'])) && Object.keys(r.chest.rewardCountWeights).length===3 && Object.values(r.chest.rewardCountWeights).reduce((a,b)=>a+b,0)>0,'chest reward weights');
+    check(r.chest.storageSlots===1 && r.chest.selection==='automatic' && r.chest.normalReward==='ownedLevels', 'chest rules');
     check(r.difficultyOptions.some(v=>v.id===r.defaultDifficultyId) && new Set(r.difficultyOptions.map(v=>v.id)).size===r.difficultyOptions.length, 'difficulty ids');
     for (const v of r.difficultyOptions) {
       for (const k of ['enemyHpMultiplier','enemySpeedMultiplier','enemyDamageMultiplier','spawnMultiplier'] as const) check(finite(v[k],0.01), 'difficulty multiplier');

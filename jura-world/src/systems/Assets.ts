@@ -53,10 +53,12 @@ export async function preloadUiIcons():Promise<void> {
   }));
 }
 export function mountCachedIcons(root:HTMLElement):void {
+  const used=new Set<string>();
   for(const node of Array.from(root.querySelectorAll<HTMLImageElement>('img'))){
     const cached=decodedIcons.get(node.getAttribute('src') ?? '');if(!cached)continue;
-    // Moving the decoded image avoids a new image request/decode at modal mount.
-    const replacement=cached;
+    // Reuse the decoded image once; repeated chest rewards need their own DOM image.
+    const path=node.getAttribute('src')!;
+    const replacement=used.has(path)?cached.cloneNode(true) as HTMLImageElement:cached;used.add(path);
     for(const attr of Array.from(node.attributes))if(attr.name!=='src')replacement.setAttribute(attr.name,attr.value);
     node.replaceWith(replacement);
   }

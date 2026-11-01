@@ -1,0 +1,166 @@
+{
+  "rows": [
+    {
+      "file": "h-challenge-101.json",
+      "difficulty": "challenge",
+      "swarm": false,
+      "seed": 101,
+      "level5": 19,
+      "survived": true,
+      "stageSeconds": 300.0833333333891,
+      "activeSeconds": 300.0833333333891,
+      "assisted": false,
+      "debugActions": 0,
+      "errors": [],
+      "warnings": 4
+    },
+    {
+      "file": "h-normal-101.json",
+      "difficulty": "normal",
+      "swarm": false,
+      "seed": 101,
+      "level5": 15,
+      "survived": true,
+      "stageSeconds": 300.0166666667225,
+      "activeSeconds": 300.0000000000558,
+      "assisted": false,
+      "debugActions": 0,
+      "errors": [],
+      "warnings": 4
+    },
+    {
+      "file": "h-relaxed-101.json",
+      "difficulty": "relaxed",
+      "swarm": false,
+      "seed": 101,
+      "level5": 19,
+      "survived": true,
+      "stageSeconds": 300.0833333333891,
+      "activeSeconds": 300.0833333333891,
+      "assisted": false,
+      "debugActions": 0,
+      "errors": [],
+      "warnings": 4
+    },
+    {
+      "file": "h-swarm-challenge-101.json",
+      "difficulty": "challenge",
+      "swarm": true,
+      "seed": 101,
+      "level5": 12,
+      "survived": true,
+      "stageSeconds": 300.0833333333891,
+      "activeSeconds": 240.06666666657824,
+      "assisted": false,
+      "debugActions": 0,
+      "errors": [],
+      "warnings": 4
+    },
+    {
+      "file": "h-swarm-challenge-105.json",
+      "difficulty": "challenge",
+      "swarm": true,
+      "seed": 105,
+      "level5": 21,
+      "survived": true,
+      "stageSeconds": 300.0500000000558,
+      "activeSeconds": 240.0399999999116,
+      "assisted": false,
+      "debugActions": 0,
+      "errors": [],
+      "warnings": 4
+    },
+    {
+      "file": "h-swarm-normal-101.json",
+      "difficulty": "normal",
+      "swarm": true,
+      "seed": 101,
+      "level5": 21,
+      "survived": true,
+      "stageSeconds": 300.1166666667224,
+      "activeSeconds": 240.06666666657824,
+      "assisted": false,
+      "debugActions": 0,
+      "errors": [],
+      "warnings": 4
+    },
+    {
+      "file": "h-swarm-normal-105.json",
+      "difficulty": "normal",
+      "swarm": true,
+      "seed": 105,
+      "level5": 14,
+      "survived": true,
+      "stageSeconds": 300.0500000000558,
+      "activeSeconds": 240.01333333324496,
+      "assisted": false,
+      "debugActions": 0,
+      "errors": [],
+      "warnings": 4
+    },
+    {
+      "file": "h-swarm-relaxed-101.json",
+      "difficulty": "relaxed",
+      "swarm": true,
+      "seed": 101,
+      "level5": 12,
+      "survived": true,
+      "stageSeconds": 300.0000000000558,
+      "activeSeconds": 239.99999999991164,
+      "assisted": false,
+      "debugActions": 0,
+      "errors": [],
+      "warnings": 4
+    },
+    {
+      "file": "h-swarm-relaxed-105.json",
+      "difficulty": "relaxed",
+      "swarm": true,
+      "seed": 105,
+      "level5": 23,
+      "survived": true,
+      "stageSeconds": 300.1500000000557,
+      "activeSeconds": 240.11999999991153,
+      "assisted": false,
+      "debugActions": 0,
+      "errors": [],
+      "warnings": 4
+    }
+  ],
+  "groups": [
+    {
+      "difficulty": "relaxed",
+      "trials": 2,
+      "level5Range": [
+        12,
+        23
+      ],
+      "survived": 2
+    },
+    {
+      "difficulty": "normal",
+      "trials": 2,
+      "level5Range": [
+        14,
+        21
+      ],
+      "survived": 2
+    },
+    {
+      "difficulty": "challenge",
+      "trials": 2,
+      "level5Range": [
+        12,
+        21
+      ],
+      "survived": 2
+    }
+  ],
+  "checks": {
+    "normalSamples": 3,
+    "normalBand": true,
+    "swarmSamples": true,
+    "noDebugMutations": true,
+    "noErrors": true
+  }
+}

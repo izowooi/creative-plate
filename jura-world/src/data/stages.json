@@ -47,9 +47,9 @@
           "enemyHpMultiplier": 0.8,
           "enemyDamageMultiplier": 0.65,
           "enemySpeedMultiplier": 0.85,
-          "spawnMultiplier": 0.9,
+          "spawnMultiplier": 1.098,
           "bonusRevivals": 1,
-          "xpMultiplier": 1.15,
+          "xpMultiplier": 0.92,
           "bossHpMultiplier": 0.6,
           "threatGrowthStartSeconds": 180,
           "normalHpGrowthPerMinute": 0,
@@ -66,12 +66,13 @@
           "enemyHpMultiplier": 1,
           "enemyDamageMultiplier": 1,
           "enemySpeedMultiplier": 1,
-          "spawnMultiplier": 1,
+          "spawnMultiplier": 1.22,
           "bonusRevivals": 0,
           "bossHpMultiplier": 1.5,
           "threatGrowthStartSeconds": 180,
           "normalHpGrowthPerMinute": 0,
-          "normalSpeedGrowthPerMinute": 0.005
+          "normalSpeedGrowthPerMinute": 0.005,
+          "xpMultiplier": 0.9
         },
         {
           "id": "challenge",
@@ -79,12 +80,18 @@
           "enemyHpMultiplier": 1.2,
           "enemyDamageMultiplier": 1.2,
           "enemySpeedMultiplier": 1.1,
-          "spawnMultiplier": 1.1,
+          "spawnMultiplier": 1.342,
           "bonusRevivals": 0,
           "bossHpMultiplier": 4.8,
           "threatGrowthStartSeconds": 180,
           "normalHpGrowthPerMinute": 0,
-          "normalSpeedGrowthPerMinute": 0.0075
+          "normalSpeedGrowthPerMinute": 0.0075,
+          "minAliveBoost": {
+            "fromSeconds": 300,
+            "untilSeconds": 900,
+            "multiplier": 3.6
+          },
+          "xpMultiplier": 0.82
         }
       ],
       "selection": {
@@ -112,14 +119,14 @@
         "coinReward": 40,
         "fallbackHealFraction": 0.25,
         "eligibleEvolutionGuaranteed": true,
-        "selection": "playerChoice",
-        "normalReward": "oneOwnedLevel",
+        "selection": "automatic",
+        "normalReward": "ownedLevels",
         "preserveUntilCollected": true,
         "storageSlots": 1,
         "rewardCountWeights": {
-          "one": 80,
-          "two": 18,
-          "three": 2
+          "one": 70,
+          "three": 25,
+          "five": 5
         }
       },
       "pickups": {

@@ -6,6 +6,7 @@ import { Pool } from './Pool';
 interface Effect { active: boolean; visual: Phaser.GameObjects.Image | Phaser.GameObjects.Text; age: number; life: number; amount?:number; x: number; y: number; vx: number; vy: number }
 export class Effects {
   lowSpec = false; private emitted = 0;private numberFrame=-1;private grouped=new Map<string,Effect>();
+  private dirtyNumbers=new Set<Effect>();
   private numbers: Pool<Effect>;
   private stars: Pool<Effect>;
   constructor(private scene: Phaser.Scene) {
@@ -17,11 +18,11 @@ export class Effects {
     if(!save.value.settings.damageNumbers || amount<=0)return;
     const frame=this.scene.game.loop.frame;if(frame!==this.numberFrame){this.numberFrame=frame;this.grouped.clear();this.emitted=0;}
     const key=`${Math.round(x/24)},${Math.round(y/24)}`,existing=this.grouped.get(key);
-    if(existing?.active){existing.amount=(existing.amount ?? 0)+amount;(existing.visual as Phaser.GameObjects.Text).setText(`${Math.round(existing.amount)}`);return;}
+    if(existing?.active){existing.amount=(existing.amount ?? 0)+amount;this.dirtyNumbers.add(existing);return;}
     if(++this.emitted>(this.lowSpec?3:12))return;
     const e = this.numbers.acquire(); if (!e) return;
     Object.assign(e, { x, y, age: 0, vx: 0, vy: -40,amount });this.grouped.set(key,e);
-    (e.visual as Phaser.GameObjects.Text).setText(`${Math.round(amount)}`); e.visual.setPosition(x, y).setAlpha(1).setVisible(true);
+    this.dirtyNumbers.add(e); e.visual.setPosition(x, y).setAlpha(1).setVisible(true);
   }
   pop(x: number, y: number): void {
     for (let i = 0; i < (this.lowSpec || save.value.settings.reducedMotion ? 1:4); i++) {
@@ -37,7 +38,12 @@ export class Effects {
     const key=texture(this.scene,[`fx_${kind}`],'');if(!key)return;
     const e=this.stars.acquire();if(!e)return;Object.assign(e,{x,y,age:0,vx:0,vy:-15});bindTexture(this.scene,e.visual as Phaser.GameObjects.Image,key).setDisplaySize(72,72).setPosition(x,y).setAlpha(1).setVisible(true);
   }
-  debugNumbers(){return this.numbers.items.filter(e=>e.active).map(e=>({text:(e.visual as Phaser.GameObjects.Text).text,fontSize:(e.visual as Phaser.GameObjects.Text).style.fontSize}));}
+  render():void {
+    // Several weapons can hit the same number in one frame; upload its canvas texture once.
+    for(const e of this.dirtyNumbers)if(e.active)(e.visual as Phaser.GameObjects.Text).setText(`${Math.round(e.amount ?? 0)}`);
+    this.dirtyNumbers.clear();
+  }
+  debugNumbers(){this.render();return this.numbers.items.filter(e=>e.active).map(e=>({text:(e.visual as Phaser.GameObjects.Text).text,fontSize:(e.visual as Phaser.GameObjects.Text).style.fontSize}));}
   update(dt: number): void {
     for (const pool of [this.numbers, this.stars]) for (const e of pool.items) if (e.active) {
       e.age += dt; if (e.age >= e.life) { pool.release(e); continue; }

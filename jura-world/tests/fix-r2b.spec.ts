@@ -106,8 +106,12 @@ test('R2b B21 e2e: pop milestone boundaries and the final coin ledger match actu
 
 test('R2b B23 e2e: the glitter string card shows the standard solo-repeat sentence exactly once',async({page})=>{
   await start(page);
-  await page.evaluate(()=>{const d=window.__ANI_DEBUG__;d.trainingTarget(1e9);d.giveWeapon('glitter_string');d.spawnPickup('chest');d.advance(1/60);});
-  await page.locator('[data-open]').click();
+  // R6 chests resolve automatically; descriptions still belong to level-up choices.
+  await page.evaluate(definitions=>{const d=window.__ANI_DEBUG__;d.resetBuild();d.trainingTarget(1e9);
+    for(const w of definitions.weapons.filter(w=>w.id!=='glitter_string').slice(0,5))for(let i=0;i<w.levels.length;i++)d.giveWeapon(w.id);
+    d.giveWeapon('glitter_string');for(const p of definitions.passives.slice(0,6))for(let i=0;i<p.levels.length;i++)d.givePassive(p.id);
+    d.levelUp();
+  },{weapons:data.weapons,passives:data.passives});
   const card=page.locator('.upgrade-card').filter({hasText:'반짝 실뜨기'});
   await expect(card).toHaveCount(1);
   const text=await card.innerText();

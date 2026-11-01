@@ -58,6 +58,27 @@ export class Progression {
     }
     return options;
   }
+  weighted(options:Upgrade[]):Upgrade {
+    const r=this.rules.selection,weight=(o:Upgrade)=>this.weapons.some(w=>w.data.id===o.id)||this.passives.has(o.id)?r.ownedWeight:r.newWeight;
+    let roll=this.random()*options.reduce((sum,o)=>sum+weight(o),0);
+    return options.find(o=>(roll-=weight(o))<0) ?? options[options.length-1];
+  }
+  chestRewards(seconds:number,count:number):Upgrade[] {
+    // Resolve on a private build so later slots see earlier upgrades, without granting before “받기”.
+    const preview=new Progression(this.data,this.character,this.rules,this.meta,this.random);
+    preview.weapons.splice(0,preview.weapons.length,...this.weapons.map(w=>({...w})));
+    for(const [id,l]of this.passives)preview.passives.set(id,l);
+    for(const id of this.banished)preview.banished.add(id);
+    const rewards:Upgrade[]=[];
+    for(let i=0;i<count;i++){
+      const evolutions=preview.evolutionCandidates(seconds),w=evolutions[0];
+      if(w){rewards.push({kind:'evolution',id:w.data.id,name:w.data.evolution!.name,icon:w.data.icon,description:w.data.evolution!.description ?? '',recommended:'진화 준비 완료'});preview.evolve(seconds,w.data.id);continue;}
+      const options=preview.available(true);
+      if(options.length){const chosen=preview.weighted(options);rewards.push(chosen);preview.choose(chosen,false);}
+      else rewards.push({kind:'coin',id:`chest-coins-${i}`,name:`금화 ${this.rules.selection.fallbackCoinReward}`,icon:'✿',description:'모든 놀이가 완성되어 금화로 바꿨어요'});
+    }
+    return rewards;
+  }
   candidates(previous: string[]=[], hurt=true): Upgrade[] {
     let options=this.available(), chosen:Upgrade[]=[]; const r=this.rules.selection, selectionLevel=this.level-this.pending+1;
     if (previous.length) { const fresh=options.filter(o=>!previous.includes(o.id)); if (fresh.length>=Math.min(3,options.length)) options=fresh; }
@@ -76,9 +97,7 @@ export class Progression {
     if(eligible)this.telemetry?.inc('choices.fourthCardRolls');if(fourth)this.telemetry?.inc('choices.fourthCardHits');
     const count=this.data.config.upgradeChoices+(fourth?1:0);
     while (chosen.length<count && options.length) {
-      const weight=(o:Upgrade)=>this.weapons.some(w=>w.data.id===o.id)||this.passives.has(o.id) ? r.ownedWeight:r.newWeight;
-      let roll=this.random()*options.reduce((s,o)=>s+weight(o),0), index=options.findIndex(o=>(roll-=weight(o))<0); if (index<0) index=options.length-1;
-      chosen.push(options.splice(index,1)[0]);
+      const selected=this.weighted(options);chosen.push(selected);options.splice(options.indexOf(selected),1);
     }
     while (chosen.length<count) chosen.push({kind:hurt?'heal':'coin',id:`rest-${chosen.length}`,name:hurt?'잠깐의 간식':`금화 ${r.fallbackCoinReward}`,icon:hurt?'♥':'✿',description:hurt?'최대 HP의 25% 회복':`금화 ${r.fallbackCoinReward} 획득`});
     this.telemetry?.inc('choices.presented');if(chosen.length===4)this.telemetry?.inc('choices.fourthCardDisplayed');return chosen;
