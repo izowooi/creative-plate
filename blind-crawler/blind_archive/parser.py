@@ -9,6 +9,9 @@ CHANNELS = ['블라블라', '썸·연애', '결혼생활', '토픽 베스트']
 def canonical(url):
     p = urlsplit(url if '://' in url else BASE + url)
     path = unquote(p.path).rstrip('/')
+    short = re.fullmatch(r'/kr/s/([A-Za-z0-9]+)', path)
+    if p.hostname == 'www.teamblind.com' and short:
+        path = '/kr/post/shared-' + short[1]
     if p.hostname != 'www.teamblind.com' or not re.fullmatch(r'/kr/post/[^/]+-[A-Za-z0-9]+', path):
         raise ValueError('블라인드 공개 게시글 URL만 등록할 수 있습니다.')
     return BASE + quote(path, safe='/-'), path.rsplit('-', 1)[1]

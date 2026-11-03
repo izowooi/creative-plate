@@ -111,6 +111,18 @@ def main():
                     if url:
                         try:url,pid=canonical(url)
                         except ValueError:url=''
+                    capture=obj.get('capture')
+                    if capture is not None:
+                        if not pid or not isinstance(capture,dict) or capture.get('source')!='android_accessibility':
+                            raise ValueError('Invalid app capture')
+                        captured_title=str(capture.get('title','')).strip()
+                        captured_body=str(capture.get('body','')).strip()
+                        if not 5<=len(captured_title)<=1000 or not 100<=len(captured_body)<=64000:
+                            raise ValueError('Invalid app capture text length')
+                        db.save({'id':pid,'url':url,'title':captured_title,'body':captured_body,
+                                 'channel':str(capture.get('channel',''))[:100],
+                                 'comments':[],'expected_comments':None,'comments_complete':False,
+                                 'source':'android_accessibility'})
                     if pid:db.enqueue(url,pid,20)
                     db.execute('INSERT OR IGNORE INTO notifications(received,event_key,title,body,url,status,post_id) VALUES(?,?,?,?,?,?,?)',(time.time(),key,title,body,url,'matched' if pid else 'unmatched',pid))
                     db.match_notifications()

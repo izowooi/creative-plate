@@ -36,6 +36,10 @@ class ArchiveTests(unittest.TestCase):
 
     def test_missing_body_is_not_empty_snapshot(self):
         with self.assertRaises(ValueError):article('<h1>로그인</h1>',URL)
+    def test_shared_short_url(self):
+        self.assertEqual(canonical("https://www.teamblind.com/kr/s/otn2tvkb"), ("https://www.teamblind.com/kr/post/shared-otn2tvkb","otn2tvkb"))
+        with self.assertRaises(ValueError):canonical("https://evil.test/kr/s/otn2tvkb")
+
     def test_only_blind_posts(self):
         for url in ['https://evil.example/kr/post/hi-abc','https://www.teamblind.com/kr/post/a-abc/x','http://127.0.0.1/kr/post/a-abc']:
             with self.assertRaises(ValueError):canonical(url)
