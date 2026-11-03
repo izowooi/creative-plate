@@ -23,7 +23,7 @@ public final class BlindListener extends NotificationListenerService {
             for(String key:e.keySet()) {
                 Object value=e.get(key);
                 if(value instanceof CharSequence) {
-                    Matcher m=Pattern.compile("https://www\\.teamblind\\.com/kr/post/[^\\s<>\\\"]+").matcher(value.toString());
+                    Matcher m=Pattern.compile("https://www\\.teamblind\\.com/kr/(?:s/[A-Za-z0-9]+|post/[^\\s<>\\\"]+)").matcher(value.toString());
                     if(m.find()){url=m.group();break;}
                 }
             }
