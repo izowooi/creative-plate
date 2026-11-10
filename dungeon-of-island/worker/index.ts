@@ -149,6 +149,10 @@ async function handleAi(request: Request, env: Env): Promise<Response> {
   if (request.method !== 'POST') return json({ error: 'method_not_allowed' }, 405);
   if (!env.CLAUDE_API_KEY) return json({ error: 'no_api_key' }, 503);
 
+  // 다른 사이트가 이 서버의 AI 호출을 빌려 쓰지 못하게, 같은 출처에서 온 요청만 받는다
+  const origin = request.headers.get('Origin');
+  if (origin && new URL(origin).host !== new URL(request.url).host) return json({ error: 'forbidden' }, 403);
+
   if (env.API_LIMITER) {
     const key = request.headers.get('CF-Connecting-IP') ?? 'anon';
     const { success } = await env.API_LIMITER.limit({ key });

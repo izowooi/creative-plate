@@ -15,7 +15,7 @@ export default defineConfig({
       CLAUDE_API_KEY: bindings.secret(),
       API_LIMITER: bindings.rateLimit({
         namespace: "3301",
-        simple: { limit: 60, period: 60 },
+        simple: { limit: 40, period: 60 },
       }),
     },
   },
