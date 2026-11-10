@@ -14,6 +14,7 @@ import type { AiReply, AiRequest, ChatLine, TableView } from '../shared/protocol
 import { GEARS, MONSTERS, type GearId, type RunStep } from '../shared/rules.ts';
 import { aiMode, askAi, type AiMode } from './api.ts';
 import { play, type Sfx } from './sound.ts';
+import { GUIDE_TURNS, TUTORIAL_STEPS, tutorialDeck, type CoachExpect } from './tutorial.ts';
 
 export interface ChatMsg {
   id: number;
@@ -51,6 +52,9 @@ export interface Snapshot {
   aiMode: AiMode;
   /** 사람 시점의 성공 확률 추정 */
   odds: number;
+  /** 튜토리얼 진행 단계. 일반 게임이면 -1 */
+  tutorialStep: number;
+  tutorialDone: boolean;
 }
 
 const OUTCOME_SFX: Record<RunStep['outcome'], Sfx> = {
@@ -81,12 +85,20 @@ export class GameController {
   /** 연출 대기 시간 배율. 테스트에서 0으로 둔다 */
   private readonly pace: number;
   private readonly rng: () => number;
+  private readonly tutorial: boolean;
+  private guideTurn = 0;
 
-  constructor(seats: Seat[], opts: { pace?: number; rng?: () => number } = {}) {
+  constructor(seats: Seat[], opts: { pace?: number; rng?: () => number; tutorial?: boolean } = {}) {
     this.pace = opts.pace ?? 1;
     this.rng = opts.rng ?? Math.random;
+    this.tutorial = opts.tutorial ?? false;
     const game = createGame(seats, this.rng);
     const human = seats.findIndex((s) => s.charId === null);
+    if (this.tutorial) {
+      // 안내 문구와 맞도록 뽑히는 카드와 시작 순서를 고정한다
+      game.deck = tutorialDeck();
+      game.turn = human;
+    }
     this.snap = {
       game,
       human,
@@ -98,6 +110,8 @@ export class GameController {
       awaitingContinue: false,
       aiMode: aiMode(),
       odds: 1,
+      tutorialStep: this.tutorial ? 0 : -1,
+      tutorialDone: false,
     };
   }
 
@@ -115,6 +129,12 @@ export class GameController {
 
   start(): void {
     const g = this.snap.game;
+    if (this.tutorial) {
+      this.system('연습 게임을 시작합니다.');
+      const guide = g.players.findIndex((p) => p.charId !== null);
+      setTimeout(() => this.say(guide, '잘 부탁드려요! 제가 옆에서 천천히 알려드릴게요.', 'happy'), 400 * this.pace);
+      return;
+    }
     this.system(`1라운드 시작! ${josa(g.players[g.turn].name, '이', '가')} 먼저 시작합니다.`);
     g.players.forEach((p, seat) => {
       if (p.charId) setTimeout(() => this.sayCanned(seat, 'greet'), 400 + seat * 900 * this.pace);
@@ -129,7 +149,27 @@ export class GameController {
     return g.phase === 'bidding' && g.turn === this.snap.human && !this.pumping;
   }
 
+  /** 튜토리얼에서는 안내한 행동만 받는다 */
+  private coachAllows(kind: CoachExpect, gear?: GearId): boolean {
+    if (!this.tutorial) return true;
+    const step = TUTORIAL_STEPS[this.snap.tutorialStep];
+    return step?.expect === kind && (kind !== 'sacrifice' || step.gear === gear);
+  }
+
+  private coachAdvance(): void {
+    if (this.tutorial) this.set({ tutorialStep: this.snap.tutorialStep + 1 });
+  }
+
+  /** 읽기만 하는 안내 단계를 넘긴다 */
+  coachNext(): void {
+    if (this.tutorial && TUTORIAL_STEPS[this.snap.tutorialStep]?.expect === 'next') {
+      play('click');
+      this.coachAdvance();
+    }
+  }
+
   humanPass(): void {
+    if (this.tutorial) return;
     if (!this.isHumanTurn() || this.snap.game.pending) return;
     const name = this.snap.game.players[this.snap.human].name;
     this.apply(pass(this.snap.game));
@@ -139,13 +179,15 @@ export class GameController {
   }
 
   humanDraw(): void {
-    if (!this.isHumanTurn() || this.snap.game.pending) return;
+    if (!this.isHumanTurn() || this.snap.game.pending || !this.coachAllows('draw')) return;
+    this.coachAdvance();
     this.apply(draw(this.snap.game));
     play('draw');
   }
 
   humanAdd(): void {
-    if (!this.isHumanTurn() || !this.snap.game.pending) return;
+    if (!this.isHumanTurn() || !this.snap.game.pending || !this.coachAllows('add')) return;
+    this.coachAdvance();
     const name = this.snap.game.players[this.snap.human].name;
     this.apply(addToDungeon(this.snap.game));
     play('place');
@@ -154,7 +196,8 @@ export class GameController {
   }
 
   humanSacrifice(gear: GearId): void {
-    if (!this.isHumanTurn() || !this.snap.game.pending) return;
+    if (!this.isHumanTurn() || !this.snap.game.pending || !this.coachAllows('sacrifice', gear)) return;
+    this.coachAdvance();
     const name = this.snap.game.players[this.snap.human].name;
     this.apply(sacrifice(this.snap.game, gear));
     play('gear');
@@ -198,7 +241,7 @@ export class GameController {
     try {
       while (!this.disposed) {
         const g = this.snap.game;
-        if (g.phase === 'gameOver') break;
+        if (g.phase === 'gameOver' || this.snap.tutorialDone) break;
         if (g.phase === 'dungeon') {
           await this.playRun();
           continue;
@@ -217,6 +260,7 @@ export class GameController {
     const player = this.snap.game.players[seat];
     const char = CHARACTER_BY_ID[player.charId!];
     this.set({ thinking: seat });
+    if (this.tutorial) return this.guideTurnStep(seat);
 
     await sleep(800 * this.pace);
     if (this.disposed) return;
@@ -270,6 +314,31 @@ export class GameController {
     await this.maybeReact(seat, `${event} 그러면서 이렇게 말했다: "${said}"`, 0.3);
   }
 
+  /** 튜토리얼에서 안내 캐릭터는 정해진 대로 행동하고 말한다 (AI 호출 없음) */
+  private async guideTurnStep(seat: number): Promise<void> {
+    const name = this.snap.game.players[seat].name;
+    const turn = GUIDE_TURNS[Math.min(this.guideTurn++, GUIDE_TURNS.length - 1)];
+    await sleep(900 * this.pace);
+    if (this.disposed) return;
+    if (turn.action === 'pass') {
+      this.apply(pass(this.snap.game));
+      play('pass');
+      this.system(`${josa(name, '이', '가')} 패스했습니다.`);
+    } else {
+      this.apply(draw(this.snap.game));
+      this.set({ peeking: seat });
+      play('draw');
+      await sleep(1300 * this.pace);
+      if (this.disposed) return;
+      this.apply(addToDungeon(this.snap.game));
+      play('place');
+      this.system(`${josa(name, '이', '가')} 카드를 던전에 넣었습니다.`);
+    }
+    this.set({ thinking: null, peeking: null });
+    this.say(seat, turn.say, turn.action === 'pass' ? 'nervous' : 'calm');
+    await sleep(1200 * this.pace);
+  }
+
   private async playRun(): Promise<void> {
     const g = this.snap.game;
     const who = g.challenger!;
@@ -305,11 +374,22 @@ export class GameController {
     this.system(run.success ? `🏆 ${challenger.name} 돌파 성공! 보물 +1` : `💀 ${challenger.name} 돌파 실패… 상처 +1`);
 
     const placedBy = run.success ? null : g.dungeonBy[g.dungeon.length - run.steps.length];
-    await this.runReactions(who, summary, run.success, placedBy);
+    if (this.tutorial) {
+      const guide = g.players.findIndex((p) => p.charId !== null);
+      this.sayCanned(guide, run.success ? 'otherSuccess' : 'otherFail');
+    } else {
+      await this.runReactions(who, summary, run.success, placedBy);
+    }
 
     this.set({ awaitingContinue: true });
     await this.waitClick();
     if (this.disposed) return;
+
+    if (this.tutorial) {
+      // 연습은 한 라운드로 끝낸다
+      this.set({ awaitingContinue: false, tutorialDone: true });
+      return;
+    }
 
     const next = settleRun(this.snap.game, this.rng);
     this.set({ game: next, run: null, awaitingContinue: false, odds: 1 });
@@ -364,7 +444,7 @@ export class GameController {
   }
 
   private async maybeReact(actor: number, event: string, chance: number): Promise<void> {
-    if (this.snap.game.phase !== 'bidding' || aiMode() === 'offline') return;
+    if (this.tutorial || this.snap.game.phase !== 'bidding' || aiMode() === 'offline') return;
     if (this.rng() > chance) return;
     const seat = this.pickWeighted(this.aiSeats().filter((s) => s !== actor));
     if (seat === null) return;
@@ -383,6 +463,12 @@ export class GameController {
   }
 
   private async replyToChat(name: string, text: string): Promise<void> {
+    if (this.tutorial) {
+      const guide = this.snap.game.players.findIndex((p) => p.charId !== null);
+      await sleep(600 * this.pace);
+      this.say(guide, '좋아요, 그렇게 말을 걸면 돼요! 실전에서는 다들 훨씬 능청스럽게 받아칠 거예요.', 'happy');
+      return;
+    }
     if (this.chatBusy) return;
     this.chatBusy = true;
     try {

@@ -44,3 +44,50 @@ test('AI 서버 없이도 사람 1명과 AI 3명이 게임을 끝까지 진행�
     c.dispose();
   }
 });
+
+test('튜토리얼은 안내한 행동만 받고, 대본대로 돌파에 성공하며 끝난다', async () => {
+  const { TUTORIAL_STEPS, coachFor } = await import('../src/game/tutorial.ts');
+  const c = new GameController(
+    [
+      { name: '나', charId: null },
+      { name: '세라핀', charId: 'seraphine' },
+    ],
+    { pace: 0, tutorial: true },
+  );
+  c.start();
+
+  // 첫 단계는 읽기 단계라 카드 뽑기를 눌러도 아무 일도 일어나지 않는다
+  c.humanDraw();
+  assert.equal(c.getSnapshot().game.pending, null);
+  assert.equal(c.getSnapshot().tutorialStep, 0);
+
+  let guard = 0;
+  while (!c.getSnapshot().tutorialDone) {
+    assert.ok(guard++ < 5000, '튜토리얼이 끝나지 않음');
+    const s = c.getSnapshot();
+    const coach = coachFor(s.tutorialStep, s.run, c.canAct());
+    assert.ok(coach, '안내가 비어 있음');
+    assert.ok(coach.text.length > 0);
+    if (s.run) c.advance();
+    else if (coach.expect === 'next') c.coachNext();
+    else if (c.canAct()) {
+      if (coach.expect === 'draw') c.humanDraw();
+      else if (coach.expect === 'add') c.humanAdd();
+      else if (coach.expect === 'sacrifice') {
+        c.humanSacrifice('armor'); // 안내와 다른 장비는 무시된다
+        assert.ok(c.getSnapshot().game.gear.includes('armor'));
+        c.humanSacrifice(coach.gear!);
+      }
+    }
+    await tick();
+  }
+
+  const end = c.getSnapshot();
+  assert.equal(end.tutorialStep, TUTORIAL_STEPS.length - 1);
+  assert.equal(end.game.challenger, end.human);
+  assert.equal(end.game.run!.success, true);
+  assert.equal(end.game.run!.finalHp, 2);
+  assert.deepEqual(end.game.run!.steps.map((x) => x.monster), ['captain', 'crab', 'wisp', 'slime']);
+  assert.deepEqual(end.game.players[end.human].discarded, ['dragon']);
+  c.dispose();
+});

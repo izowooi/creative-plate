@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { GameController, josa, type Snapshot } from '../game/controller.ts';
 import { isMuted, play, setMuted } from '../game/sound.ts';
+import { coachFor, type Coach } from '../game/tutorial.ts';
 import { CHARACTER_BY_ID } from '../shared/characters.ts';
 import type { PlayerState, Seat } from '../shared/engine.ts';
 import { GEARS, GEAR_ORDER, MONSTERS, TREASURES_TO_WIN, WOUNDS_TO_OUT, startingHp, type GearId } from '../shared/rules.ts';
@@ -9,6 +10,7 @@ import RunOverlay from './RunOverlay.tsx';
 
 interface Props {
   seats: Seat[];
+  tutorial?: boolean;
   onRestart: () => void;
   onExit: () => void;
 }
@@ -24,11 +26,11 @@ export default function GameScreen(props: Props) {
 
   // 컨트롤러는 타이머와 진행 루프를 가지므로 effect 안에서 만들고 정리한다 (StrictMode 이중 실행 대비)
   useEffect(() => {
-    const c = new GameController(props.seats);
+    const c = new GameController(props.seats, { tutorial: props.tutorial });
     setController(c);
     c.start();
     return () => c.dispose();
-  }, [props.seats]);
+  }, [props.seats, props.tutorial]);
 
   return controller ? <GameView controller={controller} {...props} /> : null;
 }
@@ -43,14 +45,15 @@ function GameView({ controller, onRestart, onExit }: Props & { controller: GameC
   const myTurn = controller.canAct();
   const pending = myTurn ? game.pending : null;
   const current = game.players[game.turn];
+  const coach = snap.tutorialStep >= 0 ? coachFor(snap.tutorialStep, snap.run, myTurn) : null;
 
   return (
-    <div className="game" style={{ backgroundImage: `url(${img.table})` }}>
+    <div className={`game ${coach ? 'has-coach' : ''} ${coach?.focus ? `focus-${coach.focus}` : ''}`} style={{ backgroundImage: `url(${img.table})` }}>
       <div className="game-shade" />
 
       <header className="topbar">
         <div className="brand">던전 오브 아일랜드</div>
-        <div className="round">{game.round}라운드</div>
+        <div className="round">{coach ? '튜토리얼' : `${game.round}라운드`}</div>
         <div className="top-actions">
           {snap.aiMode === 'offline' && <span className="badge warn" title="서버에 연결되지 않아 기본 대사로 진행합니다">기본 대사 모드</span>}
           <button className="btn ghost sm" onClick={() => setRules(true)}>
@@ -107,8 +110,19 @@ function GameView({ controller, onRestart, onExit }: Props & { controller: GameC
             </div>
           </div>
 
-          <ExplorerPanel snap={snap} canSacrifice={pending !== null} onSacrifice={(g) => controller.humanSacrifice(g)} />
+          <ExplorerPanel
+            snap={snap}
+            canSacrifice={pending !== null && (!coach || coach.expect === 'sacrifice')}
+            onlyGear={coach?.gear}
+            onSacrifice={(g) => controller.humanSacrifice(g)}
+          />
         </section>
+
+        {coach && !snap.run && (
+          <div className="coach-row">
+            <CoachPanel coach={coach} onNext={() => controller.coachNext()} />
+          </div>
+        )}
 
         <section className={`me ${myTurn ? 'my-turn' : ''}`}>
           <div className="me-info">
@@ -161,12 +175,18 @@ function GameView({ controller, onRestart, onExit }: Props & { controller: GameC
                     <b>{MONSTERS[pending].name}</b>
                     {josa(MONSTERS[pending].name, '을', '를').slice(MONSTERS[pending].name.length)} 뽑았습니다. 나만 봤어요.
                   </p>
-                  <button className="btn primary" onClick={() => controller.humanAdd()}>
+                  <button
+                    className="btn primary"
+                    onClick={() => controller.humanAdd()}
+                    disabled={coach?.expect === 'sacrifice'}
+                  >
                     던전에 넣기
                   </button>
-                  <p className="hint">
-                    {game.gear.length > 0 ? '또는 위의 장비를 눌러 이 카드와 함께 치우기' : '남은 장비가 없어 던전에 넣어야 합니다'}
-                  </p>
+                  {coach?.expect !== 'add' && (
+                    <p className="hint">
+                      {game.gear.length > 0 ? '또는 위의 장비를 눌러 이 카드와 함께 치우기' : '남은 장비가 없어 던전에 넣어야 합니다'}
+                    </p>
+                  )}
                 </div>
               </div>
             ) : myTurn ? (
@@ -174,7 +194,12 @@ function GameView({ controller, onRestart, onExit }: Props & { controller: GameC
                 <button className="btn primary big" onClick={() => controller.humanDraw()}>
                   카드 뽑기
                 </button>
-                <button className="btn danger big" onClick={() => controller.humanPass()}>
+                <button
+                  className="btn danger big"
+                  onClick={() => controller.humanPass()}
+                  disabled={Boolean(coach)}
+                  title={coach ? '연습에서는 안내를 따라 진행합니다' : undefined}
+                >
                   패스
                 </button>
               </div>
@@ -191,9 +216,54 @@ function GameView({ controller, onRestart, onExit }: Props & { controller: GameC
 
       <ChatPanel snap={snap} onSend={(t) => controller.sendChat(t)} />
 
-      {snap.run && <RunOverlay snap={snap} onAdvance={() => controller.advance()} />}
+      {snap.run && <RunOverlay snap={snap} coach={coach} onAdvance={() => controller.advance()} />}
+      {snap.tutorialDone && <TutorialDone onRestart={onRestart} onExit={onExit} />}
       {game.phase === 'gameOver' && <GameOver snap={snap} onRestart={onRestart} onExit={onExit} />}
       {rules && <RulesModal onClose={() => setRules(false)} />}
+    </div>
+  );
+}
+
+export function CoachPanel({ coach, onNext }: { coach: Coach; onNext?: () => void }) {
+  return (
+    <div className="coach" key={`${coach.index}-${coach.text}`} role="status">
+      <img src={img.char('seraphine')} alt="" />
+      <div className="coach-body">
+        <span className="coach-step">
+          튜토리얼 {coach.index + 1}/{coach.total}
+        </span>
+        <p>{coach.text}</p>
+      </div>
+      {coach.expect === 'next' && onNext && (
+        <button className="btn primary sm" onClick={onNext}>
+          다음
+        </button>
+      )}
+    </div>
+  );
+}
+
+function TutorialDone({ onRestart, onExit }: { onRestart: () => void; onExit: () => void }) {
+  return (
+    <div className="over-veil">
+      <div className="over won">
+        <p className="eyebrow">튜토리얼 완료</p>
+        <img className="over-face" src={img.char('seraphine')} alt="세라핀" />
+        <h2>이제 실전입니다</h2>
+        <ul className="recap">
+          <li>차례마다 카드를 뽑아 던전에 넣거나, 장비와 함께 치우거나, 패스합니다.</li>
+          <li>마지막까지 버틴 사람이 남은 장비로 던전에 들어갑니다.</li>
+          <li>보물 2개면 우승, 상처 2개면 탈락. 상대의 말은 믿어도, 의심해도 됩니다.</li>
+        </ul>
+        <div className="over-buttons">
+          <button className="btn primary big" onClick={onExit}>
+            상대 고르러 가기
+          </button>
+          <button className="btn ghost big" onClick={onRestart}>
+            다시 보기
+          </button>
+        </div>
+      </div>
     </div>
   );
 }
@@ -251,10 +321,13 @@ function OpponentSeat({ snap, seat }: { snap: Snapshot; seat: number }) {
 function ExplorerPanel({
   snap,
   canSacrifice,
+  onlyGear,
   onSacrifice,
 }: {
   snap: Snapshot;
   canSacrifice: boolean;
+  /** 튜토리얼에서 이 장비만 고를 수 있게 한다 */
+  onlyGear?: GearId;
   onSacrifice: (gear: GearId) => void;
 }) {
   const { game } = snap;
@@ -274,8 +347,8 @@ function ExplorerPanel({
           return (
             <button
               key={id}
-              className={`gear ${removed ? 'gone' : ''}`}
-              disabled={!canSacrifice || Boolean(removed)}
+              className={`gear ${removed ? 'gone' : ''} ${canSacrifice && onlyGear && onlyGear !== id ? 'locked' : ''}`}
+              disabled={!canSacrifice || Boolean(removed) || (onlyGear !== undefined && onlyGear !== id)}
               onClick={() => onSacrifice(id)}
               title={g.desc}
             >

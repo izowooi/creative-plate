@@ -1,7 +1,8 @@
 import { josa, type Snapshot } from '../game/controller.ts';
 import { GEARS, MONSTERS, type GearId, type RunStep } from '../shared/rules.ts';
 import { CardBack, MonsterCard, img } from './Bits.tsx';
-import { seatColor } from './GameScreen.tsx';
+import type { Coach } from '../game/tutorial.ts';
+import { CoachPanel, seatColor } from './GameScreen.tsx';
 
 function stampText(step: RunStep): string {
   switch (step.outcome) {
@@ -18,7 +19,13 @@ function stampText(step: RunStep): string {
   }
 }
 
-export default function RunOverlay({ snap, onAdvance }: { snap: Snapshot; onAdvance: () => void }) {
+interface Props {
+  snap: Snapshot;
+  onAdvance: () => void;
+  coach?: Coach | null;
+}
+
+export default function RunOverlay({ snap, onAdvance, coach }: Props) {
   const { game } = snap;
   const view = snap.run!;
   const run = game.run!;
@@ -100,6 +107,8 @@ export default function RunOverlay({ snap, onAdvance }: { snap: Snapshot; onAdva
             );
           })}
         </div>
+
+        {coach && <CoachPanel coach={coach} />}
 
         <div className="run-foot">
           {view.finished ? (

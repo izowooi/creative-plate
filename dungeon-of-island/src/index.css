@@ -439,7 +439,8 @@ p {
 .board {
   position: relative;
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(min-content, 1fr);
+  grid-auto-rows: auto;
   gap: 10px;
   padding: 12px 16px;
   min-height: 0;
@@ -914,6 +915,12 @@ p {
 .explorer.choosing .gear:not(.gone):hover {
   transform: translateY(-3px) scale(1.04);
   box-shadow: 0 8px 20px rgba(227, 192, 122, 0.35);
+}
+
+.explorer.choosing .gear.locked {
+  animation: none;
+  border-color: rgba(255, 255, 255, 0.1);
+  opacity: 0.45;
 }
 
 .gear.gone {
@@ -1610,6 +1617,130 @@ p {
   color: var(--muted);
 }
 
+/* ───────── 튜토리얼 ───────── */
+
+.coach {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 640px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #fbf1d6, #ecd9a8);
+  color: #2a2114;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 0 2px rgba(255, 226, 160, 0.6);
+  animation: msg-in 0.3s ease-out;
+}
+
+.coach img {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 18%;
+  flex: none;
+  border: 2px solid #c9983f;
+}
+
+.coach-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.coach-step {
+  font-size: 11px;
+  font-weight: 800;
+  color: #8a6418;
+  letter-spacing: 0.04em;
+}
+
+.coach p {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+  word-break: keep-all;
+}
+
+/* 안내 문구를 가리지 않도록 뽑은 카드를 위로 띄우지 않는다 */
+.has-coach .pending-card {
+  margin-top: 0;
+}
+
+.has-coach .pending-card .mcard-lg {
+  width: 76px;
+  border-radius: 9px;
+  border-width: 2px;
+}
+
+.has-coach .pending-card .mcard-name {
+  font-size: 12px;
+}
+
+.has-coach .pending-card .mcard-kind {
+  display: none;
+}
+
+.has-coach .pending-card .mcard-power {
+  font-size: 16px;
+}
+
+.has-coach .center {
+  padding-top: 16px;
+}
+
+/* 창이 낮아 보드가 스크롤되더라도 행동 버튼은 항상 보이게 한다 */
+.me {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  background: rgba(12, 19, 24, 0.96);
+}
+
+.coach-row {
+  display: flex;
+  justify-content: center;
+}
+
+/* 지금 봐야 할 곳을 밝힌다 */
+.focus-explorer .explorer,
+.focus-piles .pile,
+.focus-opponents .seat-portrait,
+.focus-chat .chat,
+.focus-me .me-actions {
+  animation: spotlight 1.3s ease-in-out infinite;
+  border-radius: 14px;
+}
+
+.focus-opponents .seat-portrait {
+  border-radius: 50%;
+}
+
+.welcome {
+  max-width: 420px;
+}
+
+.recap {
+  text-align: left;
+  margin: 14px 0 20px;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #d8d2c2;
+  font-size: 14px;
+}
+
+@keyframes spotlight {
+  0%,
+  100% {
+    box-shadow: 0 0 0 2px rgba(255, 226, 160, 0.9), 0 0 0 0 rgba(255, 226, 160, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 2px rgba(255, 226, 160, 0.9), 0 0 0 12px rgba(255, 226, 160, 0);
+  }
+}
+
 /* ───────── 애니메이션 ───────── */
 
 @keyframes fade-in {
@@ -1938,6 +2069,46 @@ p {
 
   .me-name {
     font-size: 15px;
+  }
+
+  .coach {
+    max-width: none;
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  /* 카드를 뽑은 동안에는 위쪽 장비를 골라야 하므로 내 패널을 줄여 자리를 내준다 */
+  .me:has(.pending) .me-info {
+    display: none;
+  }
+
+  .game.has-coach {
+    grid-template-rows: auto minmax(0, 1fr) 17vh;
+  }
+
+  .has-coach .seat {
+    width: 60px;
+  }
+
+  .has-coach .center {
+    padding-top: 0;
+  }
+
+  /* 하단 고정된 내 패널에 가려지지 않게, 안내는 보드 맨 위에 붙여 둔다 */
+  .coach-row {
+    order: -1;
+    position: sticky;
+    top: 0;
+    z-index: 6;
+  }
+
+  .coach img {
+    width: 34px;
+    height: 34px;
+  }
+
+  .coach p {
+    font-size: 13px;
   }
 
   .btn.big {
