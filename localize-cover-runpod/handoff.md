@@ -60,19 +60,19 @@
 | `fonts/` | OFL 한글 폰트 10종 (Google Fonts). 앱의 `FONTS` 사전과 대응 |
 | `pod/vlm_server.py` | Pod 분석 서버 (Qwen3-VL Instruct/Thinking + LaMa) |
 | `pod/inmem_image_loader.py` | ComfyUI 커스텀 노드 (base64 이미지를 메모리에서 로드) |
+| `cutplan.py` | 검출 상자 → 글자 조각 계획 (순수 Python, 7-2장) |
+| `pod/setup_lean.sh` | 검출·분석만 할 때의 가벼운 셋업 (Instruct + LaMa, torch 업그레이드 포함) |
 | `pod/setup_pod.sh` | Pod 전체 셋업 (venv, ComfyUI, 모델 다운로드). `VLM_REPO`로 모델 지정 |
 | `pod/setup_comfy.sh` | (구버전) 첫 A40 Pod용 ComfyUI 셋업 |
 | `results/` | 테스트 결과: 원본·자동·검토 후 비교 이미지, 분석 JSON (Instruct, Thinking) |
 
-## 5. Runpod 상태 (2026-11-10 저녁)
-- 이전 Pod `3itdprzpvm51so`는 호스트 GPU 부족으로 재시작이 거부돼 삭제함.
-- 새 Pod `x1ce97zwmur3km`(RTX PRO 6000 Blackwell 96GB, Secure Cloud US-NC-2, $2.49/hr, container disk 200GB)을 만들어 검증한 뒤 **삭제함**. 현재 계정에 Pod 없음, 과금 $0/hr.
-  - 셋업 후 디스크 사용량은 164GB/200GB였음 (32B 두 개 + Qwen-Image 포함).
-- ⚠️ **정지하면 container disk가 초기화됩니다.** 다시 시작하면 모델(약 155GB)과 venv를 처음부터 다시 받아야 합니다(이번 셋업 실측 약 20분).
-  - 정지한 Pod은 원래 호스트에 묶여 재시작이 거부될 수 있습니다. 그때는 Pod을 지우고 새로 만듭니다.
+## 5. Runpod 상태 (2026-11-10 밤)
+- 이 작업에서 만든 Pod은 모두 삭제함: `3itdprzpvm51so`(재시작 거부), `x1ce97zwmur3km`(Thinking 검증), `9qj9bfjyv0x3t7`(조각 계획 R&D).
+- ⚠️ 삭제 시점에 계정에 **다른 Pod `pbclmjmil0q6w7`(`jv-cover-vlm`, 같은 GPU, $2.49/hr)**이 떠 있었음. 이 작업에서 만든 것이 아니라서 건드리지 않음.
+- 새 Pod은 handoff 6장 명령으로 만들고(Blackwell 96GB, Secure, $2.49/hr), 검출만 할 때는 디스크 120GB + `pod/setup_lean.sh`(약 10분)면 됨.
+- 정지하면 container disk가 초기화되고, 정지한 Pod은 원래 호스트에 묶여 재시작이 거부될 수 있음. 쓰고 나면 삭제하는 편이 낫다.
 - 계정에 등록된 SSH 키: `runpodctl-ssh-key`, 다른 Mac의 키, 이 Mac의 `~/.ssh/id_rsa.pub`.
 - 이 Mac에는 `runpodctl` v3.1.0을 Homebrew로 설치함. 인증은 `RUNPOD_API_KEY` 환경변수.
-- Serverless 엔드포인트 없음, Network volume 없음.
 
 ## 6. 재개 절차
 ```bash
@@ -104,6 +104,27 @@ python3 localize_app.py   # → http://127.0.0.1:7861   (/health 로 연결 확�
 - **디스크:** 150GB로는 32B 두 개(63GB×2) + Qwen-Image(29GB)를 함께 둘 수 없습니다. 이번에는 Qwen-Image 모델을 지웠습니다.
 - **Thinking 출력:** `</think>` 뒤의 내용만 씁니다. 토큰 예산이 모자라면 에러가 나도록 되어 있습니다(현재 16k). 생성 속도는 약 20 tok/s로 추정되어 한 번에 10분 이상 걸립니다.
 - **LaMa 마스크:** 기본은 "박스 전체"입니다. "글자만" 모드는 녹색 테두리 근처의 녹색 글자를 배경으로 오인해서 실패한 적이 있습니다.
+
+## 7-2. 조각 계획 (2026-11-10 밤, javtrailers-local 표지용)
+
+목적이 바뀜: 로컬 모델은 번역하지 않고, **표지 오른쪽 47%에서 글자 영역을 찾아 글자만 담긴 조각으로 자르는 계획**을 만든다. 조각을 편집 모델로 보내고 되붙이는 일은 `solo-web/javtrailers-local/coverloc.py` 몫이다(이 프로젝트는 외부 API를 부르지 않는다).
+
+- **Pod:** `POST /detect {image}` → `{items:[{bbox_2d, text, direction, role}]}`. 32B Instruct 1회 호출, 표지당 약 50초(최신 torch 기준).
+- **Mac:** `cutplan.py`가 검출 상자를 조각으로 묶는다. 모델·네트워크 없이 순수 Python.
+  - `cutplan.plan(items, cover_w, cover_h)` → `strips[]`: `core_px`(여백 없는 글자 영역, 되붙일 때 이 부분만), `front_px`(여백 포함, 앞면 기준), `cover_px`(전체 표지 기준), `direction`, `aspect`, `has_japanese`, `texts`.
+  - 묶는 규칙: 가까운 상자(앞면의 9%), 같은 행·열이면 20%까지. 합친 사각형이 글자 면적의 1.7배 이내. 합쳐서 4.5:1보다 가늘어지면 안 합침. 조각끼리 겹치지 않음. 작은 상자 무리는 2.6배까지 허용. 로고는 제외.
+  - `python3 cutplan.py <detect.json> <cover.jpg> [preview.png]`: 미리보기는 조각 밖을 회색으로 지워, 밖으로 나갈 부분만 보여 준다.
+- **결과(12편, 금지 범주 제외):** 검출 상자는 글자에 잘 맞았고 조각은 표지당 2~7개.
+  - 사용자가 예로 든 두 표지가 설명과 같게 나옴: hmn00857 = 위·왼쪽·오른쪽·아래 4조각, 1dldss00329 = 오른쪽 세로·왼쪽 아래 2조각.
+  - `jpTitle` 대비 판독: 글자 재현율 평균 0.98, 바이그램 0.88. 세로쓰기도 읽음.
+  - 일본어가 있는 조각의 면적은 앞면의 4~61%(중앙값 약 30%). 큰 제목 글자가 인물 위에 있으면 조각에 인물 일부가 들어간다(hmn00857).
+  - 조각을 지운 그림을 다시 검출해 보니(4편) 남은 것은 로고와 사진 속 간판뿐이었음. 다만 회색으로 지운 자리에서 없는 글자를 지어내기도 해서, 이 재검출은 자동 판정용으로는 못 쓴다.
+- **남은 문제:**
+  - 가는 조각(세로 제목 한 줄은 6~12:1)은 편집 모델 최소 픽셀·비율에 안 맞는다. 보낼 때 캔버스를 덧대야 하고, 그 방식은 `coverloc.py`에서 정해야 한다.
+  - 조각만 보내면 문맥이 끊긴다(제목이 두 조각에 걸침). `texts`와 전체 판독 결과를 프롬프트에 같이 넣어야 한다.
+  - 기울어진 글자·작은 글자 무리는 상자가 잘게 나오고 일부 글자가 잘릴 수 있다(jur00497의 작은 문구).
+  - 표지당 50초는 수백 편에는 느리다. vLLM으로 바꾸거나 더 작은 모델(8B)로 검출만 시험해 볼 것.
+  - 현지화 금지 범주(javtrailers-local AGENTS.md)는 조각 방식에도 그대로 적용한다. `/detect`가 읽은 문구로 보내기 전에 거를 수 있다.
 
 ## 8. 다음 할 일 (한계 시험)
 1. ~~Thinking 모드 검증~~ 완료: 세 항목 모두 못 맞힘(2장 참고). 22분이 걸려 실사용도 어려움. 다시 쓰려면 vLLM 등으로 속도부터 올릴 것.

@@ -8,6 +8,8 @@
                       whole cover as context
         4) review:    a reviewer pass checks meaning errors and target-language connotation, fixes candidates
   POST /inpaint  {image, mask}         -> {image}           LaMa fill of masked pixels
+  POST /detect   {image}               -> {items:[...]}   text regions only (box, text, direction); used to cut
+                                                          a cover into text-only strips
 
 Binds 127.0.0.1 only (use the SSH tunnel). No request logs, no files: images live only for the request.
 """
@@ -58,6 +60,18 @@ For each item return:
 - "role": one of "logo", "title", "subtitle", "tagline", "label", "badge", "body"
 - "style": lettering style, one of "heavy_gothic", "gothic", "rounded", "handwritten", "brush", "serif", "decorative"
 - "is_logo": true only for a brand wordmark that must not be translated (e.g. a romanized company logo)
+Return ONLY a JSON array."""
+
+DETECT_PROMPT = """You are locating printed text on the front of a Japanese video package.
+Find EVERY text region: the main title (often large, vertical, decorative), catch copy, performer names, small
+captions, badges, labels, logos, product codes, and text printed over the photo. Do not skip small or faint text.
+One item = one line or one tightly stacked block with the same lettering. Never merge text that is far apart.
+
+For each item return:
+- "bbox_2d": [x1, y1, x2, y2] tight box around ALL glyphs of the item (include outlines/shadows), normalized 0-1000
+- "text": the exact text (use \\n between lines / columns)
+- "direction": "vertical" if the characters are stacked top-to-bottom, else "horizontal"
+- "role": one of "logo", "title", "subtitle", "tagline", "label", "badge", "name", "body"
 Return ONLY a JSON array."""
 
 REREAD_PROMPT = """This is a zoomed crop of one text block from a Japanese package. The first reading was:
@@ -240,6 +254,15 @@ def analyze(img: Image.Image, lang: str, extra: str, think: bool = False) -> lis
     return items
 
 
+def detect(img: Image.Image) -> list:
+    long_side = max(img.size)
+    if long_side < READ_LONG_SIDE:
+        s = READ_LONG_SIDE / long_side
+        img = img.resize((round(img.width * s), round(img.height * s)), Image.LANCZOS)
+    with _lock:
+        return parse_json_array(ask(img, DETECT_PROMPT))
+
+
 def inpaint(img: Image.Image, mask: Image.Image) -> Image.Image:
     """LaMa: fills masked pixels from their surroundings (does not invent new content)."""
     global _lama
@@ -283,6 +306,8 @@ class H(BaseHTTPRequestHandler):
                 buf = io.BytesIO()
                 inpaint(img, mask).save(buf, "PNG")
                 return self._send(200, {"image": base64.b64encode(buf.getvalue()).decode()})
+            if self.path == "/detect":
+                return self._send(200, {"items": detect(img)})
             self._send(200, {"items": analyze(img, req.get("lang", "Korean"), req.get("extra", ""),
                                               bool(req.get("think")))})
         except Exception as e:
