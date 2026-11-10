@@ -31,6 +31,7 @@ export default function Lobby({ onStart }: { onStart: (seats: Seat[]) => void })
 
   return (
     <div className="lobby" style={{ backgroundImage: `url(${img.title})` }}>
+      <video className="bg-video" src={img.gateVideo} poster={img.title} autoPlay muted loop playsInline />
       <div className="lobby-shade" />
       <div className="lobby-inner">
         <header className="lobby-head">

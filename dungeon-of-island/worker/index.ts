@@ -15,17 +15,15 @@ interface Env {
 
 const DEFAULT_MODEL = 'claude-opus-5-5';
 const MAX_BODY = 16_000;
-const TASKS: AiTask[] = ['bid', 'card', 'react'];
+const TASKS: AiTask[] = ['pass', 'card', 'react'];
 
 const REPLY_SCHEMA = {
   type: 'object',
   properties: {
-    action: { type: 'string', enum: ['pass', 'draw', 'add', 'sacrifice', 'none'] },
-    gear: { type: 'string', enum: [...GEAR_ORDER, 'none'] },
     say: { type: 'string' },
     emotion: { type: 'string', enum: EMOTIONS },
   },
-  required: ['action', 'gear', 'say', 'emotion'],
+  required: ['say', 'emotion'],
   additionalProperties: false,
 } as const;
 
@@ -78,8 +76,16 @@ function parseRequest(raw: any): AiRequest {
     passed: Boolean(s.passed),
   }));
   if (!Array.isArray(v.gear) || !Array.isArray(v.removed) || !Array.isArray(raw.chat)) throw new BadRequest('형식 오류');
-  const pending = v.pending == null ? null : monsters([v.pending])[0];
-  if (raw.task === 'card' && pending === null) throw new BadRequest('뽑은 카드가 없습니다');
+  let decision: AiRequest['decision'];
+  if (raw.task === 'card') {
+    const d = raw.decision;
+    if (!d) throw new BadRequest('카드 결정이 없습니다');
+    decision = {
+      card: monsters([d.card])[0],
+      sacrificed: d.sacrificed == null ? null : gearId(d.sacrificed),
+      staying: Boolean(d.staying),
+    };
+  }
   return {
     charId: raw.charId,
     task: raw.task,
@@ -93,30 +99,18 @@ function parseRequest(raw: any): AiRequest {
       removed: v.removed.slice(0, 6).map((r: any) => ({ gear: gearId(r.gear), by: str(r.by, 12) })),
       myPlaced: monsters(v.myPlaced),
       myDiscarded: monsters(v.myDiscarded),
-      pending,
       odds: typeof v.odds === 'number' ? Math.min(1, Math.max(0, v.odds)) : 0.5,
     },
     chat: raw.chat.slice(-14).map((c: any) => ({ name: str(c.name, 12), text: str(c.text, 200) })),
+    decision,
     event: raw.event == null ? undefined : str(raw.event, 400),
   };
 }
 
-/** 모델 응답이 규칙상 불가능한 선택이면 null을 돌려 클라이언트가 기본 봇으로 대체하게 한다. */
-function legalReply(req: AiRequest, reply: AiReply): AiReply | null {
-  const say = reply.say.trim().slice(0, 160);
-  const emotion = EMOTIONS.includes(reply.emotion) ? reply.emotion : 'calm';
-  if (req.task === 'bid') {
-    if (reply.action !== 'pass' && reply.action !== 'draw') return null;
-    return { action: reply.action, gear: 'none', say: reply.action === 'pass' ? say : '', emotion };
-  }
-  if (req.task === 'card') {
-    if (reply.action === 'add') return { action: 'add', gear: 'none', say, emotion };
-    if (reply.action === 'sacrifice' && reply.gear !== 'none' && req.view.gear.includes(reply.gear)) {
-      return { action: 'sacrifice', gear: reply.gear, say, emotion };
-    }
-    return null;
-  }
-  return say ? { action: 'none', gear: 'none', say, emotion } : null;
+function cleanReply(reply: AiReply): AiReply | null {
+  const say = typeof reply.say === 'string' ? reply.say.trim().slice(0, 160) : '';
+  if (!say) return null;
+  return { say, emotion: EMOTIONS.includes(reply.emotion) ? reply.emotion : 'calm' };
 }
 
 async function askClaude(env: Env, req: AiRequest): Promise<AiReply | null> {
@@ -148,7 +142,7 @@ async function askClaude(env: Env, req: AiRequest): Promise<AiReply | null> {
   if (response.stop_reason === 'refusal' || response.stop_reason === 'max_tokens') return null;
   const text = response.content.find((block) => block.type === 'text');
   if (!text || text.type !== 'text') return null;
-  return legalReply(req, JSON.parse(text.text) as AiReply);
+  return cleanReply(JSON.parse(text.text) as AiReply);
 }
 
 async function handleAi(request: Request, env: Env): Promise<Response> {

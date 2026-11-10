@@ -21,6 +21,7 @@ export const img = {
   back: '/images/ui/back.jpg',
   table: '/images/ui/table.jpg',
   title: '/images/ui/title.jpg',
+  gateVideo: '/video/gate.mp4',
 };
 
 export const EMOJI: Record<Emotion, string> = {
@@ -33,8 +34,6 @@ export const EMOJI: Record<Emotion, string> = {
 };
 
 const COUNTER: Partial<Record<MonsterId, GearId>> = {
-  crab: 'harpoon',
-  siren: 'harpoon',
   kraken: 'harpoon',
   wisp: 'bell',
   captain: 'bell',

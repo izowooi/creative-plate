@@ -10,8 +10,8 @@ import {
   type GameState,
   type Seat,
 } from '../shared/engine.ts';
-import type { AiReply, AiTask, ChatLine, TableView } from '../shared/protocol.ts';
-import { GEARS, MONSTERS, type GearId, type MonsterId, type RunStep } from '../shared/rules.ts';
+import type { AiReply, AiRequest, ChatLine, TableView } from '../shared/protocol.ts';
+import { GEARS, MONSTERS, type GearId, type RunStep } from '../shared/rules.ts';
 import { aiMode, askAi, type AiMode } from './api.ts';
 import { play, type Sfx } from './sound.ts';
 
@@ -218,32 +218,19 @@ export class GameController {
     const char = CHARACTER_BY_ID[player.charId!];
     this.set({ thinking: seat });
 
-    // 뽑을 경우를 대비해 맨 위 카드에 대한 판단도 동시에 미리 받아 둔다 (턴 대기 시간을 절반으로)
-    const top = this.snap.game.deck[this.snap.game.deck.length - 1];
-    const cardPlan = this.ask(seat, 'card', undefined, top);
+    await sleep(800 * this.pace);
+    if (this.disposed) return;
 
-    // 빈 던전에서 패스하면 다음 사람이 공짜로 보물을 얻으므로 첫 장은 무조건 뽑는다
-    let bid: 'pass' | 'draw' = 'draw';
-    let passReply: AiReply | null = null;
-    if (this.snap.game.dungeon.length > 0) {
-      const [reply] = await Promise.all([this.ask(seat, 'bid'), sleep(900 * this.pace)]);
-      if (this.disposed) return;
-      if (reply && (reply.action === 'pass' || reply.action === 'draw')) {
-        bid = reply.action;
-        passReply = reply;
-      } else {
-        bid = botBid(this.snap.game, seat, char.courage, this.rng).action;
-      }
-    } else {
-      await sleep(700 * this.pace);
-    }
-
-    if (bid === 'pass') {
+    if (botBid(this.snap.game, seat, char.courage, this.rng) === 'pass') {
+      // 패스 대사는 패스하기 전 상황을 보고 만든다
+      const line = this.ask(seat, { task: 'pass' });
       this.apply(pass(this.snap.game));
-      this.set({ thinking: null });
       play('pass');
       this.system(`${josa(player.name, '이', '가')} 패스했습니다.`);
-      this.sayOrCanned(seat, passReply, 'pass');
+      const reply = await line;
+      if (this.disposed) return;
+      this.set({ thinking: null });
+      this.sayOrCanned(seat, reply, 'pass');
       await sleep(900 * this.pace);
       await this.maybeReact(seat, `${josa(player.name, '이', '가')} 패스해서 이번 라운드에서 빠졌다.`, 0.3);
       return;
@@ -252,12 +239,18 @@ export class GameController {
     this.apply(draw(this.snap.game));
     this.set({ peeking: seat });
     play('draw');
-    const [reply] = await Promise.all([cardPlan, sleep(1300 * this.pace)]);
+    const card = this.snap.game.pending!;
+    // 허풍이 센 성격일수록 빠지기 전에 판을 꼬아 놓는다
+    const plan = botCard(this.snap.game, seat, char.courage, this.rng, 0.25 + 0.5 * char.bluff);
+    const choice = plan.choice;
+    const [reply] = await Promise.all([
+      this.ask(seat, {
+        task: 'card',
+        decision: { card, sacrificed: choice.action === 'sacrifice' ? choice.gear : null, staying: plan.staying },
+      }),
+      sleep(1300 * this.pace),
+    ]);
     if (this.disposed) return;
-
-    let choice = botCard(this.snap.game, seat, char.courage, this.rng);
-    if (reply?.action === 'add') choice = { action: 'add' };
-    else if (reply?.action === 'sacrifice' && reply.gear !== 'none') choice = { action: 'sacrifice', gear: reply.gear };
 
     let event: string;
     if (choice.action === 'add') {
@@ -382,7 +375,7 @@ export class GameController {
   /** LLM 반응을 받아 말하게 하고, 실패하면 fallback 대사를 쓴다(없으면 침묵). */
   private async react(seat: number, event: string, fallback: LineKey | null): Promise<void> {
     this.set({ thinking: this.snap.thinking ?? seat });
-    const reply = await this.ask(seat, 'react', event);
+    const reply = await this.ask(seat, { task: 'react', event });
     if (this.disposed) return;
     if (this.snap.thinking === seat) this.set({ thinking: null });
     if (reply?.say) this.say(seat, reply.say, reply.emotion);
@@ -410,7 +403,7 @@ export class GameController {
     }
   }
 
-  private viewFor(seat: number, pending?: MonsterId): TableView {
+  private viewFor(seat: number): TableView {
     const g = this.snap.game;
     const me = g.players[seat];
     return {
@@ -429,7 +422,6 @@ export class GameController {
       removed: g.removed.map((r) => ({ gear: r.gear, by: g.players[r.by].name })),
       myPlaced: me.placed,
       myDiscarded: me.discarded,
-      pending: pending ?? (g.turn === seat ? g.pending : null),
       odds: estimateSuccess(g, seat, this.rng, { samples: 150 }),
     };
   }
@@ -438,9 +430,12 @@ export class GameController {
     return this.snap.chat.slice(-14).map((m) => ({ name: m.seat < 0 ? '진행' : m.name, text: m.text }));
   }
 
-  private async ask(seat: number, task: AiTask, event?: string, pending?: MonsterId): Promise<AiReply | null> {
+  private async ask(
+    seat: number,
+    what: Pick<AiRequest, 'task' | 'decision' | 'event'>,
+  ): Promise<AiReply | null> {
     const charId = this.snap.game.players[seat].charId!;
-    const reply = await askAi({ charId, task, view: this.viewFor(seat, pending), chat: this.recentChat(), event });
+    const reply = await askAi({ charId, view: this.viewFor(seat), chat: this.recentChat(), ...what });
     if (aiMode() !== this.snap.aiMode) this.set({ aiMode: aiMode() });
     return reply;
   }

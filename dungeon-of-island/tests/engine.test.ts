@@ -12,41 +12,42 @@ const seats = [
   { name: '브롬', charId: 'brom' },
 ];
 
-test('덱은 13장이고 전체 장비 체력은 10이다', () => {
+test('덱은 13장이고 전체 장비 체력은 8이다', () => {
   assert.equal(fullDeck().length, 13);
-  assert.equal(startingHp(GEAR_ORDER), 10);
-  assert.equal(startingHp([]), 4);
+  assert.equal(startingHp(GEAR_ORDER), 8);
+  assert.equal(startingHp([]), 3);
 });
 
 test('작살과 종은 해당 종류를 피해 없이 처치한다', () => {
-  const r = simulateRun(['kraken', 'captain', 'siren', 'wisp'], ['harpoon', 'bell']);
+  const r = simulateRun(['kraken', 'captain', 'wisp'], ['harpoon', 'bell']);
   assert.equal(r.success, true);
-  assert.equal(r.finalHp, 4);
-  assert.deepEqual(r.steps.map((s) => s.outcome), ['slain', 'slain', 'slain', 'slain']);
+  assert.equal(r.finalHp, 3);
+  assert.deepEqual(r.steps.map((s) => s.outcome), ['slain', 'slain', 'slain']);
+  // 집게게와 세이렌은 작살로 잡히지 않는다
+  assert.equal(simulateRun(['crab'], ['harpoon', 'amulet']).finalHp, 2);
 });
 
 test('연막탄은 못 막는 강적을 처음 한 번만 따돌린다', () => {
   const r = simulateRun(['golem', 'dragon'], ['smoke', 'armor', 'amulet']);
   assert.equal(r.steps[0].outcome, 'evaded');
-  assert.equal(r.steps[1].outcome, 'hit');
-  assert.equal(r.finalHp, 1);
+  assert.equal(r.steps[1].outcome, 'dead');
   // 작살로 잡는 크라켄에는 연막탄을 쓰지 않는다
   const r2 = simulateRun(['kraken', 'golem'], ['smoke', 'harpoon']);
   assert.deepEqual(r2.steps.map((s) => s.gear), ['harpoon', 'smoke']);
 });
 
-test('생명의 열매는 한 번만 체력 3으로 되살린다', () => {
+test('생명의 열매는 한 번만 되살린다', () => {
   const r = simulateRun(['dragon', 'crab'], ['fruit']);
   assert.deepEqual(r.steps.map((s) => s.outcome), ['revived', 'dead']);
   assert.equal(r.success, false);
-  const ok = simulateRun(['dragon', 'wisp'], ['fruit']);
+  const ok = simulateRun(['dragon', 'slime'], ['fruit']);
   assert.equal(ok.success, true);
   assert.equal(ok.finalHp, 1);
 });
 
 test('체력이 정확히 0이 되면 실패다', () => {
-  assert.equal(simulateRun(['siren'], []).success, false);
-  assert.equal(simulateRun(['crab'], []).success, true);
+  assert.equal(simulateRun(['crab'], []).success, false);
+  assert.equal(simulateRun(['wisp'], []).success, true);
 });
 
 test('한 명만 남으면 그 사람이 도전자가 되고, 던전은 마지막 카드부터 뒤집는다', () => {
@@ -97,7 +98,7 @@ test('보물 2개면 승리, 상처 2개면 탈락하고 마지막 생존자가 
     const c = structuredClone(state);
     c.phase = 'dungeon';
     c.challenger = who;
-    c.run = { steps: [], success, startHp: 4, finalHp: success ? 4 : 0 };
+    c.run = { steps: [], success, startHp: 3, finalHp: success ? 3 : 0 };
     return settleRun(c, rng);
   };
   s = force(s, 0, true);
@@ -138,9 +139,9 @@ test('봇만으로 여러 판을 끝까지 진행할 수 있다', () => {
       assert.ok(guard++ < 2000, '게임이 끝나지 않음');
       if (s.phase === 'dungeon') { s = settleRun(s, rng); continue; }
       const courage = [0.3, 0.6, 0.9][s.turn];
-      if (botBid(s, s.turn, courage, rng).action === 'pass' && s.dungeon.length > 0) { s = pass(s); continue; }
+      if (botBid(s, s.turn, courage, rng) === 'pass') { s = pass(s); continue; }
       s = draw(s);
-      const c = botCard(s, s.turn, courage, rng);
+      const c = botCard(s, s.turn, courage, rng).choice;
       s = c.action === 'add' ? addToDungeon(s) : sacrifice(s, c.gear);
     }
     assert.ok(s.winner !== null);

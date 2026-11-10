@@ -30,13 +30,21 @@ export default function RunOverlay({ snap, onAdvance }: { snap: Snapshot; onAdva
   const usedOnce = new Set<GearId>(shown.filter((s) => s.outcome === 'evaded' || s.outcome === 'revived').map((s) => s.gear!));
   // 던전은 마지막에 놓인 카드부터 뒤집으므로 i번째로 뒤집힌 카드를 넣은 사람은 뒤에서 i번째
   const placer = (i: number) => game.players[game.dungeonBy[total - 1 - i]];
-  const remaining = run.steps.length - view.revealed;
-  // 실패하면 남은 카드는 끝내 뒤집히지 않는다
-  const unseen = total - run.steps.length;
+  // 결과가 미리 드러나지 않도록, 끝나기 전에는 던전 전체 장수를 기준으로 보여 준다
+  const remaining = total - view.revealed;
 
   return (
     <div className={`run ${last && !view.finished ? `fx-${last.outcome}` : ''}`} key="run">
       <div className="run-bg" style={{ backgroundImage: `url(${img.hero})` }} />
+      {/* 입장 순간에는 던전 문으로 다가가는 영상을 또렷하게 보여 주고, 첫 카드를 뒤집으면 뒤로 물린다 */}
+      <video
+        className={`bg-video run-video ${view.revealed === 0 ? 'intro' : ''}`}
+        src={img.gateVideo}
+        autoPlay
+        muted
+        loop
+        playsInline
+      />
       <div className="run-inner">
         <header className="run-head">
           <p className="eyebrow">던전 돌파</p>
@@ -78,22 +86,19 @@ export default function RunOverlay({ snap, onAdvance }: { snap: Snapshot; onAdva
         </div>
 
         <div className="run-track">
-          {run.steps.map((step, i) =>
-            i < view.revealed ? (
+          {Array.from({ length: total }, (_, i) => {
+            const step = i < view.revealed ? run.steps[i] : null;
+            return step ? (
               <div key={i} className={`track-card done outcome-${step.outcome}`} title={MONSTERS[step.monster].name}>
                 <MonsterCard id={step.monster} size="sm" />
               </div>
             ) : (
-              <div key={i} className="track-card">
-                <CardBack size="sm" />
+              <div key={i} className={`track-card ${view.finished ? 'ghost' : ''}`}>
+                {/* 실패로 끝나면 끝내 만나지 못한 카드도 공개한다 */}
+                {view.finished ? <MonsterCard id={game.dungeon[total - 1 - i]} size="sm" /> : <CardBack size="sm" />}
               </div>
-            ),
-          )}
-          {Array.from({ length: unseen }, (_, i) => (
-            <div key={`u${i}`} className="track-card ghost">
-              <CardBack size="sm" />
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         <div className="run-foot">
@@ -114,7 +119,7 @@ export default function RunOverlay({ snap, onAdvance }: { snap: Snapshot; onAdva
               )}
             </div>
           ) : view.manual ? (
-            <button className="btn primary big pulse" onClick={onAdvance} disabled={remaining === 0}>
+            <button className="btn primary big pulse" onClick={onAdvance}>
               {view.revealed === 0 ? '던전에 들어간다' : `다음 카드 뒤집기 (${remaining}장 남음)`}
             </button>
           ) : (

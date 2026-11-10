@@ -160,6 +160,24 @@ p {
   overflow-y: auto;
 }
 
+.bg-video {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.run-video {
+  opacity: 0;
+  transition: opacity 1.4s;
+}
+
+.run-video.intro {
+  opacity: 0.75;
+}
+
 .lobby-shade {
   position: fixed;
   inset: 0;

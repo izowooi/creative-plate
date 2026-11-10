@@ -1,7 +1,8 @@
 import type { Emotion } from './characters.ts';
 import type { GearId, MonsterId } from './rules.ts';
 
-export type AiTask = 'bid' | 'card' | 'react';
+/** pass: 패스하며 한마디, card: 뽑은 카드를 처리하며 한마디, react: 남의 행동·말에 반응 */
+export type AiTask = 'pass' | 'card' | 'react';
 
 export interface SeatView {
   name: string;
@@ -22,7 +23,6 @@ export interface TableView {
   removed: { gear: GearId; by: string }[];
   myPlaced: MonsterId[];
   myDiscarded: MonsterId[];
-  pending: MonsterId | null;
   /** 지금 장비로 던전에 들어갔을 때의 성공 확률 추정 (0~1) */
   odds: number;
 }
@@ -32,20 +32,26 @@ export interface ChatLine {
   text: string;
 }
 
+/** card 과제에서, 이미 정해진 행동. 대사는 이 행동과 어긋나지 않아야 한다 */
+export interface CardDecision {
+  card: MonsterId;
+  /** null이면 던전에 넣음 */
+  sacrificed: GearId | null;
+  /** true면 끝까지 남아 직접 들어갈 속셈, false면 곧 빠질 속셈 */
+  staying: boolean;
+}
+
 export interface AiRequest {
   charId: string;
   task: AiTask;
   view: TableView;
   chat: ChatLine[];
+  decision?: CardDecision;
   /** react 과제에서 방금 일어난 일 */
   event?: string;
 }
 
-export type AiAction = 'pass' | 'draw' | 'add' | 'sacrifice' | 'none';
-
 export interface AiReply {
-  action: AiAction;
-  gear: GearId | 'none';
   say: string;
   emotion: Emotion;
 }

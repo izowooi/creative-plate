@@ -8,7 +8,7 @@ export type MonsterId =
   | 'kraken'
   | 'dragon';
 
-export type MonsterKind = 'beast' | 'spirit' | 'sea' | 'stone' | 'wyrm';
+export type MonsterKind = 'beast' | 'spirit' | 'sea' | 'fey' | 'stone' | 'wyrm';
 
 export type GearId = 'armor' | 'amulet' | 'harpoon' | 'bell' | 'smoke' | 'fruit';
 
@@ -32,6 +32,7 @@ export const KIND_LABEL: Record<MonsterKind, string> = {
   beast: '야수',
   spirit: '망령',
   sea: '바다',
+  fey: '요괴',
   stone: '거석',
   wyrm: '고룡',
 };
@@ -39,8 +40,8 @@ export const KIND_LABEL: Record<MonsterKind, string> = {
 export const MONSTERS: Record<MonsterId, MonsterDef> = {
   slime: { id: 'slime', name: '이끼 슬라임', power: 1, kind: 'beast', count: 2, flavor: '밟으면 미끄럽고, 안 밟으면 따라온다.' },
   wisp: { id: 'wisp', name: '도깨비불', power: 2, kind: 'spirit', count: 2, flavor: '길을 알려주는 척, 절벽으로 데려간다.' },
-  crab: { id: 'crab', name: '산호 집게게', power: 3, kind: 'sea', count: 2, flavor: '집게 한 번에 노가 두 동강.' },
-  siren: { id: 'siren', name: '세이렌', power: 4, kind: 'sea', count: 2, flavor: '노래가 끝날 즈음엔 이미 물속이다.' },
+  crab: { id: 'crab', name: '산호 집게게', power: 3, kind: 'beast', count: 2, flavor: '집게 한 번에 노가 두 동강.' },
+  siren: { id: 'siren', name: '세이렌', power: 4, kind: 'fey', count: 2, flavor: '노래가 끝날 즈음엔 이미 물속이다.' },
   captain: { id: 'captain', name: '망령 선장', power: 5, kind: 'spirit', count: 2, flavor: '백 년째 출항 명령만 기다리는 중.' },
   golem: { id: 'golem', name: '석상 파수꾼', power: 6, kind: 'stone', count: 1, flavor: '유적이 깨어 있는 한, 그도 깨어 있다.' },
   kraken: { id: 'kraken', name: '크라켄', power: 7, kind: 'sea', count: 1, flavor: '동굴 전체가 사실은 그의 식탁.' },
@@ -50,19 +51,19 @@ export const MONSTERS: Record<MonsterId, MonsterDef> = {
 export const MONSTER_ORDER: MonsterId[] = ['slime', 'wisp', 'crab', 'siren', 'captain', 'golem', 'kraken', 'dragon'];
 
 export const GEARS: Record<GearId, GearDef> = {
-  armor: { id: 'armor', name: '거북 등껍질 갑주', short: '체력 +4', desc: '탐험가의 체력이 4 늘어난다.' },
+  armor: { id: 'armor', name: '거북 등껍질 갑주', short: '체력 +3', desc: '탐험가의 체력이 3 늘어난다.' },
   amulet: { id: 'amulet', name: '산호 부적', short: '체력 +2', desc: '탐험가의 체력이 2 늘어난다.' },
-  harpoon: { id: 'harpoon', name: '고래잡이 작살', short: '바다 처치', desc: '바다 몬스터(집게게·세이렌·크라켄)를 피해 없이 처치한다.' },
+  harpoon: { id: 'harpoon', name: '고래잡이 작살', short: '크라켄 처치', desc: '바다 괴수 크라켄을 피해 없이 처치한다.' },
   bell: { id: 'bell', name: '은빛 종', short: '망령 처치', desc: '망령 몬스터(도깨비불·망령 선장)를 피해 없이 처치한다.' },
-  smoke: { id: 'smoke', name: '연막탄', short: '강적 1회 회피', desc: '다른 장비로 못 막는 공격력 6 이상 몬스터를 처음 만났을 때 한 번 따돌린다.' },
-  fruit: { id: 'fruit', name: '생명의 열매', short: '1회 부활', desc: '체력이 0 이하가 되면 한 번, 체력 3으로 되살아난다.' },
+  smoke: { id: 'smoke', name: '연막탄', short: '강적 1회 회피', desc: '다른 장비로 못 막는 공격력 6 이상 몬스터(석상 파수꾼·안개 고룡 등)를 처음 만났을 때 한 번 따돌린다.' },
+  fruit: { id: 'fruit', name: '생명의 열매', short: '1회 부활', desc: '체력이 0 이하가 되면 한 번, 체력 2로 되살아난다.' },
 };
 
 export const GEAR_ORDER: GearId[] = ['armor', 'amulet', 'harpoon', 'bell', 'smoke', 'fruit'];
 
-export const BASE_HP = 4;
+export const BASE_HP = 3;
 export const SMOKE_MIN_POWER = 6;
-export const FRUIT_REVIVE_HP = 3;
+export const FRUIT_REVIVE_HP = 2;
 export const TREASURES_TO_WIN = 2;
 export const WOUNDS_TO_OUT = 2;
 
@@ -71,7 +72,7 @@ export function fullDeck(): MonsterId[] {
 }
 
 export function startingHp(gear: readonly GearId[]): number {
-  return BASE_HP + (gear.includes('armor') ? 4 : 0) + (gear.includes('amulet') ? 2 : 0);
+  return BASE_HP + (gear.includes('armor') ? 3 : 0) + (gear.includes('amulet') ? 2 : 0);
 }
 
 export type RunOutcome = 'slain' | 'evaded' | 'hit' | 'revived' | 'dead';
