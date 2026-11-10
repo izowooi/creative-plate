@@ -1,0 +1,129 @@
+{
+ "items": [
+  {
+   "bbox_2d": [
+    16,
+    38,
+    117,
+    104
+   ],
+   "text": "meiji",
+   "lines": 1,
+   "rotation": 0,
+   "role": "logo",
+   "style": "rounded",
+   "is_logo": true,
+   "id": 0,
+   "first_read": "meiji",
+   "candidates": {},
+   "recommended": null,
+   "translation": "",
+   "note": "",
+   "gloss": ""
+  },
+  {
+   "bbox_2d": [
+    365,
+    170,
+    632,
+    229
+   ],
+   "text": "明治チョコスナック",
+   "lines": 1,
+   "rotation": 0,
+   "role": "title",
+   "style": "gothic",
+   "is_logo": false,
+   "id": 1,
+   "first_read": "明治チョコスナック",
+   "candidates": {
+    "literal": "메이지 초코스낵",
+    "natural": "메이지 초코스낵",
+    "marketing": "메이지 초코스낵"
+   },
+   "recommended": "marketing",
+   "translation": "메이지 초코스낵",
+   "note": "메이지 브랜드의 표준 제품명으로 자연스럽게 사용",
+   "gloss": "메이지(브랜드명) 초코(초콜릿) 스낵(스낵)"
+  },
+  {
+   "bbox_2d": [
+    165,
+    229,
+    820,
+    480
+   ],
+   "text": "たけのこの里",
+   "lines": 1,
+   "rotation": 0,
+   "role": "title",
+   "style": "decorative",
+   "is_logo": false,
+   "id": 2,
+   "first_read": "たけのこの里",
+   "candidates": {
+    "literal": "대나무 채 마을",
+    "natural": "대나무 채",
+    "marketing": "대나무 채"
+   },
+   "recommended": "marketing",
+   "translation": "대나무 채",
+   "note": "한국에서 널리 알려진 이름 '대나무 채'로 사용",
+   "gloss": "대나무 채의 마을"
+  },
+  {
+   "bbox_2d": [
+    365,
+    480,
+    628,
+    538
+   ],
+   "text": "＜チョコレート菓子＞",
+   "lines": 1,
+   "rotation": 0,
+   "role": "subtitle",
+   "style": "gothic",
+   "is_logo": false,
+   "id": 3,
+   "first_read": "＜チョコレート菓子＞",
+   "candidates": {
+    "literal": "＜초콜릿 과자＞",
+    "natural": "＜초콜릿 과자＞",
+    "marketing": "＜초콜릿 과자＞"
+   },
+   "recommended": "marketing",
+   "translation": "＜초콜릿 과자＞",
+   "note": "한국어 표준 표현으로 자연스럽게 사용",
+   "gloss": "＜초콜릿(초콜릿) 과자(과자)＞"
+  },
+  {
+   "bbox_2d": [
+    825,
+    88,
+    952,
+    192
+   ],
+   "text": "こころで\nひといき",
+   "lines": 2,
+   "rotation": -15,
+   "role": "tagline",
+   "style": "handwritten",
+   "is_logo": false,
+   "id": 4,
+   "first_read": "こころで\nひといき",
+   "candidates": {
+    "literal": "마음으로\n한 번의 숨",
+    "natural": "마음으로\n한 번의 숨",
+    "marketing": "마음으로\n한 번의 숨"
+   },
+   "recommended": "marketing",
+   "translation": "마음으로\n한 번의 숨",
+   "note": "제품의 슬로건으로 이미 자연스럽게 사용되고 있습니다",
+   "gloss": "마음(마음) (로) \n한 번의 숨(한 번의 숨)"
+  }
+ ],
+ "timing": {
+  "analyze_s": 1334.1
+ },
+ "think": true
+}

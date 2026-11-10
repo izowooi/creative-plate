@@ -1,0 +1,124 @@
+{
+ "timing": {
+  "analyze_s": 88.7,
+  "erase_s": 1.6
+ },
+ "items": [
+  {
+   "id": 0,
+   "role": "logo",
+   "style": "rounded",
+   "text": "meiji",
+   "first_read": "meiji",
+   "translation": "",
+   "candidates": {},
+   "recommended": null,
+   "note": "",
+   "rotation": 0.0,
+   "font": "Jua",
+   "box": [
+    11,
+    16,
+    84,
+    44
+   ],
+   "include": false
+  },
+  {
+   "id": 1,
+   "role": "title",
+   "style": "gothic",
+   "text": "明治チョコスナック",
+   "first_read": "明治チョコスナック",
+   "translation": "메이지 초코스낵",
+   "candidates": {
+    "literal": "메이지 초코 스낵",
+    "natural": "메이지 초콜릿 간식",
+    "marketing": "메이지 초코스낵"
+   },
+   "recommended": "marketing",
+   "note": "브랜드명과 제품 카테고리를 간결하게 표현하며, 한국 소비자에게 익숙한 '초코스낵' 형태로 자연스럽게 조합.",
+   "rotation": 0.0,
+   "font": "BlackHanSans",
+   "box": [
+    264,
+    72,
+    458,
+    98
+   ],
+   "include": true
+  },
+  {
+   "id": 2,
+   "role": "title",
+   "style": "decorative",
+   "text": "たけのこの里",
+   "first_read": "たけのこの里",
+   "translation": "대나무 마을",
+   "candidates": {
+    "literal": "대나무 아이의 마을",
+    "natural": "대나무 마을",
+    "marketing": "대나무 마을"
+   },
+   "recommended": "marketing",
+   "note": "원래 의미는 '대나무 속에 자란 아이들의 마을'이지만, 상표명으로서는 '대나무 마을'이 더 자연스럽고 기억에 남음.",
+   "rotation": 0.0,
+   "font": "BlackHanSans",
+   "box": [
+    119,
+    98,
+    595,
+    205
+   ],
+   "include": true
+  },
+  {
+   "id": 3,
+   "role": "subtitle",
+   "style": "gothic",
+   "text": "＜チョコレート菓子＞",
+   "first_read": "＜チョコレート菓子＞",
+   "translation": "＜초콜릿 과자＞",
+   "candidates": {
+    "literal": "＜초콜릿 과자＞",
+    "natural": "＜초콜릿 과자＞",
+    "marketing": "＜초콜릿 과자＞"
+   },
+   "recommended": "marketing",
+   "note": "기존 표현이 이미 자연스럽고 정확하므로 그대로 유지.",
+   "rotation": 0.0,
+   "font": "GothicA1-Black",
+   "box": [
+    264,
+    205,
+    455,
+    230
+   ],
+   "include": true
+  },
+  {
+   "id": 4,
+   "role": "tagline",
+   "style": "handwritten",
+   "text": "こころで\nひといき",
+   "first_read": "こころで\nひといき",
+   "translation": "마음으로 한숨 쉬는 순간",
+   "candidates": {
+    "literal": "마음으로\n한숨 쉬다",
+    "natural": "마음으로 한숨 쉬며",
+    "marketing": "마음으로 한숨 쉬는 순간"
+   },
+   "recommended": "marketing",
+   "note": "감성적인 메시지를 강조하여 제품의 편안함과 위로를 전달하는 데 적합한 표현으로 개선.",
+   "rotation": -15.0,
+   "font": "Gaegu",
+   "box": [
+    598,
+    37,
+    691,
+    82
+   ],
+   "include": true
+  }
+ ]
+}
