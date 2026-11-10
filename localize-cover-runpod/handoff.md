@@ -66,9 +66,8 @@
 
 ## 5. Runpod 상태 (2026-11-10 저녁)
 - 이전 Pod `3itdprzpvm51so`는 호스트 GPU 부족으로 재시작이 거부돼 삭제함.
-- 새 Pod `x1ce97zwmur3km` (`jp-ko-cover-32b`): RTX PRO 6000 Blackwell 96GB, Secure Cloud US-NC-2, $2.49/hr, container disk 200GB, 볼륨 0GB.
-  - 셋업 후 디스크 사용량 164GB/200GB (32B 두 개 + Qwen-Image 포함).
-  - 현재 상태(가동/정지/삭제)는 `runpodctl pod list --all`로 확인할 것.
+- 새 Pod `x1ce97zwmur3km`(RTX PRO 6000 Blackwell 96GB, Secure Cloud US-NC-2, $2.49/hr, container disk 200GB)을 만들어 검증한 뒤 **삭제함**. 현재 계정에 Pod 없음, 과금 $0/hr.
+  - 셋업 후 디스크 사용량은 164GB/200GB였음 (32B 두 개 + Qwen-Image 포함).
 - ⚠️ **정지하면 container disk가 초기화됩니다.** 다시 시작하면 모델(약 155GB)과 venv를 처음부터 다시 받아야 합니다(이번 셋업 실측 약 20분).
   - 정지한 Pod은 원래 호스트에 묶여 재시작이 거부될 수 있습니다. 그때는 Pod을 지우고 새로 만듭니다.
 - 계정에 등록된 SSH 키: `runpodctl-ssh-key`, 다른 Mac의 키, 이 Mac의 `~/.ssh/id_rsa.pub`.
