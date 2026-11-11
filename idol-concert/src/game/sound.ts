@@ -191,8 +191,9 @@ function fade(a: HTMLAudioElement, to: number, ms = 900) {
   const from = a.volume;
   const start = performance.now();
   const step = (now: number) => {
-    const t = Math.min(1, (now - start) / ms);
-    a.volume = from + (to - from) * t;
+    // rAF 타임스탬프가 start 보다 앞설 수 있어 음수가 되지 않게 묶는다
+    const t = Math.min(1, Math.max(0, (now - start) / ms));
+    a.volume = Math.min(1, Math.max(0, from + (to - from) * t));
     if (t < 1) requestAnimationFrame(step);
     else if (to === 0) a.pause();
   };
