@@ -98,18 +98,19 @@ export default function Lobby({ onStart, onTutorial }: Props) {
                 </div>
                 <div className="ticket-body">
                   <img className="ticket-photo" src={img.char(c.id)} alt={c.name} draggable={false} />
-                  <dl>
-                    <dt>성명</dt>
-                    <dd className="ticket-name">{c.name}</dd>
-                    <dt>별명</dt>
-                    <dd>{c.title}</dd>
-                    <dt>선택</dt>
-                    <dd>{c.ticket.track}</dd>
-                    <dt>비고</dt>
-                    <dd>{c.ticket.school}</dd>
-                  </dl>
+                  <div className="ticket-overlay">
+                    <p className="ticket-title">{c.title}</p>
+                    <p className="ticket-name">
+                      <small>성명</small>
+                      {c.name}
+                    </p>
+                    <p className="ticket-meta">
+                      <span>{c.ticket.track}</span>
+                      <span>{c.ticket.school}</span>
+                    </p>
+                    <q className="ticket-quote">{c.tagline}</q>
+                  </div>
                 </div>
-                <q className="ticket-quote">{c.tagline}</q>
                 <div className="ticket-omr">
                   <Bubbles label="배짱" value={c.courage} />
                   <Bubbles label="허풍" value={c.bluff} />

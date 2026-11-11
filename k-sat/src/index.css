@@ -373,51 +373,92 @@ img {
 }
 
 .ticket-body {
-  display: grid;
-  grid-template-columns: 96px 1fr;
-  gap: 10px;
-  padding: 10px 12px 4px;
-  border-bottom: 1px solid #d6cfbf;
+  position: relative;
+  margin: 8px 8px 0;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border: 1px solid #bfb6a3;
+  background: #1b1d22;
 }
 
 .ticket-photo {
-  width: 96px;
-  height: 120px;
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  border: 1px solid #bfb6a3;
+  object-position: center 22%;
+  transition: transform 0.4s ease;
 }
 
-.ticket dl {
+.ticket:hover .ticket-photo {
+  transform: scale(1.04);
+}
+
+/* 사진을 크게 보이게 하고, 수험표 글자는 아래쪽 어둠 위에 얹는다 */
+.ticket-overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 48px 14px 12px;
+  background: linear-gradient(to top, rgba(8, 10, 14, 0.94) 0%, rgba(8, 10, 14, 0.72) 55%, transparent 100%);
+  color: #f3efe6;
+}
+
+.ticket-overlay p {
   margin: 0;
-  display: grid;
-  grid-template-columns: 34px 1fr;
-  row-gap: 4px;
-  font-size: 0.78rem;
-  align-content: start;
 }
 
-.ticket dt {
-  color: var(--paper-dim);
-}
-
-.ticket dd {
-  margin: 0;
+.ticket-title {
   font-family: var(--sans);
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  color: #cfd3d9;
 }
 
 .ticket-name {
-  font-family: var(--serif) !important;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 2px 0 4px !important;
+  font-family: var(--serif);
   font-weight: 800;
-  font-size: 1.05rem;
+  font-size: 1.55rem;
+  line-height: 1.15;
+  color: #fff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+.ticket-name small {
+  font-size: 0.66rem;
+  font-weight: 600;
+  padding: 2px 6px;
+  border: 1px solid var(--accent);
+  border-radius: 3px;
   color: var(--accent);
-  filter: brightness(0.7) saturate(1.4);
+  filter: brightness(1.35);
+  letter-spacing: 0.1em;
+}
+
+.ticket-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  color: #b9bec6;
+}
+
+.ticket-meta span + span::before {
+  content: '·';
+  margin-right: 10px;
+  opacity: 0.6;
 }
 
 .ticket-quote {
   display: block;
-  padding: 8px 12px 0;
-  font-size: 0.85rem;
-  color: #3d3a35;
+  margin-top: 7px;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: #f1e6c8;
   quotes: '“' '”';
 }
 
@@ -430,7 +471,8 @@ img {
 
 .seal-stamp {
   position: absolute;
-  top: 44px;
+  z-index: 2;
+  top: 50px;
   right: 12px;
   width: 64px;
   height: 64px;
@@ -444,9 +486,9 @@ img {
   font-size: 0.8rem;
   line-height: 1.1;
   transform: rotate(-14deg);
-  background: rgba(243, 239, 230, 0.6);
+  background: rgba(243, 239, 230, 0.85);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
   animation: slam 0.28s cubic-bezier(0.2, 1.6, 0.4, 1);
-  mix-blend-mode: multiply;
 }
 
 .seal-stamp b {
@@ -2283,11 +2325,7 @@ img {
     gap: 12px;
   }
   .ticket-body {
-    grid-template-columns: 78px 1fr;
-  }
-  .ticket-photo {
-    width: 78px;
-    height: 98px;
+    aspect-ratio: 4 / 3.4;
   }
   .lobby-foot {
     display: grid;
