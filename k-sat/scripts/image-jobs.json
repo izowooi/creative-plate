@@ -1,0 +1,203 @@
+{
+ "style": "Style: cinematic film still from a Korean coming-of-age drama, photorealistic, shot on 35mm film, cold blue November pre-dawn light mixed with a warm practical lamp, desaturated teal and amber color grade, subtle film grain, shallow depth of field, natural skin texture. All people are adults. Modest clothing. No watermark, no captions.",
+ "jobs": [
+  {
+   "id": "desk",
+   "size": "1536x1024",
+   "prompt": "Top-down overhead shot of a student's worn wooden desk at night under a single warm desk lamp in the top-left corner. Scattered at the edges: textbooks with colored tabs, sticky notes, a mechanical pencil, an eraser, a smartphone face down. The center of the desk is mostly empty dark wood. Cold blue moonlight from a window on the right."
+  },
+  {
+   "id": "gate",
+   "size": "1536x1024",
+   "prompt": "Wide shot of a Korean high school front gate at dawn on the national college entrance exam day. Cold mist, bare ginkgo trees with the last yellow leaves, students in long padded coats walking in, a few parents watching from behind with folded hands, a banner-free plain gate, street lamps still on, breath visible in the cold air."
+  },
+  {
+   "id": "seoyun",
+   "prompt": "Waist-up portrait of a 19-year-old Korean young woman, the top student of her class. Sleek straight black hair in a low ponytail, thin silver-rimmed glasses, navy school blazer with a neat striped tie, holding a mechanical pencil near her chin. Calm, composed, analytical gaze straight at the camera. Background: a dim classroom at night, blurred."
+  },
+  {
+   "id": "dohyun",
+   "prompt": "Waist-up portrait of a 19-year-old Korean young man preparing for a sports university entrance. Very short buzz-cut hair, athletic build, black track jacket half-zipped over a white school shirt, white athletic tape on two fingers, arms crossed. Relaxed confident half-smile at the camera. Background: a dim school gym corridor at night, blurred."
+  },
+  {
+   "id": "minji",
+   "prompt": "Waist-up portrait of a 19-year-old Korean young woman who is an art school applicant and hates math. Messy chin-length bob with a pencil stuck in her hair, oversized cream cardigan with small paint stains over her school uniform, a faint charcoal smudge on her cheek. Dreamy, curious, slightly distracted look at the camera. Background: an art studio at night with easels, blurred."
+  },
+  {
+   "id": "jaeseok",
+   "prompt": "Waist-up portrait of a 21-year-old Korean young man taking the entrance exam for the third time. Slightly unkempt wavy hair, light stubble, gray hoodie under a black padded vest, holding a canned coffee. Tired eyes but a sly, knowing smile at the camera, like he has seen it all. Background: a cramped study cafe cubicle at night, blurred."
+  },
+  {
+   "id": "haneul",
+   "prompt": "Waist-up portrait of a 19-year-old Korean young man, an anxious model student. Neat side-parted black hair, round tortoiseshell glasses, school uniform with a gray knit sweater vest, clutching a worn English vocabulary notebook to his chest. Gentle face with slightly worried eyebrows, looking at the camera. Background: a library reading room at night, blurred."
+  },
+  {
+   "id": "yerin",
+   "prompt": "Waist-up portrait of a 19-year-old Korean young woman, the playful class president. High ponytail with a red scrunchie, school uniform under an unzipped long black padded winter coat, a small name-badge pin. Bright mischievous grin with one eyebrow raised at the camera. Background: a school hallway at night lit by vending machine light, blurred."
+  },
+  {
+   "id": "seoyun-smug",
+   "refs": [
+    "seoyun"
+   ],
+   "prompt": "The exact same young woman, same outfit, same glasses, same framing, background and lighting as the reference image. Change only her expression and pose: a cool, quietly victorious smirk, pushing up her glasses with one finger."
+  },
+  {
+   "id": "seoyun-panic",
+   "refs": [
+    "seoyun"
+   ],
+   "prompt": "The exact same young woman, same outfit, same glasses, same framing, background and lighting as the reference image. Change only her expression and pose: frozen in shock, eyes wide, glasses slightly askew, pencil slipping from her fingers, a bead of cold sweat."
+  },
+  {
+   "id": "dohyun-smug",
+   "refs": [
+    "dohyun"
+   ],
+   "prompt": "The exact same young man, same outfit, same framing, background and lighting as the reference image. Change only his expression and pose: a cocky grin, chin raised, thumb pointing at himself."
+  },
+  {
+   "id": "dohyun-panic",
+   "refs": [
+    "dohyun"
+   ],
+   "prompt": "The exact same young man, same outfit, same framing, background and lighting as the reference image. Change only his expression and pose: both hands on his head, mouth open in disbelief, eyes wide."
+  },
+  {
+   "id": "minji-smug",
+   "refs": [
+    "minji"
+   ],
+   "prompt": "The exact same young woman, same outfit, same framing, background and lighting as the reference image. Change only her expression and pose: a sly playful smile, making a small frame with her fingers like an artist sizing up a subject."
+  },
+  {
+   "id": "minji-panic",
+   "refs": [
+    "minji"
+   ],
+   "prompt": "The exact same young woman, same outfit, same framing, background and lighting as the reference image. Change only her expression and pose: dazed and overwhelmed, staring blankly, cheeks puffed, gripping her messy hair."
+  },
+  {
+   "id": "jaeseok-smug",
+   "refs": [
+    "jaeseok"
+   ],
+   "prompt": "The exact same young man, same outfit, same framing, background and lighting as the reference image. Change only his expression and pose: a knowing smirk, raising the canned coffee as if making a toast, one eye narrowed."
+  },
+  {
+   "id": "jaeseok-panic",
+   "refs": [
+    "jaeseok"
+   ],
+   "prompt": "The exact same young man, same outfit, same framing, background and lighting as the reference image. Change only his expression and pose: face in his palm, exhausted despair, the coffee can crumpled in his other hand."
+  },
+  {
+   "id": "haneul-smug",
+   "refs": [
+    "haneul"
+   ],
+   "prompt": "The exact same young man, same outfit, same glasses, same framing, background and lighting as the reference image. Change only his expression and pose: a shy but proud small smile, giving a tentative thumbs up."
+  },
+  {
+   "id": "haneul-panic",
+   "refs": [
+    "haneul"
+   ],
+   "prompt": "The exact same young man, same outfit, same glasses, same framing, background and lighting as the reference image. Change only his expression and pose: pale and trembling, hugging the vocabulary notebook tightly, eyes teary with anxiety."
+  },
+  {
+   "id": "yerin-smug",
+   "refs": [
+    "yerin"
+   ],
+   "prompt": "The exact same young woman, same outfit, same framing, background and lighting as the reference image. Change only her expression and pose: a playful wink with a V sign next to her eye, tongue slightly out."
+  },
+  {
+   "id": "yerin-panic",
+   "refs": [
+    "yerin"
+   ],
+   "prompt": "The exact same young woman, same outfit, same framing, background and lighting as the reference image. Change only her expression and pose: shrieking in panic, both hands on her cheeks, ponytail flying."
+  },
+  {
+   "id": "t-leg",
+   "prompt": "Close-up under an exam desk: the leg of the student at the next desk bouncing nervously, slight motion blur on the knee and sneaker, metal desk legs, a dropped eraser on the floor, tense exam room atmosphere."
+  },
+  {
+   "id": "t-heels",
+   "prompt": "Low-angle close-up of an exam proctor's polished black low-heeled shoes stepping down the aisle between exam desks, hard floor reflection, the click almost audible, ominous."
+  },
+  {
+   "id": "t-omr",
+   "prompt": "Extreme close-up of an OMR answer sheet where the filled black bubbles are visibly shifted one row off from where they should be, a black computer sign pen hovering above, a sense of creeping horror."
+  },
+  {
+   "id": "t-nonfic",
+   "prompt": "Close-up of a dense Korean exam reading passage about quantum mechanics with a small technical diagram, the lines of text blurring and swimming as if the reader is overwhelmed, a finger tracing the text."
+  },
+  {
+   "id": "t-panic",
+   "prompt": "Dramatic close-up of a student's trembling hands on the very first exam paper of the day, the paper's text dissolving into blur, a faint red emergency tint creeping in from the edges, heartbeat tension, a ticking wall clock out of focus behind."
+  },
+  {
+   "id": "t-math",
+   "prompt": "Close-up of a very hard math exam problem with integrals and a graph, the margin crowded with frantic scribbled calculations, eraser crumbs, a broken pencil lead."
+  },
+  {
+   "id": "t-blank",
+   "prompt": "Close-up of an English exam question with a long empty blank underline in the middle of a passage, five answer choices below, a pen tip hesitating over the blank, harsh overhead light."
+  },
+  {
+   "id": "t-timeout",
+   "prompt": "A round classroom wall clock in sharp focus showing the last minutes of the exam period, in the blurred foreground a student frantically filling in an answer sheet, motion blur on the hand, urgency."
+  },
+  {
+   "id": "s-lucky",
+   "prompt": "Close-up of an answer sheet with one bubble filled and a red pen circle marking it correct, next to it a hexagonal pencil with numbers written on its faces, warm hopeful light breaking through."
+  },
+  {
+   "id": "s-prayer",
+   "prompt": "Back view of a Korean mother in a winter coat standing at a school gate at dawn with hands clasped in prayer, breath visible in the cold, warm street lamp light, tender and quiet."
+  },
+  {
+   "id": "s-listening",
+   "prompt": "An old beige public-address speaker mounted high on a classroom wall emitting harsh static, visible distortion in the air, students below covering their ears, flickering fluorescent light."
+  },
+  {
+   "id": "g-lunch",
+   "background": "transparent",
+   "prompt": "Studio product photograph of a single object, seen from directly above, no people, no hands, no table, transparent background: a Korean stainless steel thermal lunchbox set with a small cloth wrap and a slim thermos bottle of roasted barley tea, isolated object with soft shadow, no background. Photorealistic, soft studio light, slightly desaturated cinematic color.",
+   "plainStyle": true
+  },
+  {
+   "id": "g-pill",
+   "background": "transparent",
+   "prompt": "Studio product photograph of a single object, seen from directly above, no people, no hands, no table, transparent background: a traditional Korean herbal calming pill wrapped in shiny gold foil like a small ball, beside its small red and gold paper box whose label clearly reads 우황청심환 in Korean, isolated object with soft shadow, no background. Photorealistic, soft studio light, slightly desaturated cinematic color.",
+   "plainStyle": true
+  },
+  {
+   "id": "g-mock",
+   "background": "transparent",
+   "prompt": "Studio product photograph of a single object, seen from directly above, no people, no hands, no table, transparent background: a thick stack of many worn practice exam booklets bound with a rubber band, dog-eared pages and colored tabs, the top booklet cover printed in Korean with 실전 모의고사, no English text, isolated object with soft shadow, no background. Photorealistic, soft studio light, slightly desaturated cinematic color.",
+   "plainStyle": true
+  },
+  {
+   "id": "g-even",
+   "background": "transparent",
+   "prompt": "Studio product photograph of a single object, seen from directly above, no people, no hands, no table, transparent background: a single clean exam question booklet whose cover shows a large bold printed label 짝수형 in a box, isolated object with soft shadow, no background. Photorealistic, soft studio light, slightly desaturated cinematic color.",
+   "plainStyle": true
+  },
+  {
+   "id": "g-guess",
+   "background": "transparent",
+   "prompt": "Studio product photograph of a single object, seen from directly above, no people, no hands, no table, transparent background: a hexagonal yellow wooden pencil with the numbers 1 to 6 hand-written in black marker on its faces, slightly chewed end, isolated object with soft shadow, no background. Photorealistic, soft studio light, slightly desaturated cinematic color.",
+   "plainStyle": true
+  },
+  {
+   "id": "g-seal",
+   "background": "transparent",
+   "prompt": "Studio product photograph of a single object, seen from directly above, no people, no hands, no table, transparent background: a white envelope sealed with red wax, a handwritten note on it reading 가채점 금지, isolated object with soft shadow, no background. Photorealistic, soft studio light, slightly desaturated cinematic color.",
+   "plainStyle": true
+  }
+ ]
+}
