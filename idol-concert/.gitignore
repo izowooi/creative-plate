@@ -1,0 +1,9 @@
+node_modules
+dist
+.cloudflare
+.wrangler
+.env*
+!.env.example
+.dev.vars*
+*.tsbuildinfo
+.playwright-mcp
