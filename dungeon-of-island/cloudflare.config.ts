@@ -6,6 +6,8 @@ export default defineConfig({
     name: "dungeon-of-island",
     compatibilityDate: "2026-10-09",
     entrypoint,
+    domains: ["island.zowoo.uk"],
+    workersDev: true,
     assets: {
       notFoundHandling: "single-page-application",
       runWorkerFirst: ["/api/*"],
