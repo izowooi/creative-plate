@@ -1,0 +1,218 @@
+{
+ "style": "Style: candid documentary street photograph of a Seoul subway weekday morning rush hour, photorealistic, shot on a 35mm full-frame camera, bright cool daylight-balanced fluorescent light, crisp clean whites, cool gray and teal palette with small fresh green accents, natural skin texture, subtle film grain, shallow depth of field. All people are adults. Modest office clothing. No brand logos, no readable text or signage, no watermark, no captions.",
+ "jobs": [
+  {
+   "id": "platform",
+   "size": "1536x1024",
+   "prompt": "Straight-on symmetrical view of a row of closed glass platform screen doors on a modern subway platform in the morning. Behind the glass is the dark tunnel. Clean bright platform floor with a yellow tactile strip, a thin green line stripe running along the top frame of the doors. A few office commuters seen from behind waiting at the far left and far right edges, slightly blurred, the center of the frame is empty."
+  },
+  {
+   "id": "car",
+   "size": "1536x1024",
+   "prompt": "Straight-on view across the inside of a modern subway car during morning rush hour: a long bench of seated office commuters looking down at their phones along the opposite wall, three wide windows above them showing only the dark tunnel, stainless steel poles, hanging grab handles across the top, a few standing commuters seen from behind framing the left and right edges. Bright cool interior light, green accent seats."
+  },
+  {
+   "id": "bag",
+   "size": "1536x1024",
+   "prompt": "Top-down flat lay photograph of a wide open, completely empty charcoal-gray canvas commuter backpack lying flat on a pale wooden entryway floor in soft cool morning window light. The roomy main compartment is unzipped and wide open showing the empty light-gray lining, filling most of the frame. A pair of office shoes at one corner. Nothing inside the bag."
+  },
+  {
+   "id": "office",
+   "size": "1536x1024",
+   "prompt": "Bright modern office building lobby in the morning: sleek glass security speed gates in the foreground, a large minimal round wall clock with no numerals on a white wall, warm sunlight streaming through tall windows, polished floor, two office workers seen from behind walking in, relieved fresh morning mood."
+  },
+  {
+   "id": "late",
+   "size": "1536x1024",
+   "prompt": "An almost empty subway platform, the red tail lights of a train disappearing into the dark tunnel behind closed platform screen doors, one lone office worker seen from behind with slumped shoulders and a briefcase hanging low, cold blue-gray light, missed-the-train mood."
+  },
+  {
+   "id": "kwon",
+   "prompt": "Waist-up portrait of a 52-year-old Korean man, a department head at an office. Thinning short salt-and-pepper hair, thin gold-rimmed glasses, navy suit with no tie under a plain dark outdoor windbreaker vest, straps of a hiking backpack on his shoulders, a folded newspaper tucked under one arm. Hearty, slightly pompous confident smile at the camera. Background: a bright subway platform in the morning, blurred."
+  },
+  {
+   "id": "eunjae",
+   "prompt": "Waist-up portrait of a 31-year-old Korean woman, an efficient assistant manager. Sleek chin-length black bob, minimal makeup, beige trench coat over a black turtleneck, holding a slim tablet against her chest. Cool, composed, analytical gaze straight at the camera with one eyebrow very slightly raised. Background: inside a bright subway car in the morning, blurred."
+  },
+  {
+   "id": "chanwoo",
+   "prompt": "Waist-up portrait of a 27-year-old Korean man, a confident new employee. Fluffy two-block haircut, light gray hoodie under a black blazer, white wireless earbuds in his ears, a blank ID lanyard around his neck, holding a clear plastic cup of iced americano. Bright fearless grin at the camera. Background: a bright subway platform in the morning, blurred."
+  },
+  {
+   "id": "kyunghee",
+   "prompt": "Waist-up portrait of a 46-year-old Korean woman, a veteran deputy general manager and working mom. Shoulder-length softly permed dark brown hair, elegant camel wool coat with a patterned silk scarf, a leather tote bag on her shoulder. Warm, gentle smile but with sharp knowing eyes looking at the camera. Background: a bright subway platform in the morning, blurred."
+  },
+  {
+   "id": "sungmo",
+   "prompt": "Waist-up portrait of a 38-year-old Korean man, an anxious mid-level manager. Slightly messy side-parted black hair, rimless glasses, a slightly wrinkled gray suit with a loosened dark tie, clutching a worn leather briefcase to his chest with both hands. Gentle tired face with worried eyebrows, looking at the camera. Background: inside a bright crowded subway car in the morning, blurred."
+  },
+  {
+   "id": "boram",
+   "prompt": "Waist-up portrait of a 29-year-old Korean woman, the cheerful office mood-maker. Wavy brown hair in a high ponytail with a bright yellow hair clip, mint green cardigan over a white blouse, holding a smartphone with a cute beaded phone strap. Bright mischievous grin with one eyebrow raised at the camera. Background: a bright subway platform in the morning, blurred."
+  },
+  {
+   "id": "kwon-smug",
+   "refs": [
+    "kwon"
+   ],
+   "prompt": "The exact same person, same face, same hairstyle, same outfit, same framing, background and lighting as the reference image. Change only the expression and pose: a booming self-satisfied laugh, chin up, index finger raised as if giving a lecture."
+  },
+  {
+   "id": "kwon-panic",
+   "refs": [
+    "kwon"
+   ],
+   "prompt": "The exact same person, same face, same hairstyle, same outfit, same framing, background and lighting as the reference image. Change only the expression and pose: flustered and sweating, mouth open, clutching his glasses with one hand, newspaper slipping."
+  },
+  {
+   "id": "eunjae-smug",
+   "refs": [
+    "eunjae"
+   ],
+   "prompt": "The exact same person, same face, same hairstyle, same outfit, same framing, background and lighting as the reference image. Change only the expression and pose: a cool, quietly victorious half-smile, tapping the tablet with one finger."
+  },
+  {
+   "id": "eunjae-panic",
+   "refs": [
+    "eunjae"
+   ],
+   "prompt": "The exact same person, same face, same hairstyle, same outfit, same framing, background and lighting as the reference image. Change only the expression and pose: frozen in disbelief, eyes wide, lips parted, gripping the tablet with both hands."
+  },
+  {
+   "id": "chanwoo-smug",
+   "refs": [
+    "chanwoo"
+   ],
+   "prompt": "The exact same person, same face, same hairstyle, same outfit, same framing, background and lighting as the reference image. Change only the expression and pose: a cocky wide grin, raising the iced coffee like a toast, one eyebrow up."
+  },
+  {
+   "id": "chanwoo-panic",
+   "refs": [
+    "chanwoo"
+   ],
+   "prompt": "The exact same person, same face, same hairstyle, same outfit, same framing, background and lighting as the reference image. Change only the expression and pose: panicked, eyes huge, mouth open in a yell, one hand grabbing his hair, coffee tilting."
+  },
+  {
+   "id": "kyunghee-smug",
+   "refs": [
+    "kyunghee"
+   ],
+   "prompt": "The exact same person, same face, same hairstyle, same outfit, same framing, background and lighting as the reference image. Change only the expression and pose: a sly knowing smile, covering her mouth slightly with her fingertips as if hiding a laugh, eyes narrowed with amusement."
+  },
+  {
+   "id": "kyunghee-panic",
+   "refs": [
+    "kyunghee"
+   ],
+   "prompt": "The exact same person, same face, same hairstyle, same outfit, same framing, background and lighting as the reference image. Change only the expression and pose: startled, one hand on her chest, eyes wide, mouth a small o, scarf slipping."
+  },
+  {
+   "id": "sungmo-smug",
+   "refs": [
+    "sungmo"
+   ],
+   "prompt": "The exact same person, same face, same hairstyle, same outfit, same framing, background and lighting as the reference image. Change only the expression and pose: a shy, relieved small smile, tentative thumbs up, shoulders finally relaxed."
+  },
+  {
+   "id": "sungmo-panic",
+   "refs": [
+    "sungmo"
+   ],
+   "prompt": "The exact same person, same face, same hairstyle, same outfit, same framing, background and lighting as the reference image. Change only the expression and pose: pale and trembling, hugging the briefcase tightly, eyes squeezed half shut, a bead of sweat on his temple."
+  },
+  {
+   "id": "boram-smug",
+   "refs": [
+    "boram"
+   ],
+   "prompt": "The exact same person, same face, same hairstyle, same outfit, same framing, background and lighting as the reference image. Change only the expression and pose: a playful wink with a V sign next to her eye, big teasing smile."
+  },
+  {
+   "id": "boram-panic",
+   "refs": [
+    "boram"
+   ],
+   "prompt": "The exact same person, same face, same hairstyle, same outfit, same framing, background and lighting as the reference image. Change only the expression and pose: shrieking in comic panic, both hands on her cheeks, ponytail flying, phone dangling from its strap."
+  },
+  {
+   "id": "t-manspread",
+   "prompt": "Close-up on a subway bench seat from the chest down, no faces: a man in suit trousers sitting with his legs spread extremely wide, squeezing the knees of the two passengers on either side who are pressed into the edges of their seats, a tote bag crushed between them."
+  },
+  {
+   "id": "t-backpack",
+   "prompt": "First-person view inside a packed subway car: the back of a commuter wearing a huge overstuffed black backpack pressed right up against the camera, filling most of the frame, straps and zippers in sharp focus, other squeezed commuters at the edges."
+  },
+  {
+   "id": "t-stairs",
+   "prompt": "A subway transfer staircase completely packed shoulder to shoulder with office commuters climbing, seen from behind and below, a dense wall of coats and bags, slight motion blur, harsh bright light at the top of the stairs."
+  },
+  {
+   "id": "t-sindorim",
+   "prompt": "Overwhelming wide shot of an enormous rush-hour crowd on a subway transfer platform surging toward the open doors of a train, hundreds of commuters seen from behind packed to the edge, a human tidal wave, dramatic high-contrast light, low angle, epic and menacing scale."
+  },
+  {
+   "id": "t-gate",
+   "prompt": "Close-up of a row of subway fare gates: one gate flashing a red cross light and staying shut, a hand holding a plain green transit card over the reader, a queue of impatient commuters building up behind, slightly blurred."
+  },
+  {
+   "id": "t-delay",
+   "prompt": "An empty subway track seen from the platform through platform screen doors, a hanging LED information board glowing with abstract unreadable orange dots, in the foreground the wrist of a commuter checking a wristwatch, other commuters waiting and sighing, blurred."
+  },
+  {
+   "id": "t-door",
+   "prompt": "Close-up of a subway train door stuck half open with the strap of a bag caught in it, an orange warning lamp glowing above the door, a station staff member in a plain reflective vest seen from behind inspecting it, commuters waiting."
+  },
+  {
+   "id": "t-skip",
+   "prompt": "A subway train rushing past a platform without stopping, its lit windows streaked into long horizontal motion blur, commuters on the platform seen from behind watching it pass with hair and coats blown by the wind."
+  },
+  {
+   "id": "t-express",
+   "prompt": "The front of a sleek modern subway train bursting out of a dark tunnel with brilliant white headlights and long light streaks along the tunnel walls, fast, hopeful and heroic, lens flare."
+  },
+  {
+   "id": "t-seat",
+   "prompt": "Inside a crowded subway car, one single empty green seat between seated passengers, a soft beam of golden morning light falling exactly on the empty seat like a small miracle, standing commuters all turning toward it, faces not visible."
+  },
+  {
+   "id": "t-works",
+   "prompt": "A subway transfer corridor blocked by plain orange and white construction barriers and traffic cones, bright work lights, dust in the air, a stream of commuters seen from behind forced into a long narrow detour along the wall."
+  },
+  {
+   "id": "g-coffee",
+   "background": "transparent",
+   "plainStyle": true,
+   "prompt": "Studio product photograph of a single object, seen from directly above, no people, no hands, no table, transparent background: a clear plastic takeaway cup of iced americano full of ice cubes with a black straw and a plain kraft paper sleeve, beads of condensation on the cup, lying slightly tilted, isolated object with soft shadow, no background. Photorealistic, soft cool studio light, clean crisp color. No brand logos, no text."
+  },
+  {
+   "id": "g-earphone",
+   "background": "transparent",
+   "plainStyle": true,
+   "prompt": "Studio product photograph of a single object, seen from directly above, no people, no hands, no table, transparent background: a pair of matte white wireless noise-cancelling earbuds resting in their open rounded charging case, a tiny green status light glowing, isolated object with soft shadow, no background. Photorealistic, soft cool studio light, clean crisp color. No brand logos, no text."
+  },
+  {
+   "id": "g-card",
+   "background": "transparent",
+   "plainStyle": true,
+   "prompt": "Studio product photograph of a single object, seen from directly above, no people, no hands, no table, transparent background: a plain mint-green plastic transit card with a simple white contactless wave symbol and rounded corners, attached to a short gray wrist strap, isolated object with soft shadow, no background. Photorealistic, soft cool studio light, clean crisp color. No brand logos, no text."
+  },
+  {
+   "id": "g-frontpack",
+   "background": "transparent",
+   "plainStyle": true,
+   "prompt": "Studio product photograph of a single object, seen from directly above, no people, no hands, no table, transparent background: a slim charcoal-gray commuter backpack with its shoulder straps spread open to the sides as if ready to be worn on the chest, a small green zipper pull, isolated object with soft shadow, no background. Photorealistic, soft cool studio light, clean crisp color. No brand logos, no text."
+  },
+  {
+   "id": "g-app",
+   "background": "transparent",
+   "plainStyle": true,
+   "prompt": "Studio product photograph of a single object, seen from directly above, no people, no hands, no table, transparent background: a modern smartphone lying flat, its bright screen showing a minimal app with a green circular line diagram, a small train icon on the circle and a round countdown ring, no words, isolated object with soft shadow, no background. Photorealistic, soft cool studio light, clean crisp color. No brand logos, no text."
+  },
+  {
+   "id": "g-taxi",
+   "background": "transparent",
+   "plainStyle": true,
+   "prompt": "Studio product photograph of a single object, seen from directly above, no people, no hands, no table, transparent background: a plain white cash envelope with the edges of several folded banknotes peeking out, next to a small glowing yellow taxi roof light with no lettering, isolated object with soft shadow, no background. Photorealistic, soft cool studio light, clean crisp color. No brand logos, no text."
+  }
+ ]
+}
