@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { wipe } from './game/fx.ts';
 import Backstage from './components/Backstage.tsx';
 import Lobby from './components/Lobby.tsx';
 import { TUTORIAL_GUIDE } from './game/tutorial.ts';
@@ -13,16 +14,20 @@ export default function App() {
   if (!seats) {
     return (
       <Lobby
-        onStart={(s) => {
-          setTutorial(false);
-          setSeats(s);
-        }}
+        onStart={(s) =>
+          wipe(() => {
+            setTutorial(false);
+            setSeats(s);
+          })
+        }
         onTutorial={(name) => {
-          setTutorial(true);
-          setSeats([
-            { name, charId: null },
-            { name: CHARACTER_BY_ID[TUTORIAL_GUIDE].name, charId: TUTORIAL_GUIDE },
-          ]);
+          wipe(() => {
+            setTutorial(true);
+            setSeats([
+              { name, charId: null },
+              { name: CHARACTER_BY_ID[TUTORIAL_GUIDE].name, charId: TUTORIAL_GUIDE },
+            ]);
+          });
         }}
       />
     );
@@ -32,11 +37,13 @@ export default function App() {
       key={gameKey}
       seats={seats}
       tutorial={tutorial}
-      onRestart={() => setGameKey((k) => k + 1)}
-      onExit={() => {
-        setSeats(null);
-        setTutorial(false);
-      }}
+      onRestart={() => wipe(() => setGameKey((k) => k + 1))}
+      onExit={() =>
+        wipe(() => {
+          setSeats(null);
+          setTutorial(false);
+        })
+      }
     />
   );
 }

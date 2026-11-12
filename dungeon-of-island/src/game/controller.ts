@@ -13,6 +13,7 @@ import {
 import type { AiReply, AiRequest, ChatLine, TableView } from '../shared/protocol.ts';
 import { GEARS, MONSTERS, type GearId, type RunStep } from '../shared/rules.ts';
 import { aiMode, askAi, type AiMode } from './api.ts';
+import { emitFx } from './fx.ts';
 import { play, type Sfx } from './sound.ts';
 import { GUIDE_TURNS, TUTORIAL_STEPS, tutorialDeck, type CoachExpect } from './tutorial.ts';
 
@@ -135,6 +136,9 @@ export class GameController {
       setTimeout(() => this.say(guide, '잘 부탁드려요! 제가 옆에서 천천히 알려드릴게요.', 'happy'), 400 * this.pace);
       return;
     }
+    setTimeout(() => {
+      if (!this.disposed) emitFx('round:1');
+    }, 500);
     this.system(`1라운드 시작! ${josa(g.players[g.turn].name, '이', '가')} 먼저 시작합니다.`);
     g.players.forEach((p, seat) => {
       if (p.charId) setTimeout(() => this.sayCanned(seat, 'greet'), 400 + seat * 900 * this.pace);
@@ -396,6 +400,7 @@ export class GameController {
     if (next.phase === 'gameOver') {
       const winner = next.players[next.winner!];
       this.system(`👑 ${josa(winner.name, '이', '가')} 최종 우승했습니다!`);
+      emitFx('gameover');
       if (winner.charId) this.sayCanned(next.winner!, 'win');
       return;
     }
@@ -403,6 +408,7 @@ export class GameController {
       this.system(`${josa(challenger.name, '은', '는')} 상처 2개로 탈락했습니다.`);
       if (challenger.charId) this.sayCanned(who, 'out');
     }
+    emitFx(`round:${next.round}`);
     this.system(`${next.round}라운드 시작! ${josa(next.players[next.turn].name, '이', '가')} 먼저 시작합니다.`);
   }
 

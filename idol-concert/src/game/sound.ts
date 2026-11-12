@@ -1,3 +1,5 @@
+import { emitFx } from './fx.ts';
+
 export type Sfx =
   | 'click'
   | 'cue'
@@ -161,6 +163,8 @@ const SYNTH: Record<Sfx, () => void> = {
 };
 
 export function play(name: Sfx): void {
+  // 소리를 꺼도 연출은 같은 박자에 나온다
+  emitFx(name);
   if (muted) return;
   const ac = audio();
   if (!ac || !master) return;

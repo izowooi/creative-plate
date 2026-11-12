@@ -13,6 +13,7 @@ import {
 import type { AiReply, AiRequest, ChatLine, TableView } from '../shared/protocol.ts';
 import { SUPPORTS, THREATS, type StageStep, type SupportId } from '../shared/rules.ts';
 import { aiMode, askAi, type AiMode } from './api.ts';
+import { emitFx } from './fx.ts';
 import { play, setBgm, type Sfx } from './sound.ts';
 import { GUIDE_TURNS, TUTORIAL_SPECIALS, TUTORIAL_STEPS, tutorialDeck, type CoachExpect } from './tutorial.ts';
 
@@ -135,6 +136,9 @@ export class GameController {
       setTimeout(() => this.say(guide, '반가워! 내가 옆에서 하나씩 알려 줄게. 천천히 해도 돼!', 'happy'), 400 * this.pace);
       return;
     }
+    setTimeout(() => {
+      if (!this.disposed) emitFx('round:1');
+    }, 600);
     this.system(`첫 번째 공연의 앵콜 회의 시작! ${josa(g.members[g.turn].name, '이', '가')} 먼저 합니다.`);
     g.members.forEach((m, seat) => {
       if (m.charId) setTimeout(() => this.sayCanned(seat, 'greet'), 400 + seat * 900 * this.pace);
@@ -411,6 +415,7 @@ export class GameController {
       this.system(`${josa(performer.name, '은', '는')} 무대 사고 2번으로 탈락했습니다. 영상은 역주행 중…`);
       if (performer.charId) this.sayCanned(who, 'out');
     }
+    emitFx(`round:${next.round}`);
     this.system(`${next.round}번째 공연 앵콜 회의! ${josa(next.members[next.turn].name, '이', '가')} 먼저 합니다.`);
   }
 

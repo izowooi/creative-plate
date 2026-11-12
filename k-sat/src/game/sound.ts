@@ -1,3 +1,5 @@
+import { emitFx } from './fx.ts';
+
 /** 효과음은 모두 WebAudio 합성, 배경음·안내 방송은 mp3 */
 export type Sfx =
   | 'click'
@@ -156,6 +158,8 @@ const SYNTH: Record<Sfx, () => void> = {
 };
 
 export function play(name: Sfx): void {
+  // 소리를 꺼도 연출은 같은 박자에 나온다
+  emitFx(name);
   if (muted) return;
   if (!audio()) return;
   SYNTH[name]();

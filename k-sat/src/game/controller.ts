@@ -4,6 +4,7 @@ import { addToPaper, createGame, draw, dropGear, settleExam, sleep as goSleep, t
 import type { AiReply, AiRequest, ChatLine, TableView } from '../shared/protocol.ts';
 import { GEARS, THREATS, type CardOutcome, type GearId } from '../shared/rules.ts';
 import { aiMode, askAi, type AiMode } from './api.ts';
+import { emitFx } from './fx.ts';
 import { announce, play, setBgm, type Sfx } from './sound.ts';
 import { GUIDE_TURNS, TUTORIAL_FIX, TUTORIAL_STEPS, tutorialDeck, type CoachExpect } from './tutorial.ts';
 
@@ -137,6 +138,9 @@ export class GameController {
       setTimeout(() => this.say(guide, '연습 판이니까 편하게 해~ 반장이 옆에서 알려줄게!', 'happy'), 500 * this.pace);
       return;
     }
+    setTimeout(() => {
+      if (!this.disposed) emitFx('round:1');
+    }, 600);
     this.system(`D-1 23:40 · 1번째 판. ${subj(g.players[g.turn].name)} 먼저 시작합니다.`);
     g.players.forEach((p, seat) => {
       if (p.charId) setTimeout(() => this.sayCanned(seat, 'greet'), 500 + seat * 900 * this.pace);
@@ -374,6 +378,7 @@ export class GameController {
     await wait(1400 * this.pace);
     setBgm('exam');
     this.set({ exam: { revealed: 0, finished: false, manual, waiting: false }, thinking: null, peeking: null });
+    emitFx('exam');
     await wait(900 * this.pace);
     await this.step(manual);
 
@@ -385,6 +390,7 @@ export class GameController {
         await wait(1500 * this.pace);
         announce(`p${ev.period}`);
         this.setExam({ revealed: i + 1 });
+        emitFx(`period:${ev.period}`);
         await wait(2600 * this.pace);
         continue;
       }
@@ -392,6 +398,7 @@ export class GameController {
         play('chime');
         if (ev.lunch) setTimeout(() => announce('lunch'), 1400 * this.pace);
         this.setExam({ revealed: i + 1 });
+        emitFx(`break:${ev.rest + ev.lunch}`);
         await wait((ev.lunch ? 3600 : 2200) * this.pace);
         continue;
       }
@@ -452,6 +459,7 @@ export class GameController {
     this.set({ game: next, exam: null, awaitingContinue: false, odds: 1 });
     if (next.phase === 'gameOver') {
       setBgm('victory');
+      emitFx('gameover');
       const winner = next.players[next.winner!];
       this.system(`🌸 ${subj(winner.name)} 「수능 대박」! 최종 우승입니다.`);
       if (winner.charId) this.sayCanned(next.winner!, 'win');
@@ -462,6 +470,7 @@ export class GameController {
       this.system(`${josa(examinee.name, '은', '는')} 재수 도장 2개로 「재수 확정」, 탈락했습니다.`);
       if (examinee.charId) this.sayCanned(who, 'out');
     }
+    emitFx(`round:${next.round}`);
     this.system(`${next.round}번째 판. 다시 밤이 깊어 갑니다. ${subj(next.players[next.turn].name)} 먼저 시작합니다.`);
   }
 

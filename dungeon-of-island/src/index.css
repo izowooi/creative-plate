@@ -13,6 +13,8 @@
   --serif: 'Noto Serif KR', 'Apple SD Gothic Neo', serif;
   --sans: 'Pretendard', -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
   --card-ratio: 3 / 4;
+  --spring: linear(0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1.004 83.8%, 1);
+  --spring-soft: linear(0, 0.006, 0.025 2.8%, 0.101 6.1%, 0.539 18.9%, 0.721 25.3%, 0.849 31.5%, 0.937 38.1%, 0.968 41.8%, 0.991 45.7%, 1.006 50.1%, 1.015 55%, 1.017 63.9%, 1.001 85.9%, 1);
 }
 
 * {
@@ -78,17 +80,18 @@ p {
   border-radius: 10px;
   padding: 9px 16px;
   font-weight: 700;
-  transition: transform 0.12s, background 0.15s, box-shadow 0.15s, opacity 0.15s;
+  transition: transform 0.45s var(--spring), background 0.15s, box-shadow 0.15s, opacity 0.15s;
   white-space: nowrap;
 }
 
 .btn:hover:not(:disabled) {
-  transform: translateY(-1px);
+  transform: translateY(-2px) scale(1.03);
   background: rgba(255, 255, 255, 0.1);
 }
 
 .btn:active:not(:disabled) {
-  transform: translateY(1px);
+  transform: translateY(1px) scale(0.94);
+  transition-duration: 0.08s;
 }
 
 .btn:disabled {
@@ -522,7 +525,7 @@ p {
   right: -8px;
   font-size: 26px;
   filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.7));
-  animation: pop 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+  animation: pop 0.35s var(--spring);
 }
 
 .seat-peek {
@@ -573,7 +576,7 @@ p {
   text-align: left;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
   z-index: 6;
-  animation: bubble-in 0.3s cubic-bezier(0.3, 1.5, 0.5, 1);
+  animation: bubble-in 0.3s var(--spring);
 }
 
 .bubble::before {
@@ -761,7 +764,7 @@ p {
 
 .pile-stack.fan .fan-card {
   margin-left: calc(clamp(72px, 9vw, 104px) * -0.82);
-  animation: drop-in 0.4s cubic-bezier(0.2, 1.2, 0.4, 1);
+  animation: drop-in 0.4s var(--spring);
 }
 
 .pile-stack.fan .fan-card:first-child {
@@ -861,7 +864,7 @@ p {
   font-size: 26px;
   line-height: 1;
   color: #ff9a85;
-  animation: pop 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+  animation: pop 0.4s var(--spring);
 }
 
 .gear-rack {
@@ -1065,7 +1068,7 @@ p {
 }
 
 .flip-in {
-  animation: flip-in 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  animation: flip-in 0.6s var(--spring);
 }
 
 /* 채팅 */
@@ -1103,7 +1106,7 @@ p {
   display: flex;
   gap: 8px;
   align-items: flex-start;
-  animation: msg-in 0.25s ease-out;
+  animation: msg-in 0.5s var(--spring-soft);
 }
 
 .chat-face {
@@ -1203,15 +1206,6 @@ p {
   background: radial-gradient(ellipse at center, transparent 35%, rgba(0, 0, 0, 0.85));
 }
 
-.run.fx-hit .run-inner,
-.run.fx-dead .run-inner {
-  animation: shake 0.5s;
-}
-
-.run.fx-hit::after,
-.run.fx-dead::after {
-  animation: red-flash 0.6s;
-}
 
 .run-inner {
   position: relative;
@@ -1266,7 +1260,7 @@ p {
   font-size: 24px;
   margin-left: 6px;
   color: #ff9a85;
-  animation: pop 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+  animation: pop 0.4s var(--spring);
 }
 
 .run-gear {
@@ -1297,7 +1291,7 @@ p {
 
 .spot {
   text-align: center;
-  animation: card-reveal 0.65s cubic-bezier(0.2, 0.9, 0.3, 1.15);
+  animation: card-reveal 0.65s var(--spring);
 }
 
 .spot .mcard-lg {
@@ -1326,7 +1320,7 @@ p {
   text-align: center;
   padding: 10px;
   text-shadow: 0 2px 10px #000, 0 0 2px #000;
-  animation: stamp 0.5s 0.45s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+  animation: stamp 0.5s 0.45s var(--spring) both;
 }
 
 .outcome-slain .stamp,
@@ -1392,7 +1386,7 @@ p {
 .verdict h3 {
   font-size: clamp(30px, 6vw, 48px);
   font-weight: 900;
-  animation: verdict 0.7s cubic-bezier(0.2, 1.5, 0.4, 1);
+  animation: verdict 0.7s var(--spring);
 }
 
 .verdict.good h3 {
@@ -1424,7 +1418,7 @@ p {
   background: rgba(255, 255, 255, 0.07);
   border-radius: 10px;
   padding: 6px 11px;
-  animation: msg-in 0.25s ease-out;
+  animation: msg-in 0.5s var(--spring-soft);
 }
 
 .run-chat b {
@@ -1454,7 +1448,7 @@ p {
   padding: 28px 30px;
   max-width: 440px;
   width: 100%;
-  animation: verdict 0.6s cubic-bezier(0.2, 1.3, 0.4, 1);
+  animation: verdict 0.6s var(--spring);
 }
 
 .over.won {
@@ -1630,7 +1624,7 @@ p {
   background: linear-gradient(180deg, #fbf1d6, #ecd9a8);
   color: #2a2114;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 0 2px rgba(255, 226, 160, 0.6);
-  animation: msg-in 0.3s ease-out;
+  animation: msg-in 0.5s var(--spring-soft);
 }
 
 .coach img {
@@ -2168,5 +2162,234 @@ p {
   .codex-gear,
   .codex-mon {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ───────── 연출 레이어 (fx.ts) ───────── */
+
+.fx-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.fx-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.fx-flash {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  mix-blend-mode: screen;
+}
+
+.fx-hitstop *,
+.fx-hitstop *::before,
+.fx-hitstop *::after {
+  animation-play-state: paused !important;
+}
+
+.fx-fly {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+
+.fx-fly.fx-card {
+  width: 74px;
+  aspect-ratio: var(--card-ratio);
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 226, 160, 0.7);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.6), 0 0 22px rgba(255, 226, 160, 0.35);
+}
+
+.fx-fly.fx-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.fx-floater {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: 22px;
+  color: var(--gold-bright);
+  text-shadow: 0 2px 0 #000, 0 0 14px rgba(0, 0, 0, 0.9);
+  white-space: nowrap;
+}
+
+.fx-floater.big {
+  font-size: 44px;
+}
+
+.fx-floater.bad {
+  color: #ff7a66;
+}
+
+.fx-floater.good {
+  color: #b9ffc4;
+}
+
+.fx-floater.muted {
+  color: #c4cecc;
+}
+
+.fx-slash {
+  position: absolute;
+  width: 460px;
+  height: 10px;
+  margin: -5px 0 0 -230px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, transparent, #fff 35%, #ffe2a0 60%, transparent);
+  box-shadow: 0 0 26px 6px rgba(255, 226, 160, 0.75);
+  rotate: -32deg;
+  animation: fx-slash 0.5s cubic-bezier(0.1, 0.8, 0.2, 1) both;
+}
+
+@keyframes fx-slash {
+  0% {
+    clip-path: inset(0 100% 0 0);
+    opacity: 1;
+  }
+  35% {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+  100% {
+    clip-path: inset(0 0 0 100%);
+    opacity: 0;
+    scale: 1.2 0.2;
+  }
+}
+
+.fx-wipe {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, #1a2a2e, #05090b 70%);
+}
+
+/* 키네틱 타이포 배너 */
+
+.fx-banner {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  --tone: var(--gold-bright);
+  --band: rgba(8, 14, 17, 0.9);
+  animation: fx-banner-out 0.4s calc(var(--hold) - 0.05s) cubic-bezier(0.6, 0, 0.9, 0.4) forwards;
+}
+
+.fx-banner.tone-blood {
+  --tone: #ff6a55;
+  --band: rgba(34, 6, 4, 0.92);
+}
+
+.fx-banner-bar {
+  width: 100%;
+  padding: 22px 16px 20px;
+  text-align: center;
+  background: linear-gradient(90deg, transparent, var(--band) 18%, var(--band) 82%, transparent);
+  border-block: 1px solid color-mix(in srgb, var(--tone) 55%, transparent);
+  box-shadow: 0 0 80px rgba(0, 0, 0, 0.7);
+  transform: skewY(-2.5deg);
+  animation: fx-banner-bar 0.55s var(--spring-soft) both;
+}
+
+.fx-banner strong {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: clamp(44px, 10vw, 110px);
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  color: var(--tone);
+  text-shadow: 0 0 40px color-mix(in srgb, var(--tone) 60%, transparent), 0 4px 0 rgba(0, 0, 0, 0.6);
+}
+
+.fx-banner strong span {
+  display: inline-block;
+  animation: fx-banner-char 0.7s calc(0.12s + var(--i) * 0.055s) var(--spring) both;
+}
+
+.fx-banner em {
+  display: block;
+  margin-top: 4px;
+  font-style: normal;
+  font-size: clamp(13px, 2.2vw, 18px);
+  letter-spacing: 0.4em;
+  color: #e9e2d0;
+  animation: fx-banner-sub 0.6s 0.5s var(--spring-soft) both;
+}
+
+@keyframes fx-banner-bar {
+  from {
+    transform: skewY(-2.5deg) scaleY(0);
+    opacity: 0;
+  }
+}
+
+@keyframes fx-banner-char {
+  from {
+    transform: translateY(0.7em) scale(2.2) rotate(8deg);
+    opacity: 0;
+    filter: blur(8px);
+  }
+}
+
+@keyframes fx-banner-sub {
+  from {
+    letter-spacing: 1.4em;
+    opacity: 0;
+  }
+}
+
+@keyframes fx-banner-out {
+  to {
+    opacity: 0;
+    transform: scale(1.12);
+    filter: blur(6px);
+  }
+}
+
+/* 차례가 온 자리와 내 패널은 살아 있는 것처럼 숨 쉰다 */
+
+.seat.turn .seat-portrait {
+  animation: fx-breathe 1.6s ease-in-out infinite;
+}
+
+@keyframes fx-breathe {
+  50% {
+    scale: 1.045;
+  }
+}
+
+.char-card {
+  transition: transform 0.5s var(--spring), box-shadow 0.25s, opacity 0.2s;
+}
+
+.char-card:active {
+  transform: scale(0.95);
+}
+
+.track-card.done {
+  animation: pop 0.5s var(--spring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-banner {
+    animation: fx-banner-out 0.01ms var(--hold) forwards;
   }
 }
