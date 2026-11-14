@@ -126,7 +126,7 @@ for(const id of ['anni','ari'])test(`reducedMotion stops sheets and procedural m
 
 for(const failure of ['network','invalid-sheet'])test(`optional movement assets fall back after ${failure}`,async({page})=>{
   const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.route('**/anim/{anni,otter}_move.webp',async route=>{
+  await page.route('**/anim/{anni,otter}_move.webp*',async route=>{
     if(failure==='network')await route.abort();
     else await route.fulfill({status:200,contentType:'image/png',body:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGBgAAAABQABpfZFQAAAAABJRU5ErkJggg==','base64')});
   });

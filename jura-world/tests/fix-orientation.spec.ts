@@ -76,7 +76,7 @@ test('O-3 portrait title centers seven larger friends over picnic props',async({
 test('O-5/O-6/O-7 short landscape shows scroll guidance and useful panel heights',async({page})=>{
   await page.setViewportSize({width:740,height:360});await boot(page);
   for(const selector of ['[data-settings]','[data-codex]']){
-    await page.locator(selector).click();const pane=page.locator(selector==='[data-settings]'?'.settings-content':'.codex-list');expect((await pane.boundingBox())!.height).toBeGreaterThanOrEqual(235);
+    await page.locator(selector).click();await page.locator('.modal-card').waitFor();await page.evaluate(()=>Promise.all(document.getAnimations().filter(a=>a.effect?.getComputedTiming().iterations!==Infinity).map(a=>a.finished.catch(()=>undefined))));const pane=page.locator(selector==='[data-settings]'?'.settings-content':'.codex-list');expect((await pane.boundingBox())!.height).toBeGreaterThanOrEqual(235);
     if(selector==='[data-codex]')expect((await page.locator('.codex-detail').boundingBox())!.height).toBeGreaterThanOrEqual(235);
     await page.locator('.category-nav button').last().scrollIntoViewIfNeeded();await expect(page.locator('.category-nav button').last()).toBeInViewport();await page.locator('[data-close]').click();
   }

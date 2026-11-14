@@ -2,8 +2,8 @@ import type Phaser from 'phaser';
 import { escape } from '../ui';
 import { moveSheets } from './MoveAnimations';
 export interface AssetEntry { key: string; path: string; type: 'image' | 'spritesheet' | 'atlas' | 'audio'; frameWidth?: number; frameHeight?: number; frames?: number; scale?: number; usage?: string; atlasPath?: string; dataPath?: string }
-declare const __ASSET_FILES__: string[];
-const files=new Set(__ASSET_FILES__);
+declare const __ASSET_FILES__: Record<string,string>;
+const files=new Map(Object.entries(__ASSET_FILES__));
 const manifests=import.meta.glob('/public/assets/manifest.json', { eager:true, import:'default' });
 export const assetEntries: AssetEntry[]=[];
 export function parseManifest(raw: unknown): AssetEntry[] {
@@ -19,12 +19,19 @@ export function parseManifest(raw: unknown): AssetEntry[] {
   });
 }
 function safePath(path: string): boolean { return !path.includes('..') && !path.includes(':') && !path.includes('\\') && /^(?:\/assets\/|assets\/|[\w-]+\/)[\w./-]+$/.test(path); }
-export function assetPath(path: string): string { return path.startsWith('/') ? path : path.startsWith('assets/') ? `/${path}`:`/assets/${path}`; }
-function present(path: string): boolean { return files.has(`/public${assetPath(path)}`); }
+function basePath(path: string): string { return path.startsWith('/') ? path : path.startsWith('assets/') ? `/${path}`:`/assets/${path}`; }
+export function assetPath(path: string): string { const base=basePath(path),version=files.get(`/public${base}`); return version ? `${base}?v=${version}`:base; }
+function present(path: string): boolean { return files.has(`/public${basePath(path)}`); }
+assetEntries.push(...parseManifest(Object.values(manifests)[0]));
+for(const sheet of moveSheets.values())if(!assetEntries.some(e=>e.key===sheet.key))assetEntries.push({...sheet,type:'spritesheet'});
+// The title only needs DOM images, so play assets load behind it; anything that starts a run waits here.
+let markReady!:()=>void;
+export const assetsReady=new Promise<void>(resolve=>{markReady=resolve;});
+export const assetLoad={progress:0,ready:false};
+export function finishAssetLoad():void{assetLoad.progress=1;assetLoad.ready=true;markReady();}
 export function loadAssets(scene: Phaser.Scene): void {
-  assetEntries.splice(0,assetEntries.length,...parseManifest(Object.values(manifests)[0]));
-  for(const sheet of moveSheets.values())if(!assetEntries.some(e=>e.key===sheet.key))assetEntries.push({...sheet,type:'spritesheet'});
-  for (const row of assetEntries) {
+  // Title music first so it can replace the synth fallback while the rest streams in.
+  for (const row of [...assetEntries].sort((a,b)=>Number(b.key==='bgm_title')-Number(a.key==='bgm_title'))) {
     if (!present(row.path)) continue;
     const path=assetPath(row.path);
     if (row.type==='audio') scene.load.audio(row.key,path);

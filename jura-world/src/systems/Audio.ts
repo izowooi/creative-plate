@@ -24,6 +24,8 @@ export class AudioSystem {
       this.synthTimer=setInterval(()=>{ if (document.hidden) return; const melody=key==='bgm_boss'?[262,330,392,440,392,330,294,330]:key==='bgm_title'?[262,330,392,330,294,349,440,349]:[330,392,440,392,330,294,262,294]; this.tone(melody[this.beat++%melody.length],0.18,this.volume('bgm')*0.035,'sine'); },key==='bgm_boss'?280:450);
     }
   }
+  /** Swap the synth fallback for the real track once it finishes loading. */
+  refresh(): void { if (this.unlocked && this.mode) this.music(this.mode,true); }
   private volume(kind: 'bgm'|'sfx'): number {const s=save.value.settings;return s.muted?0:s.master*s[kind];}
   sync(): void { if(this.manager)this.manager.mute=save.value.settings.muted; if (this.bgm) (this.bgm as Phaser.Sound.WebAudioSound).setVolume(this.volume('bgm')); }
   sfx(id: string,pitch=1): void {

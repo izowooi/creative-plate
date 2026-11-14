@@ -3,7 +3,7 @@ import { viewport } from '../viewport';
 import { touchSettings } from '../systems/Input';
 import { data } from '../data';
 import { clock, escape, mount } from '../ui';
-import { imageMarkup } from '../systems/Assets';
+import { assetPath, imageMarkup } from '../systems/Assets';
 import type { GameScene } from './Game';
 export class HUD extends Phaser.Scene {
   private target!:GameScene;private ui!:HTMLElement;private clock=0;private equipment='';private directionsHtml='';private warningVersion=0;
@@ -11,7 +11,7 @@ export class HUD extends Phaser.Scene {
   create(payload:{game:GameScene}):void{
     this.target=payload.game;this.clock=0;this.warningVersion=0;this.equipment='';this.directionsHtml='';
     document.documentElement.dataset.stickHand=touchSettings().stickHand;
-    this.ui=mount(this,'hud',`<div class="hud-top"><div class="xp-row"><div class="meter xp"><i></i></div><b data-level></b></div><div class="meter hp"><i></i><span></span></div><strong data-time></strong><div class="run-row"><span data-kills></span><span data-coins></span></div><button aria-label="일시정지" data-pause><img src="/assets/ui/ui_pause_icon.png" alt=""></button><div class="boss-hud" hidden><span data-boss-label></span><div class="meter boss"><i></i></div></div><div data-equipment></div></div><div class="hud-bottom"><button data-chest aria-label="보관 상자 열기">▣<small>0</small></button></div><small class="control-hint">WASD / 방향키 · ESC/P 일시정지</small><div class="pickup-directions"></div><div class="toast" aria-live="polite"></div>${new URLSearchParams(location.search).get('debug')==='1'?'<pre class="debug" data-testid="debug-overlay"></pre>':''}`);
+    this.ui=mount(this,'hud',`<div class="hud-top"><div class="xp-row"><div class="meter xp"><i></i></div><b data-level></b></div><div class="meter hp"><i></i><span></span></div><strong data-time></strong><div class="run-row"><span data-kills></span><span data-coins></span></div><button aria-label="일시정지" data-pause><img src="${assetPath('ui/ui_pause_icon.png')}" alt=""></button><div class="boss-hud" hidden><span data-boss-label></span><div class="meter boss"><i></i></div></div><div data-equipment></div></div><div class="hud-bottom"><button data-chest aria-label="보관 상자 열기">▣<small>0</small></button></div><small class="control-hint">WASD / 방향키 · ESC/P 일시정지</small><div class="pickup-directions"></div><div class="toast" aria-live="polite"></div>${new URLSearchParams(location.search).get('debug')==='1'?'<pre class="debug" data-testid="debug-overlay"></pre>':''}`);
     for(const [selector,action] of [['[data-pause]',()=>this.target.pauseGame()],['[data-chest]',()=>this.target.openChest()]] as const){
       const button=this.ui.querySelector<HTMLButtonElement>(selector)!;
       const presses=new Map<number,{x:number;y:number;dragged:boolean}>();

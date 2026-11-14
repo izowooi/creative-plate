@@ -109,3 +109,62 @@ button,select,input{font:inherit;color:inherit}button,select{border:2px solid #7
 :root[data-layout=phone-portrait] .gift-box{top:32px}
 :root[data-layout=phone-landscape] .gift-box{top:28px}
 :root[data-layout=phone-landscape] .gift-box{left:4px}
+/* ── Motion & title art (R7). Entrance/idle motion lives under [data-motion=full] so the reduced setting and the OS preference both switch it off. ── */
+.menu{background:linear-gradient(#fff9eae8,#eef7e6e8),#dcece1 url('/assets/ui/bg_title_l.webp') center/cover}
+:root[data-layout=phone-portrait] .menu{background-image:linear-gradient(#fff9eae8,#eef7e6e8),url('/assets/ui/bg_title_p.webp')}
+.menu.title,:root[data-layout=phone-portrait] .menu.title{background:#9fdcf4}
+.menu.title::before{content:'';position:absolute;inset:-3%;background:url('/assets/ui/bg_title_l.webp') center/cover;z-index:0}
+:root[data-layout=phone-portrait] .menu.title::before{background-image:url('/assets/ui/bg_title_p.webp')}
+.title-frame{z-index:1}.title-fx{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.title-fx i{position:absolute;top:-24px;left:calc(var(--x)*1%);width:14px;height:14px;border-radius:80% 0 80% 0;background:#ffc4d8;opacity:0}
+.title-fx i:nth-child(3n){background:#fff3b0;border-radius:50%;width:8px;height:8px}.title-fx i:nth-child(4n){background:#fff}
+.title-fx i:nth-child(1){--x:6;--d:9s;--s:-1s}.title-fx i:nth-child(2){--x:15;--d:12s;--s:-7s}.title-fx i:nth-child(3){--x:24;--d:10s;--s:-3s}.title-fx i:nth-child(4){--x:33;--d:14s;--s:-11s}.title-fx i:nth-child(5){--x:42;--d:11s;--s:-5s}.title-fx i:nth-child(6){--x:51;--d:13s;--s:-9s}.title-fx i:nth-child(7){--x:60;--d:9.5s;--s:-2s}.title-fx i:nth-child(8){--x:69;--d:12.5s;--s:-8s}.title-fx i:nth-child(9){--x:78;--d:10.5s;--s:-4s}.title-fx i:nth-child(10){--x:87;--d:15s;--s:-12s}.title-fx i:nth-child(11){--x:94;--d:11.5s;--s:-6s}.title-fx i:nth-child(12){--x:2;--d:13.5s;--s:-10s}
+.title-mark{filter:drop-shadow(0 8px 0 #2d5a5a22) drop-shadow(0 14px 18px #1b4a4a33)}
+.title-mark h1{font-weight:900}
+.title-friend{filter:drop-shadow(0 6px 4px #1b4a4a44)}
+.title-scene>p{background:#fffdf4e6;border:3px solid #fff;border-radius:999px;padding:8px 22px;font-weight:700;box-shadow:0 4px 0 #2d5a5a22}
+.title-menu{background:#fffaeee0;border:3px solid #fff;border-radius:24px;padding:18px;box-shadow:0 8px 0 #2d5a5a26,0 18px 40px #1b4a4a33;backdrop-filter:blur(6px)}
+:root[data-layout=phone-portrait] .title-scene::before{content:none}
+.stage-preview{background:url('/assets/ui/bg_title_l.webp') center 62%/cover;color:transparent;border:3px solid #fff;box-shadow:0 4px 0 #2d5a5a22}
+/* Chunky toy buttons: the lip is a shadow so pressing never shifts layout. */
+.menu button,.modal button{box-shadow:0 3px 0 #728e8099;transition:transform .08s ease-out,box-shadow .08s ease-out,background-color .15s}
+.menu button:disabled,.modal button:disabled{box-shadow:0 3px 0 #aaa29566}
+.menu button[aria-pressed=true],.menu button.selected,.modal button[aria-pressed=true],.modal button.selected{box-shadow:inset 0 0 0 2px #28665f,0 3px 0 #28665f}
+.menu button:not(:disabled):active,.modal button:not(:disabled):active{transform:translateY(2px) scale(.985);box-shadow:0 1px 0 #728e8099}
+.menu button.primary,.modal button.primary{position:relative;overflow:hidden;background:linear-gradient(#ffd0ac,#ffb088);border-color:#9b6953;box-shadow:0 4px 0 #9b6953;font-size:1.125rem}
+.menu button.primary:hover,.modal button.primary:hover{background:linear-gradient(#ffdcc2,#ffbd9a)}
+.menu button.primary:not(:disabled):active,.modal button.primary:not(:disabled):active{box-shadow:0 1px 0 #9b6953}
+button.primary.loading{cursor:progress;background:repeating-linear-gradient(-45deg,#ffd0ac 0 14px,#ffbd9a 14px 28px);background-size:40px 100%}
+@keyframes ui-in{from{opacity:0;transform:scale(.97)}}
+@keyframes ui-fade{from{opacity:0}}
+@keyframes ui-pop{from{opacity:0;transform:scale(.88)}}
+@keyframes ui-rise{from{opacity:0;transform:translateY(18px) scale(.92)}}
+@keyframes ui-slide{from{opacity:0;transform:translateX(28px)}}
+@keyframes ui-drop{from{opacity:0;transform:translateY(-60px) scale(.7) rotate(-6deg)}}
+@keyframes ui-hop-in{from{opacity:0;transform:translateY(70px) scale(.4)}}
+@keyframes ui-float{50%{transform:translateY(-6px) rotate(.6deg)}}
+@keyframes ui-bob{0%,100%{transform:none}50%{transform:translateY(-7%) scale(.98,1.03)}}
+@keyframes ui-jump{0%,100%{transform:none}20%{transform:scale(1.12,.86)}50%{transform:translateY(-32%) scale(.94,1.08)}80%{transform:scale(1.06,.94)}}
+@keyframes ui-petal{0%{opacity:0;transform:translate(0,0) rotate(0)}8%{opacity:.9}90%{opacity:.8}100%{opacity:0;transform:translate(-90px,105vh) rotate(540deg)}}
+@keyframes ui-pan{from{transform:scale(1) translateX(-1%)}to{transform:scale(1.04) translateX(1%)}}
+@keyframes ui-shine{0%,70%{transform:translateX(-140%) skewX(-20deg)}100%{transform:translateX(420%) skewX(-20deg)}}
+@keyframes ui-glow{50%{box-shadow:0 4px 0 #9b6953,0 0 0 6px #ffd0ac88,0 0 26px 6px #ffb08899}}
+@keyframes ui-stripe{to{background-position:40px 0}}
+:root[data-motion=full] .menu.enter>.screen-frame{animation:ui-in .26s cubic-bezier(.2,.9,.3,1.15) both}
+:root[data-motion=full] .modal.enter{animation:ui-fade .18s both}
+:root[data-motion=full] .modal.enter>.modal-card{animation:ui-pop .3s cubic-bezier(.3,1.5,.5,1) both}
+:root[data-motion=full] .enter .upgrade-card,:root[data-motion=full] .enter .character,:root[data-motion=full] .enter .difficulties>button{animation:ui-rise .34s cubic-bezier(.3,1.4,.5,1) both}
+:root[data-motion=full] .enter :is(.upgrade-card,.character,.difficulties>button):nth-child(2){animation-delay:60ms}:root[data-motion=full] .enter :is(.upgrade-card,.character,.difficulties>button):nth-child(3){animation-delay:120ms}:root[data-motion=full] .enter :is(.upgrade-card,.character,.difficulties>button):nth-child(4){animation-delay:180ms}:root[data-motion=full] .enter :is(.upgrade-card,.character):nth-child(5){animation-delay:240ms}:root[data-motion=full] .enter .character:nth-child(6){animation-delay:300ms}:root[data-motion=full] .enter .character:nth-child(7){animation-delay:360ms}
+:root[data-motion=full] .menu.title::before{animation:ui-pan 22s ease-in-out infinite alternate}
+:root[data-motion=full] .title-fx i{animation:ui-petal var(--d) linear var(--s) infinite}
+:root[data-motion=full] .title.enter .title-mark{animation:ui-drop .6s cubic-bezier(.3,1.5,.5,1) .05s both,ui-float 4.5s ease-in-out .7s infinite}
+:root[data-motion=full] .title-mark{animation:ui-float 4.5s ease-in-out infinite}
+:root[data-motion=full] .title-friend{transform-origin:50% 100%;animation:ui-bob 2.2s ease-in-out infinite}
+:root[data-motion=full] .title.enter .title-friend{animation:ui-hop-in .5s cubic-bezier(.3,1.5,.5,1) both,ui-bob 2.2s ease-in-out 1s infinite}
+:root[data-motion=full] .title .title-friend:nth-child(1){animation-delay:.2s,1s}:root[data-motion=full] .title .title-friend:nth-child(2){animation-delay:.27s,1.3s}:root[data-motion=full] .title .title-friend:nth-child(3){animation-delay:.34s,1.6s}:root[data-motion=full] .title .title-friend:nth-child(4){animation-delay:.41s,1.15s}:root[data-motion=full] .title .title-friend:nth-child(5){animation-delay:.48s,1.75s}:root[data-motion=full] .title .title-friend:nth-child(6){animation-delay:.55s,1.45s}:root[data-motion=full] .title .title-friend:nth-child(7){animation-delay:.62s,1.9s}
+:root[data-motion=full] .title .title-friend:hover{animation:ui-jump .5s ease-out}
+:root[data-motion=full] .title.enter .title-scene>p{animation:ui-rise .4s .7s both}
+:root[data-motion=full] .title.enter .title-menu{animation:ui-slide .45s cubic-bezier(.2,.9,.3,1.1) .25s both}
+:root[data-motion=full] .title .primary{animation:ui-glow 2.2s ease-in-out 1s infinite}
+:root[data-motion=full] button.primary:not(:disabled)::after{content:'';position:absolute;top:0;bottom:0;left:0;width:28%;background:linear-gradient(90deg,#fff0,#fff9,#fff0);animation:ui-shine 3.2s ease-in-out infinite;pointer-events:none}
+:root[data-motion=full] button.primary.loading{animation:ui-stripe .7s linear infinite}

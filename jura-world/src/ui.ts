@@ -1,7 +1,10 @@
 import type Phaser from 'phaser';
 import { viewport } from './viewport';
+import { save } from './store';
 export function mount(scene:Phaser.Scene,className:string,html:string):HTMLElement {
   const previous=document.activeElement as HTMLElement|null,element=document.createElement('section');element.className=className;element.dataset.scene=scene.scene.key;element.innerHTML=html;
+  // Redraws of the same screen (selection changes) must not replay the entrance.
+  applyMotionPreference();if(!document.querySelector(`#ui>[data-scene="${scene.scene.key}"]`))element.classList.add('enter');
   document.querySelector('#ui')!.append(element);
   const orderActions=()=>{
     const active=document.activeElement as HTMLElement|null,portrait=viewport.value.mode==='phone-portrait',controls=element.querySelector('.pause-controls'),resumeButton=controls?.querySelector('[data-resume]'),actions=controls?.querySelector('.actions');
@@ -28,3 +31,12 @@ export function mount(scene:Phaser.Scene,className:string,html:string):HTMLEleme
 }
 export function escape(value:string):string{return value.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]!);}
 export function clock(seconds:number):string{return `${Math.floor(seconds/60).toString().padStart(2,'0')}:${Math.floor(seconds%60).toString().padStart(2,'0')}`;}
+const reducedQuery=typeof matchMedia==='function'?matchMedia('(prefers-reduced-motion: reduce)'):undefined;
+export function applyMotionPreference():void{document.documentElement.dataset.motion=save.value.settings.reducedMotion || reducedQuery?.matches?'reduced':'full';}
+let splashGone=false;
+/** Hand over from the inline loading screen once the first screen's art has decoded (capped so slow art never blocks play). */
+export function dismissSplash(first:HTMLElement):void{
+  if(splashGone)return;splashGone=true;const splash=document.getElementById('splash');if(!splash)return;
+  const art=Array.from(first.querySelectorAll('img')).map(img=>img.decode().catch(()=>undefined));
+  void Promise.race([Promise.all(art),new Promise(resolve=>setTimeout(resolve,1200))]).then(()=>{splash.classList.add('out');setTimeout(()=>splash.remove(),600);});
+}

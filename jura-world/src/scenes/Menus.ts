@@ -2,8 +2,8 @@ import Phaser from 'phaser';
 import { data } from '../data';
 import { save } from '../store';
 import { audio } from '../systems/Audio';
-import { imageMarkup, mountCachedIcons } from '../systems/Assets';
-import { clock, escape, mount } from '../ui';
+import { assetLoad, assetsReady, imageMarkup, mountCachedIcons } from '../systems/Assets';
+import { clock, dismissSplash, escape, mount } from '../ui';
 import { viewport } from '../viewport';
 import { stickDimensions, touchSettings } from '../systems/Input';
 import type { GameScene } from './Game';
@@ -19,7 +19,8 @@ export class Title extends Phaser.Scene {
   constructor(){super('Title');}
   create():void{
     audio.music(data.stages[0].bgmIds.title);this.cameras.main.setBackgroundColor('#dcece1');
-    const ui=mount(this,'menu title',`<div class="screen-frame title-frame"><div class="title-scene"><div class="title-mark">${imageMarkup(['ui_title_logo'],'✦ ✿ ✦','title-logo')}<h1>애니팡 서바이버</h1></div><div class="title-friends">${data.characters.map(c=>imageMarkup([`portrait_${c.id}`],c.name,'title-friend')).join('')}</div><p>이동만 하면 팡!<br>작은 친구들과 함께하는 15분의 소풍</p></div><div class="title-menu"><button class="primary" data-testid="start">소풍 시작 →</button><div class="actions"><button data-shop>금화 상점</button><button data-codex>도감</button><button data-settings>설정</button></div><div class="record">최고 생존 ${clock(save.value.bestSeconds)} · 금화 ${save.value.coins}</div><small class="save-notice">${E(save.warning || '기록은 이 브라우저에 저장됩니다.')}</small><footer>WASD / 방향키로 이동 · 놀이는 자동<br>화면 아래에서 터치 후 드래그</footer></div></div>`);
+    const ui=mount(this,'menu title',`<div class="title-fx" aria-hidden="true">${'<i></i>'.repeat(12)}</div><div class="screen-frame title-frame"><div class="title-scene"><div class="title-mark">${imageMarkup(['ui_title_logo'],'✦ ✿ ✦','title-logo')}<h1>애니팡 서바이버</h1></div><div class="title-friends">${data.characters.map(c=>imageMarkup([`portrait_${c.id}`],c.name,'title-friend')).join('')}</div><p>이동만 하면 팡!<br>작은 친구들과 함께하는 15분의 소풍</p></div><div class="title-menu"><button class="primary" data-testid="start">소풍 시작 →</button><div class="actions"><button data-shop>금화 상점</button><button data-codex>도감</button><button data-settings>설정</button></div><div class="record">최고 생존 ${clock(save.value.bestSeconds)} · 금화 ${save.value.coins}</div><small class="save-notice">${E(save.warning || '기록은 이 브라우저에 저장됩니다.')}</small><footer>WASD / 방향키로 이동 · 놀이는 자동<br>화면 아래에서 터치 후 드래그</footer></div></div>`);
+    dismissSplash(ui);
     ui.querySelector('[data-testid="start"]')!.addEventListener('click',()=>this.scene.start('CharacterSelect'));ui.querySelector('[data-shop]')!.addEventListener('click',()=>this.scene.start('Shop'));ui.querySelector('[data-settings]')!.addEventListener('click',()=>utility(this,'Settings'));ui.querySelector('[data-codex]')!.addEventListener('click',()=>utility(this,'Codex'));
   }
 }
@@ -41,7 +42,16 @@ export class StageSelect extends Phaser.Scene {
     const ui=mount(this,'menu stage-select',`<div class="screen-frame">${header('소풍 준비','<button data-back>친구 다시 고르기</button>')}<div class="screen-body stage-body"><div class="stage-summary"><div class="stage-preview" role="img" aria-label="푸른 들판 미리보기">✿　✦　✿</div><h2>${E(stage.name)}</h2><p>${E(stage.description)}</p><p>15분 후 보스, 퐁 보내면 성공<br>보스전에는 제한 시간이 없어요.</p><p>함께할 친구 · ${E(character.name)}</p></div><div class="stage-options"><div class="actions difficulties">${stage.rules.difficultyOptions.map(d=>`<button data-difficulty="${d.id}" aria-pressed="${d.id===difficulty}">${E(d.name)}</button>`).join('')}</div><p data-difficulty-description></p><label class="swarm-toggle"><input type="checkbox" data-swarm-mode ${save.value.settings.swarmMode?'checked':''}><span><strong>와글와글 모드</strong><small>모든 움직임과 시간이 1.25배 · 친구와 금화가 1.5배!</small></span></label><details><summary>자세한 소풍 규칙</summary><p>난이도별 해금·금화 규칙은 같아요.</p><p data-modifiers></p></details></div></div><div class="screen-footer"><button class="primary" data-testid="depart">소풍 출발 →</button></div></div>`);
     ui.querySelector<HTMLInputElement>('[data-swarm-mode]')!.addEventListener('change',event=>{save.value.settings.swarmMode=(event.target as HTMLInputElement).checked;save.persist();});
     const describe=()=>{const d=stage.rules.difficultyOptions.find(d=>d.id===difficulty)!;ui.querySelector('[data-difficulty-description]')!.textContent=`${d.name} 소풍 · ${d.enemyDamageMultiplier>1?'더 많은 친구와 도전해요.':d.enemyDamageMultiplier<1?'여유롭게 친구들과 놀아요.':'친구들과 신나게 놀아요.'} 추가 부활 ${d.bonusRevivals}회. 해금과 금화 보상 규칙은 같아요.`;ui.querySelector('[data-modifiers]')!.textContent=`친구 기운 ×${d.enemyHpMultiplier} · 피해 ×${d.enemyDamageMultiplier} · 이동 ×${d.enemySpeedMultiplier}`;ui.querySelectorAll<HTMLButtonElement>('[data-difficulty]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.difficulty===difficulty)));};describe();
-    ui.querySelectorAll<HTMLButtonElement>('[data-difficulty]').forEach(b=>b.addEventListener('click',()=>{difficulty=b.dataset.difficulty!;describe();}));ui.querySelector('[data-testid="depart"]')!.addEventListener('click',()=>{save.value.difficulty=difficulty;save.persist();this.scene.start('Game',{characterId:payload.characterId,stageId:stage.id,difficultyId:difficulty});});ui.querySelector('[data-back]')!.addEventListener('click',()=>this.scene.start('CharacterSelect'));
+    ui.querySelectorAll<HTMLButtonElement>('[data-difficulty]').forEach(b=>b.addEventListener('click',()=>{difficulty=b.dataset.difficulty!;describe();}));const depart=ui.querySelector<HTMLButtonElement>('[data-testid="depart"]')!;let departing=false;
+    depart.addEventListener('click',()=>{
+      if(departing)return;departing=true;save.value.difficulty=difficulty;save.persist();
+      const go=()=>{if(this.scene.isActive())this.scene.start('Game',{characterId:payload.characterId,stageId:stage.id,difficultyId:difficulty});};
+      if(assetLoad.ready){go();return;}
+      // Play assets stream in behind the menus; a fast player waits here instead of at a blank first screen.
+      depart.classList.add('loading');depart.setAttribute('aria-busy','true');
+      const tick=()=>{if(!depart.isConnected || assetLoad.ready)return;depart.textContent=`소풍 가방 싸는 중… ${Math.round(assetLoad.progress*100)}%`;setTimeout(tick,100);};tick();
+      void assetsReady.then(go);
+    });ui.querySelector('[data-back]')!.addEventListener('click',()=>this.scene.start('CharacterSelect'));
   }
 }
 export class LevelUp extends Phaser.Scene {

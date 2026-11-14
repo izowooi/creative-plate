@@ -1,14 +1,11 @@
 import Phaser from 'phaser';
-import { loadAssets, preloadUiIcons } from '../systems/Assets';
+import { assetLoad, finishAssetLoad, loadAssets, preloadUiIcons } from '../systems/Assets';
 import { createMoveAnimations } from '../systems/MoveAnimations';
 import { packPlayAtlas } from '../systems/Atlas';
 import { audio } from '../systems/Audio';
 export class Boot extends Phaser.Scene {
   constructor() { super('Boot'); }
-  preload(): void {
-    loadAssets(this);
-  }
-  async create(): Promise<void> {
+  create(): void {
     const g = this.make.graphics({ x: 0, y: 0 });
     g.fillStyle(0xffffff); g.fillCircle(20, 21, 17); g.fillCircle(10, 7, 7); g.fillCircle(30, 7, 7);
     g.fillStyle(0x213b42); g.fillCircle(14, 20, 2); g.fillCircle(26, 20, 2); g.fillRoundedRect(17, 26, 6, 3, 2); g.generateTexture('friend', 40, 40); g.clear();
@@ -23,10 +20,17 @@ export class Boot extends Phaser.Scene {
     g.fillPoints(points, true); g.generateTexture('star', 24, 24); g.clear();
     g.fillStyle(0x23464a); g.fillRect(0, 0, 96, 96); g.lineStyle(1, 0x2b5053); g.strokeRect(0, 0, 96, 96);
     g.fillStyle(0x31575a); g.fillCircle(24, 25, 2); g.fillCircle(73, 72, 2); g.generateTexture('floor', 96, 96); g.destroy();
-    createMoveAnimations(this);
-    packPlayAtlas(this);
-    audio.attach(this.game); audio.music('bgm_title');
-    await preloadUiIcons();
-    this.scene.start('Title');
+    audio.attach(this.game);
+    // Boot stays alive as the background loader; Title must not wait for 200+ play assets.
+    this.scene.launch('Title');
+    loadAssets(this);
+    this.load.on('progress',(value:number)=>{assetLoad.progress=Math.min(0.99,value);});
+    this.load.on('filecomplete-audio-bgm_title',()=>audio.refresh());
+    this.load.once('complete',()=>{
+      createMoveAnimations(this);
+      packPlayAtlas(this);
+      void preloadUiIcons().finally(()=>{finishAssetLoad();this.scene.sleep();});
+    });
+    this.load.start();
   }
 }

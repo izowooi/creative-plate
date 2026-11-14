@@ -1,12 +1,14 @@
 import Phaser from 'phaser';
 import './style.css';
 import { viewport } from './viewport';
+import { applyMotionPreference } from './ui';
 import { Boot } from './scenes/Boot';
 import { Title, CharacterSelect, StageSelect, LevelUp, Chest, Revive, Pause, Result, Shop, Settings, Codex } from './scenes/Menus';
 import { GameScene } from './scenes/Game';
 import { HUD } from './scenes/HUD';
 import { installDebug } from './systems/Debug';
 import { detectCheat } from './systems/Cheat';
+applyMotionPreference();
 const game = new Phaser.Game({
   type: Phaser.AUTO, parent: 'game', backgroundColor: '#172f35', banner: false,
   scale: { mode: Phaser.Scale.RESIZE, width: viewport.value.width, height: viewport.value.height, autoCenter: Phaser.Scale.CENTER_BOTH },
