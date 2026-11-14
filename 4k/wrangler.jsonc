@@ -1,0 +1,11 @@
+{
+  "name": "upscale-4k",
+  "compatibility_date": "2026-10-30",
+  "workers_dev": false,
+  "preview_urls": false,
+  "main": "worker/index.ts",
+  // Gemini API 는 일부 지역(예: 홍콩)에서 호출을 거부한다. 한국 트래픽이 그런 지역으로 나가지 않게 미국에 고정한다.
+  "placement": { "mode": "targeted", "region": "aws:us-east-1" },
+  "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "routes": [{ "pattern": "4k.zowoo.uk", "custom_domain": true }]
+}
