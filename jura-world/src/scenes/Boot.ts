@@ -3,6 +3,7 @@ import { assetLoad, finishAssetLoad, loadAssets, preloadUiIcons } from '../syste
 import { createMoveAnimations } from '../systems/MoveAnimations';
 import { packPlayAtlas } from '../systems/Atlas';
 import { audio } from '../systems/Audio';
+import { firstScreenShown } from '../ui';
 export class Boot extends Phaser.Scene {
   constructor() { super('Boot'); }
   create(): void {
@@ -31,6 +32,6 @@ export class Boot extends Phaser.Scene {
       packPlayAtlas(this);
       void preloadUiIcons().finally(()=>{finishAssetLoad();this.scene.sleep();});
     });
-    this.load.start();
+    void firstScreenShown.then(()=>this.load.start());
   }
 }

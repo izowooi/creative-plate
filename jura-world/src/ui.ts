@@ -33,10 +33,12 @@ export function escape(value:string):string{return value.replace(/[&<>"']/g,c=>(
 export function clock(seconds:number):string{return `${Math.floor(seconds/60).toString().padStart(2,'0')}:${Math.floor(seconds%60).toString().padStart(2,'0')}`;}
 const reducedQuery=typeof matchMedia==='function'?matchMedia('(prefers-reduced-motion: reduce)'):undefined;
 export function applyMotionPreference():void{document.documentElement.dataset.motion=save.value.settings.reducedMotion || reducedQuery?.matches?'reduced':'full';}
-let splashGone=false;
+let splashGone=false,showFirst!:()=>void;
+/** Resolves when the first screen's own art is in; background loading waits for it so it cannot starve the title. */
+export const firstScreenShown=new Promise<void>(resolve=>{showFirst=resolve;});
 /** Hand over from the inline loading screen once the first screen's art has decoded (capped so slow art never blocks play). */
 export function dismissSplash(first:HTMLElement):void{
-  if(splashGone)return;splashGone=true;const splash=document.getElementById('splash');if(!splash)return;
+  if(splashGone)return;splashGone=true;const splash=document.getElementById('splash');
   const art=Array.from(first.querySelectorAll('img')).map(img=>img.decode().catch(()=>undefined));
-  void Promise.race([Promise.all(art),new Promise(resolve=>setTimeout(resolve,1200))]).then(()=>{splash.classList.add('out');setTimeout(()=>splash.remove(),600);});
+  void Promise.race([Promise.all(art),new Promise(resolve=>setTimeout(resolve,1200))]).then(()=>{showFirst();splash?.classList.add('out');setTimeout(()=>splash?.remove(),450);});
 }
