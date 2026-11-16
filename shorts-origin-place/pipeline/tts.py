@@ -13,7 +13,18 @@ STYLE = (
 )
 
 
-def synthesize(text: str, voice: str, out: Path) -> Path:
+def synthesize(text: str, voice: str, out: Path, provider: str = "openai") -> Path:
+    if provider == "elevenlabs":
+        import eleven
+
+        audio = eleven.call(
+            f"/v1/text-to-speech/{voice}?output_format=mp3_44100_128",
+            {"text": "[cheerful] " + text, "model_id": "eleven_v3"},
+            raw=True,
+        )
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_bytes(audio)
+        return out
     body = json.dumps(
         {"model": MODEL, "voice": voice, "input": text, "instructions": STYLE, "response_format": "mp3"}
     ).encode()

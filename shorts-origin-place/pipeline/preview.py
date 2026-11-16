@@ -19,7 +19,7 @@ def build(episode_dir: Path, variant: dict) -> Path:
         return final
     audio = out / f"{vid}.mp3"
     if not audio.exists():
-        tts.synthesize(variant["hook"], hf.CHANNEL["tts"]["voice"], audio)
+        tts.synthesize(variant["hook"], hf.CHANNEL["tts"]["voice"], audio, hf.CHANNEL["tts"]["provider"])
     references = [hf.host_reference()] if variant["style"] == "host" else []
     key = hf.image(hf.styled(variant["image"], variant["style"]), out / f"{vid}.png", references)
     seconds = min(10, max(5, math.ceil(media.duration(audio) + 0.3)))

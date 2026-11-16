@@ -15,7 +15,7 @@ if __name__ == "__main__":
     def make(shot: dict) -> float:
         out = episode_dir / "audio" / f"{shot['id']}.mp3"
         if not out.exists():
-            tts.synthesize(shot["text"], hf.CHANNEL["tts"]["voice"], out)
+            tts.synthesize(shot["text"], hf.CHANNEL["tts"]["voice"], out, hf.CHANNEL["tts"]["provider"])
         return media.duration(out)
 
     with ThreadPoolExecutor(5) as pool:
