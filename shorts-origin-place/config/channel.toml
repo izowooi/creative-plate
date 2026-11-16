@@ -6,7 +6,7 @@
 preview_model = "kling3_0"   # 4안 프리뷰. std 결과물을 그대로 본편 훅으로 쓴다
 preview_mode = "std"
 motion_model = "kling3_0"
-motion_mode = "pro"
+motion_mode = "std"
 aspect_ratio = "9:16"
 clip_seconds = 5
 motion_shots_per_episode = 4
@@ -19,7 +19,7 @@ candidates_per_shot = 4
 # provider: "openai" (voice=sage 등) 또는 "elevenlabs" (voice=voice_id)
 provider = "elevenlabs"
 model = "eleven_v3"
-voice = "vhhJX7dyal9WlYW2UAsj"   # 임시: Yeonhee. 샘플 선택 뒤 교체
+voice = "T7LgDX85Z2TmJE0Uynvk"   # ElevenLabs 설계 음성 design2
 openai_model = "gpt-4o-mini-tts"
 
 [publish]
@@ -30,3 +30,8 @@ contains_synthetic_media = true
 [host]
 # 진행자 캐릭터 레퍼런스. 이 파일만 바꾸면 진행자 형식 전체가 그 캐릭터로 생성된다.
 reference = "config/host/jam.png"
+
+[render]
+# 시범 단계 해상도. 1080x1920 은 사용자 승인 뒤에만 쓴다.
+width = 720
+height = 1280

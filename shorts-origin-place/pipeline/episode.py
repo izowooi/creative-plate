@@ -12,6 +12,8 @@ import tts
 from env import ROOT
 
 FPS = 30
+W, H = hf.CHANNEL["render"]["width"], hf.CHANNEL["render"]["height"]
+K = W / 1080  # 글자 크기 배율
 
 
 def caption_filters(text: str, total: float) -> list[str]:
@@ -34,27 +36,27 @@ def segment(episode_dir: Path, shot: dict, audio: Path, visual: Path, out: Path)
         frames = math.ceil(seconds * FPS)
         base = (
             f"scale=2160:3840:force_original_aspect_ratio=increase,crop=2160:3840,"
-            f"zoompan=z='1+0.10*on/{frames}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s=1080x1920:fps={FPS}"
+            f"zoompan=z='1+0.10*on/{frames}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={W}x{H}:fps={FPS}"
         )
         source = ["-loop", "1", "-i", str(visual)]
     else:
         # 클립이 내레이션보다 짧으면 마지막 프레임을 유지한다.
-        base = f"scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps={FPS},tpad=stop_mode=clone:stop_duration=3"
+        base = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},tpad=stop_mode=clone:stop_duration=3"
         source = ["-i", str(visual)]
     filters = [base]
     for text, start, end, index in caption_filters(shot["text"], seconds):
         text_file = work / f"{shot['id']}_{index}.txt"
         text_file.write_text(text)
         filters.append(
-            f"drawtext=fontfile={media.FONT}:textfile={text_file}:fontsize=72:fontcolor=white:borderw=7:"
-            f"bordercolor=black@0.9:line_spacing=14:text_align=C:x=(w-text_w)/2:y=h*0.72:"
+            f"drawtext=fontfile={media.FONT}:textfile={text_file}:fontsize={round(72 * K)}:fontcolor=white:borderw={round(7 * K)}:"
+            f"bordercolor=black@0.9:line_spacing={round(14 * K)}:text_align=C:x=(w-text_w)/2:y=h*0.72:"
             f"enable='between(t,{start:.2f},{end:.2f})'"
         )
     if shot.get("overlay"):
         overlay_file = work / f"{shot['id']}_overlay.txt"
         overlay_file.write_text(shot["overlay"])
         filters.append(
-            f"drawtext=fontfile={media.FONT}:textfile={overlay_file}:fontsize=110:fontcolor=#ffe9a8:borderw=8:"
+            f"drawtext=fontfile={media.FONT}:textfile={overlay_file}:fontsize={round(110 * K)}:fontcolor=#ffe9a8:borderw={round(8 * K)}:"
             "bordercolor=black@0.85:x=(w-text_w)/2:y=h*0.12"
         )
     subprocess.run(
