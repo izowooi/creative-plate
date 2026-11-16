@@ -1,0 +1,26 @@
+# 2026-11-16 `higgsfield generate cost` 실측 (9:16, 5초, 오디오 끔)
+#   kling3_0 std 7.5 / pro 8.75, kling4_0 720p 11.25, seedance_2_5 draft 15 · 720p 35 · 1080p 80
+#   gpt_image_2_6 0.25, nano_banana_2 2
+
+[video]
+preview_model = "kling3_0"   # 4안 프리뷰. std 결과물을 그대로 본편 훅으로 쓴다
+preview_mode = "std"
+motion_model = "kling3_0"
+motion_mode = "pro"
+aspect_ratio = "9:16"
+clip_seconds = 5
+motion_shots_per_episode = 4
+
+[image]
+keyframe_model = "gpt_image_2_6"
+candidates_per_shot = 4
+
+[tts]
+provider = "openai"
+model = "gpt-4o-mini-tts"
+voice = ""                   # samples/voice 를 듣고 확정
+
+[publish]
+timezone = "Asia/Seoul"
+daily_time = "18:00"
+contains_synthetic_media = true
