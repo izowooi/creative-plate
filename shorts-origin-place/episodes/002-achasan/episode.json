@@ -1,0 +1,90 @@
+{
+  "place": "아차산",
+  "source": "sources/아차산.md",
+  "variants": [
+    {
+      "id": "A",
+      "hook_type": "질문",
+      "style": "cinematic",
+      "hook": "아차산. 정말 누군가 아차! 하고 외쳐서 붙은 이름일까요?",
+      "image": "A royal messenger in Joseon official dress galloping on horseback along a riverside road toward a low forested mountain, one arm raised high as he shouts, dust rising.",
+      "motion": "Fast tracking shot beside the galloping horse, the rider waving his raised arm urgently, the mountain looming closer."
+    },
+    {
+      "id": "B",
+      "hook_type": "반전",
+      "style": "ink",
+      "hook": "아차산의 아차는 감탄사가 아닙니다. 삼국 시대 이야기에 이미 나오는 이름이거든요.",
+      "image": "A low rounded mountain ridge with an ancient stone fortress wall above a wide river, a tiny line of soldiers with spears walking along the wall.",
+      "motion": "Slow upward tilt from the river to the fortress ridge as ink clouds part, the soldiers' banners fluttering."
+    },
+    {
+      "id": "C",
+      "hook_type": "전설",
+      "style": "minhwa",
+      "hook": "점쟁이, 쥐 세 마리, 그리고 왕의 한마디. 아차산에 얽힌 전설입니다.",
+      "image": "A Joseon fortune teller in a gray robe kneeling before a king on a red throne, a plump mouse running along the roof eaves above them.",
+      "motion": "The mouse scurries along the eaves, the fortune teller raises three fingers, the king leans forward in surprise."
+    },
+    {
+      "id": "D",
+      "hook_type": "사건",
+      "style": "map",
+      "hook": "백제의 왕이 최후를 맞았다고 전하는 산. 그 이름이 왜 아차일까요?",
+      "image": "An old map of the Han River with a small paper mountain and fortress on the north bank, cut-paper silhouettes of ancient soldiers with spears and a fallen crown beside it.",
+      "motion": "Paper layers shift with depth as the camera glides over the map toward the small mountain, the soldier silhouettes advancing slightly."
+    },
+    {
+      "id": "H",
+      "hook_type": "진행자",
+      "style": "host",
+      "hook": "오늘의 지명은 아차산! 진짜 누가 아차! 해서 붙은 이름일까?",
+      "image": "She tilts her head with a curious expression and a hand on her chin, behind her a low forested mountain by a wide river and a royal messenger galloping on horseback.",
+      "motion": "She tilts her head and taps her chin thinking, then raises a finger with a sudden idea; the horse gallops across the background."
+    }
+  ],
+  "body": [
+    {
+      "id": "s1",
+      "text": "아차산에는 유명한 전설이 있습니다.",
+      "visual": "A low forested mountain beside the Han River at sunrise, seen from across the water."
+    },
+    {
+      "id": "s2",
+      "text": "조선 명종 때 점쟁이 홍계관이 쥐가 세 마리라고 답하자, 임금은 틀렸다며 처형을 명했습니다.",
+      "visual": "A Joseon fortune teller kneeling before the king, holding up three fingers, a single mouse on the roof eaves."
+    },
+    {
+      "id": "s3",
+      "text": "그런데 쥐의 배 속에 새끼 두 마리가 있었죠. 급히 사람을 보냈지만 이미 늦었고,",
+      "visual": "A royal messenger on horseback racing along a riverside road, arm raised, a hill in the distance."
+    },
+    {
+      "id": "s4",
+      "text": "임금이 아차! 하고 탄식했다는 이야기입니다.",
+      "visual": "Close view of a Joseon king on the throne covering his forehead with one hand in regret."
+    },
+    {
+      "id": "s5",
+      "text": "하지만 삼국사기는 475년 백제 개로왕의 최후를 전하며 이미 아차성이라는 이름을 씁니다.",
+      "visual": "An ancient hand-bound history book open on a wooden desk, behind it a misty fortress on a ridge.",
+      "overlay": "阿且城"
+    },
+    {
+      "id": "s6",
+      "text": "한자도 기록마다 제각각. 소리만 빌려 적었다는 뜻이죠.",
+      "visual": "Several old paper documents and maps spread on a table, each with a different brush-written label area left blank.",
+      "overlay": "阿且 · 阿旦 · 峨嵯"
+    },
+    {
+      "id": "s7",
+      "text": "국어학자 조항범 교수는 작다는 뜻의 옛말에서 온, 작은 산으로 추정합니다.",
+      "visual": "A small gentle hill standing next to a much taller rugged mountain range, clear morning light."
+    },
+    {
+      "id": "s8",
+      "text": "실제로 아차산이라는 산은 전국에 여섯 곳쯤 있습니다.",
+      "visual": "A stylized map of the Korean peninsula with six small glowing mountain markers."
+    }
+  ]
+}

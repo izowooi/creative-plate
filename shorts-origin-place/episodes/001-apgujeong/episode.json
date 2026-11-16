@@ -1,0 +1,84 @@
+{
+  "place": "압구정동",
+  "source": "sources/압구정동.md",
+  "variants": [
+    {
+      "id": "A",
+      "hook_type": "질문",
+      "style": "cinematic",
+      "hook": "압구정. 이 이름에 갈매기가 숨어 있다는 사실, 알고 계셨나요?",
+      "image": "A small wooden pavilion with a tiled roof on a rocky bluff above the wide Han River at misty dawn, a flock of white seagulls wheeling close around it, golden backlight.",
+      "motion": "Slow aerial push-in toward the pavilion while seagulls glide past the camera, mist drifting over the river."
+    },
+    {
+      "id": "B",
+      "hook_type": "반전",
+      "style": "ink",
+      "hook": "압구정이라는 이름, 원래는 욕심을 내려놓겠다는 다짐이었습니다.",
+      "image": "A lone Joseon scholar in a white robe sitting calmly in a riverside pavilion, a single seagull landing on the railing beside him, distant low hills across the river.",
+      "motion": "Gentle parallax drift to the right, the seagull flutters its wings and settles, ink mist slowly spreading over the water."
+    },
+    {
+      "id": "C",
+      "hook_type": "인물",
+      "style": "minhwa",
+      "hook": "조선의 권신 한명회가 지은 정자 하나가, 지금 강남의 동네 이름이 됐습니다.",
+      "image": "A proud elderly Joseon high official in a red court robe and black winged hat standing before an ornate riverside pavilion, seagulls and stylized waves around him.",
+      "motion": "The official slowly strokes his beard and looks toward the river while seagulls circle and the waves ripple in a looping pattern."
+    },
+    {
+      "id": "D",
+      "hook_type": "사건",
+      "style": "map",
+      "hook": "1481년, 이 정자 때문에 왕이 크게 분노했습니다. 정자의 이름은 압구정.",
+      "image": "An old map of the Han River with a small paper pavilion standing on the south bank, and above it the cut-paper silhouette of a Joseon king on a throne pointing down in anger.",
+      "motion": "Paper layers slide apart with depth, the king silhouette leans forward, the camera descends toward the small pavilion on the map."
+    },
+    {
+      "id": "H",
+      "hook_type": "진행자",
+      "style": "host",
+      "hook": "오늘의 지명은 압구정! 이 이름에 갈매기가 숨어 있는 거, 알고 있었어?",
+      "image": "She points up with one finger toward a wooden Joseon pavilion on a bluff above the Han River, white seagulls flying around it at golden dawn.",
+      "motion": "She waves hello, then points toward the pavilion with a bright smile while seagulls fly across the background; her hair sways gently."
+    }
+  ],
+  "body": [
+    {
+      "id": "s1",
+      "text": "압구정은 원래 조선의 권신 한명회가 한강 변에 지은 정자입니다.",
+      "visual": "A Joseon high official in a red court robe overseeing a newly built pavilion on the Han River bank."
+    },
+    {
+      "id": "s2",
+      "text": "친할 압, 갈매기 구. 갈매기와 친하게 지낸다는 뜻이죠.",
+      "visual": "Close view of a seagull standing fearlessly on a wooden pavilion railing next to a resting hand.",
+      "overlay": "狎鷗亭"
+    },
+    {
+      "id": "s3",
+      "text": "명나라 학자 예겸에게 청해 받은 이름으로, 욕심 없는 사람 곁에만 갈매기가 온다는 옛이야기에서 왔습니다.",
+      "visual": "A Ming dynasty scholar writing three large characters with a brush on a scroll while a Joseon envoy watches respectfully."
+    },
+    {
+      "id": "s5",
+      "text": "하지만 1481년, 명나라 사신이 압구정을 보고 싶어 하자 한명회는 좁다며 거절했고,",
+      "visual": "Ming envoys in ornate robes gesturing toward a distant riverside pavilion while a Joseon official bows and refuses."
+    },
+    {
+      "id": "s6",
+      "text": "크게 노한 성종은 한강 변에 새로 꾸민 정자들을 헐라고 명했습니다.",
+      "visual": "A young Joseon king on the throne issuing a stern order, officials kneeling before him."
+    },
+    {
+      "id": "s7",
+      "text": "훗날 다시 세워진 정자도 지금은 사라져, 그 자리엔 올림픽대로가 지나갑니다.",
+      "visual": "The same river bluff today: a wide riverside expressway with cars, apartment towers behind, the pavilion faintly ghosted in the air."
+    },
+    {
+      "id": "s8",
+      "text": "남은 건 아파트 단지 안 표지석 하나, 그리고 압구정동이라는 이름입니다.",
+      "visual": "A small weathered stone marker among trees inside a quiet apartment complex, soft afternoon light."
+    }
+  ]
+}
