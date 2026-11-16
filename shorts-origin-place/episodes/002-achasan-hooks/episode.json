@@ -1,0 +1,41 @@
+{
+ "place": "아차산",
+ "format": "host",
+ "style": "host",
+ "source": "sources/아차산.md",
+ "note": "진행자(잼쨩) 훅 4안. 대사에 캐릭터 이름 금지, 존댓말, design2 음성, Runway 모션 720p.",
+ "shots": [
+  {
+   "id": "H1",
+   "hook_type": "질문",
+   "host": true,
+   "text": "아차산은 진짜 누가 아차! 해서 붙은 이름일까요? 저랑 같이 알아봐요!",
+   "visual": "She greets the viewer with a raised hand and a curious grin; behind her a low forested mountain beside a wide river on a clear morning.",
+   "motion": "She waves hello energetically, then tilts her head and taps her chin with a curious smile; her twin tails sway, leaves drift in the background. Camera slowly pushes in."
+  },
+  {
+   "id": "H2",
+   "hook_type": "반전",
+   "host": true,
+   "text": "아차산의 아차, 사실 감탄사가 아닐 수도 있대요! 진짜 뜻, 알려드릴게요.",
+   "visual": "She wags one finger playfully with a confident wink; behind her an ancient stone fortress wall on a low mountain ridge above a wide river.",
+   "motion": "She wags her finger side to side with a playful wink, then puts her hands on her hips and grins; banners on the fortress wall flutter in the wind."
+  },
+  {
+   "id": "H3",
+   "hook_type": "전설",
+   "host": true,
+   "text": "쥐가 세 마리라고 맞혔는데, 왜 처형을 당했을까요? 아차산 전설, 들려드릴게요!",
+   "visual": "She leans toward the viewer and whispers behind one hand with wide, dramatic eyes; behind her a Joseon palace hall at dusk with a small mouse running along the roof eaves.",
+   "motion": "She leans in and whispers behind her hand, eyes widening dramatically, then holds up three fingers; the little mouse scurries along the eaves behind her."
+  },
+  {
+   "id": "H4",
+   "hook_type": "사실",
+   "host": true,
+   "text": "높이 300미터도 안 되는 작은 산인데, 이름이 아차산이에요. 이 이름, 무슨 뜻일까요?",
+   "visual": "She points up at a small rounded forested mountain behind her with a surprised, cheerful face; a simple illustrated height marker line stands beside the mountain.",
+   "motion": "She turns and points up at the small mountain, then looks back at the viewer with a surprised face and a little shrug; clouds drift slowly across the sky."
+  }
+ ]
+}
