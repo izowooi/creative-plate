@@ -1,0 +1,33 @@
+{
+  "place": "압구정동",
+  "format": "host",
+  "hook_type": "진행자 질문",
+  "style": "host",
+  "source": "sources/압구정동.md",
+  "shots": [
+    {"id": "hook", "host": true, "motion": "She waves hello energetically, then points up at the seagulls with a bright smile; her twin tails sway and the seagulls glide across the sky.",
+     "text": "압구정이라는 이름에 갈매기가 숨어 있다는 거, 알고 계셨나요? 저랑 같이 알아봐요!",
+     "visual": "She greets the viewer with a raised hand; behind her a wooden Joseon pavilion on a bluff above the wide Han River, white seagulls flying in a golden morning sky."},
+    {"id": "s1", "host": false,
+     "text": "압구정은 원래 조선의 권신 한명회가 한강 변에 지은 정자예요.",
+     "visual": "An elderly Joseon high official in a red court robe and black winged hat standing proudly in front of an elegant riverside pavilion, the Han River behind."},
+    {"id": "s2", "host": true, "overlay": "狎鷗亭",
+     "text": "친할 압, 갈매기 구. 갈매기와 친하게 지낸다는 뜻이죠.",
+     "visual": "She smiles gently with a white seagull perched calmly on her raised forearm; behind her the pavilion railing and the river."},
+    {"id": "s3", "host": false,
+     "text": "명나라 학자 예겸에게 청해 받은 이름인데, 욕심 없는 사람 곁에만 갈매기가 온다는 옛이야기에서 왔어요.",
+     "visual": "A Ming dynasty scholar in blue robes writing with a large brush on a blank scroll while a Joseon envoy watches respectfully, seagulls visible through an open window."},
+    {"id": "s4", "host": false,
+     "text": "하지만 1481년, 명나라 사신이 압구정을 보고 싶어 하자 한명회는 좁다면서 거절했어요.",
+     "visual": "Ming envoys in ornate robes gesturing eagerly toward a distant riverside pavilion while an elderly Joseon official in a red robe bows and waves his hand in refusal."},
+    {"id": "s5", "host": false, "motion": "The king slams his hand on the armrest and points forward angrily, his sleeve sweeping; the kneeling officials flinch and bow lower.",
+     "text": "크게 노한 성종은 한강 변에 새로 꾸민 정자들을 헐라고 명했죠.",
+     "visual": "A young Joseon king on a red throne pointing forward with a furious expression, officials kneeling before him in a palace hall."},
+    {"id": "s6", "host": true,
+     "text": "훗날 다시 세워진 정자도 지금은 사라져서, 그 자리엔 올림픽대로가 지나가요.",
+     "visual": "She gestures behind her toward a modern wide riverside expressway with cars and tall apartment towers along the Han River, a faint translucent outline of the old pavilion floating above the road."},
+    {"id": "s7", "host": true, "motion": "She crouches slightly to pat the stone marker, then turns to the viewer and waves goodbye with a wink; leaves drift down.",
+     "text": "남은 건 아파트 단지 안 표지석 하나, 그리고 압구정동이라는 이름이에요. 여러분 동네 이름도 궁금하죠?",
+     "visual": "She stands beside a small weathered blank stone marker among trees inside a quiet apartment complex in soft afternoon light, one hand resting near the stone."}
+  ]
+}

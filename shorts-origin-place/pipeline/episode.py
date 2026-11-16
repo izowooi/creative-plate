@@ -1,6 +1,7 @@
 """완성본 조립: shot 마다 내레이션 → 키프레임 → (모션 클립) → 자막 세그먼트, 마지막에 이어 붙인다."""
 import json
 import math
+import re
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -16,15 +17,31 @@ W, H = hf.CHANNEL["render"]["width"], hf.CHANNEL["render"]["height"]
 K = W / 1080  # 글자 크기 배율
 
 
-def caption_filters(text: str, total: float) -> list[str]:
-    """문장을 짧은 자막 조각으로 나누고 글자 수에 비례해 시간을 배분한다."""
-    chunks = media.wrap(text, 14).split("\n")
-    pairs = [" ".join(chunks[i:i + 2]) for i in range(0, len(chunks), 2)]
-    weight = sum(len(c) for c in pairs)
+def balanced_lines(clause: str, width: int = 12) -> list[str]:
+    """한 구절을 비슷한 길이의 줄로 나눈다(마지막 줄에 한두 글자만 남는 것을 피한다)."""
+    count = max(1, math.ceil(len(clause) / width))
+    target = len(clause) / count
+    lines, current = [], ""
+    for word in clause.split():
+        if current and len(current) + 1 + len(word) > target + 2 and len(lines) < count - 1:
+            lines.append(current)
+            current = word
+        else:
+            current = f"{current} {word}".strip()
+    return lines + [current]
+
+
+def caption_filters(text: str, total: float) -> list[tuple[str, float, float, int]]:
+    """쉼표·마침표에서 먼저 끊고, 구절마다 최대 두 줄씩 보여 준다. 시간은 글자 수에 비례."""
+    screens = []
+    for clause in re.split(r"(?<=[,.!?])\s+", text):
+        lines = balanced_lines(clause)
+        screens += ["\n".join(lines[i:i + 2]) for i in range(0, len(lines), 2)]
+    weight = sum(len(screen) for screen in screens)
     filters, start = [], 0.0
-    for index, pair in enumerate(pairs):
-        end = start + total * len(pair) / weight
-        filters.append((media.wrap(pair, 14), start, end, index))
+    for index, screen in enumerate(screens):
+        end = start + total * len(screen) / weight
+        filters.append((screen, start, end, index))
         start = end
     return filters
 
@@ -57,7 +74,7 @@ def segment(episode_dir: Path, shot: dict, audio: Path, visual: Path, out: Path)
         overlay_file.write_text(shot["overlay"])
         filters.append(
             f"drawtext=fontfile={media.FONT}:textfile={overlay_file}:fontsize={round(110 * K)}:fontcolor=#ffe9a8:borderw={round(8 * K)}:"
-            "bordercolor=black@0.85:x=(w-text_w)/2:y=h*0.12"
+            "bordercolor=black@0.85:x=(w-text_w)/2:y=h*0.58"
         )
     subprocess.run(
         ["ffmpeg", "-y", "-v", "error", *source, "-i", str(audio), "-vf", ",".join(filters), "-t", f"{seconds:.2f}",
@@ -95,8 +112,21 @@ def build(name: str) -> Path:
     listing = work / "list.txt"
     listing.write_text("".join(f"file '{p}'\n" for p in parts))
     final = episode_dir / "final.mp4"
+    joined = work / "joined.mp4"
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(listing),
-                    "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", str(final)], check=True)
+                    "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", str(joined)], check=True)
+    bgm = ROOT / "assets" / "bgm.mp3"
+    if not bgm.exists():
+        joined.replace(final)
+        return final
+    length = media.duration(joined)
+    mix = (
+        f"[1:a]volume=0.13,afade=t=in:d=0.5,afade=t=out:st={length - 1.5:.2f}:d=1.5[bg];"
+        "[0:a][bg]amix=inputs=2:duration=first:normalize=0[a]"
+    )
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(joined), "-stream_loop", "-1", "-i", str(bgm),
+                    "-filter_complex", mix, "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac",
+                    "-t", f"{length:.2f}", str(final)], check=True)
     return final
 
 
