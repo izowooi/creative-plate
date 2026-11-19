@@ -11,8 +11,6 @@ signal chat_added(msg: Dictionary)
 signal raid_beat(index: int, beat: String)
 signal _advance_clicked
 
-const ROUND_NAMES := ["첫째", "둘째", "셋째", "넷째", "다섯째", "여섯째", "일곱째", "여덟째", "아홉째", "열째"]
-
 var game: Dictionary
 var human := 0
 ## {id, seat(-1이면 진행 알림), name, text, emotion}
@@ -91,52 +89,6 @@ func dispose() -> void:
 	get_tree().create_timer(40.0).timeout.connect(queue_free)
 
 
-## 받침 유무에 맞춰 조사를 붙인다
-static func josa(word: String, with_batchim: String, without: String) -> String:
-	if word.is_empty():
-		return word
-	var code := word.unicode_at(word.length() - 1) - 0xac00
-	var has := code >= 0 and code <= 11171 and code % 28 != 0
-	return word + (with_batchim if has else without)
-
-
-## 주격 조사. 사람 이름이 '나'면 '내가'로 쓴다
-static func subj(name: String) -> String:
-	return "내가" if name == "나" else josa(name, "이", "가")
-
-
-static func round_name(n: int) -> String:
-	return "%s 판" % (ROUND_NAMES[n - 1] if n <= ROUND_NAMES.size() else "%d번째" % n)
-
-
-## 지금 박자까지 반영한 상태창 수치. 피해는 격돌(resolve) 박자에, 매화검법 회복은 plum 박자에 들어간다.
-## cleared: 지금까지 지나온 살생부 자리 → slain | passed | down
-static func raid_hud(events: Array, index: int, beat: String, start_hp: int) -> Dictionary:
-	var hud := {"hp": start_hp, "poison": 0, "momentum": 0, "swordUsed": false, "cleared": {}}
-	for i in range(0, mini(index, events.size() - 1) + 1):
-		var ev: Dictionary = events[i]
-		var current := i == index
-		if ev.type == "stage":
-			hud.hp = ev.hp
-			continue
-		if current and (beat == "enter" or beat == "omen"):
-			break
-		if current and beat == "tick":
-			hud.hp -= ev.poisonTick
-			break
-		hud.poison = ev.poison
-		if ev.get("art") == "sword":
-			hud.swordUsed = true
-		hud.cleared[ev.slot] = "down" if ev.outcome == "down" else ("slain" if ev.outcome == "slain" else "passed")
-		if current and beat == "resolve" and ev.plum:
-			hud.hp = ev.hp - Rules.PLUM_HEAL
-			hud.momentum = 3
-		else:
-			hud.hp = ev.hp
-			hud.momentum = ev.momentum
-	return hud
-
-
 func start() -> void:
 	if _started:
 		return
@@ -150,7 +102,7 @@ func start() -> void:
 		_later(500, func(): _say(guide, "연습 판이니까 편하게 하세요! 화산의 서하린이 옆에서 알려 드릴게요!", "happy"))
 		changed.emit()
 		return
-	_system("%s. %s 먼저 밀서를 뽑습니다." % [round_name(game.round), subj(game.players[game.turn].name)])
+	_system("%s. %s 먼저 밀서를 뽑습니다." % [Words.round_name(game.round), Words.subj(game.players[game.turn].name)])
 	for seat in game.players.size():
 		if game.players[seat].charId != null:
 			_later(700 + seat * 900, func(): _say_canned(seat, "greet"))
@@ -198,8 +150,8 @@ func human_fold() -> void:
 	_apply(Murim.fold(game))
 	table_fx.emit("fold", human, "")
 	Sound.play("fold")
-	_system("%s \"이만 빠지겠소\" 하고 물러났습니다." % subj(name))
-	_after_human("%s \"이만 빠지겠소\" 하고 이번 판에서 빠졌다." % subj(name))
+	_system("%s \"이만 빠지겠소\" 하고 물러났습니다." % Words.subj(name))
+	_after_human("%s \"이만 빠지겠소\" 하고 이번 판에서 빠졌다." % Words.subj(name))
 
 
 func human_draw() -> void:
@@ -219,8 +171,8 @@ func human_add() -> void:
 	_apply(Murim.add_to_pile(game))
 	table_fx.emit("add", human, "")
 	Sound.play("add")
-	_system("%s 밀서 한 장을 살생부에 올렸습니다." % subj(name))
-	_after_human("%s 밀서를 한 장 뽑아 보고는 살생부에 올렸다. 무슨 밀서인지는 %s만 안다." % [subj(name), name])
+	_system("%s 밀서 한 장을 살생부에 올렸습니다." % Words.subj(name))
+	_after_human("%s 밀서를 한 장 뽑아 보고는 살생부에 올렸다. 무슨 밀서인지는 %s만 안다." % [Words.subj(name), name])
 
 
 func human_drop(art: String) -> void:
@@ -232,8 +184,8 @@ func human_drop(art: String) -> void:
 	table_fx.emit("drop", human, art)
 	Sound.play("drop")
 	_later(260, func(): Sound.play("burn"))
-	_system("%s 밀서를 태우며 [%s]%s 내려놓았습니다." % [subj(name), Rules.ARTS[art].short, _eul(Rules.ARTS[art].short)])
-	_after_human("%s 밀서를 한 장 뽑아 보고는 촛불에 태우면서 %s을(를) 내려놓았다. 이제 잠입객은 그 무공 없이 총단에 들어간다." % [subj(name), Rules.ARTS[art].name])
+	_system("%s 밀서를 태우며 [%s]%s 내려놓았습니다." % [Words.subj(name), Rules.ARTS[art].short, Words.eul(Rules.ARTS[art].short)])
+	_after_human("%s 밀서를 한 장 뽑아 보고는 촛불에 태우면서 %s을(를) 내려놓았다. 이제 잠입객은 그 무공 없이 총단에 들어간다." % [Words.subj(name), Rules.ARTS[art].name])
 
 
 ## 잠입에서 다음으로 넘기거나 결과 화면을 닫는다
@@ -317,14 +269,14 @@ func _ai_turn() -> void:
 		_apply(Murim.fold(game))
 		table_fx.emit("fold", seat, "")
 		Sound.play("fold")
-		_system("%s \"이만 빠지겠소\" 하고 물러났습니다." % subj(player.name))
+		_system("%s \"이만 빠지겠소\" 하고 물러났습니다." % Words.subj(player.name))
 		await join.wait()
 		if _disposed:
 			return
 		thinking = -1
 		_say_or_canned(seat, box.reply, "fold")
 		await _wait(1000)
-		await _maybe_react(seat, "%s \"이만 빠지겠소\" 하고 이번 판에서 빠졌다." % subj(player.name), 0.3)
+		await _maybe_react(seat, "%s \"이만 빠지겠소\" 하고 이번 판에서 빠졌다." % Words.subj(player.name), 0.3)
 		return
 
 	_apply(Murim.draw(game))
@@ -352,16 +304,16 @@ func _ai_turn() -> void:
 		_apply(Murim.add_to_pile(game))
 		table_fx.emit("add", seat, "")
 		Sound.play("add")
-		_system("%s 밀서 한 장을 살생부에 올렸습니다." % subj(player.name))
-		event = "%s 밀서를 뽑아 보고는 살생부에 올렸다. 무슨 밀서인지는 %s만 안다." % [subj(player.name), player.name]
+		_system("%s 밀서 한 장을 살생부에 올렸습니다." % Words.subj(player.name))
+		event = "%s 밀서를 뽑아 보고는 살생부에 올렸다. 무슨 밀서인지는 %s만 안다." % [Words.subj(player.name), player.name]
 	else:
 		var art: String = choice.art
 		_apply(Murim.drop_art(game, art))
 		table_fx.emit("drop", seat, art)
 		Sound.play("drop")
 		_later(260, func(): Sound.play("burn"))
-		_system("%s 밀서를 태우며 [%s]%s 내려놓았습니다." % [subj(player.name), Rules.ARTS[art].short, _eul(Rules.ARTS[art].short)])
-		event = "%s 밀서를 뽑아 보고는 촛불에 태우면서 %s을(를) 내려놓았다." % [subj(player.name), Rules.ARTS[art].name]
+		_system("%s 밀서를 태우며 [%s]%s 내려놓았습니다." % [Words.subj(player.name), Rules.ARTS[art].short, Words.eul(Rules.ARTS[art].short)])
+		event = "%s 밀서를 뽑아 보고는 촛불에 태우면서 %s을(를) 내려놓았다." % [Words.subj(player.name), Rules.ARTS[art].name]
 	thinking = -1
 	peeking = -1
 	var said := _say_or_canned(seat, box.reply, "add" if choice.action == "add" else "drop")
@@ -381,7 +333,7 @@ func _guide_turn_step(seat: int) -> void:
 		_apply(Murim.fold(game))
 		table_fx.emit("fold", seat, "")
 		Sound.play("fold")
-		_system("%s \"이만 빠지겠소\" 하고 물러났습니다." % subj(name))
+		_system("%s \"이만 빠지겠소\" 하고 물러났습니다." % Words.subj(name))
 	else:
 		_apply(Murim.draw(game))
 		peeking = seat
@@ -394,7 +346,7 @@ func _guide_turn_step(seat: int) -> void:
 		_apply(Murim.add_to_pile(game))
 		table_fx.emit("add", seat, "")
 		Sound.play("add")
-		_system("%s 밀서 한 장을 살생부에 올렸습니다." % subj(name))
+		_system("%s 밀서 한 장을 살생부에 올렸습니다." % Words.subj(name))
 	thinking = -1
 	peeking = -1
 	_say(seat, turn.say, "happy" if turn.action == "fold" else "smug")
@@ -433,7 +385,7 @@ func _play_raid() -> void:
 	var manual := who == human
 	var has_boss: bool = game.pile.has("cheonma")
 
-	_system("%s 끝까지 버텼습니다. 살생부(%d장)를 품고 마교 총단에 잠입합니다!" % [subj(raider.name), game.pile.size()])
+	_system("%s 끝까지 버텼습니다. 살생부(%d장)를 품고 마교 총단에 잠입합니다!" % [Words.subj(raider.name), game.pile.size()])
 	if raider.charId != null:
 		_say_canned(who, "enter")
 	await _wait(1600)
@@ -527,9 +479,9 @@ func _play_raid() -> void:
 		down_by = "몸에 퍼진 독" if last.byPoison else Rules.FOES[last.card].name
 	var summary: String
 	if result.success:
-		summary = "%s 마교 총단을 뚫고 살아 돌아와 공적을 세웠다! 남은 기혈 %d.%s" % [subj(raider.name), result.finalHp, " 천마까지 넘었다." if has_boss else ""]
+		summary = "%s 마교 총단을 뚫고 살아 돌아와 공적을 세웠다! 남은 기혈 %d.%s" % [Words.subj(raider.name), result.finalHp, " 천마까지 넘었다." if has_boss else ""]
 	else:
-		summary = "%s %s에 쓰러져 잠입에 실패했다. 내상 하나." % [subj(raider.name), down_by]
+		summary = "%s %s에 쓰러져 잠입에 실패했다. 내상 하나." % [Words.subj(raider.name), down_by]
 	_system("%s 잠입 성공! 공적 +1" % raider.name if result.success else "%s 잠입 실패… 내상 +1" % raider.name)
 
 	if tutorial:
@@ -565,7 +517,7 @@ func _play_raid() -> void:
 		Sound.set_bgm("victory")
 		Sound.play("success")
 		var winner: Dictionary = next.players[next.winner]
-		_system("%s 「강호제일」! 최종 우승입니다." % subj(winner.name))
+		_system("%s 「강호제일」! 최종 우승입니다." % Words.subj(winner.name))
 		if winner.charId != null:
 			_say_canned(next.winner, "win")
 		changed.emit()
@@ -576,10 +528,10 @@ func _play_raid() -> void:
 	table_fx.emit("round", next.turn, "")
 	Sound.play("drum")
 	if next.players[who].out:
-		_system("%s 내상 둘로 「폐관 요양」, 탈락했습니다." % josa(raider.name, "은", "는"))
+		_system("%s 내상 둘로 「폐관 요양」, 탈락했습니다." % Words.josa(raider.name, "은", "는"))
 		if raider.charId != null:
 			_say_canned(who, "out")
-	_system("%s. 객잔에 다시 술이 돕니다. %s 먼저 밀서를 뽑습니다." % [round_name(next.round), subj(next.players[next.turn].name)])
+	_system("%s. 객잔에 다시 술이 돕니다. %s 먼저 밀서를 뽑습니다." % [Words.round_name(next.round), Words.subj(next.players[next.turn].name)])
 
 
 ## 격돌 순간의 소리. 화면의 임팩트 프레임과 같은 박자에 난다
@@ -701,7 +653,7 @@ func _reply_to_chat(name: String, text: String) -> void:
 	if first < 0:
 		first = _pick_weighted(seats)
 	if first >= 0:
-		var event := "%s 좌중에 이렇게 말했다: \"%s\"" % [subj(name), text]
+		var event := "%s 좌중에 이렇게 말했다: \"%s\"" % [Words.subj(name), text]
 		await _react(first, event, "")
 		var rest := seats.filter(func(s): return s != first)
 		if not _disposed and not rest.is_empty() and _rng.next() < 0.35:
@@ -796,8 +748,3 @@ func _apply(next: Dictionary) -> void:
 	if next.phase == "inn":
 		odds = Bot.estimate_success(next, human, _rng, {"samples": 200})
 	changed.emit()
-
-
-## 목적격 조사만 돌려준다
-static func _eul(word: String) -> String:
-	return josa(word, "을", "를").substr(word.length())

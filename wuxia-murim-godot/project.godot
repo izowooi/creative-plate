@@ -5,6 +5,9 @@ config_version=5
 
 config/name="마교 총단 잠입"
 run/main_scene="res://main.tscn"
+config/icon="res://icon.png"
+boot_splash/bg_color=Color(0.043, 0.051, 0.078, 1)
+boot_splash/show_image=false
 config/features=PackedStringArray("4.7", "Mobile")
 
 [autoload]

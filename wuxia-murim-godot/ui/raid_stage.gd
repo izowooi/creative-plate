@@ -148,7 +148,7 @@ func _render() -> void:
 	if _ctrl.raid == null or not is_inside_tree():
 		return
 	var view: Dictionary = _ctrl.raid
-	var hud := GameController.raid_hud(_events, view.index, view.beat, _result.startHp)
+	var hud := Words.raid_hud(_events, view.index, view.beat, _result.startHp)
 	var hp: int = maxi(hud.hp, 0)
 	if hp != _shown_hp:
 		var up := hp > _shown_hp

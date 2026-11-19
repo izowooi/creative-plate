@@ -316,7 +316,7 @@ func _make_art_tile(id: String) -> Button:
 		var by := ""
 		for r in _ctrl.game.removed:
 			if r.art == id:
-				by = " — %s 내려놓음" % GameController.subj(_ctrl.game.players[r.by].name)
+				by = " — %s 내려놓음" % Words.subj(_ctrl.game.players[r.by].name)
 		_art_info.text = "「%s %s」 %s%s" % [a.name, a.hanja, a.desc, by]
 		UI.pop(b, 1.08))
 	return b
@@ -367,7 +367,7 @@ func _render() -> void:
 	if not is_inside_tree() or _ctrl == null:
 		return
 	var g: Dictionary = _ctrl.game
-	_round_label.text = "연습 판" if _ctrl.tutorial else GameController.round_name(g.round)
+	_round_label.text = "연습 판" if _ctrl.tutorial else Words.round_name(g.round)
 
 	for seat in _seat_views:
 		_render_seat(seat)
@@ -779,7 +779,7 @@ func _on_table_fx(kind: String, seat: int, art: String) -> void:
 	var at := _seat_point(seat)
 	match kind:
 		"round":
-			Fx.inst.banner("연습 판" if _ctrl.tutorial else GameController.round_name(_ctrl.game.round), "누가 끝까지 버텨 총단의 담을 넘는가", "gold", 1.1)
+			Fx.inst.banner("연습 판" if _ctrl.tutorial else Words.round_name(_ctrl.game.round), "누가 끝까지 버텨 총단의 담을 넘는가", "gold", 1.1)
 			_art_info.text = "끝까지 버틴 자가 이 몸으로 들어간다. 무공을 누르면 효과가 보인다."
 		"draw":
 			UI.pop(_deck_stack, 0.9)
@@ -802,7 +802,7 @@ func _on_table_fx(kind: String, seat: int, art: String) -> void:
 				var p := Fx.center_of(tile)
 				Fx.inst.burst(p, {"count": 26, "shape": "spark", "colors": [UI.QI, Color.WHITE, UI.GOLD], "speed": [260, 720], "gravity": 900.0, "life": 0.8, "size": [10, 22]})
 				Fx.inst.floater(p + Vector2(0, -60), "%s 내려놓음" % Rules.ARTS[art].short, UI.BLOOD.lightened(0.25), 64)
-			_art_info.text = "%s 「%s」%s 내려놓았다. 잠입객은 이제 그 무공 없이 들어간다." % [GameController.subj(who), Rules.ARTS[art].short, GameController._eul(Rules.ARTS[art].short)]
+			_art_info.text = "%s 「%s」%s 내려놓았다. 잠입객은 이제 그 무공 없이 들어간다." % [Words.subj(who), Rules.ARTS[art].short, Words.eul(Rules.ARTS[art].short)]
 		"fold":
 			Fx.inst.floater(at + Vector2(0, -40), "이만 빠지겠소", UI.PAPER_DIM, 60)
 			Fx.inst.burst(at, {"count": 16, "shape": "glow", "colors": [Color(0.8, 0.85, 1.0, 0.35)], "speed": [30, 160], "gravity": -60.0, "life": 1.2, "size": [40, 90]})
