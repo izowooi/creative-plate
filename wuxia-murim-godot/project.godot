@@ -4,7 +4,12 @@ config_version=5
 [application]
 
 config/name="마교 총단 잠입"
+run/main_scene="res://main.tscn"
 config/features=PackedStringArray("4.7", "Mobile")
+
+[autoload]
+
+Sound="*res://game/sound.gd"
 
 [display]
 
