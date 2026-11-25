@@ -1,0 +1,13 @@
+node_modules/
+.wrangler/
+.dev.vars
+.env*
+web/dist/
+.playwright-mcp/
+__pycache__/
+.DS_Store
+# 원본 PNG 는 로컬에만 둔다. 게임에는 tools/build_art.py 가 만든 webp 를 쓴다
+art/raw/
+art/mask/
+# 저장소 루트가 *.mp3 를 막지만 배경 음악은 배포에 필요하다
+!web/public/audio/*.mp3
