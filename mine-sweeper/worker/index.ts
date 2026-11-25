@@ -2,7 +2,7 @@
 import { DurableObject } from "cloudflare:workers";
 import { BOOM, OPEN, chord, createGame, mulberry32, reveal, toggleFlag, type Game, type MoveResult } from "../engine/board";
 import { MAX_PLAYERS, PLAYER_COLORS, type ClientMsg, type GameSnap, type MoveMsg, type Phase, type PlayerInfo, type RoomSnap, type ServerMsg } from "../engine/protocol";
-import { STAGES, stageById } from "../engine/stages";
+import { CHAPTER_ITEMS, STAGES, stageById } from "../engine/stages";
 
 interface Env {
   ROOM: DurableObjectNamespace<Room>;
@@ -22,6 +22,19 @@ export default {
         if (await env.ROOM.get(env.ROOM.idFromName(code)).open(code)) return Response.json({ code });
       }
       return Response.json({ error: "busy" }, { status: 503 });
+    }
+    // 위인 초상 후보 고르기(/pick). 방 코드와 겹치지 않는 이름의 객체 하나에 선택을 적어 둔다.
+    if (url.pathname === "/api/picks") {
+      const store = env.ROOM.get(env.ROOM.idFromName("art-picks"));
+      if (request.method === "GET") return Response.json(await store.readPicks());
+      if (request.method !== "PUT") return new Response("method not allowed", { status: 405 });
+      const body = (await request.json().catch(() => null)) as { picks?: { [id: string]: unknown } } | null;
+      const picks: { [id: string]: number } = {};
+      for (const id of CHAPTER_ITEMS[0]) {
+        const n = body?.picks?.[id];
+        if (typeof n === "number" && Number.isInteger(n) && n >= 0 && n <= 4) picks[id] = n;
+      }
+      return Response.json(await store.writePicks(picks));
     }
     const match = url.pathname.match(/^\/api\/rooms\/([A-Za-z0-9]+)\/ws$/);
     if (match) {
@@ -48,6 +61,17 @@ export class Room extends DurableObject<Env> {
   private startedAt = 0;
   private endedMs = 0;
   private round = 0;
+
+  /** 고른 후보 번호(1~4, 0 = 넷 다 다시 만들기). 방과 달리 지워지지 않게 저장소에 둔다. */
+  async readPicks(): Promise<{ picks: { [id: string]: number }; updated: string }> {
+    return (await this.ctx.storage.get("picks")) ?? { picks: {}, updated: "" };
+  }
+
+  async writePicks(picks: { [id: string]: number }): Promise<{ picks: { [id: string]: number }; updated: string }> {
+    const value = { picks, updated: new Date().toISOString() };
+    await this.ctx.storage.put("picks", value);
+    return value;
+  }
 
   /** 새 방으로 연다. 이미 쓰는 중인 코드면 false */
   async open(code: string): Promise<boolean> {

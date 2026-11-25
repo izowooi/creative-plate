@@ -43,23 +43,116 @@
       "scene": "Kim Gu (Baekbeom), a warm resolute elderly Korean independence leader in his sixties, round wire-rimmed glasses, short grey hair, gentle but firm smile, wearing a white traditional durumagi overcoat, holding a hand-bound journal against his chest. Background: an old brick building courtyard with a tree and soft morning sun rays, 1940s atmosphere, a Taegeukgi flag softly waving out of focus behind."
     },
     {
-      "id": "dokkaebi",
-      "size": "1024x1024",
-      "scene": "A cute mischievous little Korean dokkaebi goblin mascot, chubby small body, teal-blue skin, one small rounded horn, big round playful eyes and a cheeky toothy grin, tiger-pattern shorts, holding a small spiky wooden club behind its back, floating with a tiny blue wisp of flame. Whole body visible, centered. Background: plain flat solid pale cream color, completely empty, even studio lighting. (Ignore the head-to-knees rule: show the full body.)"
+      "id": "cheomseongdae",
+      "size": "1024x1536",
+      "scene": "Cheomseongdae, the ancient Silla stone astronomical observatory in Gyeongju, Korea: a bottle-shaped cylindrical tower built of layered grey-beige granite blocks, wider at the bottom and gently narrowing upward, with one small square window in the middle and a square frame of long stone beams on top, standing on a square stone base on a green lawn with a few pink cosmos flowers. Background: softly blurred bright blue sky with fluffy clouds and distant green hills.",
+      "kind": "object"
+    },
+    {
+      "id": "angbuilgu",
+      "size": "1024x1536",
+      "scene": "Angbuilgu, the Joseon dynasty hemispherical bronze sundial of Korea: a dark bronze bowl shaped like a cauldron with a wide flat rim, standing on four slim curved legs, the inside of the bowl engraved with fine silver grid lines and a single slim pointed gnomon needle casting a shadow; the legs rest on a cross-shaped bronze base. Placed on a low stone pedestal in sunlight. Background: a softly blurred bright museum-like space in warm cream and pale sky-blue tones with gentle sunbeams.",
+      "kind": "object"
+    },
+    {
+      "id": "maebyeong",
+      "size": "1024x1536",
+      "scene": "A Goryeo dynasty Korean celadon maebyeong vase with inlaid cranes and clouds: tall elegant vase with a small mouth, broad rounded shoulders and a gracefully narrowing body, glossy jade grey-green glaze, decorated all over with rows of circles each containing a white crane flying upward, and small white cranes and wispy clouds between the circles. Standing on a simple pale wooden stand. Background: a softly blurred bright museum-like space in warm cream and pale sky-blue tones with gentle sunbeams.",
+      "kind": "object"
+    },
+    {
+      "id": "heunginjimun",
+      "size": "1024x1536",
+      "scene": "Heunginjimun (Dongdaemun), the great east gate of the Seoul city wall: a massive grey stone base with a single arched gateway, topped by a two-storey wooden pavilion with sweeping curved dark tiled roofs and colorful green-red dancheong painted eaves, and a distinctive semicircular outer stone wall curving in front of the gate. Background: softly blurred bright blue sky with fluffy clouds.",
+      "kind": "object"
+    },
+    {
+      "id": "bangasayusang",
+      "size": "1024x1536",
+      "scene": "The Korean gilt-bronze Pensive Bodhisattva statue of the Three Kingdoms period: a slender serene seated figure sculpture in soft aged gold, sitting on a round stool with the right leg crossed over the left knee, the fingers of the right hand lightly touching the cheek, a simple three-peaked crown, a gentle faint smile with eyes closed in thought, smooth flowing drapery over the stool. It is clearly a metal statue, displayed on a low round plinth. Background: a softly blurred bright museum-like space in warm cream and pale sky-blue tones with gentle sunbeams.",
+      "kind": "object"
+    },
+    {
+      "id": "hyangno",
+      "size": "1024x1536",
+      "scene": "The Great Gilt-bronze Incense Burner of Baekje: an ornate golden incense burner, its base a coiled dragon rearing upward and holding in its mouth a lotus-bud shaped bowl with layered petals, the lid a cluster of many small overlapping mountain peaks, and a phoenix with spread wings and a long tail standing on a pearl at the very top; a thin wisp of fragrant smoke rising. Displayed on a low plinth. Background: a softly blurred bright museum-like space in warm cream and pale sky-blue tones with gentle sunbeams.",
+      "kind": "object"
+    },
+    {
+      "id": "sinjong",
+      "size": "1024x1536",
+      "scene": "The Divine Bell of King Seongdeok (Emille Bell) of Unified Silla: a huge dark green-bronze Korean temple bell hanging from a thick timber beam inside an open wooden pavilion with a curved tiled roof, the bell crowned by a dragon-shaped hook and a sound tube, its surface decorated with bands of floral patterns, a lotus-shaped striking point and a relief of a kneeling heavenly maiden among swirling ribbons, a suspended wooden log striker beside it. Background: softly blurred bright garden with blue sky.",
+      "kind": "object"
+    },
+    {
+      "id": "seokguram",
+      "size": "1024x1536",
+      "scene": "The seated granite Buddha of Seokguram Grotto in Gyeongju, Korea: a serene large white-grey granite Buddha statue sitting cross-legged on a round lotus pedestal, right hand resting on the knee touching the earth, calm closed eyes and gentle smile, clearly a carved stone statue, inside a round domed stone chamber with a soft round halo stone on the wall behind the head. Warm golden morning sunlight streaming in from the front. Background: softly blurred pale stone dome in warm light.",
+      "kind": "object"
+    },
+    {
+      "id": "gyeongbokgung",
+      "size": "1024x1536",
+      "scene": "Geunjeongjeon, the main throne hall of Gyeongbokgung Palace in Seoul: a grand two-storey Joseon palace hall with sweeping dark tiled roofs, red pillars and vivid green-blue-red dancheong painted eaves, on a two-tiered white stone terrace with carved balustrades and wide front steps, a few pine trees beside it, shown as a charming miniature diorama standing on a small rounded floating island base of grass and rock. Background: a plain bright pastel sky-blue gradient with a few soft tiny clouds, nothing else.",
+      "kind": "object"
+    },
+    {
+      "id": "hwaseong",
+      "size": "1024x1536",
+      "scene": "Hwaseong Fortress in Suwon: a curving Joseon stone fortress wall with battlements climbing a small green hill, a grand gate pavilion (Janganmun) with a two-storey tiled roof and a round outer wall, and a small brick beacon tower with five chimneys, colorful banner flags without writing fluttering on the wall, shown as a charming miniature diorama standing on a small rounded floating island base of grass and rock. Background: a plain bright pastel sky-blue gradient with a few soft tiny clouds, nothing else.",
+      "kind": "object"
+    },
+    {
+      "id": "bulguksa",
+      "size": "1024x1536",
+      "scene": "Bulguksa Temple in Gyeongju: the famous front view with the two grand stone staircases and arched stone bridges (Cheongungyo and Baegungyo) rising to a wooden gate pavilion with curved tiled roof and dancheong colors, the ornate Dabotap stone pagoda and the simple three-storey Seokgatap stone pagoda visible behind, maple and pine trees, shown as a charming miniature diorama standing on a small rounded floating island base of grass and rock. Background: a plain bright pastel sky-blue gradient with a few soft tiny clouds, nothing else.",
+      "kind": "object"
+    },
+    {
+      "id": "hanok",
+      "size": "1024x1536",
+      "scene": "Jeonju Hanok Village: a cozy cluster of traditional Korean hanok houses with gracefully curved dark-grey giwa tiled roofs layered one behind another, wooden lattice doors, low stone-and-clay walls, a narrow stone alley, persimmon trees with orange fruit and a few onggi jars in a courtyard, shown as a charming miniature diorama standing on a small rounded floating island base of grass and rock. Background: a plain bright pastel sky-blue gradient with a few soft tiny clouds, nothing else.",
+      "kind": "object"
+    },
+    {
+      "id": "namsantower",
+      "size": "1024x1536",
+      "scene": "Namsan Seoul Tower: a tall slim white-grey communication and observation tower with a round multi-level observation deck near the top and a red-and-white antenna spire, standing on top of a small green forested mountain with a little octagonal Korean pavilion and a section of old stone city wall at its foot, cherry trees in bloom, shown as a charming miniature diorama standing on a small rounded floating island base of grass and rock. Background: a plain bright pastel sky-blue gradient with a few soft tiny clouds, nothing else.",
+      "kind": "object"
+    },
+    {
+      "id": "gwangan",
+      "size": "1024x1536",
+      "scene": "Gwangandaegyo, the Diamond Bridge of Busan: a long two-deck suspension bridge with two tall grey towers and sweeping main cables crossing bright turquoise sea, a curve of golden sandy beach with a few colorful parasols in front, small white sailboats on the water, shown as a charming miniature diorama on a small rounded floating slab of sea and sand. Background: a plain bright pastel sky-blue gradient with a few soft tiny clouds, nothing else.",
+      "kind": "object"
+    },
+    {
+      "id": "seongsan",
+      "size": "1024x1536",
+      "scene": "Seongsan Ilchulbong (Sunrise Peak) on Jeju Island: a dramatic volcanic tuff cone rising from the blue sea with steep brown cliffs and a wide green bowl-shaped crater on top ringed by jagged rocks, a green meadow slope with bright yellow canola flowers and low black basalt stone walls leading up to it, shown as a charming miniature diorama on a small rounded floating slab of sea and land. Background: a plain bright pastel sky-blue gradient with a few soft tiny clouds, nothing else.",
+      "kind": "object"
+    },
+    {
+      "id": "dokdo",
+      "size": "1024x1536",
+      "scene": "Dokdo, the two rocky Korean islets in the East Sea: two steep rugged volcanic rock islands side by side, the east one with a small white lighthouse and a patch of green grass, the west one taller and sharper, small rock stacks around them, white seagulls flying, clear deep-blue sea with white foam at the rocks, shown as a charming miniature diorama on a small rounded floating slab of sea. Background: a plain bright pastel sky-blue gradient with a few soft tiny clouds, nothing else.",
+      "kind": "object"
     },
     {
       "id": "title",
       "size": "1024x1536",
-      "scene": "A magical night view of a Korean palace courtyard seen from the front: a grand hanok palace hall with curved tiled roof, stone steps, glowing paper lanterns on both sides, old pine trees, a huge bright full moon and soft stars in a deep indigo and teal sky, distant mountains, gentle fireflies and floating glowing wisps. The upper third of the picture is calm open sky. Cozy, inviting, storybook mood.",
-      "kind": "scene"
+      "kind": "scene",
+      "scene": "A bright cheerful sunny spring day at a Korean palace courtyard seen from the front: a grand hanok palace hall with curved tiled roof and colorful green-red dancheong eaves on a white stone terrace, wide stone steps, blooming pink cherry blossom trees on both sides, green pine trees, colorful festival lanterns strung across, a vivid clear sky-blue sky with big fluffy white clouds, distant soft green mountains, petals drifting in the air. The upper third of the picture is open bright blue sky with clouds. Joyful, inviting, storybook mood, high-key lighting, saturated candy colors."
     },
     {
       "id": "map",
       "size": "1024x1536",
-      "scene": "Top-down slightly tilted storybook game-map view of a gentle Korean countryside landscape: a winding pale stone path travelling from the bottom of the picture up to the top through rolling green hills, small hanok villages, pine trees, a river with a wooden bridge, rice fields, and misty mountains at the top. Soft pastel morning colors, low contrast, miniature diorama look, even lighting, no strong focal object.",
-      "kind": "scene"
+      "kind": "scene",
+      "scene": "Top-down slightly tilted storybook game-map view of a gentle Korean countryside landscape on a bright sunny day: a winding pale stone path travelling from the bottom of the picture up to the top through rolling fresh green hills, small hanok villages, pine and cherry blossom trees, a sparkling blue river with a wooden bridge, yellow canola fields, and soft blue mountains at the top. Bright cheerful pastel colors, high-key lighting, low contrast, miniature diorama look, even lighting, no strong focal object."
     }
   ],
   "style_scene": "Stylized 3D animated feature film environment art, like a background from a modern family animation studio movie: soft global illumination, simplified charming shapes, miniature diorama feeling, rich but gentle colors. Not photorealistic.",
-  "common_scene": "Pure environment only: absolutely no people, no characters, no animals, no faces, no figures anywhere. No text, no letters, no hangul, no numbers, no logos, no watermark, no frame, no border. Vertical composition."
+  "common_scene": "Pure environment only: absolutely no people, no characters, no animals, no faces, no figures anywhere. No text, no letters, no hangul, no numbers, no logos, no watermark, no frame, no border. Vertical composition.",
+  "style_object": "Stylized 3D animated feature film still, like a lovingly modelled prop or miniature set from a modern family animation studio movie: clearly 3D CGI with slightly simplified, chunky, charming shapes, soft global illumination, gentle subsurface and glazed material shading, warm sunny key light, shallow depth of field. Bright, cheerful, appealing, not photorealistic.",
+  "common_object": "No people, no characters, no faces of living persons anywhere. No text, no letters, no hangul, no hanja, no numbers, no signs with writing, no logos, no watermark, no frame, no border. Vertical portrait composition. Exactly one main subject, large and centered, entirely inside the frame with a little margin on every side, its outline clearly separated from a much simpler, soft, bright, blurred background. Bright daytime lighting. Respectful depiction of Korean cultural heritage."
 }

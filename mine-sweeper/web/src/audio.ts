@@ -69,7 +69,7 @@ export const sfx = {
   unflag: () => pluck(noteHz(3), 0, 0.12, 0.25),
   boom: () => {
     thud();
-    // 도깨비가 낄낄 웃는 소리
+    // 먹물이 통통 튀는 소리
     [9, 7, 9, 6, 8, 5].forEach((step, k) => pluck(noteHz(step, 440), 0.28 + k * 0.075, 0.07, 0.16, "square"));
   },
   caught: (k: number) => pluck(noteHz(4 + k), 0, 0.14, 0.26),
@@ -82,6 +82,11 @@ export const sfx = {
   star: (k: number) => {
     pluck(noteHz(10 + k * 2), 0, 0.5, 0.3);
     pluck(noteHz(10 + k * 2) * 2, 0.02, 0.4, 0.1, "sine");
+  },
+  /** 도장이 쿵 찍히는 소리 */
+  stamp: () => {
+    thud(0, 220, 70, 0.22, 0.9);
+    pluck(noteHz(12), 0.05, 0.5, 0.22);
   },
   join: () => [5, 7].forEach((step, k) => pluck(noteHz(step), k * 0.09, 0.25, 0.25)),
 };

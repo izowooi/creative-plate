@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>위인 초상 고르기 · K-지뢰찾기</title>
+    <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet" />
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: "Gowun Dodum", system-ui, sans-serif; color: #3b2f3f; background: linear-gradient(#aee0ff, #dff4ff 30%, #fff6dc); min-height: 100vh; }
+      main { max-width: 1080px; margin: 0 auto; padding: 20px 14px 90px; }
+      h1 { font-family: "Jua", sans-serif; font-weight: 400; font-size: 30px; margin: 6px 0; }
+      p { margin: 4px 0 14px; line-height: 1.6; }
+      section { background: rgba(255, 255, 255, .8); border-radius: 20px; padding: 14px; margin-bottom: 16px; box-shadow: 0 4px 0 rgba(120, 150, 170, .25); }
+      h2 { font-family: "Jua", sans-serif; font-weight: 400; font-size: 22px; margin: 0 0 10px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+      h2 small { font-family: "Gowun Dodum", sans-serif; font-size: 13px; opacity: .7; }
+      .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+      @media (max-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+      .card { position: relative; border: 5px solid #fff; border-radius: 14px; overflow: hidden; cursor: pointer; padding: 0; background: #fff; font: inherit; box-shadow: 0 3px 0 rgba(120, 150, 170, .3); }
+      .card img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; display: block; }
+      .card span { position: absolute; left: 6px; top: 6px; background: rgba(255, 255, 255, .9); border-radius: 999px; padding: 2px 10px; font-family: "Jua", sans-serif; font-size: 14px; }
+      .card a { position: absolute; right: 6px; top: 6px; background: rgba(255, 255, 255, .9); border-radius: 999px; padding: 2px 9px; font-size: 14px; text-decoration: none; }
+      .card.on { border-color: #ffb533; box-shadow: 0 0 0 3px #ffb533, 0 8px 18px rgba(200, 130, 30, .4); }
+      .card.on::after { content: "✓ 이걸로"; position: absolute; left: 0; right: 0; bottom: 0; background: #ffb533; font-family: "Jua", sans-serif; padding: 6px; text-align: center; }
+      .redo { font: inherit; font-size: 13px; border: 2px solid #d6c8a8; background: #fff; border-radius: 999px; padding: 5px 12px; cursor: pointer; margin-left: auto; }
+      .redo.on { background: #ef5b4c; border-color: #ef5b4c; color: #fff; }
+      #bar { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; padding: 12px 16px; text-align: center; font-family: "Jua", sans-serif; box-shadow: 0 -4px 14px rgba(70, 110, 140, .25); }
+      #zoom { position: fixed; inset: 0; background: rgba(40, 60, 90, .8); display: none; place-items: center; padding: 12px; cursor: zoom-out; }
+      #zoom img { max-width: 100%; max-height: 100%; border-radius: 14px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>위인 초상 고르기</h1>
+      <p>위인마다 후보가 넷입니다. 마음에 드는 그림을 누르면 바로 저장됩니다. 1번이 지금 게임에 들어 있는 그림이에요. 넷 다 마음에 들지 않으면 <b>'넷 다 다시'</b>를 눌러 두세요. 언제든 다시 와서 바꿀 수 있습니다.</p>
+      <div id="list"></div>
+    </main>
+    <div id="bar">불러오는 중…</div>
+    <div id="zoom"><img alt="" /></div>
+    <script>
+      const PEOPLE = [["sejong", "세종대왕"], ["saimdang", "신사임당"], ["jangyeongsil", "장영실"], ["heojun", "허준"], ["yisunsin", "이순신"], ["yugwansun", "유관순"], ["anjunggeun", "안중근"], ["kimgu", "김구"]];
+      const list = document.getElementById("list");
+      const bar = document.getElementById("bar");
+      const zoom = document.getElementById("zoom");
+      let picks = {};
+      zoom.onclick = () => (zoom.style.display = "none");
+
+      function render() {
+        list.replaceChildren(...PEOPLE.map(([id, name]) => {
+          const section = document.createElement("section");
+          const title = document.createElement("h2");
+          const state = document.createElement("small");
+          state.textContent = picks[id] === 0 ? "넷 다 다시 만들기" : picks[id] ? `${picks[id]}번 선택` : "아직 고르지 않음";
+          const redo = document.createElement("button");
+          redo.className = picks[id] === 0 ? "redo on" : "redo";
+          redo.textContent = "넷 다 다시";
+          redo.onclick = () => choose(id, picks[id] === 0 ? undefined : 0);
+          title.append(name, state, redo);
+          const grid = document.createElement("div");
+          grid.className = "grid";
+          for (let n = 1; n <= 4; n++) {
+            const card = document.createElement("button");
+            card.className = picks[id] === n ? "card on" : "card";
+            const img = document.createElement("img");
+            img.src = `/art/pick/${id}_${n}.webp`;
+            img.loading = "lazy";
+            img.alt = `${name} 후보 ${n}`;
+            const tag = document.createElement("span");
+            tag.textContent = n === 1 ? "1 · 지금 그림" : String(n);
+            const big = document.createElement("a");
+            big.textContent = "🔍";
+            big.href = img.src;
+            big.onclick = (e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              zoom.firstElementChild.src = img.src;
+              zoom.style.display = "grid";
+            };
+            card.append(img, tag, big);
+            card.onclick = () => choose(id, n);
+            grid.append(card);
+          }
+          section.append(title, grid);
+          return section;
+        }));
+        const done = PEOPLE.filter(([id]) => picks[id] !== undefined).length;
+        bar.dataset.done = `${done} / ${PEOPLE.length}명 선택`;
+      }
+
+      async function choose(id, n) {
+        if (n === undefined) delete picks[id];
+        else picks[id] = n;
+        render();
+        bar.textContent = "저장하는 중…";
+        try {
+          const response = await fetch("/api/picks", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ picks }) });
+          if (!response.ok) throw new Error(response.status);
+          bar.textContent = `저장됨 ✓  ${bar.dataset.done}`;
+        } catch {
+          bar.textContent = "저장하지 못했어요. 잠시 뒤 다시 눌러 주세요.";
+        }
+      }
+
+      fetch("/api/picks").then((r) => r.json()).then((saved) => {
+        picks = saved.picks ?? {};
+        render();
+        bar.textContent = `${bar.dataset.done}${saved.updated ? " · 마지막 저장 " + new Date(saved.updated).toLocaleString("ko-KR") : ""}`;
+      }).catch(() => {
+        render();
+        bar.textContent = "저장된 선택을 불러오지 못했어요";
+      });
+    </script>
+  </body>
+</html>

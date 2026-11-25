@@ -1,5 +1,5 @@
 // 진행 상황은 브라우저(localStorage)에만 둔다. 같은 브라우저면 같은 사람으로 본다.
-import { STAGES } from "../../engine/stages";
+import { ROUNDS, STAGES } from "../../engine/stages";
 import { randomName } from "./content";
 
 export interface Record {
@@ -8,13 +8,26 @@ export interface Record {
   clears: number;
 }
 
+interface Daily {
+  /** 마지막으로 깬 날 (YYYY-MM-DD, 한국 시간) */
+  last: string;
+  streak: number;
+  best: number;
+  total: number;
+}
+
 interface Save {
   uid: string;
   name: string;
+  /** 판 id 별 기록 */
   records: { [id: string]: Record };
+  daily: Daily;
+  /** 자유 판 난이도별 최고 기록(ms) */
+  free: { [preset: string]: number };
   sound: boolean;
   music: boolean;
   guide: boolean;
+  seenHelp: boolean;
 }
 
 const KEY = "kmine.v1";
@@ -26,13 +39,19 @@ function load(): Save {
   } catch {
     // 저장소를 못 쓰는 브라우저(사생활 보호 모드 등)에서는 이번 접속 동안만 기억한다
   }
+  const records: Save["records"] = {};
+  // 그림 하나에 판이 하나였던 때의 기록(`sejong`)은 첫째 판(`sejong-1`) 기록으로 옮긴다
+  for (const [id, record] of Object.entries(raw.records ?? {})) records[id.includes("-") ? id : `${id}-1`] = record;
   return {
     uid: raw.uid ?? crypto.randomUUID(),
     name: raw.name ?? randomName(),
-    records: raw.records ?? {},
+    records,
+    daily: raw.daily ?? { last: "", streak: 0, best: 0, total: 0 },
+    free: raw.free ?? {},
     sound: raw.sound ?? true,
     music: raw.music ?? true,
     guide: raw.guide ?? false,
+    seenHelp: raw.seenHelp ?? false,
   };
 }
 
@@ -47,7 +66,7 @@ export function persist(): void {
 }
 persist();
 
-/** 기록을 남기고, 처음 얻은 위인인지 돌려준다. */
+/** 기록을 남기고, 이 판을 처음 깬 것인지 돌려준다. */
 export function recordClear(id: string, stars: number, ms: number): boolean {
   const prev = save.records[id];
   save.records[id] = {
@@ -59,9 +78,29 @@ export function recordClear(id: string, stars: number, ms: number): boolean {
   return !prev;
 }
 
-export const isUnlocked = (index: number): boolean => index === 0 || !!save.records[STAGES[index - 1].id];
-export const clearedCount = (): number => STAGES.filter((s) => save.records[s.id]).length;
+/** 장마다 첫 판은 열려 있고, 그다음부터는 같은 장의 앞 판을 깨야 열린다. */
+export const isUnlocked = (index: number): boolean => index === 0 || STAGES[index - 1].chapter !== STAGES[index].chapter || !!save.records[STAGES[index - 1].id];
+/** 그림 하나에 찍힌 도장 수 (0 ~ 3). 하나라도 있으면 도감에 그림이 실린다. */
+export const seals = (item: string): number => Array.from({ length: ROUNDS }, (_, r) => save.records[`${item}-${r + 1}`]).filter(Boolean).length;
+export const totalSeals = (): number => STAGES.filter((s) => save.records[s.id]).length;
+export const foundItems = (): string[] => [...new Set(STAGES.filter((s) => save.records[s.id]).map((s) => s.item))];
 export const totalStars = (): number => STAGES.reduce((sum, s) => sum + (save.records[s.id]?.stars ?? 0), 0);
+
+/** 한국 시간 기준 날짜. offset 으로 며칠 전후를 구한다. */
+export function kstDate(offsetDays = 0): string {
+  return new Date(Date.now() + 9 * 3600_000 + offsetDays * 86400_000).toISOString().slice(0, 10);
+}
+export const dailyDone = (): boolean => save.daily.last === kstDate();
+/** 어제나 오늘 깼으면 이어지는 중이다. */
+export const dailyStreak = (): number => (save.daily.last === kstDate() || save.daily.last === kstDate(-1) ? save.daily.streak : 0);
+export function recordDaily(): void {
+  if (dailyDone()) return;
+  save.daily.streak = dailyStreak() + 1;
+  save.daily.best = Math.max(save.daily.best, save.daily.streak);
+  save.daily.total++;
+  save.daily.last = kstDate();
+  persist();
+}
 
 export function formatTime(ms: number): string {
   const s = Math.floor(ms / 1000);

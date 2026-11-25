@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """art/prompts.json 의 그림을 OpenAI(gpt-image-2.6-flare)로 만든다. 결과: art/raw/<id>.png (이미 있으면 건너뜀).
 
-사용: python3 tools/gen_art.py [--only id1,id2] [--workers 4]
+사용: python3 tools/gen_art.py [--only id1,id2] [--workers 4] [--candidates 4]
 키는 환경 변수 OPENAI_API_KEY, 없으면 .env.local 의 OPEN_AI_KEY. 요청은 store=False.
 """
 import argparse
 import base64
 import json
 import os
+import shutil
 import sys
 import urllib.error
 import urllib.request
@@ -60,17 +61,29 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--only")
     parser.add_argument("--workers", type=int, default=4)
+    parser.add_argument("--candidates", type=int, default=0, help="위인마다 고를 후보를 이 수만큼 art/raw/candidates/<id>_<n>.png 로 만든다(1번은 지금 쓰는 그림)")
     args = parser.parse_args()
     spec = json.load(open(os.path.join(ROOT, "art", "prompts.json"), encoding="utf-8"))
     only = set(args.only.split(",")) if args.only else None
     key = load_key()
     out_dir = os.path.join(ROOT, "art", "raw")
     os.makedirs(out_dir, exist_ok=True)
-    jobs = [i for i in spec["items"] if (not only or i["id"] in only) and not os.path.exists(os.path.join(out_dir, i["id"] + ".png"))]
+    items = [i for i in spec["items"] if not only or i["id"] in only]
+    if args.candidates:
+        out_dir = os.path.join(out_dir, "candidates")
+        os.makedirs(out_dir, exist_ok=True)
+        takes = ["", "", " Take two: a different natural pose and a slightly different camera angle.", " Take three: a three-quarter view with a lively, friendly expression.", " Take four: a calm frontal view, the most dignified and iconic version."]
+        people = [i for i in items if not i.get("kind")]
+        for item in people:
+            first = os.path.join(out_dir, item["id"] + "_1.png")
+            if not os.path.exists(first):
+                shutil.copy(os.path.join(ROOT, "art", "raw", item["id"] + ".png"), first)
+        items = [dict(item, id=f"{item['id']}_{n}", scene=item["scene"] + takes[min(n, 4)]) for item in people for n in range(2, args.candidates + 1)]
+    jobs = [i for i in items if not os.path.exists(os.path.join(out_dir, i["id"] + ".png"))]
     print(f"생성할 이미지 {len(jobs)}장", flush=True)
 
     def one(item):
-        suffix = "_scene" if item.get("kind") == "scene" else ""
+        suffix = "_" + item["kind"] if item.get("kind") else ""
         prompt = f"ART STYLE (most important, follow strictly): {spec['style' + suffix]}\n\nSCENE: {item['scene']}\n\n{spec['common' + suffix]}"
         for attempt in range(3):
             try:

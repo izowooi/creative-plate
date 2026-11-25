@@ -3,37 +3,40 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
-    <meta name="theme-color" content="#141a33" />
+    <meta name="theme-color" content="#bfe8ff" />
     <title>위인을 찾아라! · K-지뢰찾기</title>
-    <meta name="description" content="도깨비가 감춘 초상을 되찾는 지뢰찾기. 실루엣 속 대한민국 위인을 밝혀내고 도감을 채워 보세요. 최대 4인 협동 지원." />
+    <meta name="description" content="실루엣 속 대한민국의 위인·국보·보물·명소를 밝혀내는 지뢰찾기. 도감을 채워 보세요. 최대 4인 협동 지원." />
     <meta property="og:title" content="위인을 찾아라! · K-지뢰찾기" />
-    <meta property="og:description" content="지뢰찾기로 실루엣 속 대한민국 위인을 밝혀내세요. 혼자서도, 넷이서도." />
+    <meta property="og:description" content="지뢰찾기로 실루엣 속 위인·보물·명소를 밝혀내세요. 혼자서도, 넷이서도." />
     <meta property="og:image" content="https://kmine.zowoo.uk/art/title.webp" />
-    <link rel="icon" href="/art/dokkaebi.webp" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='7' fill='%2335c2aa'/%3E%3Cpath d='M12 7v19' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M13.5 8c5-2.5 7 2.5 12 0v9c-5 2.5-7-2.5-12 0z' fill='%23ef5b4c'/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&family=Nanum+Brush+Script&display=swap" rel="stylesheet" />
     <style>
       /* 로딩 화면은 스크립트보다 먼저 보여야 해서 여기 둔다 */
-      html, body { margin: 0; height: 100%; background: #141a33; }
+      html, body { margin: 0; height: 100%; background: #dff4ff; }
       #loading { position: fixed; inset: 0; z-index: 50; display: grid; place-content: center; justify-items: center; gap: 18px;
-        background: radial-gradient(120% 80% at 50% 20%, #2a3a78 0%, #141a33 62%); color: #f6ecd6; font-family: "Jua", system-ui, sans-serif;
+        background: linear-gradient(#aee0ff 0%, #dff4ff 45%, #fff6dc 100%); color: #3b2f3f; font-family: "Jua", system-ui, sans-serif;
         text-align: center; padding: 24px; transition: opacity .5s ease; }
       #loading.done { opacity: 0; pointer-events: none; }
-      #loading img { width: 132px; height: auto; animation: load-bob 1.4s ease-in-out infinite; filter: drop-shadow(0 12px 18px rgba(0,0,0,.45)); }
+      #load-tiles { display: flex; gap: 8px; }
+      #load-tiles i { width: 34px; height: 34px; border-radius: 9px; background: linear-gradient(145deg, #7fe0cc, #2fae98); box-shadow: inset 0 3px 0 rgba(255,255,255,.45), inset 0 -4px 0 rgba(0,0,0,.16), 0 6px 10px rgba(60,120,140,.25); animation: load-hop 1s ease-in-out infinite; }
+      #load-tiles i:nth-child(2) { animation-delay: .12s; background: linear-gradient(145deg, #ffe28a, #f5b82e); }
+      #load-tiles i:nth-child(3) { animation-delay: .24s; background: linear-gradient(145deg, #ffa79b, #ef5b4c); }
       #loading h1 { margin: 0; font-size: 30px; font-weight: 400; letter-spacing: 1px; }
-      #load-bar { width: min(260px, 70vw); height: 12px; border-radius: 8px; background: rgba(255,255,255,.14); overflow: hidden; }
-      #load-fill { width: 0%; height: 100%; border-radius: 8px; background: linear-gradient(90deg, #2f9e8f, #f2c14e); transition: width .25s ease; }
+      #load-bar { width: min(260px, 70vw); height: 12px; border-radius: 8px; background: rgba(255,255,255,.8); overflow: hidden; box-shadow: inset 0 1px 3px rgba(0,0,0,.12); }
+      #load-fill { width: 0%; height: 100%; border-radius: 8px; background: linear-gradient(90deg, #35c2aa, #f5b82e); transition: width .25s ease; }
       #load-tip { font-family: "Gowun Dodum", system-ui, sans-serif; font-size: 14px; opacity: .8; min-height: 20px; max-width: 300px; }
-      @keyframes load-bob { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-12px) rotate(3deg); } }
+      @keyframes load-hop { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-14px); } }
     </style>
   </head>
   <body>
     <div id="loading" role="status" aria-live="polite">
-      <img src="/art/dokkaebi.webp" alt="" />
+      <div id="load-tiles"><i></i><i></i><i></i></div>
       <h1>위인을 찾아라!</h1>
       <div id="load-bar"><div id="load-fill"></div></div>
-      <div id="load-tip">초상을 불러오는 중…</div>
+      <div id="load-tip">그림을 불러오는 중…</div>
     </div>
     <div id="app"></div>
     <script type="module" src="/src/main.ts"></script>

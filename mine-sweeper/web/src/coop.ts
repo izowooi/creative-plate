@@ -1,12 +1,12 @@
 // 협동(최대 4인): 방을 만들거나 코드로 들어가 같은 판을 함께 푼다. 판의 진행은 서버가 정한다.
 import { MAX_PLAYERS, type ClientMsg, type PlayerInfo, type RoomSnap, type ServerMsg } from "../../engine/protocol";
-import { STAGES, stageById } from "../../engine/stages";
+import { CHAPTER_ITEMS, ROUNDS, STAGES, stageById } from "../../engine/stages";
 import { sfx, syncMusic } from "./audio";
-import { figureById, randomName } from "./content";
+import { CHAPTERS, figureById, randomName } from "./content";
 import { button, h, toast } from "./dom";
 import { GameView, type Driver } from "./game";
-import { show, showTitle } from "./main";
-import { isUnlocked, persist, recordClear, save } from "./store";
+import { itemNo, nextRound, show, showTitle, thumb } from "./main";
+import { isUnlocked, persist, recordClear, save, seals } from "./store";
 
 let socket: WebSocket | null = null;
 let room: RoomSnap | null = null;
@@ -70,11 +70,10 @@ export function openCoop(code: string | null): void {
     h(
       "section",
       { class: "screen coop-entry" },
-      h("header", { class: "bar" }, button("←", "icon-btn", () => (sfx.tap(), showTitle())), h("div", { class: "bar-title" }, h("small", {}, "함께하기"), h("b", {}, "넷이서 초상 찾기")), h("span", {})),
+      h("header", { class: "bar" }, button("←", "icon-btn", () => (sfx.tap(), showTitle())), h("div", { class: "bar-title" }, h("small", {}, "함께하기"), h("b", {}, "넷이서 그림 찾기")), h("span", {})),
       h(
         "div",
         { class: "panel" },
-        h("img", { class: "panel-mascot", src: "/art/dokkaebi.webp", alt: "" }),
         h("label", {}, "닉네임", name),
         create,
         h("div", { class: "or" }, "또는 친구의 방으로"),
@@ -154,13 +153,13 @@ function startRound(snap: RoomSnap): void {
   viewRound = snap.round;
   view = new GameView({
     stage,
-    stageNo: STAGES.indexOf(stage) + 1,
+    stageNo: itemNo(stage.item),
     initial: game,
     players: snap.players,
     onEmote: (e) => send({ t: "emote", e }),
     onExit: quit,
     onEnd: (outcome) => {
-      if (outcome.won && recordClear(stage.id, outcome.stars, outcome.ms)) toast(`도감에 ${figureById(stage.id).name} 추가!`);
+      if (outcome.won && recordClear(stage.id, outcome.stars, outcome.ms) && stage.round === 0) toast(`도감에 ${figureById(stage.item).name} 추가!`);
     },
     resultActions: () => {
       const players: PlayerInfo[] = room?.players ?? [];
@@ -168,7 +167,7 @@ function startRound(snap: RoomSnap): void {
       const board = h(
         "div",
         { class: "contrib" },
-        ...players.map((p) => h("div", { class: "contrib-row", style: `--pc:${p.color};--w:${(p.opened / top) * 100}%` }, h("span", {}, p.name), h("i", {}), h("b", {}, `${p.opened}칸${p.booms ? ` · 도깨비 ${p.booms}` : ""}`))),
+        ...players.map((p) => h("div", { class: "contrib-row", style: `--pc:${p.color};--w:${(p.opened / top) * 100}%` }, h("span", {}, p.name), h("i", {}), h("b", {}, `${p.opened}칸${p.booms ? ` · 먹물 ${p.booms}` : ""}`))),
       );
       if (room?.host !== room?.you) return [board, h("p", { class: "hint-line" }, "방장이 다음 판을 고르고 있어요…"), button("나가기", "btn ghost", quit)];
       return [board, button("같은 판 다시", "btn primary", () => send({ t: "start" })), button("대기실로", "btn", () => send({ t: "lobby" })), button("나가기", "btn ghost", quit)];
@@ -188,29 +187,32 @@ function showLobby(snap: RoomSnap): void {
       : h("div", { class: "slot empty" }, "빈 자리");
   });
   const stages = h("div", { class: "stage-pick" });
-  STAGES.forEach((stage, index) => {
-    // 방장이 혼자 하기에서 연 곳까지만 고를 수 있다(스포일러 방지). 첫 판은 언제나 열려 있다.
+  const chosen = stageById(snap.stageId)!;
+  CHAPTER_ITEMS.flat().forEach((item) => {
+    // 방장이 혼자 하기에서 연 곳까지만 고를 수 있다(스포일러 방지). 그림마다 방장이 다음에 깰 판이 걸린다.
+    const round = item === chosen.item ? chosen.round : nextRound(item) >= 0 ? nextRound(item) : ROUNDS - 1;
+    const index = STAGES.findIndex((s) => s.item === item && s.round === round);
+    const stage = STAGES[index];
     const open = isUnlocked(index);
-    const known = !!save.records[stage.id];
-    const item = h(
+    const pick = h(
       "button",
-      { class: `pick${stage.id === snap.stageId ? " sel" : ""}${isHost && !open ? " locked" : ""}` },
-      h("img", { src: `/art/${stage.id}${known ? "" : "_sil"}_t.webp`, alt: "" }),
-      h("span", {}, known ? figureById(stage.id).name : `${index + 1}. ???`),
-      h("small", {}, `${stage.w}×${stage.h} · ${stage.mines}`),
+      { class: `pick${item === chosen.item ? " sel" : ""}${isHost && !open ? " locked" : ""}` },
+      h("img", { src: thumb(item), alt: "" }),
+      h("span", {}, seals(item) ? figureById(item).name : `${CHAPTERS[stage.chapter].short} ${itemNo(item)}`),
+      h("small", {}, `${round + 1}판 · ${stage.w}×${stage.h}`),
     );
-    item.addEventListener("click", () => {
+    pick.addEventListener("click", () => {
       if (!isHost) return toast("판은 방장이 골라요");
-      if (!open) return toast("혼자 하기에서 먼저 연 초상만 고를 수 있어요");
+      if (!open) return toast("혼자 하기에서 먼저 연 그림만 고를 수 있어요");
       sfx.tap();
       send({ t: "stage", id: stage.id });
     });
-    stages.append(item);
+    stages.append(pick);
   });
   const link = `${location.origin}/?room=${snap.code}`;
   const copy = button("초대 링크 복사", "pill", async () => {
     try {
-      if (navigator.share) await navigator.share({ title: "위인을 찾아라!", text: "같이 초상을 찾자!", url: link });
+      if (navigator.share) await navigator.share({ title: "위인을 찾아라!", text: "같이 그림을 찾자!", url: link });
       else {
         await navigator.clipboard.writeText(link);
         toast("초대 링크를 복사했어요");
@@ -225,7 +227,7 @@ function showLobby(snap: RoomSnap): void {
       { class: "screen lobby" },
       h("header", { class: "bar" }, button("←", "icon-btn", quit), h("div", { class: "bar-title" }, h("small", {}, "대기실"), h("b", {}, `${snap.players.length} / ${MAX_PLAYERS} 명`)), h("span", {})),
       h("div", { class: "panel" }, h("div", { class: "room-code" }, h("small", {}, "방 코드"), h("b", {}, snap.code)), copy, h("div", { class: "slots" }, ...slots)),
-      h("h3", { class: "section-title" }, isHost ? "찾을 초상을 고르세요" : "방장이 고른 초상"),
+      h("h3", { class: "section-title" }, isHost ? "찾을 그림을 고르세요" : "방장이 고른 그림"),
       stages,
       h("div", { class: "lobby-foot" }, isHost ? button("시작하기", "btn primary", () => (sfx.tap(), syncMusic(), send({ t: "start" }))) : h("p", { class: "hint-line" }, "방장이 시작하기를 기다리는 중…")),
     ),
