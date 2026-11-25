@@ -13,6 +13,21 @@ def cmd_login(args) -> int:
     return 0 if ok else 1
 
 
+def cmd_session_export(args) -> int:
+    from . import arca
+
+    print(f"쿠키 {arca.export_session(args.path)}개를 {args.path}에 저장했습니다. 로그인 자격이므로 ssh로만 옮기고 옮긴 뒤 지우세요.")
+    return 0
+
+
+def cmd_session_import(args) -> int:
+    from . import arca
+
+    ok = arca.import_session(args.path)
+    print("가져오기 완료: 로그인 확인됨" if ok else "가져왔지만 로그인이 확인되지 않습니다(토큰 만료 가능).")
+    return 0 if ok else 1
+
+
 def cmd_status(args) -> int:
     conn = db.connect()
     q = lambda sql: conn.execute(sql).fetchone()[0]
@@ -66,6 +81,14 @@ def main() -> int:
     p = sub.add_parser("login", help="arca.live 로그인 창을 띄운다(최초 1회, 세션 만료 시)")
     p.add_argument("--timeout", type=int, default=900)
     p.set_defaults(func=cmd_login)
+
+    p = sub.add_parser("session-export", help="로그인 쿠키를 파일로 내보낸다(다른 머신으로 옮길 때)")
+    p.add_argument("path")
+    p.set_defaults(func=cmd_session_export)
+
+    p = sub.add_parser("session-import", help="내보낸 로그인 쿠키를 이 머신 프로필에 넣는다")
+    p.add_argument("path")
+    p.set_defaults(func=cmd_session_import)
 
     p = sub.add_parser("status", help="수집 현황")
     p.set_defaults(func=cmd_status)

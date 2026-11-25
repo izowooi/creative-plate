@@ -191,3 +191,38 @@ def fetch_post_with_cards(page: Page, url: str, max_hops: int = 3) -> dict:
         "links": list(dict.fromkeys(data["links"]))[:60],
         "cards": cards,
     }
+
+
+LOGIN_COOKIE = "arca.at"
+
+
+def login_expiry(ctx: BrowserContext) -> float | None:
+    """로그인 토큰의 만료 시각(epoch 초). 하루짜리 arca.session2가 아니라 이 쿠키가 로그인을 유지한다."""
+    for c in ctx.cookies(config.ARCA_BASE):
+        if c["name"] == LOGIN_COOKIE and c["expires"] > 0:
+            return c["expires"]
+    return None
+
+
+def export_session(path: str) -> int:
+    """arca.live 쿠키만 파일로 내보낸다. 로그인 자격이 담기므로 ssh로만 옮기고 커밋하지 않는다."""
+    import json
+    import os
+
+    with browser() as ctx:
+        cookies = [c for c in ctx.cookies(config.ARCA_BASE) if c["domain"].endswith("arca.live")]
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "w") as f:
+        json.dump(cookies, f)
+    return len(cookies)
+
+
+def import_session(path: str) -> bool:
+    """다른 머신에서 내보낸 쿠키를 이 머신의 프로필에 넣고 로그인 여부를 확인한다."""
+    import json
+
+    with open(path) as f:
+        cookies = json.load(f)
+    with browser() as ctx:
+        ctx.add_cookies(cookies)
+        return is_logged_in(ctx)

@@ -65,7 +65,15 @@ open data/reports/index.html
 
 1. 저장소를 받고 `uv sync`. Google Chrome이 설치돼 있어야 한다.
 2. `ARCA_CRAWLER_DATA`를 외장하드 경로로 지정한다.
-3. 화면 공유로 접속해 `uv run arca-crawler login`을 한 번 실행한다. 브라우저 프로필의 쿠키는 그 머신의 키체인으로 암호화되므로 다른 머신에서 복사해 올 수 없다.
+3. 로그인은 둘 중 하나로 한다.
+   - 화면 공유로 접속해 `uv run arca-crawler login`.
+   - 또는 이미 로그인된 머신에서 쿠키만 옮긴다(프로필 폴더 자체는 키체인 암호화 때문에 복사해도 쓸 수 없다).
+     ```bash
+     uv run arca-crawler session-export /tmp/arca-session.json
+     scp /tmp/arca-session.json user@host:/tmp/ && rm /tmp/arca-session.json
+     ssh user@host 'cd <repo>/arca-crawler && uv run arca-crawler session-import /tmp/arca-session.json; rm /tmp/arca-session.json'
+     ```
+     `session-import`도 Chrome 창을 띄우므로 GUI 세션에서 실행해야 한다.
 4. 매일 한 번 `collect`, 매주 한 번 `recommend`를 건다. 창을 띄우는 Chrome이 필요하므로 **로그인된 GUI 세션**에서 실행해야 한다(launchd LaunchAgent, 또는 해당 사용자 세션으로 붙는 Jenkins agent).
 
 ## 데이터와 커밋
@@ -74,6 +82,6 @@ open data/reports/index.html
 
 ## 한계
 
-- arca 세션이 만료되면 `login`을 다시 해야 한다. 매일 실행하면 세션이 갱신되어 오래 유지되는지는 며칠 운영하며 확인이 필요하다.
+- 로그인을 유지하는 쿠키는 `arca.at`(발급 후 7일)이다. 하루짜리 `arca.session2`는 지워도 로그인이 유지된다(2026-11-25 실험). `arca.at`가 사용 중에 자동 연장되는지는 확인되지 않았다. `collect`가 매번 남은 일수를 출력하고 2일 미만이면 경고한다.
 - Realm이 아닌 곳(다른 파일 호스트)에 올린 카드는 받지 않고 리포트의 "Realm 링크를 찾지 못한 arca 글"에 남긴다.
 - 추천 카드를 RisuAI에 자동으로 넣는 단계는 아직 없다.

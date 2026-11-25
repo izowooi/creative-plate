@@ -64,6 +64,12 @@ def collect_arca(conn: sqlite3.Connection, days: float, log=print, max_pages: in
                 )
             conn.commit()
             fetched += 1
+        expires = arca.login_expiry(ctx)
+        if expires:
+            days_left = (expires - time.time()) / 86400
+            log(f"[arca] 로그인 토큰 만료까지 {days_left:.1f}일")
+            if days_left < 2:
+                log("[arca] 경고: 로그인 만료가 임박했습니다. `arca-crawler login` 또는 session-import로 갱신하세요.")
     return fetched
 
 
