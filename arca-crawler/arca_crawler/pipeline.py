@@ -34,8 +34,10 @@ def collect_arca(conn: sqlite3.Connection, days: float, log=print, max_pages: in
             for row in arca.iter_posts_since(page, category, cutoff, max_pages=max_pages):
                 db.upsert_post(conn, row)
         conn.commit()
+        # 이미지 저장 기능이 생기기 전에 읽은 글(images_saved가 NULL)도 한 번 더 읽어 이미지를 채운다.
         pending = conn.execute(
-            "SELECT id, url FROM arca_posts WHERE fetched_at IS NULL AND posted_at >= ? ORDER BY id", (cutoff,)
+            "SELECT id, url FROM arca_posts WHERE (fetched_at IS NULL OR images_saved IS NULL) AND posted_at >= ? ORDER BY id",
+            (cutoff,),
         ).fetchall()
         log(f"[arca] 본문을 읽을 게시글 {len(pending)}개")
         for p in pending:
@@ -49,8 +51,9 @@ def collect_arca(conn: sqlite3.Connection, days: float, log=print, max_pages: in
                 log(f"[arca] {p['id']} 실패: {e}")
                 continue
             conn.execute(
-                "UPDATE arca_posts SET body_text = ?, images = ?, links = ?, fetched_at = ?, fetch_error = NULL WHERE id = ?",
+                "UPDATE arca_posts SET images_saved = ?, body_text = ?, images = ?, links = ?, fetched_at = ?, fetch_error = NULL WHERE id = ?",
                 (
+                    detail["images_saved"],
                     detail["body_text"],
                     json.dumps(detail["images"], ensure_ascii=False),
                     json.dumps(detail["links"], ensure_ascii=False),
@@ -65,6 +68,8 @@ def collect_arca(conn: sqlite3.Connection, days: float, log=print, max_pages: in
             conn.commit()
             fetched += 1
         expires = arca.login_expiry(ctx)
+        db.set_kv(conn, "arca_login_expires", str(int(expires)) if expires else "")
+        db.set_kv(conn, "last_collect_at", db.now_iso())
         if expires:
             days_left = (expires - time.time()) / 86400
             log(f"[arca] 로그인 토큰 만료까지 {days_left:.1f}일")

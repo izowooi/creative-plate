@@ -160,6 +160,28 @@ def fetch_post(page: Page, url: str) -> dict:
     return data
 
 
+IMAGE_EXT_BY_TYPE = {"image/jpeg": ".jpg", "image/png": ".png", "image/webp": ".webp", "image/gif": ".gif", "video/mp4": ".mp4"}
+
+
+def save_post_images(page: Page, post_id: int, urls: list[str], referer: str) -> int:
+    """홍보글 이미지를 저장한다. arca 이미지 주소는 만료되는 서명이 붙어 있어 나중에 다시 받을 수 없다."""
+    dest_dir = config.POSTS_DIR / str(post_id)
+    saved = 0
+    for i, url in enumerate(urls):
+        try:
+            resp = page.context.request.get(url, headers={"Referer": referer}, timeout=30_000)
+            ext = IMAGE_EXT_BY_TYPE.get(resp.headers.get("content-type", "").split(";")[0])
+            if not resp.ok or not ext:
+                continue
+            dest_dir.mkdir(parents=True, exist_ok=True)
+            (dest_dir / f"{i:02d}{ext}").write_bytes(resp.body())
+            saved += 1
+        except Exception:
+            # 이미지 한 장의 실패로 글 수집을 버리지 않는다.
+            continue
+    return saved
+
+
 def realm_ids(data: dict) -> list[str]:
     haystack = "\n".join(data["links"]) + "\n" + data["text"]
     return list(dict.fromkeys(m.lower() for m in REALM_LINK_RE.findall(haystack)))
@@ -170,6 +192,8 @@ def fetch_post_with_cards(page: Page, url: str, max_hops: int = 3) -> dict:
     data = fetch_post(page, url)
     own_id = int(ARCA_POST_RE.search(url).group(2))
     cards: dict[str, int | None] = {cid: None for cid in realm_ids(data)}
+    images = data["images"][:12]
+    images_saved = save_post_images(page, own_id, images, url)
     if not cards:
         linked = []
         for link in data["links"]:
@@ -186,8 +210,9 @@ def fetch_post_with_cards(page: Page, url: str, max_hops: int = 3) -> dict:
             for cid in realm_ids(sub):
                 cards.setdefault(cid, pid)
     return {
+        "images_saved": images_saved,
         "body_text": data["text"].strip()[:6000],
-        "images": data["images"][:8],
+        "images": images,
         "links": list(dict.fromkeys(data["links"]))[:60],
         "cards": cards,
     }

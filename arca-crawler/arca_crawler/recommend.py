@@ -1,7 +1,6 @@
 """주간 추천. 모은 카드 요약을 AI CLI에 넘겨 순위와 이유를 받는다."""
 
 import json
-import os
 import re
 import shlex
 import sqlite3
@@ -11,12 +10,11 @@ from datetime import datetime, timedelta, timezone
 from . import config, db
 
 KST = timezone(timedelta(hours=9))
-# 표준입력으로 프롬프트를 받고 표준출력으로 답하는 명령이면 무엇이든 된다.
-AI_COMMAND = os.environ.get("ARCA_AI_CMD", "claude -p")
+AI_COMMAND = config.AI_COMMAND
 PREFERENCES_FILE = config.DATA_DIR / "preferences.md"
 
 PROMPT = """당신은 RisuAI 캐릭터 카드(에셋봇) 큐레이터입니다. 아래는 지난 {days}일 동안 수집한 카드의 요약 목록(JSON)입니다.
-사용자가 직접 써볼 가치가 높은 카드를 최대 {top}개 골라 순위를 매기세요.
+사용자가 직접 써볼 가치가 높은 카드를 3개 이상 {top}개 이하로 골라 순위를 매기세요(후보가 적으면 그보다 적어도 됩니다).
 
 평가 기준: 에셋(감정·상황 이미지) 구성의 충실도, 로어북과 설정의 깊이, 첫 메시지 품질, 스크립트·모듈 등 기술적 완성도, 참신함.
 {preferences}

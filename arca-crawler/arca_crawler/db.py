@@ -53,6 +53,20 @@ CREATE TABLE IF NOT EXISTS recommendations (
     uploaded_at TEXT,
     PRIMARY KEY (week, card_id)
 );
+CREATE TABLE IF NOT EXISTS favorites (
+    card_id TEXT PRIMARY KEY,
+    created_at TEXT
+);
+CREATE TABLE IF NOT EXISTS risu_uploads (
+    card_id TEXT PRIMARY KEY,
+    status TEXT,               -- queued | done | failed
+    detail TEXT,
+    updated_at TEXT
+);
+CREATE TABLE IF NOT EXISTS kv (
+    key TEXT PRIMARY KEY,
+    value TEXT
+);
 """
 
 
@@ -70,7 +84,22 @@ def connect() -> sqlite3.Connection:
     conn = sqlite3.connect(config.DB_PATH)
     conn.row_factory = sqlite3.Row
     conn.executescript(SCHEMA)
+    columns = {r["name"] for r in conn.execute("PRAGMA table_info(arca_posts)")}
+    if "images_saved" not in columns:
+        # 홍보글 이미지는 서명 URL이 만료되므로 수집 시점에 파일로 저장한다. NULL은 아직 저장을 시도하지 않은 글이다.
+        conn.execute("ALTER TABLE arca_posts ADD COLUMN images_saved INTEGER")
+    conn.execute("PRAGMA busy_timeout = 10000")
     return conn
+
+
+def set_kv(conn: sqlite3.Connection, key: str, value: str) -> None:
+    conn.execute("INSERT INTO kv (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value", (key, value))
+    conn.commit()
+
+
+def get_kv(conn: sqlite3.Connection, key: str) -> str | None:
+    row = conn.execute("SELECT value FROM kv WHERE key = ?", (key,)).fetchone()
+    return row["value"] if row else None
 
 
 def upsert_card(conn: sqlite3.Connection, card: dict, source: str) -> bool:

@@ -72,3 +72,22 @@ def test_channel_url_encodes_category():
 def test_recommend_parse_drops_unknown_ids_and_sorts():
     text = '설명\n```json\n[{"card_id":"b","rank":2,"reason":"r2"},{"card_id":"x","rank":1,"reason":"가짜"},{"card_id":"a","rank":1,"reason":"r1"}]\n```'
     assert [p["card_id"] for p in recommend.parse_answer(text, {"a", "b"})] == ["a", "b"]
+
+
+class _FakeRequest:
+    def __init__(self, headers):
+        self.headers = headers
+
+
+def test_web_email_gate(monkeypatch):
+    from arca_crawler import web
+
+    check = web.Handler._authorized
+    monkeypatch.setattr(web, "ALLOWED_EMAIL", "me@example.com")
+    via_tunnel = {"Cf-Ray": "abc", "Cf-Access-Authenticated-User-Email": "Me@Example.com"}
+    assert check(_FakeRequest(via_tunnel))
+    assert not check(_FakeRequest({"Cf-Ray": "abc", "Cf-Access-Authenticated-User-Email": "other@example.com"}))
+    # 터널을 거쳤는데 Access 헤더가 없으면(Access 설정 누락) 막는다
+    assert not check(_FakeRequest({"Cf-Ray": "abc"}))
+    # 같은 머신의 직접 요청(Risu 올리기)은 통과
+    assert check(_FakeRequest({}))

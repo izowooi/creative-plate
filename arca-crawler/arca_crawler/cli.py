@@ -1,7 +1,11 @@
 import argparse
 import sys
 
-from . import config, db, pipeline, report
+import time
+
+from . import config, db, notify, pipeline, report
+
+LOGIN_WARN_DAYS = 2  # 매일 한 번 도는 기준으로, 만료 하루 전에는 반드시 한 번 알리게 되는 값
 
 
 def cmd_login(args) -> int:
@@ -28,6 +32,58 @@ def cmd_session_import(args) -> int:
     return 0 if ok else 1
 
 
+def cmd_serve(args) -> int:
+    from . import web
+
+    web.serve(args.host, args.port)
+    return 0
+
+
+def _warn_login_expiry(conn) -> None:
+    expires = db.get_kv(conn, "arca_login_expires")
+    if not expires:
+        return
+    days_left = (int(expires) - time.time()) / 86400
+    if days_left < LOGIN_WARN_DAYS:
+        when = time.strftime("%m월 %d일 %H:%M", time.localtime(int(expires)))
+        notify.send(
+            f":hourglass_flowing_sand: arca.live 로그인이 {when}에 만료됩니다(약 {max(days_left, 0):.1f}일 남음). "
+            "`arca-crawler login` 또는 session-import로 갱신해 주세요."
+        )
+
+
+def cmd_risu_login(args) -> int:
+    from . import risu
+
+    print("Chrome 창에서 RisuAI 비밀번호를 직접 입력하세요. 메인 화면이 뜨면 창이 닫힙니다.")
+    ok = risu.interactive_login()
+    print("RisuAI 인증 확인됨" if ok else "시간 초과: 인증을 확인하지 못했습니다.")
+    return 0 if ok else 1
+
+
+def cmd_risu_upload(args) -> int:
+    from . import risu
+
+    conn = db.connect()
+    if args.favorites:
+        conn.execute(
+            """INSERT INTO risu_uploads (card_id, status, detail, updated_at)
+               SELECT card_id, 'queued', '', ? FROM favorites WHERE card_id NOT IN (SELECT card_id FROM risu_uploads WHERE status = 'done')
+               ON CONFLICT(card_id) DO UPDATE SET status = 'queued', detail = '', updated_at = excluded.updated_at""",
+            (db.now_iso(),),
+        )
+        conn.commit()
+    print(f"RisuAI에 {risu.upload_queued(conn)}개 올림")
+    failed = conn.execute("SELECT COUNT(*) FROM risu_uploads WHERE status = 'failed'").fetchone()[0]
+    return 1 if failed else 0
+
+
+def cmd_notify_test(args) -> int:
+    ok = notify.send(":white_check_mark: arca-crawler Slack 알림 테스트")
+    print("전송됨" if ok else "전송 실패 또는 웹훅 미설정")
+    return 0 if ok else 1
+
+
 def cmd_status(args) -> int:
     conn = db.connect()
     q = lambda sql: conn.execute(sql).fetchone()[0]
@@ -50,7 +106,9 @@ def cmd_collect(args) -> int:
         except Exception as e:
             # arca가 막혀도 Realm 쪽 수집과 리포트는 끝까지 만든다. 종료 코드로 실패를 알린다.
             print(f"[arca] 수집 실패: {e}", file=sys.stderr)
+            notify.send(f":warning: arca-crawler 수집 실패: {e}")
             failed = True
+        _warn_login_expiry(conn)
     if not args.no_download:
         pipeline.download_pending(conn, only_arca_linked=not args.include_realm_latest)
     print("리포트:", report.build(conn, days=args.report_days, only_arca_linked=not args.include_realm_latest))
@@ -70,6 +128,10 @@ def cmd_recommend(args) -> int:
     names = {r["id"]: r["name"] for r in conn.execute("SELECT id, name FROM realm_cards")}
     for p in picks:
         print(f"{p['rank']}. {names.get(p['card_id'], p['card_id'])} — {p['reason']}")
+    if picks:
+        lines = "\n".join(f"{p['rank']}. {names.get(p['card_id'], p['card_id'])}" for p in picks)
+        link = f"\n{config.PUBLIC_URL}" if config.PUBLIC_URL else ""
+        notify.send(f":sparkles: 이번 주 에셋봇 추천 {len(picks)}개\n{lines}{link}")
     print("리포트:", report.build(conn, days=args.days, only_arca_linked=not args.include_realm_latest))
     return 0
 
@@ -89,6 +151,21 @@ def main() -> int:
     p = sub.add_parser("session-import", help="내보낸 로그인 쿠키를 이 머신 프로필에 넣는다")
     p.add_argument("path")
     p.set_defaults(func=cmd_session_import)
+
+    p = sub.add_parser("serve", help="카탈로그 웹 서버")
+    p.add_argument("--host", default="127.0.0.1")
+    p.add_argument("--port", type=int, default=config.WEB_PORT)
+    p.set_defaults(func=cmd_serve)
+
+    p = sub.add_parser("risu-login", help="RisuAI 인증 창을 띄운다(최초 1회)")
+    p.set_defaults(func=cmd_risu_login)
+
+    p = sub.add_parser("risu-upload", help="올리기 대기 중인 카드를 RisuAI에 넣는다")
+    p.add_argument("--favorites", action="store_true", help="아직 안 올린 즐겨찾기를 모두 대기열에 넣고 올린다")
+    p.set_defaults(func=cmd_risu_upload)
+
+    p = sub.add_parser("notify-test", help="Slack 알림 테스트")
+    p.set_defaults(func=cmd_notify_test)
 
     p = sub.add_parser("status", help="수집 현황")
     p.set_defaults(func=cmd_status)
