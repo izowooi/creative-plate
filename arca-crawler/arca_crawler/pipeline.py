@@ -144,3 +144,26 @@ def download_pending(conn: sqlite3.Connection, only_arca_linked: bool, log=print
         conn.commit()
         time.sleep(realm.REQUEST_DELAY_SEC)
     return done
+
+
+def next_backfill_window(next_date: str | None, until_date: str | None, step_days: int) -> tuple[str, str, str] | None:
+    """과거 보충 계획에서 이번에 받을 (시작일, 끝일, 다음 시작일)을 돌려준다. 계획이 없거나 끝났으면 None."""
+    if not next_date or not until_date or next_date > until_date:
+        return None
+    start = datetime.strptime(next_date, "%Y-%m-%d")
+    end = min(start + timedelta(days=step_days - 1), datetime.strptime(until_date, "%Y-%m-%d"))
+    return next_date, end.strftime("%Y-%m-%d"), (end + timedelta(days=1)).strftime("%Y-%m-%d")
+
+
+def backfill_step(conn: sqlite3.Connection, log=print) -> tuple[str, str] | None:
+    """매일 수집 때 과거를 며칠씩 따라잡는다. 성공했을 때만 다음 구간으로 넘어간다."""
+    step = int(db.get_kv(conn, "backfill_step_days") or 2)
+    window = next_backfill_window(db.get_kv(conn, "backfill_next"), db.get_kv(conn, "backfill_until"), step)
+    if window is None:
+        return None
+    start, end, following = window
+    log(f"[backfill] {start} ~ {end} 보충 수집")
+    collect_arca(conn, 0, log=log, max_pages=120, date_range=kst_day_range(start, end))
+    resolve_arca_cards(conn, log=log)
+    db.set_kv(conn, "backfill_next", following)
+    return start, end

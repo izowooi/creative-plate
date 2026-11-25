@@ -98,6 +98,16 @@ def cmd_schedule(args) -> int:
     return 0
 
 
+def cmd_backfill_plan(args) -> int:
+    conn = db.connect()
+    pipeline.kst_day_range(args.from_date, args.to_date)  # 날짜 형식과 순서 검증
+    db.set_kv(conn, "backfill_next", args.from_date)
+    db.set_kv(conn, "backfill_until", args.to_date)
+    db.set_kv(conn, "backfill_step_days", str(args.step))
+    print(f"과거 보충 계획: {args.from_date}부터 {args.to_date}까지, 매일 {args.step}일씩")
+    return 0
+
+
 def cmd_status(args) -> int:
     conn = db.connect()
     q = lambda sql: conn.execute(sql).fetchone()[0]
@@ -105,6 +115,9 @@ def cmd_status(args) -> int:
     print(f"Realm 카드 {q('SELECT COUNT(*) FROM realm_cards')}개 (다운로드 {q('SELECT COUNT(*) FROM realm_cards WHERE file_path IS NOT NULL')}개, 실패 {q('SELECT COUNT(*) FROM realm_cards WHERE download_error IS NOT NULL')}개)")
     print(f"arca 게시글 {q('SELECT COUNT(*) FROM arca_posts')}개 (본문 수집 {q('SELECT COUNT(*) FROM arca_posts WHERE fetched_at IS NOT NULL')}개)")
     print(f"게시글↔카드 매핑 {q('SELECT COUNT(*) FROM post_cards')}건")
+    nxt, until = db.get_kv(conn, "backfill_next"), db.get_kv(conn, "backfill_until")
+    if nxt and until:
+        print(f"과거 보충: {'완료' if nxt > until else f'다음 {nxt}부터, {until}까지'}")
     return 0
 
 
@@ -127,6 +140,15 @@ def cmd_collect(args) -> int:
             print(f"[arca] 수집 실패: {e}", file=sys.stderr)
             notify.send(f":warning: arca-crawler 수집 실패: {e}")
             failed = True
+        if not failed and not date_range:
+            try:
+                done = pipeline.backfill_step(conn)
+                if done and (db.get_kv(conn, "backfill_next") or "") > (db.get_kv(conn, "backfill_until") or ""):
+                    notify.send(f":white_check_mark: arca-crawler 과거 보충 수집이 {done[1]}까지 모두 끝났습니다.")
+            except Exception as e:
+                print(f"[backfill] 실패: {e}", file=sys.stderr)
+                notify.send(f":warning: arca-crawler 과거 보충 수집 실패: {e}")
+                failed = True
         _warn_login_expiry(conn)
     if not args.no_download:
         pipeline.download_pending(conn, only_arca_linked=not args.include_realm_latest)
@@ -189,6 +211,12 @@ def main() -> int:
 
     p = sub.add_parser("schedule", help="매일 수집·주간 추천을 정해진 시각에 실행하는 상시 스케줄러")
     p.set_defaults(func=cmd_schedule)
+
+    p = sub.add_parser("backfill-plan", help="매일 수집 때 과거를 며칠씩 따라잡는 계획을 정한다")
+    p.add_argument("--from-date", required=True, help="다음에 받을 날짜(KST)")
+    p.add_argument("--to-date", required=True, help="보충할 마지막 날짜(KST, 포함)")
+    p.add_argument("--step", type=int, default=2, help="하루에 따라잡을 일수")
+    p.set_defaults(func=cmd_backfill_plan)
 
     p = sub.add_parser("status", help="수집 현황")
     p.set_defaults(func=cmd_status)

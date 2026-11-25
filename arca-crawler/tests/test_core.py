@@ -135,3 +135,13 @@ def test_kst_day_range_is_inclusive_and_utc():
 
     assert kst_day_range("2026-11-01", "2026-11-02") == ("2026-10-31T15:00:00Z", "2026-11-02T14:59:59Z")
     assert kst_day_range("2026-11-01", "2026-11-01") == ("2026-10-31T15:00:00Z", "2026-11-01T14:59:59Z")
+
+
+def test_next_backfill_window_advances_and_stops():
+    from arca_crawler.pipeline import next_backfill_window
+
+    assert next_backfill_window("2026-11-03", "2026-11-23", 2) == ("2026-11-03", "2026-11-04", "2026-11-05")
+    # 마지막 구간은 끝 날짜를 넘지 않는다
+    assert next_backfill_window("2026-11-23", "2026-11-23", 2) == ("2026-11-23", "2026-11-23", "2026-11-24")
+    assert next_backfill_window("2026-11-24", "2026-11-23", 2) is None
+    assert next_backfill_window(None, None, 2) is None
