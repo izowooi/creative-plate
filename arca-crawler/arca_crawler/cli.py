@@ -111,11 +111,16 @@ def cmd_status(args) -> int:
 def cmd_collect(args) -> int:
     conn = db.connect()
     failed = False
+    date_range = None
+    if args.from_date:
+        # 과거 날짜를 지정한 보충 수집. 그 기간의 arca 글만 훑고 Realm 최신 목록은 건너뛴다.
+        date_range = pipeline.kst_day_range(args.from_date, args.to_date or args.from_date)
+        args.skip_realm = True
     if not args.skip_realm:
         pipeline.collect_realm(conn, args.days)
     if not args.skip_arca:
         try:
-            pipeline.collect_arca(conn, args.days)
+            pipeline.collect_arca(conn, args.days, date_range=date_range, max_pages=80 if date_range else 10)
             pipeline.resolve_arca_cards(conn)
         except Exception as e:
             # arca가 막혀도 Realm 쪽 수집과 리포트는 끝까지 만든다. 종료 코드로 실패를 알린다.
@@ -190,6 +195,8 @@ def main() -> int:
 
     p = sub.add_parser("collect", help="일일 수집: Realm 최신 + arca 게시글 → 매핑 → 다운로드 → 리포트")
     p.add_argument("--days", type=float, default=2, help="며칠 전까지 훑을지(매일 돌리면 2일이면 겹쳐서 빠짐이 없다)")
+    p.add_argument("--from-date", help="과거 보충 수집 시작일(KST, YYYY-MM-DD). 지정하면 --days 대신 이 기간의 글만 받는다")
+    p.add_argument("--to-date", help="보충 수집 끝일(KST, 포함). 생략하면 시작일 하루")
     p.add_argument("--report-days", type=int, default=7)
     p.add_argument("--skip-realm", action="store_true")
     p.add_argument("--skip-arca", action="store_true")

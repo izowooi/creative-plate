@@ -128,3 +128,10 @@ def test_scheduler_due_jobs():
     # 월요일 08:30 전에는 주간 추천을 돌리지 않는다
     assert due_jobs(datetime(2026, 11, 30, 8, 0), "2026-11-30", "2026-11-23") == []
     assert due_jobs(datetime(2026, 11, 30, 8, 30), "2026-11-30", "2026-11-23") == ["weekly"]
+
+
+def test_kst_day_range_is_inclusive_and_utc():
+    from arca_crawler.pipeline import kst_day_range
+
+    assert kst_day_range("2026-11-01", "2026-11-02") == ("2026-10-31T15:00:00Z", "2026-11-02T14:59:59Z")
+    assert kst_day_range("2026-11-01", "2026-11-01") == ("2026-10-31T15:00:00Z", "2026-11-01T14:59:59Z")

@@ -49,6 +49,7 @@ uv run arca-crawler recommend    # 최근 7일 카드 AI 추천
 open data/reports/index.html
 ```
 
+- 과거 날짜를 보충하려면 `collect --from-date 2026-11-01 --to-date 2026-11-02`(KST, 양 끝 포함).
 - 기본은 arca 글에 걸린 카드만 내려받는다. Realm 최신 카드까지 받으려면 `--include-realm-latest`.
 - `collect`는 arca 수집에 실패하면(로그인 만료 등) 종료 코드 1을 돌려준다. 스케줄러 알림은 이 값을 본다.
 - 추천 취향은 `data/preferences.md`에 자유롭게 적으면 프롬프트에 포함된다.

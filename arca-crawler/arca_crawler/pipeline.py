@@ -23,21 +23,35 @@ def collect_realm(conn: sqlite3.Connection, days: float, log=print) -> int:
     return new
 
 
-def collect_arca(conn: sqlite3.Connection, days: float, log=print, max_pages: int = 10) -> int:
+def kst_day_range(from_date: str, to_date: str) -> tuple[str, str]:
+    """KST 날짜 구간(양 끝 포함)을 DB가 쓰는 UTC ISO 구간으로 바꾼다."""
+    kst = timezone(timedelta(hours=9))
+    start = datetime.strptime(from_date, "%Y-%m-%d").replace(tzinfo=kst)
+    end = datetime.strptime(to_date, "%Y-%m-%d").replace(tzinfo=kst) + timedelta(days=1) - timedelta(seconds=1)
+    if end < start:
+        raise ValueError("끝 날짜가 시작 날짜보다 앞섭니다.")
+    fmt = "%Y-%m-%dT%H:%M:%SZ"
+    return start.astimezone(timezone.utc).strftime(fmt), end.astimezone(timezone.utc).strftime(fmt)
+
+
+def collect_arca(conn: sqlite3.Connection, days: float, log=print, max_pages: int = 10, date_range: tuple[str, str] | None = None) -> int:
+    """최근 days일, 또는 date_range(UTC ISO 시작·끝)에 올라온 글을 수집한다."""
     from . import arca  # Playwright는 arca 수집 때만 필요하다.
 
-    cutoff = cutoff_iso(days)
+    cutoff, until = date_range if date_range else (cutoff_iso(days), "9999")
     fetched = 0
     with arca.browser() as ctx:
         page = ctx.new_page()
         for category in config.ARCA_CATEGORIES:
             for row in arca.iter_posts_since(page, category, cutoff, max_pages=max_pages):
-                db.upsert_post(conn, row)
+                if row["posted_at"] <= until:
+                    db.upsert_post(conn, row)
         conn.commit()
         # 이미지 저장 기능이 생기기 전에 읽은 글(images_saved가 NULL)도 한 번 더 읽어 이미지를 채운다.
         pending = conn.execute(
-            "SELECT id, url FROM arca_posts WHERE (fetched_at IS NULL OR images_saved IS NULL) AND posted_at >= ? ORDER BY id",
-            (cutoff,),
+            """SELECT id, url FROM arca_posts WHERE (fetched_at IS NULL OR images_saved IS NULL)
+               AND posted_at >= ? AND posted_at <= ? ORDER BY id""",
+            (cutoff, until),
         ).fetchall()
         log(f"[arca] 본문을 읽을 게시글 {len(pending)}개")
         for p in pending:
