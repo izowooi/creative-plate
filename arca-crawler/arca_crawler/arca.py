@@ -12,6 +12,7 @@ from . import config
 REALM_LINK_RE = re.compile(r"realm\.risuai\.net/character/([0-9a-f-]{36})", re.I)
 ARCA_POST_RE = re.compile(r"arca\.live/b/([A-Za-z0-9_]+)/(\d+)")
 PAGE_DELAY_SEC = 2.5
+CHALLENGE_WAIT_SEC = 60
 
 
 class LoginRequired(RuntimeError):
@@ -55,11 +56,13 @@ def _logged_in(page: Page) -> bool:
 
 def _goto(page: Page, url: str) -> None:
     page.goto(url, wait_until="domcontentloaded", timeout=60_000)
-    # Cloudflare 챌린지 페이지면 통과될 때까지 잠시 기다린다.
-    for _ in range(30):
-        if "Just a moment" not in page.title():
+    # Cloudflare 대기 화면은 언어마다 제목이 달라서, arca 화면(내비게이션)이나 오류 본문이 나타날 때까지 기다린다.
+    for _ in range(CHALLENGE_WAIT_SEC):
+        if "/u/login" in page.url or page.locator(".navbar").count() or page.locator("h1", has_text="Error HTTP").count():
             break
         page.wait_for_timeout(1000)
+    else:
+        raise RuntimeError(f"Cloudflare 대기 화면을 통과하지 못함: {page.title()!r}")
     if "/u/login" in page.url or not _logged_in(page):
         raise LoginRequired("arca.live 로그인이 필요합니다. `arca-crawler login`을 먼저 실행하세요.")
 
