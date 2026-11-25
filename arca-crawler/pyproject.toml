@@ -1,0 +1,16 @@
+[project]
+name = "arca-crawler"
+version = "0.1.0"
+description = "arca.live 에셋봇 게시글과 RisuRealm 카드를 매핑·수집하는 개인 R&D 도구"
+requires-python = ">=3.11"
+dependencies = ["playwright>=1.49"]
+
+[project.scripts]
+arca-crawler = "arca_crawler.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = ["pytest>=8"]

@@ -1,0 +1,74 @@
+import base64
+import json
+import struct
+import zipfile
+import zlib
+
+from arca_crawler import arca, card, realm, recommend
+
+CARD = {
+    "spec": "chara_card_v3",
+    "data": {
+        "name": "테스트",
+        "description": "설정" * 10,
+        "first_mes": "안녕",
+        "alternate_greetings": ["{{none}}", "두번째"],
+        "character_book": {"entries": [{"name": "세계관", "content": "abcde"}]},
+        "assets": [{"type": "x-risu-asset", "name": "smile", "ext": "webp"}],
+        "extensions": {"risuai": {"backgroundHTML": "<style></style>"}},
+    },
+}
+
+
+def _png_chunk(ctype: bytes, payload: bytes) -> bytes:
+    return struct.pack(">I", len(payload)) + ctype + payload + struct.pack(">I", zlib.crc32(ctype + payload))
+
+
+def test_devalue_resolves_references_and_special_values():
+    data = [{"cards": 1, "page": 4, "user": -1}, [2], {"name": 3}, "이름", 7]
+    assert realm.decode_devalue(data) == {"cards": [{"name": "이름"}], "page": 7, "user": None}
+
+
+def test_realm_date_is_epoch_minutes():
+    assert realm.minutes_to_iso(29917920) == "2026-11-19T08:00:00Z"
+
+
+def test_summarize_charx(tmp_path):
+    path = tmp_path / "c.charx"
+    with zipfile.ZipFile(path, "w") as z:
+        z.writestr("card.json", json.dumps(CARD))
+        z.writestr("assets/other/image/smile.webp", b"x")
+        z.writestr("module.risum", b"m")
+    s = card.summarize(path)
+    assert s["name"] == "테스트"
+    assert s["asset_count"] == 1 and s["lorebook_entries"] == 1 and s["lorebook_chars"] == 5
+    assert s["alternate_greetings"] == 1  # {{none}} 자리표시는 세지 않는다
+    assert s["has_module"] and s["has_background_html"]
+    samples = card.extract_asset_samples(path, tmp_path / "out")
+    assert [p.name for p in samples] == ["sample0.webp"]
+
+
+def test_summarize_png_prefers_ccv3(tmp_path):
+    old = {"spec": "chara_card_v2", "data": {"name": "옛버전"}}
+    png = b"\x89PNG\r\n\x1a\n" + _png_chunk(b"IHDR", b"\x00" * 13)
+    png += _png_chunk(b"tEXt", b"chara\x00" + base64.b64encode(json.dumps(old).encode()))
+    png += _png_chunk(b"tEXt", b"ccv3\x00" + base64.b64encode(json.dumps(CARD).encode()))
+    png += _png_chunk(b"IEND", b"")
+    path = tmp_path / "c.png"
+    path.write_bytes(png)
+    assert card.summarize(path)["name"] == "테스트"
+
+
+def test_realm_ids_from_links_and_text_deduplicated():
+    cid = "72cce355-97bf-4c59-a683-a700fb2372ec"
+    data = {"links": [f"https://realm.risuai.net/character/{cid}"], "text": f"받기: realm.risuai.net/character/{cid.upper()}"}
+    assert arca.realm_ids(data) == [cid]
+
+
+def test_channel_url_encodes_category():
+    assert arca.channel_url("감정봇", 2) == "https://arca.live/b/characterai?category=%EA%B0%90%EC%A0%95%EB%B4%87&p=2"
+
+
+def test_recommend_parse_drops_unknown_ids_and_sorts():
+    text = '설명\n```json\n[{"card_id":"b","rank":2,"reason":"r2"},{"card_id":"x","rank":1,"reason":"가짜"},{"card_id":"a","rank":1,"reason":"r1"}]\n```'
+    assert [p["card_id"] for p in recommend.parse_answer(text, {"a", "b"})] == ["a", "b"]

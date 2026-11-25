@@ -1,0 +1,98 @@
+import argparse
+import sys
+
+from . import config, db, pipeline, report
+
+
+def cmd_login(args) -> int:
+    from . import arca
+
+    print("Chrome 창에서 arca.live에 직접 로그인하세요(2FA 포함). 로그인이 확인되면 창이 닫힙니다.")
+    ok = arca.interactive_login(timeout_sec=args.timeout)
+    print("로그인 확인됨" if ok else "시간 초과: 로그인을 확인하지 못했습니다.")
+    return 0 if ok else 1
+
+
+def cmd_status(args) -> int:
+    conn = db.connect()
+    q = lambda sql: conn.execute(sql).fetchone()[0]
+    print(f"데이터 폴더: {config.DATA_DIR}")
+    print(f"Realm 카드 {q('SELECT COUNT(*) FROM realm_cards')}개 (다운로드 {q('SELECT COUNT(*) FROM realm_cards WHERE file_path IS NOT NULL')}개, 실패 {q('SELECT COUNT(*) FROM realm_cards WHERE download_error IS NOT NULL')}개)")
+    print(f"arca 게시글 {q('SELECT COUNT(*) FROM arca_posts')}개 (본문 수집 {q('SELECT COUNT(*) FROM arca_posts WHERE fetched_at IS NOT NULL')}개)")
+    print(f"게시글↔카드 매핑 {q('SELECT COUNT(*) FROM post_cards')}건")
+    return 0
+
+
+def cmd_collect(args) -> int:
+    conn = db.connect()
+    failed = False
+    if not args.skip_realm:
+        pipeline.collect_realm(conn, args.days)
+    if not args.skip_arca:
+        try:
+            pipeline.collect_arca(conn, args.days)
+            pipeline.resolve_arca_cards(conn)
+        except Exception as e:
+            # arca가 막혀도 Realm 쪽 수집과 리포트는 끝까지 만든다. 종료 코드로 실패를 알린다.
+            print(f"[arca] 수집 실패: {e}", file=sys.stderr)
+            failed = True
+    if not args.no_download:
+        pipeline.download_pending(conn, only_arca_linked=not args.include_realm_latest)
+    print("리포트:", report.build(conn, days=args.report_days, only_arca_linked=not args.include_realm_latest))
+    return 1 if failed else 0
+
+
+def cmd_report(args) -> int:
+    print("리포트:", report.build(db.connect(), days=args.days, only_arca_linked=not args.include_realm_latest))
+    return 0
+
+
+def cmd_recommend(args) -> int:
+    from . import recommend
+
+    conn = db.connect()
+    picks = recommend.run(conn, days=args.days, top=args.top, only_arca_linked=not args.include_realm_latest)
+    names = {r["id"]: r["name"] for r in conn.execute("SELECT id, name FROM realm_cards")}
+    for p in picks:
+        print(f"{p['rank']}. {names.get(p['card_id'], p['card_id'])} — {p['reason']}")
+    print("리포트:", report.build(conn, days=args.days, only_arca_linked=not args.include_realm_latest))
+    return 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(prog="arca-crawler", description="arca.live 에셋봇 ↔ RisuRealm 수집기")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p = sub.add_parser("login", help="arca.live 로그인 창을 띄운다(최초 1회, 세션 만료 시)")
+    p.add_argument("--timeout", type=int, default=900)
+    p.set_defaults(func=cmd_login)
+
+    p = sub.add_parser("status", help="수집 현황")
+    p.set_defaults(func=cmd_status)
+
+    p = sub.add_parser("collect", help="일일 수집: Realm 최신 + arca 게시글 → 매핑 → 다운로드 → 리포트")
+    p.add_argument("--days", type=float, default=2, help="며칠 전까지 훑을지(매일 돌리면 2일이면 겹쳐서 빠짐이 없다)")
+    p.add_argument("--report-days", type=int, default=7)
+    p.add_argument("--skip-realm", action="store_true")
+    p.add_argument("--skip-arca", action="store_true")
+    p.add_argument("--no-download", action="store_true")
+    p.add_argument("--include-realm-latest", action="store_true", help="arca 글에 안 걸린 Realm 최신 카드까지 포함한다(기본은 arca 글에 걸린 카드만)")
+    p.set_defaults(func=cmd_collect)
+
+    p = sub.add_parser("report", help="HTML 리포트만 다시 만든다")
+    p.add_argument("--days", type=int, default=7)
+    p.add_argument("--include-realm-latest", action="store_true")
+    p.set_defaults(func=cmd_report)
+
+    p = sub.add_parser("recommend", help="최근 카드들을 AI로 분석해 추천을 만든다")
+    p.add_argument("--days", type=int, default=7)
+    p.add_argument("--top", type=int, default=5)
+    p.add_argument("--include-realm-latest", action="store_true")
+    p.set_defaults(func=cmd_recommend)
+
+    args = parser.parse_args()
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

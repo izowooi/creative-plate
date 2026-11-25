@@ -1,0 +1,121 @@
+"""일일 수집 흐름: Realm 최신 목록 → arca 게시글 → 매핑 → 다운로드 → 요약."""
+
+import json
+import sqlite3
+import time
+from datetime import datetime, timedelta, timezone
+
+from . import card as cardlib
+from . import config, db, realm
+
+
+def cutoff_iso(days: float) -> str:
+    return (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def collect_realm(conn: sqlite3.Connection, days: float, log=print) -> int:
+    new = 0
+    for c in realm.iter_latest_since(cutoff_iso(days)):
+        if db.upsert_card(conn, c, source="realm-latest"):
+            new += 1
+    conn.commit()
+    log(f"[realm] 최근 {days}일 신규 카드 {new}개")
+    return new
+
+
+def collect_arca(conn: sqlite3.Connection, days: float, log=print, max_pages: int = 10) -> int:
+    from . import arca  # Playwright는 arca 수집 때만 필요하다.
+
+    cutoff = cutoff_iso(days)
+    fetched = 0
+    with arca.browser() as ctx:
+        page = ctx.new_page()
+        for category in config.ARCA_CATEGORIES:
+            for row in arca.iter_posts_since(page, category, cutoff, max_pages=max_pages):
+                db.upsert_post(conn, row)
+        conn.commit()
+        pending = conn.execute(
+            "SELECT id, url FROM arca_posts WHERE fetched_at IS NULL AND posted_at >= ? ORDER BY id", (cutoff,)
+        ).fetchall()
+        log(f"[arca] 본문을 읽을 게시글 {len(pending)}개")
+        for p in pending:
+            try:
+                detail = arca.fetch_post_with_cards(page, p["url"])
+            except arca.LoginRequired:
+                raise
+            except Exception as e:  # 글 하나의 실패가 전체 수집을 막지 않게 기록만 한다.
+                conn.execute("UPDATE arca_posts SET fetch_error = ? WHERE id = ?", (f"{type(e).__name__}: {e}"[:500], p["id"]))
+                conn.commit()
+                log(f"[arca] {p['id']} 실패: {e}")
+                continue
+            conn.execute(
+                "UPDATE arca_posts SET body_text = ?, images = ?, links = ?, fetched_at = ?, fetch_error = NULL WHERE id = ?",
+                (
+                    detail["body_text"],
+                    json.dumps(detail["images"], ensure_ascii=False),
+                    json.dumps(detail["links"], ensure_ascii=False),
+                    db.now_iso(),
+                    p["id"],
+                ),
+            )
+            for card_id, via in detail["cards"].items():
+                conn.execute(
+                    "INSERT OR IGNORE INTO post_cards (post_id, card_id, via_post_id) VALUES (?, ?, ?)", (p["id"], card_id, via)
+                )
+            conn.commit()
+            fetched += 1
+    return fetched
+
+
+def resolve_arca_cards(conn: sqlite3.Connection, log=print) -> None:
+    """arca에서만 발견된(Realm 최신 목록에 없던) 카드의 메타데이터를 채운다."""
+    rows = conn.execute(
+        "SELECT DISTINCT card_id FROM post_cards WHERE card_id NOT IN (SELECT id FROM realm_cards)"
+    ).fetchall()
+    for r in rows:
+        try:
+            db.upsert_card(conn, realm.get_detail(r["card_id"]), source="arca")
+        except Exception as e:
+            log(f"[realm] {r['card_id']} 상세 조회 실패: {e}")
+        time.sleep(realm.REQUEST_DELAY_SEC)
+    conn.commit()
+
+
+def download_pending(conn: sqlite3.Connection, only_arca_linked: bool, log=print) -> int:
+    where = "file_path IS NULL AND download_error IS NULL"
+    if only_arca_linked:
+        where += " AND id IN (SELECT card_id FROM post_cards)"
+    rows = conn.execute(f"SELECT id, name, realm_type, image_hash FROM realm_cards WHERE {where}").fetchall()
+    done = 0
+    for r in rows:
+        card_dir = config.CARDS_DIR / r["id"]
+        try:
+            realm_type = r["realm_type"]
+            if not realm_type:
+                realm_type = realm.get_detail(r["id"])["realm_type"]
+                time.sleep(realm.REQUEST_DELAY_SEC)
+            got = realm.download(r["id"], realm_type, card_dir)
+            summary = cardlib.summarize(got["path"])
+            cardlib.extract_asset_samples(got["path"], card_dir)
+            realm.download_thumbnail(r["image_hash"], card_dir / "thumb")
+            conn.execute(
+                """UPDATE realm_cards SET realm_type = ?, file_path = ?, file_format = ?, file_sha256 = ?, file_size = ?, summary = ?
+                   WHERE id = ?""",
+                (
+                    realm_type,
+                    str(got["path"].relative_to(config.DATA_DIR)),
+                    got["format"],
+                    got["sha256"],
+                    got["size"],
+                    json.dumps(summary, ensure_ascii=False),
+                    r["id"],
+                ),
+            )
+            done += 1
+            log(f"[download] {r['name']} ({got['format']}, {got['size'] / 1e6:.1f}MB)")
+        except Exception as e:
+            conn.execute("UPDATE realm_cards SET download_error = ? WHERE id = ?", (f"{type(e).__name__}: {e}"[:500], r["id"]))
+            log(f"[download] {r['name']} 실패: {e}")
+        conn.commit()
+        time.sleep(realm.REQUEST_DELAY_SEC)
+    return done

@@ -1,0 +1,10 @@
+# 수집 데이터·브라우저 프로필(로그인 쿠키)은 절대 커밋하지 않는다
+data/
+*.charx
+*.sqlite
+*.sqlite-*
+.venv/
+.env*
+!.env.example
+*.key
+*.pem
