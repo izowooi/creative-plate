@@ -95,3 +95,16 @@ def test_web_email_gate(monkeypatch):
     monkeypatch.setattr(web, "ALLOWED_EMAIL", "")
     assert not check(_FakeRequest(via_tunnel))
     assert check(_FakeRequest({}))
+
+
+def test_login_expiry_message_thresholds():
+    from arca_crawler.cli import login_expiry_message
+
+    now = 1_800_000_000
+    day = 86400
+    assert login_expiry_message(now + 3 * day, now) is None
+    assert login_expiry_message(now + 2 * day, now) is None
+    # 매일 한 번 확인하므로 2일 미만에서 알리면 만료 하루 전에는 반드시 한 번 간다
+    assert "1.5일 남음" in login_expiry_message(now + 1.5 * day, now)
+    assert "0.9일 남음" in login_expiry_message(now + 0.9 * day, now)
+    assert "이미 만료" in login_expiry_message(now - day, now)

@@ -39,17 +39,20 @@ def cmd_serve(args) -> int:
     return 0
 
 
+def login_expiry_message(expires_epoch: float, now: float) -> str | None:
+    """만료가 LOGIN_WARN_DAYS 안으로 들어왔을 때만 알림 문구를 돌려준다."""
+    days_left = (expires_epoch - now) / 86400
+    if days_left >= LOGIN_WARN_DAYS:
+        return None
+    when = time.strftime("%m월 %d일 %H:%M", time.localtime(expires_epoch))
+    state = "이미 만료됐습니다" if days_left <= 0 else f"{when}에 만료됩니다(약 {days_left:.1f}일 남음)"
+    return f":hourglass_flowing_sand: arca.live 로그인이 {state}. `arca-crawler login` 또는 session-import로 갱신해 주세요."
+
+
 def _warn_login_expiry(conn) -> None:
     expires = db.get_kv(conn, "arca_login_expires")
-    if not expires:
-        return
-    days_left = (int(expires) - time.time()) / 86400
-    if days_left < LOGIN_WARN_DAYS:
-        when = time.strftime("%m월 %d일 %H:%M", time.localtime(int(expires)))
-        notify.send(
-            f":hourglass_flowing_sand: arca.live 로그인이 {when}에 만료됩니다(약 {max(days_left, 0):.1f}일 남음). "
-            "`arca-crawler login` 또는 session-import로 갱신해 주세요."
-        )
+    if expires and (message := login_expiry_message(int(expires), time.time())):
+        notify.send(message)
 
 
 def cmd_risu_login(args) -> int:
@@ -79,7 +82,11 @@ def cmd_risu_upload(args) -> int:
 
 
 def cmd_notify_test(args) -> int:
-    ok = notify.send(":white_check_mark: arca-crawler Slack 알림 테스트")
+    text = ":white_check_mark: arca-crawler Slack 알림 테스트"
+    if args.expiry:
+        # 실제 만료 알림과 같은 문구를, 만료가 하루 남은 상황으로 가정해 보낸다.
+        text = "[테스트] " + login_expiry_message(time.time() + 86400, time.time())
+    ok = notify.send(text)
     print("전송됨" if ok else "전송 실패 또는 웹훅 미설정")
     return 0 if ok else 1
 
@@ -165,6 +172,7 @@ def main() -> int:
     p.set_defaults(func=cmd_risu_upload)
 
     p = sub.add_parser("notify-test", help="Slack 알림 테스트")
+    p.add_argument("--expiry", action="store_true", help="로그인 만료 알림 문구로 보낸다")
     p.set_defaults(func=cmd_notify_test)
 
     p = sub.add_parser("status", help="수집 현황")
