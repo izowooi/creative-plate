@@ -95,7 +95,9 @@ export function showMap(chapter: number = mapChapter): void {
   const items = CHAPTER_ITEMS[chapter];
   const path = h("div", { class: "map-inner" });
   const points = NODE_POS.map(([x, y]) => `${x},${y}`).join(" ");
-  path.innerHTML = `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="${points}" /></svg>`;
+  // 가로 화면에서는 길이 왼쪽에서 오른쪽으로 흐른다(세로 화면의 아래→위를 눕힌 것)
+  const sideways = NODE_POS.map(([x, y]) => `${100 - y},${x}`).join(" ");
+  path.innerHTML = `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline class="tall" points="${points}" /><polyline class="wide" points="${sideways}" /></svg>`;
   const current = items.find((item) => isUnlocked(stageIndex(item, 0)) && nextRound(item) >= 0);
   let focus: HTMLElement | null = null;
   items.forEach((item, k) => {
@@ -105,7 +107,7 @@ export function showMap(chapter: number = mapChapter): void {
     const stage = STAGES[stageIndex(item, Math.max(round, 0))];
     const node = h(
       "button",
-      { class: `node ${count >= ROUNDS ? "done" : open ? "open" : "locked"}${item === current ? " current" : ""}`, style: `left:${NODE_POS[k][0]}%;top:${NODE_POS[k][1]}%` },
+      { class: `node ${count >= ROUNDS ? "done" : open ? "open" : "locked"}${item === current ? " current" : ""}`, style: `--x:${NODE_POS[k][0]};--y:${NODE_POS[k][1]}` },
       h("span", { class: "medal" }, h("img", { src: thumb(item), alt: "" }), !open && h("i", { class: "lock" }, "🔒")),
       h("span", { class: "node-name" }, count ? figureById(item).name : `${k + 1}. ???`),
       open ? sealRow(count) : h("span", { class: "node-size" }, `${stage.w}×${stage.h}`),
@@ -141,7 +143,7 @@ export function showMap(chapter: number = mapChapter): void {
     h("div", { class: "map-foot" }, h("i", { class: "seal on" }), ` 도장 ${totalSeals()} / ${STAGES.length}  ·  ★ ${totalStars()}`),
   );
   show(screen);
-  requestAnimationFrame(() => (focus ?? path.lastElementChild)?.scrollIntoView({ block: "center" }));
+  requestAnimationFrame(() => (focus ?? path.lastElementChild)?.scrollIntoView({ block: "center", inline: "center" }));
 }
 
 function startSolo(index: number): void {

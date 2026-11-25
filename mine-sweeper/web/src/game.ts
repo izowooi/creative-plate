@@ -343,7 +343,7 @@ export class GameView {
   private fit(): void {
     const { w, h: rows } = this.stage;
     const box = this.wrap.getBoundingClientRect();
-    const cell = Math.floor(Math.max(18, Math.min((box.width - 8) / w, (box.height - 8) / rows, 58)));
+    const cell = Math.floor(Math.max(14, Math.min((box.width - 18) / w, (box.height - 18) / rows, 58)));
     this.board.style.setProperty("--cell", `${cell}px`);
   }
 
@@ -484,6 +484,7 @@ export class GameView {
     const won = this.status === "won";
     const outcome: Outcome = { won, stars: won ? this.stars() : 0, ms: this.baseMs };
     this.el.classList.add("ended");
+    requestAnimationFrame(() => this.fit());
     for (const cell of this.cells) delete cell.dataset.g;
     this.legend.classList.remove("show");
     this.freshSeal = won && !instant && !!this.stage.item && !save.records[this.stage.id];
@@ -554,6 +555,10 @@ export class GameView {
     }
     sheet.append(h("div", { class: "actions" }, ...this.opts.resultActions(outcome)));
     this.el.append(sheet);
-    requestAnimationFrame(() => sheet.classList.add("in"));
+    requestAnimationFrame(() => {
+      sheet.classList.add("in");
+      // 가로 화면에서는 결과 창이 옆에 서면서 판이 놓일 자리가 줄어든다
+      this.fit();
+    });
   }
 }

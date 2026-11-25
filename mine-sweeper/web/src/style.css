@@ -70,9 +70,10 @@ button:disabled { opacity: .5; }
 .tab.on { background: linear-gradient(#ffdc6b, #ffb533); box-shadow: 0 3px 0 #d98a1e; }
 .map-scroll { flex: 1; overflow-y: auto; }
 .map-inner { position: relative; width: 100%; min-height: 100%; aspect-ratio: 2 / 3.3; background: url(/art/map.webp) center / cover; }
+.map-inner polyline.wide { display: none; }
 .map-inner svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .map-inner polyline { fill: none; stroke: #fff7e6; stroke-width: 1.3; stroke-dasharray: .4 2.6; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-width: 5px; stroke-dasharray: 2 13; filter: drop-shadow(0 2px 2px rgba(60, 80, 60, .5)); }
-.node { position: absolute; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 3px; width: 104px; }
+.node { left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); position: absolute; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 3px; width: 104px; }
 .medal { width: 78px; height: 78px; border-radius: 50%; overflow: hidden; border: 4px solid #fff; box-shadow: 0 6px 0 rgba(60, 90, 70, .35), 0 12px 20px rgba(60, 90, 70, .3); position: relative; background: var(--sky-2); display: block; }
 .medal img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; display: block; }
 .node.done .medal { border-color: var(--gold); }
@@ -292,6 +293,58 @@ cite { display: block; font-size: 12px; opacity: .65; margin-top: 5px; font-styl
 .help li i { width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(145deg, #8be8d4, #4fcdb6); display: grid; place-items: center; font-style: normal; font-size: 22px; font-family: var(--head); color: #2f6fe4; box-shadow: inset 0 3px 0 rgba(255, 255, 255, .5), inset 0 -4px 0 rgba(0, 80, 70, .2); }
 .help li b { font-family: var(--head); font-weight: 400; display: block; font-size: 16px; }
 .help li span { font-size: 13.5px; line-height: 1.45; opacity: .85; word-break: keep-all; }
+
+/* ── 가로 화면: 화면을 넓게 쓰고, 판 옆에 조작부를 둔다 ── */
+@media (orientation: landscape) {
+  #app { max-width: min(1180px, 100%); padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left); }
+
+  .title { display: grid; grid-template-columns: 1.1fr minmax(260px, .9fr); grid-template-rows: auto 1fr; column-gap: 24px; align-items: center; padding-bottom: max(14px, env(safe-area-inset-bottom)); background: linear-gradient(90deg, rgba(255, 246, 220, 0) 38%, rgba(255, 246, 220, .93) 62%), url(/art/title.webp) left center / 62% auto no-repeat, var(--cream); }
+  .title .toggles { grid-column: 2; justify-self: end; }
+  .title .logo { grid-column: 1; grid-row: 1 / 3; margin: 0; align-self: center; }
+  .title .logo h1 { font-size: clamp(40px, 17vh, 92px); -webkit-text-stroke-width: clamp(7px, 2.2vh, 12px); margin: 8px 0 4px; }
+  .title .logo p { margin-top: 10px; font-size: 14px; }
+  .title .fan { display: none; }
+  .title .menu { grid-column: 2; grid-row: 2; margin: 0; align-self: center; gap: 10px; }
+  .title .menu .btn { padding-block: clamp(8px, 2.6vh, 14px); }
+
+  .map { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto 1fr auto; }
+  .map .tabs { align-self: center; padding: max(8px, env(safe-area-inset-top)) 12px 6px 0; max-width: 520px; justify-self: end; width: 100%; }
+  .map-scroll { grid-column: 1 / 3; overflow: auto hidden; min-height: 0; }
+  .map-inner { width: auto; height: 100%; min-height: 0; min-width: 100%; aspect-ratio: 3.3 / 2; }
+  .map-inner polyline.tall { display: none; }
+  .map-inner polyline.wide { display: inline; }
+  .node { left: calc((100 - var(--y)) * 1%); top: calc(var(--x) * 1% - 4%); gap: 2px; }
+  .medal { width: clamp(46px, 15vh, 78px); height: clamp(46px, 15vh, 78px); }
+  .node-name { font-size: 13px; }
+  .map-foot { grid-column: 1 / 3; padding-block: 5px max(5px, env(safe-area-inset-bottom)); }
+
+  .game { display: grid; grid-template-columns: clamp(176px, 25%, 300px) 1fr clamp(176px, 25%, 300px); grid-template-rows: auto auto 1fr auto; }
+  .game-head { grid-column: 1; grid-row: 1; flex-wrap: wrap; row-gap: 8px; }
+  .game-title { flex-basis: calc(100% - 100px); }
+  .riddle { white-space: normal; }
+  .stats { grid-column: 1; grid-row: 2; justify-content: flex-start; flex-wrap: wrap; padding-top: 8px; }
+  .players { grid-column: 1; grid-row: 3; align-content: flex-start; justify-content: flex-start; }
+  .player { max-width: 100%; }
+  .board-wrap { grid-column: 2; grid-row: 1 / 5; padding: 10px 4px; }
+  .legend { grid-column: 3; grid-row: 3; align-self: end; padding: 0 8px 6px; }
+  .game-foot { grid-column: 3; grid-row: 4; flex-direction: column; padding-bottom: max(14px, env(safe-area-inset-bottom)); }
+  /* 끝나면 결과 창이 오른쪽에 서고, 그림은 남은 왼쪽 가운데로 온다 */
+  .game.ended { grid-template-columns: 0 1fr min(48%, 440px); }
+  .game.ended .game-head, .game.ended .stats, .game.ended .players { display: none; }
+  .sheet { left: auto; top: 0; width: min(48%, 440px); max-height: none; border-radius: 26px 0 0 26px; padding-top: max(14px, env(safe-area-inset-top)); transform: translateX(105%); box-shadow: -10px 0 30px rgba(70, 110, 140, .35); }
+  .sheet.folded { transform: none; }
+  .peek { display: none; }
+
+  .cards { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+  .coop-entry .panel, .lobby .panel { width: min(560px, calc(100% - 32px)); margin-inline: auto; }
+  .lobby-foot { width: min(560px, 100%); margin-inline: auto; }
+  .detail { width: min(820px, 100%); display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .detail > img { height: 100%; aspect-ratio: auto; object-position: center; border-radius: 16px 0 0 16px; min-height: 0; }
+  .detail-body { overflow-y: auto; max-height: 94dvh; }
+  .help ul { grid-template-columns: 1fr 1fr; }
+  .help { width: min(720px, 100%); }
+  .toast { bottom: 24px; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0ms !important; transition-duration: .01ms !important; }
