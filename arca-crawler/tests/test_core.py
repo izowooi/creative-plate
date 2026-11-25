@@ -75,8 +75,9 @@ def test_recommend_parse_drops_unknown_ids_and_sorts():
 
 
 class _FakeRequest:
-    def __init__(self, headers):
+    def __init__(self, headers, client="127.0.0.1"):
         self.headers = headers
+        self.client_address = (client, 0)
 
 
 def test_web_email_gate(monkeypatch):
@@ -95,6 +96,9 @@ def test_web_email_gate(monkeypatch):
     monkeypatch.setattr(web, "ALLOWED_EMAIL", "")
     assert not check(_FakeRequest(via_tunnel))
     assert check(_FakeRequest({}))
+    # 내부망의 직접 접속은 받고, 터널을 거치지 않은 공인 IP는 막는다
+    assert check(_FakeRequest({}, client="192.168.50.20"))
+    assert not check(_FakeRequest({}, client="8.8.8.8"))
 
 
 def test_login_expiry_message_thresholds():

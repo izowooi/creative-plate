@@ -167,7 +167,7 @@ def main() -> int:
     p.set_defaults(func=cmd_session_import)
 
     p = sub.add_parser("serve", help="카탈로그 웹 서버")
-    p.add_argument("--host", default="127.0.0.1")
+    p.add_argument("--host", default=config.WEB_HOST)
     p.add_argument("--port", type=int, default=config.WEB_PORT)
     p.set_defaults(func=cmd_serve)
 

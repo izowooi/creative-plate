@@ -33,6 +33,8 @@ ARCA_CATEGORIES = [c for c in _setting("arca_categories", "ARCA_CATEGORIES", "�
 # 카드 올리기 대상 RisuAI(Node 서버) 주소와 카탈로그 서버 포트
 RISU_URL = _setting("risu_url", "RISU_URL", "http://127.0.0.1:6001").rstrip("/")
 WEB_PORT = int(_setting("web_port", "ARCA_WEB_PORT", "5120"))
+# 기본은 이 머신에서만 접속. 내부망에서도 열려면 0.0.0.0으로 둔다(외부 공개는 계속 Tunnel + Access가 맡는다).
+WEB_HOST = _setting("web_host", "ARCA_WEB_HOST", "127.0.0.1")
 # 알림에 넣을 카탈로그 공개 주소(Cloudflare Tunnel 호스트)
 PUBLIC_URL = _setting("public_url", "ARCA_PUBLIC_URL", "").rstrip("/")
 # Cloudflare Access를 통과한 요청 중 이 이메일만 허용한다(비우면 검사하지 않음)

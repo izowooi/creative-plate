@@ -71,7 +71,7 @@ uv run arca-crawler serve        # http://127.0.0.1:5120
 
 - 보관한 카드 전체를 날짜별로 보여주고, 상세에서 내장 에셋 전부와 arca 홍보글(본문·이미지)을 설치 없이 볼 수 있다.
 - 이번 주 추천, 즐겨찾기(☆), "Risu에 올리기"를 제공한다.
-- `127.0.0.1`에만 붙는다. 외부 공개는 Cloudflare Tunnel + Access가 맡는다.
+- 기본은 `127.0.0.1`에만 붙는다. `settings.json`의 `web_host`를 `0.0.0.0`으로 두면 내부망에서도 열린다(.173은 `http://192.168.50.173:5120`). 터널을 거치지 않은 요청은 사설 IP에서 온 것만 받고 로그인은 없다. 외부 공개는 Cloudflare Tunnel + Access가 맡는다.
 - 터널을 거쳐 온 요청은 `settings.json`의 `web_allowed_email`과 Access가 붙인 이메일이 일치할 때만 받는다. 값이 비어 있으면 외부 요청은 전부 403이다.
 
 ## RisuAI에 올리기
@@ -104,7 +104,7 @@ uv run arca-crawler notify-test
 | 코드 | `/Volumes/sn850x/git/creative-plate/arca-crawler` |
 | 데이터 | `/Volumes/sn850x/arca-crawler-data` (Git 밖) |
 | 머신 설정 | 데이터 폴더의 `settings.json` (`ai_command`, `risu_url`, `public_url`, `web_allowed_email`) |
-| 카탈로그 | PM2 `arca-catalog`, `127.0.0.1:5120` |
+| 카탈로그 | PM2 `arca-catalog`, 내부망 `http://192.168.50.173:5120`, 외부는 터널 호스트 |
 | 스케줄러 | PM2 `arca-scheduler`: 매일 07:30 수집, 월요일 08:30 추천(시각을 놓치면 켜진 뒤 따라잡는다) |
 | 로그 | `pm2 logs arca-scheduler`, `pm2 logs arca-catalog` |
 

@@ -3,6 +3,7 @@
 127.0.0.1에만 붙이고 외부 공개는 Cloudflare Tunnel + Access가 맡는다.
 """
 
+import ipaddress
 import json
 import mimetypes
 import re
@@ -22,6 +23,14 @@ IMAGE_SUFFIXES = (".webp", ".png", ".jpg", ".jpeg", ".gif")
 ALLOWED_EMAIL = config.WEB_ALLOWED_EMAIL
 
 _asset_index: dict[str, tuple[float, list[str]]] = {}
+
+
+def is_local_address(address: str) -> bool:
+    try:
+        ip = ipaddress.ip_address(address)
+    except ValueError:
+        return False
+    return ip.is_loopback or ip.is_private
 
 
 def card_file(row) -> Path | None:
@@ -174,7 +183,8 @@ class Handler(BaseHTTPRequestHandler):
     def _authorized(self) -> bool:
         # 터널을 거친 요청에는 cloudflared가 Cf-Ray를 붙인다. 없으면 같은 머신에서 온 직접 요청(Risu 올리기 등)이다.
         if "Cf-Ray" not in self.headers and "Cf-Connecting-Ip" not in self.headers:
-            return True
+            # 터널을 거치지 않은 요청은 이 머신이나 내부망(사설 IP)에서 온 것만 받는다.
+            return is_local_address(self.client_address[0])
         # 외부에서 온 요청은 허용 이메일이 설정돼 있고 Access가 붙여 준 이메일과 일치할 때만 받는다.
         # Access 설정을 빠뜨린 채 터널에 연결해도 열리지 않게 하기 위한 두 번째 잠금이다.
         if not ALLOWED_EMAIL:
@@ -301,7 +311,7 @@ def _sniff_image(path: Path) -> str:
     return "image/jpeg"
 
 
-def serve(host: str = "127.0.0.1", port: int = config.WEB_PORT) -> None:
+def serve(host: str = config.WEB_HOST, port: int = config.WEB_PORT) -> None:
     config.ensure_dirs()
     db.connect().close()
     server = ThreadingHTTPServer((host, port), Handler)
