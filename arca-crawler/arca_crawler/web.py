@@ -172,11 +172,13 @@ class Handler(BaseHTTPRequestHandler):
         self._json({"error": HTTPStatus(code).phrase}, code)
 
     def _authorized(self) -> bool:
-        if not ALLOWED_EMAIL:
-            return True
         # 터널을 거친 요청에는 cloudflared가 Cf-Ray를 붙인다. 없으면 같은 머신에서 온 직접 요청(Risu 올리기 등)이다.
         if "Cf-Ray" not in self.headers and "Cf-Connecting-Ip" not in self.headers:
             return True
+        # 외부에서 온 요청은 허용 이메일이 설정돼 있고 Access가 붙여 준 이메일과 일치할 때만 받는다.
+        # Access 설정을 빠뜨린 채 터널에 연결해도 열리지 않게 하기 위한 두 번째 잠금이다.
+        if not ALLOWED_EMAIL:
+            return False
         return self.headers.get("Cf-Access-Authenticated-User-Email", "").strip().lower() == ALLOWED_EMAIL
 
     def _file(self, path: Path) -> None:

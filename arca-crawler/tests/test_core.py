@@ -91,3 +91,7 @@ def test_web_email_gate(monkeypatch):
     assert not check(_FakeRequest({"Cf-Ray": "abc"}))
     # 같은 머신의 직접 요청(Risu 올리기)은 통과
     assert check(_FakeRequest({}))
+    # 허용 이메일을 설정하지 않았으면 터널 요청은 전부 막는다
+    monkeypatch.setattr(web, "ALLOWED_EMAIL", "")
+    assert not check(_FakeRequest(via_tunnel))
+    assert check(_FakeRequest({}))

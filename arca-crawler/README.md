@@ -61,20 +61,84 @@ open data/reports/index.html
 | `ARCA_CATEGORIES` | `감정봇` | 수집할 말머리의 `category` 값(쉼표 구분). `에셋·모듈봇` 탭의 실제 값이 `감정봇`이다 |
 | `ARCA_AI_CMD` | `claude -p` | 표준입력으로 프롬프트를 받는 AI CLI |
 
-## 다른 머신(.173)으로 옮길 때
+같은 값들을 데이터 폴더의 `settings.json`에 적어도 된다(환경변수가 우선).
 
-1. 저장소를 받고 `uv sync`. Google Chrome이 설치돼 있어야 한다.
-2. `ARCA_CRAWLER_DATA`를 외장하드 경로로 지정한다.
-3. 로그인은 둘 중 하나로 한다.
-   - 화면 공유로 접속해 `uv run arca-crawler login`.
-   - 또는 이미 로그인된 머신에서 쿠키만 옮긴다(프로필 폴더 자체는 키체인 암호화 때문에 복사해도 쓸 수 없다).
-     ```bash
-     uv run arca-crawler session-export /tmp/arca-session.json
-     scp /tmp/arca-session.json user@host:/tmp/ && rm /tmp/arca-session.json
-     ssh user@host 'cd <repo>/arca-crawler && uv run arca-crawler session-import /tmp/arca-session.json; rm /tmp/arca-session.json'
-     ```
-     `session-import`도 Chrome 창을 띄우므로 GUI 세션에서 실행해야 한다.
-4. 매일 한 번 `collect`, 매주 한 번 `recommend`를 건다. 창을 띄우는 Chrome이 필요하므로 **로그인된 GUI 세션**에서 실행해야 한다(launchd LaunchAgent, 또는 해당 사용자 세션으로 붙는 Jenkins agent).
+## 카탈로그 웹
+
+```bash
+uv run arca-crawler serve        # http://127.0.0.1:5120
+```
+
+- 보관한 카드 전체를 날짜별로 보여주고, 상세에서 내장 에셋 전부와 arca 홍보글(본문·이미지)을 설치 없이 볼 수 있다.
+- 이번 주 추천, 즐겨찾기(☆), "Risu에 올리기"를 제공한다.
+- `127.0.0.1`에만 붙는다. 외부 공개는 Cloudflare Tunnel + Access가 맡는다.
+- 터널을 거쳐 온 요청은 `settings.json`의 `web_allowed_email`과 Access가 붙인 이메일이 일치할 때만 받는다. 값이 비어 있으면 외부 요청은 전부 403이다.
+
+## RisuAI에 올리기
+
+RisuAI의 `#import=<URL>` 진입점으로 카탈로그 서버의 원본 파일을 가져오게 한다. Risu 저장 파일을 직접 고치지 않는다.
+
+```bash
+uv run arca-crawler risu-login               # 최초 1회: 뜨는 창에서 Risu 비밀번호를 직접 입력
+uv run arca-crawler risu-upload --favorites  # 아직 안 올린 즐겨찾기를 모두 올린다
+```
+
+- 웹의 "Risu에 올리기" 버튼도 같은 동작을 한다.
+- charx·png만 가능하다. 같은 카드를 두 번 올리지 않도록 올린 카드는 기록한다.
+- 올리는 동안 다른 브라우저에서 Risu를 열어 두었다면 올린 뒤 새로고침한다. Risu는 열려 있는 탭이 가진 상태로 저장을 덮어쓸 수 있다.
+
+## Slack 알림
+
+Incoming Webhook 주소를 데이터 폴더의 `slack-webhook-url` 파일(권한 600)에 넣는다. Git에 넣지 않는다.
+
+```bash
+uv run arca-crawler notify-test
+```
+
+보내는 알림: arca 로그인 만료 2일 이내(매일 수집 때 확인), 수집 실패, 주간 추천 결과.
+
+## .173 운영
+
+| 항목 | 값 |
+| --- | --- |
+| 코드 | `/Volumes/sn850x/git/creative-plate/arca-crawler` |
+| 데이터 | `/Volumes/sn850x/arca-crawler-data` (Git 밖) |
+| 머신 설정 | 데이터 폴더의 `settings.json` (`ai_command`, `risu_url`, `public_url`, `web_allowed_email`) |
+| 카탈로그 | PM2 `arca-catalog`, `127.0.0.1:5120` |
+| 일일 수집 | launchd `dev.arca-crawler.daily`, 매일 07:30 |
+| 주간 추천 | launchd `dev.arca-crawler.weekly`, 월요일 08:30 |
+| 로그 | `~/Library/Logs/arca-crawler-daily.log`, `arca-crawler-weekly.log` |
+
+설치·업데이트:
+
+```bash
+cd /Volumes/sn850x/git/creative-plate && git pull --ff-only
+cd arca-crawler && ~/.local/bin/uv sync
+pm2 startOrRestart deploy/ecosystem.config.cjs && pm2 save
+APP="$HOME/Library/Application Support/arca-crawler"; mkdir -p "$APP" && cp deploy/run-job.sh "$APP/"
+for j in daily weekly; do
+  sed "s#__HOME__#$HOME#g" deploy/dev.arca-crawler.$j.plist > ~/Library/LaunchAgents/dev.arca-crawler.$j.plist
+  launchctl bootout gui/$(id -u)/dev.arca-crawler.$j 2>/dev/null
+  launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/dev.arca-crawler.$j.plist
+done
+```
+
+- ssh 세션에서는 키체인을 읽지 못해 `git pull`(GitHub 자격)과 `claude` CLI가 동작하지 않는다. 화면의 터미널에서 pull하거나 다른 머신에서 `git bundle`로 넘긴다. 추천 AI는 그래서 `codex exec`를 쓴다.
+- .173은 공인 IP가 달라 arca 접속 때 Cloudflare 대기 화면이 몇 초 뜬다. 창을 띄운 Chrome이 자동으로 통과한다.
+- arca 로그인 갱신은 화면에서 `arca-crawler login`을 하거나, 다른 머신에서 쿠키를 옮긴다(프로필 폴더 자체는 키체인 암호화 때문에 복사해도 쓸 수 없다).
+  ```bash
+  uv run arca-crawler session-export /tmp/arca-session.json            # 로그인된 머신
+  scp /tmp/arca-session.json izowooi@192.168.50.173:/tmp/ && rm /tmp/arca-session.json
+  ssh izowooi@192.168.50.173 'cd /Volumes/sn850x/git/creative-plate/arca-crawler && ARCA_CRAWLER_DATA=/Volumes/sn850x/arca-crawler-data .venv/bin/python -m arca_crawler.cli session-import /tmp/arca-session.json; rm /tmp/arca-session.json'
+  ```
+
+### Cloudflare Tunnel + Access
+
+터널은 대시보드 관리형이다. **Access 애플리케이션을 먼저 만들고** 그 다음 터널에 호스트를 붙인다.
+
+1. Zero Trust → Access → Applications → Add an application → Self-hosted. 도메인에 쓸 호스트(예: `bots.example.com`)를 넣고, 정책은 Allow · Emails · 본인 이메일 하나만.
+2. Zero Trust → Networks → Tunnels → 사용 중인 터널 → Public Hostname → Add. 같은 호스트, Service는 `HTTP` `localhost:5120`.
+3. 데이터 폴더 `settings.json`의 `web_allowed_email`(Access에 쓴 이메일)과 `public_url`을 채우고 `pm2 restart arca-catalog`.
 
 ## 데이터와 커밋
 
@@ -84,4 +148,4 @@ open data/reports/index.html
 
 - 로그인을 유지하는 쿠키는 `arca.at`(발급 후 7일)이다. 하루짜리 `arca.session2`는 지워도 로그인이 유지된다(2026-11-25 실험). `arca.at`가 사용 중에 자동 연장되는지는 확인되지 않았다. `collect`가 매번 남은 일수를 출력하고 2일 미만이면 경고한다.
 - Realm이 아닌 곳(다른 파일 호스트)에 올린 카드는 받지 않고 리포트의 "Realm 링크를 찾지 못한 arca 글"에 남긴다.
-- 추천 카드를 RisuAI에 자동으로 넣는 단계는 아직 없다.
+- RisuAI 올리기는 임시 RisuAI 인스턴스(2026.10.295)에서 검증했다. RisuAI가 `#import=` 진입점을 바꾸면 동작하지 않는다.
