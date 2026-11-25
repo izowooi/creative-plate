@@ -105,9 +105,8 @@ uv run arca-crawler notify-test
 | 데이터 | `/Volumes/sn850x/arca-crawler-data` (Git 밖) |
 | 머신 설정 | 데이터 폴더의 `settings.json` (`ai_command`, `risu_url`, `public_url`, `web_allowed_email`) |
 | 카탈로그 | PM2 `arca-catalog`, `127.0.0.1:5120` |
-| 일일 수집 | launchd `dev.arca-crawler.daily`, 매일 07:30 |
-| 주간 추천 | launchd `dev.arca-crawler.weekly`, 월요일 08:30 |
-| 로그 | `~/Library/Logs/arca-crawler-daily.log`, `arca-crawler-weekly.log` |
+| 스케줄러 | PM2 `arca-scheduler`: 매일 07:30 수집, 월요일 08:30 추천(시각을 놓치면 켜진 뒤 따라잡는다) |
+| 로그 | `pm2 logs arca-scheduler`, `pm2 logs arca-catalog` |
 
 설치·업데이트:
 
@@ -115,14 +114,9 @@ uv run arca-crawler notify-test
 cd /Volumes/sn850x/git/creative-plate && git pull --ff-only
 cd arca-crawler && ~/.local/bin/uv sync
 pm2 startOrRestart deploy/ecosystem.config.cjs && pm2 save
-APP="$HOME/Library/Application Support/arca-crawler"; mkdir -p "$APP" && cp deploy/run-job.sh "$APP/"
-for j in daily weekly; do
-  sed "s#__HOME__#$HOME#g" deploy/dev.arca-crawler.$j.plist > ~/Library/LaunchAgents/dev.arca-crawler.$j.plist
-  launchctl bootout gui/$(id -u)/dev.arca-crawler.$j 2>/dev/null
-  launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/dev.arca-crawler.$j.plist
-done
 ```
 
+- 수집을 launchd로 돌리면 외장 볼륨 접근 제한에 걸려 시작 단계에서 멈춘다. 그래서 스케줄도 PM2 아래에서 돌린다.
 - ssh 세션에서는 키체인을 읽지 못해 `git pull`(GitHub 자격)과 `claude` CLI가 동작하지 않는다. 화면의 터미널에서 pull하거나 다른 머신에서 `git bundle`로 넘긴다. 추천 AI는 그래서 `codex exec`를 쓴다.
 - .173은 공인 IP가 달라 arca 접속 때 Cloudflare 대기 화면이 몇 초 뜬다. 창을 띄운 Chrome이 자동으로 통과한다.
 - arca 로그인 갱신은 화면에서 `arca-crawler login`을 하거나, 다른 머신에서 쿠키를 옮긴다(프로필 폴더 자체는 키체인 암호화 때문에 복사해도 쓸 수 없다).

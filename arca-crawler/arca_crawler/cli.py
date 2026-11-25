@@ -91,6 +91,13 @@ def cmd_notify_test(args) -> int:
     return 0 if ok else 1
 
 
+def cmd_schedule(args) -> int:
+    from . import scheduler
+
+    scheduler.run_forever()
+    return 0
+
+
 def cmd_status(args) -> int:
     conn = db.connect()
     q = lambda sql: conn.execute(sql).fetchone()[0]
@@ -174,6 +181,9 @@ def main() -> int:
     p = sub.add_parser("notify-test", help="Slack 알림 테스트")
     p.add_argument("--expiry", action="store_true", help="로그인 만료 알림 문구로 보낸다")
     p.set_defaults(func=cmd_notify_test)
+
+    p = sub.add_parser("schedule", help="매일 수집·주간 추천을 정해진 시각에 실행하는 상시 스케줄러")
+    p.set_defaults(func=cmd_schedule)
 
     p = sub.add_parser("status", help="수집 현황")
     p.set_defaults(func=cmd_status)

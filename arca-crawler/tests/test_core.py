@@ -108,3 +108,19 @@ def test_login_expiry_message_thresholds():
     assert "1.5일 남음" in login_expiry_message(now + 1.5 * day, now)
     assert "0.9일 남음" in login_expiry_message(now + 0.9 * day, now)
     assert "이미 만료" in login_expiry_message(now - day, now)
+
+
+def test_scheduler_due_jobs():
+    from datetime import datetime
+
+    from arca_crawler.scheduler import due_jobs
+
+    wed = "2026-11-25"  # 수요일, 그 주 월요일은 11-23
+    assert due_jobs(datetime(2026, 11, 25, 7, 29), None, "2026-11-23") == []
+    assert due_jobs(datetime(2026, 11, 25, 7, 30), None, "2026-11-23") == ["daily"]
+    assert due_jobs(datetime(2026, 11, 25, 23, 0), wed, "2026-11-23") == []
+    # 머신이 꺼져 있다가 늦게 켜져도 그날 수집과 그 주 추천을 따라잡는다
+    assert due_jobs(datetime(2026, 11, 25, 23, 0), "2026-11-24", "2026-11-16") == ["daily", "weekly"]
+    # 월요일 08:30 전에는 주간 추천을 돌리지 않는다
+    assert due_jobs(datetime(2026, 11, 30, 8, 0), "2026-11-30", "2026-11-23") == []
+    assert due_jobs(datetime(2026, 11, 30, 8, 30), "2026-11-30", "2026-11-23") == ["weekly"]
