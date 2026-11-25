@@ -134,11 +134,16 @@ done
 
 ### Cloudflare Tunnel + Access
 
-터널은 대시보드 관리형이다. **Access 애플리케이션을 먼저 만들고** 그 다음 터널에 호스트를 붙인다.
+.173에 로그인된 `cf` CLI(`access:write` 권한)로 설정했다. 터널은 대시보드 관리형(`open`)이고, 다른 서비스와 같은 관례(`<이름>.<도메인>`, Google 로그인, 소유자 이메일만 Allow)를 따른다.
 
-1. Zero Trust → Access → Applications → Add an application → Self-hosted. 도메인에 쓸 호스트(예: `bots.example.com`)를 넣고, 정책은 Allow · Emails · 본인 이메일 하나만.
-2. Zero Trust → Networks → Tunnels → 사용 중인 터널 → Public Hostname → Add. 같은 호스트, Service는 `HTTP` `localhost:5120`.
-3. 데이터 폴더 `settings.json`의 `web_allowed_email`(Access에 쓴 이메일)과 `public_url`을 채우고 `pm2 restart arca-catalog`.
+순서가 중요하다. **Access 애플리케이션을 먼저 만들고** 그 다음 터널과 DNS를 붙인다.
+
+1. `cf zero-trust access applications create --body '{...}'` — self_hosted, 정책은 소유자 이메일 Allow 하나.
+2. `cf tunnels config get <tunnel-id>`로 현재 설정을 받아 ingress의 catch-all 앞에 `http://127.0.0.1:5120` 규칙을 추가한 뒤 `cf tunnels config update`. 이 API는 설정 전체를 교체하므로 기존 규칙을 그대로 실어 보낸다. 변경 전 설정은 `~/Library/Application Support/arca-crawler/tunnel-config-backup-*.json`에 있다.
+3. `cf dns records create --zone <도메인>` — `<tunnel-id>.cfargotunnel.com`을 가리키는 proxied CNAME.
+4. 데이터 폴더 `settings.json`의 `web_allowed_email`과 `public_url`을 채우고 `pm2 restart arca-catalog`.
+
+Home IP bypass 정책은 붙이지 않는다. bypass로 들어온 요청에는 Access 이메일 헤더가 없어 서버가 403으로 막는다.
 
 ## 데이터와 커밋
 
