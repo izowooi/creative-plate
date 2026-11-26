@@ -194,6 +194,8 @@ function showLobby(snap: RoomSnap): void {
     const index = STAGES.findIndex((s) => s.item === item && s.round === round);
     const stage = STAGES[index];
     const open = isUnlocked(index);
+    // 그림이 여든여덟이라 고를 수 있는 것만 보여 준다. 방장이 아니면 지금 걸린 그림만 보인다
+    if (item !== chosen.item && !(isHost && open)) return;
     const pick = h(
       "button",
       { class: `pick${item === chosen.item ? " sel" : ""}${isHost && !open ? " locked" : ""}` },

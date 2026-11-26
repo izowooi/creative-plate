@@ -14,6 +14,7 @@
       p { margin: 4px 0 14px; line-height: 1.6; }
       section { background: rgba(255, 255, 255, .8); border-radius: 20px; padding: 14px; margin-bottom: 16px; box-shadow: 0 4px 0 rgba(120, 150, 170, .25); }
       h2 { font-family: "Jua", sans-serif; font-weight: 400; font-size: 22px; margin: 0 0 10px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+      h3 { font-family: "Jua", sans-serif; font-weight: 400; font-size: 24px; margin: 26px 4px 10px; }
       h2 small { font-family: "Gowun Dodum", sans-serif; font-size: 13px; opacity: .7; }
       .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
       @media (max-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
@@ -33,13 +34,15 @@
   <body>
     <main>
       <h1>위인 초상 고르기</h1>
-      <p>위인마다 후보가 넷입니다. 마음에 드는 그림을 누르면 바로 저장됩니다. 1번이 지금 게임에 들어 있는 그림이에요. 넷 다 마음에 들지 않으면 <b>'넷 다 다시'</b>를 눌러 두세요. 언제든 다시 와서 바꿀 수 있습니다.</p>
+      <p>새로 들어온 위인 64명입니다. 위인마다 후보가 넷입니다. 마음에 드는 그림을 누르면 바로 저장됩니다. 1번이 지금 게임에 들어 있는 그림이에요. 넷 다 마음에 들지 않으면 <b>'넷 다 다시'</b>를 눌러 두세요. 언제든 다시 와서 바꿀 수 있습니다.</p>
       <div id="list"></div>
     </main>
     <div id="bar">불러오는 중…</div>
     <div id="zoom"><img alt="" /></div>
     <script>
-      const PEOPLE = [["sejong", "세종대왕"], ["saimdang", "신사임당"], ["jangyeongsil", "장영실"], ["heojun", "허준"], ["yisunsin", "이순신"], ["yugwansun", "유관순"], ["anjunggeun", "안중근"], ["kimgu", "김구"]];
+      // 장 이름과 그 장의 위인들. 처음 여덟 명(세종대왕 ~ 김구)은 이미 골라서 게임에 반영했다.
+      const GROUPS = [["나라를 연 사람들", [["dangun", "단군왕검"], ["jumong", "주몽"], ["onjo", "온조왕"], ["hyeokgeose", "박혁거세"], ["suro", "김수로왕"], ["daejoyeong", "대조영"], ["wanggeon", "왕건"], ["yiseonggye", "이성계"]]], ["나라를 키운 임금들", [["gwanggaeto", "광개토대왕"], ["jangsu", "장수왕"], ["geunchogo", "근초고왕"], ["jinheung", "진흥왕"], ["seondeok", "선덕여왕"], ["munmu", "문무왕"], ["yeongjo", "영조"], ["jeongjo", "정조"]]], ["나라를 지킨 장군들", [["euljimundeok", "을지문덕"], ["gyebaek", "계백"], ["kimyusin", "김유신"], ["jangbogo", "장보고"], ["seohui", "서희"], ["gangamchan", "강감찬"], ["choeyeong", "최영"], ["gwonyul", "권율"]]], ["깊이 생각한 사람들", [["wonhyo", "원효"], ["choechiwon", "최치원"], ["jeongmongju", "정몽주"], ["yihwang", "이황"], ["yii", "이이"], ["ryuseongryong", "류성룡"], ["jeongyakyong", "정약용"], ["bakjiwon", "박지원"]]], ["하늘과 땅을 살핀 사람들", [["choemuseon", "최무선"], ["munikjeom", "문익점"], ["hongdaeyong", "홍대용"], ["yijema", "이제마"], ["kimjeongho", "김정호"], ["jiseokyeong", "지석영"], ["ujangchun", "우장춘"], ["seokjumyeong", "석주명"]]], ["붓과 가락의 명인들", [["ureuk", "우륵"], ["bakyeon", "박연"], ["angyeon", "안견"], ["jeongseon", "정선"], ["kimhongdo", "김홍도"], ["sinyunbok", "신윤복"], ["kimjeonghui", "김정희"], ["heonanseolheon", "허난설헌"]]], ["독립을 꿈꾼 사람들", [["anchangho", "안창호"], ["yunbonggil", "윤봉길"], ["yibongchang", "이봉창"], ["kimjwajin", "김좌진"], ["hongbeomdo", "홍범도"], ["yihoeyeong", "이회영"], ["namjahyeon", "남자현"], ["yundongju", "윤동주"]]], ["새 길을 연 사람들", [["kimmandeok", "김만덕"], ["jeonbongjun", "전봉준"], ["jusigyeong", "주시경"], ["bangjeonghwan", "방정환"], ["bakeseuteo", "박에스더"], ["gwongiok", "권기옥"], ["sonkijeong", "손기정"], ["jeonhyeongpil", "전형필"]]]];
+      const PEOPLE = GROUPS.flatMap(([, people]) => people);
       const list = document.getElementById("list");
       const bar = document.getElementById("bar");
       const zoom = document.getElementById("zoom");
@@ -47,7 +50,7 @@
       zoom.onclick = () => (zoom.style.display = "none");
 
       function render() {
-        list.replaceChildren(...PEOPLE.map(([id, name]) => {
+        list.replaceChildren(...GROUPS.flatMap(([group, people]) => [Object.assign(document.createElement("h3"), { textContent: group }), ...people.map(([id, name]) => {
           const section = document.createElement("section");
           const title = document.createElement("h2");
           const state = document.createElement("small");
@@ -83,7 +86,7 @@
           }
           section.append(title, grid);
           return section;
-        }));
+        })]));
         const done = PEOPLE.filter(([id]) => picks[id] !== undefined).length;
         bar.dataset.done = `${done} / ${PEOPLE.length}명 선택`;
       }

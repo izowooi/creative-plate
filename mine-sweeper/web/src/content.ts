@@ -1,3 +1,5 @@
+import { MORE_PEOPLE } from "./people";
+
 export interface Figure {
   id: string;
   name: string;
@@ -18,6 +20,14 @@ export const CHAPTERS = [
   { name: "나라를 빛낸 사람들", short: "위인", noun: "초상", icon: "🎓" },
   { name: "천 년을 건너온 보물", short: "국보·보물", noun: "보물", icon: "🏺" },
   { name: "꼭 가 보고 싶은 그곳", short: "명소", noun: "풍경", icon: "⛰️" },
+  { name: "나라를 연 사람들", short: "건국", noun: "초상", icon: "🌅" },
+  { name: "나라를 키운 임금들", short: "임금", noun: "초상", icon: "👑" },
+  { name: "나라를 지킨 장군들", short: "장군", noun: "초상", icon: "🛡️" },
+  { name: "깊이 생각한 사람들", short: "학자", noun: "초상", icon: "📜" },
+  { name: "하늘과 땅을 살핀 사람들", short: "과학", noun: "초상", icon: "🔭" },
+  { name: "붓과 가락의 명인들", short: "예술", noun: "초상", icon: "🎨" },
+  { name: "독립을 꿈꾼 사람들", short: "독립", noun: "초상", icon: "🕊️" },
+  { name: "새 길을 연 사람들", short: "개척", noun: "초상", icon: "🧭" },
 ];
 export const LEAD = "타일 아래 숨은 우리 위인·보물·명소를 찾아 주세요";
 
@@ -312,6 +322,7 @@ export const FIGURES: Figure[] = [
     quote: "독도는 바닷속 화산이 솟아 만들어진 섬으로, 제주도나 울릉도보다 훨씬 먼저 태어났습니다.",
     quoteNote: "알고 있나요?",
   },
+  ...MORE_PEOPLE,
 ];
 
 export const figureById = (id: string): Figure => FIGURES.find((f) => f.id === id)!;
@@ -322,7 +333,8 @@ export const TIPS = [
   "깃발 수가 맞는 숫자를 누르면 남은 칸이 한꺼번에 열려요.",
   "쉬운 임무에서는 '길잡이'를 켜면 안전한 칸이 파랗게 보여요.",
   "목숨을 잃지 않고 길잡이 없이 끝내면 금빛 액자를 받아요.",
-  "위인·보물·명소, 세 가지 도감을 모두 채워 보세요.",
+  "위인 72명과 보물·명소, 도감을 모두 채워 보세요.",
+  "실루엣과 수수께끼만 보고 맞히는 '그림 퀴즈'를 풀어 보세요.",
   "친구와 함께라면 '함께하기'에서 방을 만들어 보세요.",
 ];
 

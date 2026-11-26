@@ -30,6 +30,9 @@ def main() -> None:
             continue
         source = os.path.join(ROOT, "art", "raw", "candidates", f"{name}_{number}.png")
         target = os.path.join(ROOT, "art", "raw", f"{name}.png")
+        if not os.path.exists(source):
+            print(f"후보 그림 없음: {name} {number}")
+            continue
         if open(source, "rb").read() == open(target, "rb").read():
             continue
         shutil.copy(source, target)

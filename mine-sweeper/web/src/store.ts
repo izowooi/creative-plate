@@ -24,6 +24,8 @@ interface Save {
   daily: Daily;
   /** 자유 판 난이도별 최고 기록(ms) */
   free: { [preset: string]: number };
+  /** 그림 퀴즈 최고 점수 */
+  quizBest: number;
   sound: boolean;
   music: boolean;
   guide: boolean;
@@ -48,6 +50,7 @@ function load(): Save {
     records,
     daily: raw.daily ?? { last: "", streak: 0, best: 0, total: 0 },
     free: raw.free ?? {},
+    quizBest: raw.quizBest ?? 0,
     sound: raw.sound ?? true,
     music: raw.music ?? true,
     guide: raw.guide ?? false,

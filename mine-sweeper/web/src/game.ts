@@ -102,11 +102,11 @@ export function sealRow(count: number, fresh = -1): HTMLElement {
   return h("div", { class: "seals" }, ...Array.from({ length: ROUNDS }, (_, k) => h("i", { class: k < count ? (k === fresh ? "seal on fresh" : "seal on") : "seal" })));
 }
 
-/** 결과 창과 도감에 함께 쓰는 이야기 묶음. 도장을 모을수록 이야기가 이어진다. 위인은 남긴 말, 보물·명소는 토막 지식으로 끝난다. */
+/** 결과 창과 도감에 함께 쓰는 이야기 묶음. 도장을 모을수록 이야기가 이어진다. 남긴 말이 전하는 위인은 그 말로, 나머지는 토막 지식으로 끝난다. */
 export function storyBlock(figure: Figure, chapter: number, count: number): HTMLElement[] {
   const out = [h("p", { class: "summary" }, figure.summary)];
   if (count >= 2) out.push(h("ul", { class: "feats" }, ...figure.feats.map((f) => h("li", {}, f))));
-  if (count >= ROUNDS) out.push(chapter === 0 ? h("blockquote", {}, `“${figure.quote}”`, h("cite", {}, figure.quoteNote)) : h("blockquote", { class: "fact" }, h("b", {}, `💡 ${figure.quoteNote}`), figure.quote));
+  if (count >= ROUNDS) out.push(figure.quoteNote !== "알고 있나요?" ? h("blockquote", {}, `“${figure.quote}”`, h("cite", {}, figure.quoteNote)) : h("blockquote", { class: "fact" }, h("b", {}, `💡 ${figure.quoteNote}`), figure.quote));
   else out.push(h("p", { class: "more" }, `🔒 도장을 ${count === 1 ? "하나 더" : "마저"} 모으면 이야기가 이어져요 (${count}/${ROUNDS})`));
   return out;
 }

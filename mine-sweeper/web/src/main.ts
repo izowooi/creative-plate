@@ -1,7 +1,7 @@
 import "./style.css";
 import { CHAPTER_ITEMS, ROUNDS, STAGES, type Stage } from "../../engine/stages";
 import { sfx, syncMusic } from "./audio";
-import { CHAPTERS, LEAD, TIPS, figureById } from "./content";
+import { CHAPTERS, FIGURES, LEAD, TIPS, figureById } from "./content";
 import { openCoop } from "./coop";
 import { button, h, toast } from "./dom";
 import { mountFx } from "./fx";
@@ -13,6 +13,18 @@ let leave: (() => void) | null = null;
 let mapChapter = 0;
 const ITEM_COUNT = CHAPTER_ITEMS.flat().length;
 const DAILY_NEEDS = 3;
+const QUIZ_LENGTH = 10;
+/** 찾은 그림 수에 따라 붙는 칭호 */
+const RANKS: [number, string][] = [
+  [0, "새내기 길손"],
+  [4, "꼬마 탐험가"],
+  [12, "그림 사냥꾼"],
+  [24, "역사 길잡이"],
+  [44, "문화 지킴이"],
+  [66, "겨레의 이야기꾼"],
+  [88, "우리 문화 박사"],
+];
+const rank = (): string => [...RANKS].reverse().find(([need]) => foundItems().length >= need)![1];
 
 /** 화면을 바꾼다. cleanup 은 이 화면을 떠날 때 한 번 불린다. */
 export function show(screen: HTMLElement, cleanup: (() => void) | null = null): void {
@@ -54,22 +66,23 @@ function soundToggles(): HTMLElement {
 }
 
 export function showTitle(): void {
-  // 장마다 한 장씩: 가장 최근에 되찾은 그림, 없으면 첫 그림의 실루엣
-  const fan = h("div", { class: "fan" }, ...CHAPTER_ITEMS.map((items) => h("img", { src: thumb([...items].reverse().find((item) => seals(item)) ?? items[0]), alt: "" })));
+  // 앞의 세 장에서 한 장씩: 가장 최근에 되찾은 그림, 없으면 첫 그림의 실루엣
+  const fan = h("div", { class: "fan" }, ...CHAPTER_ITEMS.slice(0, 3).map((items) => h("img", { src: thumb([...items].reverse().find((item) => seals(item)) ?? items[0]), alt: "" })));
   const streak = dailyStreak();
   const daily = button(dailyDone() ? `📅 오늘의 판 ✓${streak > 1 ? ` 🔥${streak}` : ""}` : totalSeals() < DAILY_NEEDS ? "📅 오늘의 판 🔒" : `📅 오늘의 판${streak ? ` 🔥${streak}` : ""}`, dailyDone() ? "btn done" : "btn", tap(startDaily));
   const screen = h(
     "section",
     { class: "screen title" },
     soundToggles(),
-    h("div", { class: "logo" }, h("small", {}, "K-지뢰찾기"), h("h1", {}, "위인을", h("br"), "찾아라!"), h("p", {}, LEAD)),
+    h("div", { class: "logo" }, h("small", {}, "K-지뢰찾기"), h("h1", {}, "위인을", h("br"), "찾아라!"), h("p", {}, LEAD), h("span", { class: "rank" }, `🏅 ${rank()}`)),
     fan,
     h(
       "nav",
       { class: "menu" },
       button(totalSeals() ? "이어서 하기" : "모험 시작", "btn primary", tap(() => showMap())),
       h("div", { class: "menu-row" }, daily, button("🎲 자유 판", "btn", tap(showFree))),
-      h("div", { class: "menu-row" }, button("👥 함께하기", "btn", tap(() => openCoop(null))), button(`📖 도감 ${foundItems().length}/${ITEM_COUNT}`, "btn", tap(showCollection))),
+      h("div", { class: "menu-row" }, button("❓ 그림 퀴즈", "btn", tap(startQuiz)), button("👥 함께하기", "btn", tap(() => openCoop(null)))),
+      button(`📖 도감 ${foundItems().length}/${ITEM_COUNT}`, "btn slim", tap(showCollection)),
     ),
   );
   show(screen);
@@ -127,6 +140,7 @@ export function showMap(chapter: number = mapChapter): void {
     { class: "tabs" },
     ...CHAPTERS.map((c, k) => button(`${c.icon} ${c.short} ${CHAPTER_ITEMS[k].filter((item) => seals(item)).length}/${CHAPTER_ITEMS[k].length}`, k === chapter ? "tab on" : "tab", tap(() => showMap(k)))),
   );
+  requestAnimationFrame(() => tabs.children[chapter].scrollIntoView({ block: "nearest", inline: "center" }));
   const scroller = h("div", { class: "map-scroll" }, path);
   const screen = h(
     "section",
@@ -250,6 +264,64 @@ function startFree(preset: (typeof FREE)[number]): void {
   show(view.el, () => view.destroy());
 }
 
+/** 그림 퀴즈: 실루엣과 수수께끼를 보고 이름을 맞힌다. 아직 못 찾은 그림도 나오지만 맞혀도 실루엣은 그대로다. */
+function startQuiz(): void {
+  const shuffle = <T>(list: T[]): T[] => list.map((v) => [Math.random(), v] as const).sort((a, b) => a[0] - b[0]).map(([, v]) => v);
+  const questions = shuffle(FIGURES).slice(0, QUIZ_LENGTH);
+  let score = 0;
+  const ask = (n: number): void => {
+    if (n === questions.length) return finish();
+    const answer = questions[n];
+    const chapter = CHAPTER_ITEMS.findIndex((items) => items.includes(answer.id));
+    // 같은 장에서 고른 셋이 함께 나와야 헷갈린다
+    const choices = shuffle([answer.id, ...shuffle(CHAPTER_ITEMS[chapter].filter((item) => item !== answer.id)).slice(0, 3)]);
+    const picture = h("img", { src: `/art/${answer.id}_sil_t.webp`, alt: "" }) as HTMLImageElement;
+    const note = h("p", { class: "quiz-note" }, "");
+    const next = button(n + 1 === questions.length ? "결과 보기" : "다음 문제", "btn primary", tap(() => ask(n + 1)));
+    next.hidden = true;
+    const options = choices.map((item) => {
+      const option = button(figureById(item).name, "btn", () => {
+        if (!next.hidden) return;
+        const right = item === answer.id;
+        if (right) score++;
+        right ? sfx.stamp() : sfx.tap();
+        options.forEach((o, k) => o.classList.add(choices[k] === answer.id ? "right" : o === option ? "wrong" : "dim"));
+        picture.src = thumb(answer.id);
+        note.textContent = `${right ? "정답!" : "아쉬워요."} ${answer.name} · ${answer.title}${seals(answer.id) ? "" : " (판을 깨면 그림이 보여요)"}`;
+        next.hidden = false;
+      });
+      return option;
+    });
+    show(
+      h(
+        "section",
+        { class: "screen quiz" },
+        h("header", { class: "bar" }, button("←", "icon-btn", tap(showTitle)), h("div", { class: "bar-title" }, h("small", {}, `${CHAPTERS[chapter].icon} ${CHAPTERS[chapter].name}`), h("b", {}, `그림 퀴즈 ${n + 1} / ${questions.length}`)), h("span", { class: "pill" }, `⭕ ${score}`)),
+        h("div", { class: "panel quiz-card" }, h("span", { class: "card-art" }, picture), h("p", { class: "quiz-riddle" }, answer.riddle), note),
+        h("div", { class: "quiz-options" }, ...options),
+        next,
+      ),
+    );
+  };
+  const finish = (): void => {
+    const best = score > save.quizBest;
+    if (best) {
+      save.quizBest = score;
+      persist();
+    }
+    show(
+      h(
+        "section",
+        { class: "screen quiz" },
+        h("header", { class: "bar" }, button("←", "icon-btn", tap(showTitle)), h("div", { class: "bar-title" }, h("small", {}, "그림 퀴즈"), h("b", {}, "결과")), h("i", {})),
+        h("div", { class: "panel quiz-card" }, h("div", { class: "found" }, best ? "새 최고 기록!" : score >= 7 ? "훌륭해요!" : "다음엔 더 잘할 수 있어요"), h("h2", { class: "streak" }, `${score} / ${questions.length}`), h("div", { class: "years" }, `최고 기록 ${save.quizBest} / ${QUIZ_LENGTH} · 도감에서 이야기를 읽으면 더 잘 맞힐 수 있어요`)),
+        h("div", { class: "quiz-options" }, button("한 번 더", "btn primary", tap(startQuiz)), button("도감 보기", "btn", tap(showCollection)), button("처음으로", "btn ghost", tap(showTitle))),
+      ),
+    );
+  };
+  ask(0);
+}
+
 export function showCollection(): void {
   const body = h("div", { class: "shelf" });
   CHAPTERS.forEach((chapter, c) => {
@@ -270,7 +342,7 @@ export function showCollection(): void {
       });
       grid.append(card);
     });
-    body.append(h("h3", { class: "section-title" }, `${chapter.icon} ${chapter.short}`, h("small", {}, `${CHAPTER_ITEMS[c].filter((item) => seals(item)).length} / ${CHAPTER_ITEMS[c].length}`)), grid);
+    body.append(h("h3", { class: "section-title" }, `${chapter.icon} ${chapter.name}`, h("small", {}, `${CHAPTER_ITEMS[c].filter((item) => seals(item)).length} / ${CHAPTER_ITEMS[c].length}`)), grid);
   });
   const done = totalSeals();
   const screen = h(
@@ -332,7 +404,8 @@ async function boot(): Promise<void> {
   const tip = document.getElementById("load-tip")!;
   tip.textContent = TIPS[Math.floor(Math.random() * TIPS.length)];
   const tipTimer = setInterval(() => (tip.textContent = TIPS[Math.floor(Math.random() * TIPS.length)]), 2200);
-  const images = ["title", "map", ...CHAPTER_ITEMS.flat().flatMap((item) => [`${item}_t`, `${item}_sil_t`])].map((name) => `/art/${name}.webp`);
+  // 첫 화면과 첫 장 지도에 보이는 그림만 미리 받는다. 나머지 장은 열 때 받는다
+  const images = ["/art/title.webp", "/art/map.webp", ...CHAPTER_ITEMS.slice(0, 3).flat().map(thumb)];
   let done = 0;
   const total = images.length + 1;
   const step = () => (fill.style.width = `${Math.round((++done / total) * 100)}%`);
