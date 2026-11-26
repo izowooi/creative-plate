@@ -2,6 +2,7 @@
 """art/prompts.json 의 그림을 OpenAI(gpt-image-2.6-flare)로 만든다. 결과: art/raw/<id>.png (이미 있으면 건너뜀).
 
 사용: python3 tools/gen_art.py [--only id1,id2] [--workers 4] [--candidates 4]
+장면 그림(kind=moment)은 ref 로 적은 위인의 초상(art/raw/<ref>.png)을 참고 그림으로 함께 보낸다.
 키는 환경 변수 OPENAI_API_KEY, 없으면 .env.local 의 OPEN_AI_KEY. 요청은 store=False.
 """
 import argparse
@@ -33,10 +34,24 @@ def load_key() -> str:
     return key
 
 
-def generate(key: str, prompt: str, size: str) -> bytes:
+def reference(name: str) -> str:
+    """같은 사람으로 그리도록 넘기는 참고 그림(고른 초상). 전송량을 줄이려고 작게 줄인다."""
+    import io
+
+    from PIL import Image
+
+    image = Image.open(os.path.join(ROOT, "art", "raw", name + ".png")).convert("RGB")
+    image.thumbnail((768, 768))
+    buffer = io.BytesIO()
+    image.save(buffer, "JPEG", quality=88)
+    return "data:image/jpeg;base64," + base64.b64encode(buffer.getvalue()).decode()
+
+
+def generate(key: str, prompt: str, size: str, ref: str = "") -> bytes:
+    text = "Generate one image. Pass the following description to the image tool verbatim, without rewriting or shortening it:\n\n" + prompt
     body = {
         "model": DRIVER_MODEL,
-        "input": "Generate one image. Pass the following description to the image tool verbatim, without rewriting or shortening it:\n\n" + prompt,
+        "input": [{"role": "user", "content": [{"type": "input_text", "text": text}, {"type": "input_image", "image_url": reference(ref)}]}] if ref else text,
         "store": False,
         "tools": [{"type": "image_generation", "model": IMAGE_MODEL, "size": size, "quality": "high"}],
         "tool_choice": {"type": "image_generation"},
@@ -73,7 +88,7 @@ def main() -> None:
         out_dir = os.path.join(out_dir, "candidates")
         os.makedirs(out_dir, exist_ok=True)
         takes = ["", "", " Take two: a different natural pose and a slightly different camera angle.", " Take three: a three-quarter view with a lively, friendly expression.", " Take four: a calm frontal view, the most dignified and iconic version."]
-        people = [i for i in items if not i.get("kind")]
+        people = [i for i in items if i.get("kind") in (None, "moment")]
         for item in people:
             first = os.path.join(out_dir, item["id"] + "_1.png")
             if not os.path.exists(first):
@@ -87,7 +102,7 @@ def main() -> None:
         prompt = f"ART STYLE (most important, follow strictly): {spec['style' + suffix]}\n\nSCENE: {item['scene']}\n\n{spec['common' + suffix]}"
         for attempt in range(3):
             try:
-                data = generate(key, prompt, item["size"])
+                data = generate(key, prompt, item["size"], item.get("ref", ""))
                 with open(os.path.join(out_dir, item["id"] + ".png"), "wb") as output:
                     output.write(data)
                 return f"완료 {item['id']}"

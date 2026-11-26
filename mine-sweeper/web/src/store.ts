@@ -1,5 +1,5 @@
 // 진행 상황은 브라우저(localStorage)에만 둔다. 같은 브라우저면 같은 사람으로 본다.
-import { ROUNDS, STAGES } from "../../engine/stages";
+import { JOURNEYS, STAGES, roundsOf } from "../../engine/stages";
 import { randomName } from "./content";
 
 export interface Record {
@@ -26,6 +26,8 @@ interface Save {
   free: { [preset: string]: number };
   /** 그림 퀴즈 최고 점수 */
   quizBest: number;
+  /** 마지막으로 다녀온 지역. '이어서 하기'가 이리로 간다 */
+  lastChapter: number;
   sound: boolean;
   music: boolean;
   guide: boolean;
@@ -43,7 +45,11 @@ function load(): Save {
   }
   const records: Save["records"] = {};
   // 그림 하나에 판이 하나였던 때의 기록(`sejong`)은 첫째 판(`sejong-1`) 기록으로 옮긴다
-  for (const [id, record] of Object.entries(raw.records ?? {})) records[id.includes("-") ? id : `${id}-1`] = record;
+  // 여덟 위인이 판 셋짜리 그림이던 때의 기록(`sejong-2`)은 여정의 같은 번째 장면(`sejong_s2-1`) 기록으로 옮긴다
+  for (const [id, record] of Object.entries(raw.records ?? {})) {
+    const [item, round = "1"] = id.split("-");
+    records[JOURNEYS.includes(item) ? `${item}_s${round}-1` : `${item}-${round}`] = record;
+  }
   return {
     uid: raw.uid ?? crypto.randomUUID(),
     name: raw.name ?? randomName(),
@@ -51,6 +57,7 @@ function load(): Save {
     daily: raw.daily ?? { last: "", streak: 0, best: 0, total: 0 },
     free: raw.free ?? {},
     quizBest: raw.quizBest ?? 0,
+    lastChapter: raw.lastChapter ?? 0,
     sound: raw.sound ?? true,
     music: raw.music ?? true,
     guide: raw.guide ?? false,
@@ -83,8 +90,13 @@ export function recordClear(id: string, stars: number, ms: number): boolean {
 
 /** 장마다 첫 판은 열려 있고, 그다음부터는 같은 장의 앞 판을 깨야 열린다. */
 export const isUnlocked = (index: number): boolean => index === 0 || STAGES[index - 1].chapter !== STAGES[index].chapter || !!save.records[STAGES[index - 1].id];
-/** 그림 하나에 찍힌 도장 수 (0 ~ 3). 하나라도 있으면 도감에 그림이 실린다. */
-export const seals = (item: string): number => Array.from({ length: ROUNDS }, (_, r) => save.records[`${item}-${r + 1}`]).filter(Boolean).length;
+/** 그림 하나에 찍힌 도장 수 (판 수만큼까지). 하나라도 있으면 도감에 그림이 실린다. */
+export const seals = (item: string): number => Array.from({ length: roundsOf(item) }, (_, r) => save.records[`${item}-${r + 1}`]).filter(Boolean).length;
+/** 그 지역에서 깬 판 수와 전체 판 수 */
+export const chapterProgress = (chapter: number): [number, number] => {
+  const stages = STAGES.filter((s) => s.chapter === chapter);
+  return [stages.filter((s) => save.records[s.id]).length, stages.length];
+};
 export const totalSeals = (): number => STAGES.filter((s) => save.records[s.id]).length;
 export const foundItems = (): string[] => [...new Set(STAGES.filter((s) => save.records[s.id]).map((s) => s.item))];
 export const totalStars = (): number => STAGES.reduce((sum, s) => sum + (save.records[s.id]?.stars ?? 0), 0);

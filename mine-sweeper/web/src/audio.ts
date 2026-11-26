@@ -55,7 +55,58 @@ function thud(at = 0, from = 150, to = 45, dur = 0.45, vol = 0.8): void {
   osc.stop(t + dur + 0.02);
 }
 
+/** 바람 가르는 소리: 걸러 낸 잡음의 높이를 쓸어 올리거나 내린다 */
+function swish(at = 0, from = 500, to = 2600, dur = 0.28, vol = 0.22): void {
+  const ac = audio();
+  if (!ac) return;
+  const t = ac.currentTime + at;
+  const buffer = ac.createBuffer(1, Math.ceil(ac.sampleRate * dur), ac.sampleRate);
+  const data = buffer.getChannelData(0);
+  for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+  const source = ac.createBufferSource();
+  source.buffer = buffer;
+  const filter = ac.createBiquadFilter();
+  filter.type = "bandpass";
+  filter.Q.value = 1.4;
+  filter.frequency.setValueAtTime(from, t);
+  filter.frequency.exponentialRampToValueAtTime(to, t + dur);
+  const gain = ac.createGain();
+  gain.gain.setValueAtTime(0.0001, t);
+  gain.gain.exponentialRampToValueAtTime(vol, t + dur * 0.3);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  source.connect(filter).connect(gain).connect(master!);
+  source.start(t);
+}
+
 export const sfx = {
+  /** 화면이 바뀔 때 */
+  whoosh: () => swish(0, 400, 2400, 0.3, 0.16),
+  /** 큰 글자가 쿵 떨어질 때 */
+  slam: () => {
+    swish(0, 2600, 300, 0.16, 0.2);
+    thud(0.12, 190, 50, 0.4, 0.9);
+    [7, 9, 12].forEach((step) => pluck(noteHz(step), 0.14, 0.9, 0.2));
+  },
+  /** 불꽃이 터질 때 */
+  firework: (at = 0) => {
+    swish(at, 300, 3200, 0.22, 0.1);
+    thud(at + 0.2, 240, 90, 0.18, 0.35);
+    [12, 14, 16].forEach((step, k) => pluck(noteHz(step), at + 0.22 + k * 0.03, 0.35, 0.12, "sine"));
+  },
+  /** 한 번에 많이 열렸을 때. 클수록 높고 길다 */
+  combo: (size: number) => {
+    const top = Math.min(4, Math.floor(size / 8));
+    for (let k = 0; k <= top; k++) pluck(noteHz(9 + k * 2), 0.05 + k * 0.06, 0.4, 0.22);
+  },
+  /** 여정을 다 끝냈을 때의 팡파르 */
+  fanfare: () => {
+    [5, 5, 7, 10, 12, 14].forEach((step, k) => pluck(noteHz(step), k * 0.13, 0.5, 0.34, "square"));
+    [5, 7, 10].forEach((step) => pluck(noteHz(step), 0.82, 1.8, 0.24));
+    [12, 14, 17].forEach((step) => pluck(noteHz(step), 0.82, 2.2, 0.16, "sine"));
+    thud(0.8, 130, 55, 0.7, 0.5);
+  },
+  /** 지도에서 새 칸이 열릴 때 */
+  unlock: () => [7, 9, 12].forEach((step, k) => pluck(noteHz(step), k * 0.07, 0.3, 0.26)),
   tap: () => pluck(noteHz(5, 330), 0, 0.07, 0.18, "sine"),
   /** 번져 나가는 칸: 고리(ring)마다 한 음씩 올라간다 */
   open: (ring: number, at: number) => {

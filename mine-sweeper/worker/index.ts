@@ -2,7 +2,7 @@
 import { DurableObject } from "cloudflare:workers";
 import { BOOM, OPEN, chord, createGame, mulberry32, reveal, toggleFlag, type Game, type MoveResult } from "../engine/board";
 import { MAX_PLAYERS, PLAYER_COLORS, type ClientMsg, type GameSnap, type MoveMsg, type Phase, type PlayerInfo, type RoomSnap, type ServerMsg } from "../engine/protocol";
-import { PEOPLE, STAGES, stageById } from "../engine/stages";
+import { PICKABLE, STAGES, stageById } from "../engine/stages";
 
 interface Env {
   ROOM: DurableObjectNamespace<Room>;
@@ -30,7 +30,7 @@ export default {
       if (request.method !== "PUT") return new Response("method not allowed", { status: 405 });
       const body = (await request.json().catch(() => null)) as { picks?: { [id: string]: unknown } } | null;
       const picks: { [id: string]: number } = {};
-      for (const id of PEOPLE) {
+      for (const id of PICKABLE) {
         const n = body?.picks?.[id];
         if (typeof n === "number" && Number.isInteger(n) && n >= 0 && n <= 4) picks[id] = n;
       }

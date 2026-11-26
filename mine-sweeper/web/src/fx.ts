@@ -10,6 +10,10 @@ interface Particle {
   color: string;
   spin: number;
   petal: boolean;
+  /** 반짝이는 네 갈래 별 */
+  star?: boolean;
+  /** 중력을 덜 받는 색종이 */
+  light?: boolean;
 }
 
 const canvas = document.createElement("canvas");
@@ -36,7 +40,8 @@ function loop(now: number): void {
   g.clearRect(0, 0, innerWidth, innerHeight);
   particles = particles.filter((p) => (p.life += dt) < p.max);
   for (const p of particles) {
-    p.vy += (p.petal ? 60 : 260) * dt;
+    p.vy += (p.petal ? 60 : p.light ? 110 : 260) * dt;
+    if (p.light) p.vx += Math.sin(p.life * 7 + p.spin) * 26 * dt;
     p.vx *= 0.99;
     p.x += p.vx * dt;
     p.y += p.vy * dt;
@@ -50,8 +55,16 @@ function loop(now: number): void {
       g.beginPath();
       g.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
       g.fill();
+    } else if (p.star) {
+      const r = p.size * (0.6 + 0.4 * Math.sin(p.life * 16));
+      g.beginPath();
+      for (let k = 0; k < 8; k++) {
+        const radius = k % 2 ? r * 0.32 : r;
+        g.lineTo(Math.cos((k * Math.PI) / 4) * radius, Math.sin((k * Math.PI) / 4) * radius);
+      }
+      g.fill();
     } else {
-      g.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+      g.fillRect(-p.size / 2, -(p.light ? p.size * 0.3 : p.size / 2), p.size, p.light ? p.size * 0.6 : p.size);
     }
     g.restore();
   }
@@ -108,4 +121,46 @@ export function petals(count: number): void {
     });
   }
   start();
+}
+
+const FESTIVE = ["#f5b82e", "#ef5b4c", "#35c2aa", "#7f8cf0", "#ff9fc4", "#fff3c4"];
+
+/** 누른 자리에 톡 튀는 별가루 */
+export function sparkle(x: number, y: number, count = 6): void {
+  if (reduced) return;
+  for (let k = 0; k < count; k++) {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = 60 + Math.random() * 130;
+    particles.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 60, life: 0, max: 0.35 + Math.random() * 0.35, size: 4 + Math.random() * 5, color: k % 2 ? "#fff3c4" : "#ffd35a", spin: 0, petal: false, star: true });
+  }
+  start();
+}
+
+/** 위에서 쏟아지는 색종이 */
+export function confetti(count: number): void {
+  if (reduced) return;
+  for (let k = 0; k < count; k++) {
+    particles.push({ x: Math.random() * innerWidth, y: -20 - Math.random() * innerHeight * 0.4, vx: (Math.random() - 0.5) * 120, vy: 120 + Math.random() * 160, life: 0, max: 2.6 + Math.random() * 1.8, size: 7 + Math.random() * 6, color: FESTIVE[k % FESTIVE.length], spin: (Math.random() - 0.5) * 14, petal: false, light: true });
+  }
+  start();
+}
+
+/** 불꽃 한 송이: 고리 모양으로 퍼지는 별가루와 색종이 */
+export function firework(x: number, y: number, color = FESTIVE[Math.floor(Math.random() * FESTIVE.length)]): void {
+  if (reduced) return;
+  const count = 34;
+  for (let k = 0; k < count; k++) {
+    const angle = (k / count) * Math.PI * 2;
+    const speed = 240 + Math.random() * 60;
+    particles.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 40, life: 0, max: 0.8 + Math.random() * 0.4, size: 4 + Math.random() * 4, color: k % 3 ? color : "#fff3c4", spin: 0, petal: false, star: k % 2 === 0 });
+  }
+  start();
+}
+
+let ambientTimer = 0;
+/** 타이틀·지도에 늘 흩날리는 꽃잎. 판 안에서는 끈다. */
+export function ambient(on: boolean): void {
+  clearInterval(ambientTimer);
+  ambientTimer = 0;
+  if (on && !reduced) ambientTimer = window.setInterval(() => !document.hidden && particles.length < 60 && petals(1), 420);
 }

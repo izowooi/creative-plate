@@ -2,11 +2,11 @@
 import { BOOM, FLAG, HIDDEN, OPEN, chord, createGame, mulberry32, reveal, toView, toggleFlag, type Opened, type Status } from "../../engine/board";
 import { EMOTES, type PlayerInfo } from "../../engine/protocol";
 import { neighbors, solve } from "../../engine/solver";
-import { ROUNDS, type Stage } from "../../engine/stages";
+import { roundsOf, type Stage } from "../../engine/stages";
 import { sfx, vibrate } from "./audio";
 import { CHAPTERS, figureById, type Figure } from "./content";
 import { button, h } from "./dom";
-import { burst, petals } from "./fx";
+import { burst, confetti, firework, petals, sparkle } from "./fx";
 import { formatTime, save, seals, persist } from "./store";
 
 export interface MoveEvent {
@@ -55,6 +55,8 @@ export interface GameOptions {
   label?: string;
   /** 이겼을 때 결과 창 본문. 없으면 도장과 그림 이야기를 보여 준다(여정). */
   resultBody?: (outcome: Outcome) => HTMLElement[];
+  /** 이겼을 때 결과 창 맨 위에 덧붙일 것(여정 완주 알림 등) */
+  resultNote?: (outcome: Outcome) => HTMLElement | null;
   /** 결과 창 아래에 놓을 버튼들 */
   resultActions: (outcome: Outcome) => HTMLElement[];
   onEnd: (outcome: Outcome) => void;
@@ -66,6 +68,8 @@ export function localDriver(stage: Stage, emit: (e: MoveEvent) => void, seed = (
   const rng = mulberry32(seed);
   let startedAt = 0;
   let endedMs = 0;
+  // 개발 서버에서만: 화면 확인용으로 지뢰 자리를 들여다볼 수 있게 한다
+  if (import.meta.env.DEV) (window as unknown as { __mines: () => ArrayLike<number> | null }).__mines = () => game.mine;
   const send = (opened: Opened[], booms: number[], flag: MoveEvent["flag"]) => {
     if (!startedAt && game.status !== "ready") startedAt = performance.now();
     const over = game.status === "won" || game.status === "lost";
@@ -97,18 +101,25 @@ export function localDriver(stage: Stage, emit: (e: MoveEvent) => void, seed = (
   };
 }
 
-/** 도장 세 칸. 받은 만큼 붉은 낙관이 찍힌다. fresh 번째 도장은 방금 받은 것이라 쿵 찍는다. */
-export function sealRow(count: number, fresh = -1): HTMLElement {
-  return h("div", { class: "seals" }, ...Array.from({ length: ROUNDS }, (_, k) => h("i", { class: k < count ? (k === fresh ? "seal on fresh" : "seal on") : "seal" })));
+/** 도장 칸. 받은 만큼 붉은 낙관이 찍힌다. fresh 번째 도장은 방금 받은 것이라 쿵 찍는다. */
+export function sealRow(count: number, fresh = -1, total = 3): HTMLElement {
+  return h("div", { class: "seals" }, ...Array.from({ length: total }, (_, k) => h("i", { class: k < count ? (k === fresh ? "seal on fresh" : "seal on") : "seal" })));
 }
 
-/** 결과 창과 도감에 함께 쓰는 이야기 묶음. 도장을 모을수록 이야기가 이어진다. 남긴 말이 전하는 위인은 그 말로, 나머지는 토막 지식으로 끝난다. */
-export function storyBlock(figure: Figure, chapter: number, count: number): HTMLElement[] {
+/** 결과 창과 도감에 함께 쓰는 이야기 묶음. 도장을 모을수록 이야기가 이어진다. 남긴 말이 전하면 그 말로, 아니면 토막 지식으로 끝난다. */
+export function storyBlock(figure: Figure, count: number, total = roundsOf(figure.id)): HTMLElement[] {
   const out = [h("p", { class: "summary" }, figure.summary)];
-  if (count >= 2) out.push(h("ul", { class: "feats" }, ...figure.feats.map((f) => h("li", {}, f))));
-  if (count >= ROUNDS) out.push(figure.quoteNote !== "알고 있나요?" ? h("blockquote", {}, `“${figure.quote}”`, h("cite", {}, figure.quoteNote)) : h("blockquote", { class: "fact" }, h("b", {}, `💡 ${figure.quoteNote}`), figure.quote));
-  else out.push(h("p", { class: "more" }, `🔒 도장을 ${count === 1 ? "하나 더" : "마저"} 모으면 이야기가 이어져요 (${count}/${ROUNDS})`));
+  if (figure.feats.length && (count >= 2 || count >= total)) out.push(h("ul", { class: "feats" }, ...figure.feats.map((f) => h("li", {}, f))));
+  if (count >= total) out.push(figure.quoteNote !== "알고 있나요?" ? h("blockquote", {}, `“${figure.quote}”`, h("cite", {}, figure.quoteNote)) : h("blockquote", { class: "fact" }, h("b", {}, `💡 ${figure.quoteNote}`), figure.quote));
+  else out.push(h("p", { class: "more" }, `🔒 도장을 ${count === total - 1 ? "하나 더" : "마저"} 모으면 이야기가 이어져요 (${count}/${total})`));
   return out;
+}
+
+/** 큰 글자가 화면 한가운데 쿵 떨어졌다 사라진다 */
+export function slamBanner(host: HTMLElement, text: string, sub = ""): void {
+  const banner = h("div", { class: "banner" }, h("b", {}, text), sub && h("span", {}, sub));
+  host.append(banner);
+  setTimeout(() => banner.remove(), 2300);
 }
 
 export function showHelp(): void {
@@ -154,6 +165,7 @@ export class GameView {
   private wrap!: HTMLElement;
   private heartsEl!: HTMLElement;
   private minesEl!: HTMLElement;
+  private progressEl!: HTMLElement;
   private timeEl!: HTMLElement;
   private playersEl: HTMLElement | null = null;
   private modeBtn!: HTMLButtonElement;
@@ -217,12 +229,17 @@ export class GameView {
     for (let i = 0; i < stage.w * stage.h; i++) {
       const x = i % stage.w;
       const y = Math.floor(i / stage.w);
-      const cell = h("div", { class: "c", "data-i": String(i) });
+      const cell = h("div", { class: "c", "data-i": String(i), style: `--id:${(x + y) * 22}ms` });
       if ((x + y) % 2) cell.classList.add("alt");
       this.cells.push(cell);
       grid.append(cell);
     }
     this.board.append(grid);
+    // 들어올 때 기와가 비스듬히 차례로 내려앉는다
+    if (!this.opts.initial) {
+      this.board.classList.add("intro");
+      setTimeout(() => this.board.classList.remove("intro"), (stage.w + stage.h) * 22 + 520);
+    }
     this.bindInput(grid);
     this.wrap = h("div", { class: "board-wrap" }, this.board);
 
@@ -270,13 +287,14 @@ export class GameView {
       h(
         "div",
         { class: "game-title" },
-        h("small", {}, this.opts.label ?? `${CHAPTERS[stage.chapter].short} · ${this.opts.stageNo}번째 ${CHAPTERS[stage.chapter].noun} · ${stage.round + 1}/${ROUNDS}판`),
+        h("small", {}, this.opts.label ?? `${CHAPTERS[stage.chapter].short} · ${this.opts.stageNo}번째 ${CHAPTERS[stage.chapter].noun}${roundsOf(stage.item) > 1 ? ` · ${stage.round + 1}/${roundsOf(stage.item)}판` : ""}`),
         h("b", { class: "riddle" }, stage.item ? (seals(stage.item) ? figureById(stage.item).name : figureById(stage.item).riddle) : `${stage.w}×${stage.h} · 먹물 ${stage.mines}`),
       ),
       button("?", "icon-btn small", () => (sfx.tap(), showHelp())),
       this.heartsEl,
     );
-    const stats = h("div", { class: "stats" }, h("div", { class: "stat" }, h("i", { class: "ink", title: "남은 먹물" }), this.minesEl), h("div", { class: "stat" }, "⏱ ", this.timeEl));
+    this.progressEl = h("span", {}, "0%");
+    const stats = h("div", { class: "stats" }, h("div", { class: "stat" }, h("i", { class: "ink", title: "남은 먹물" }), this.minesEl), h("div", { class: "stat" }, "⏱ ", this.timeEl), h("div", { class: "stat shine", title: "밝혀낸 넓이" }, "✨ ", this.progressEl));
     const root = h("section", { class: "screen game" }, head, stats);
     if (this.opts.players) {
       this.playersEl = h("div", { class: "players" });
@@ -376,6 +394,17 @@ export class GameView {
     let left = this.stage.mines;
     for (const s of this.state) if (s === FLAG || s === BOOM) left--;
     this.minesEl.textContent = String(left);
+    let open = 0;
+    for (const s of this.state) if (s === OPEN) open++;
+    const percent = Math.floor((open / (this.state.length - this.stage.mines)) * 100);
+    if (this.progressEl.textContent !== `${percent}%`) {
+      this.progressEl.textContent = `${percent}%`;
+      this.progressEl.parentElement!.classList.remove("tick");
+      void this.progressEl.offsetWidth;
+      this.progressEl.parentElement!.classList.add("tick");
+    }
+    // 거의 다 밝혔으면 액자가 빛나기 시작한다
+    this.board.classList.toggle("near", percent >= 85 && this.status === "playing");
     this.timeEl.textContent = formatTime(this.now());
     // 깃발 수가 맞아 한꺼번에 열 수 있는 숫자는 반짝여서 알려 준다
     const { w, h: rows } = this.stage;
@@ -432,6 +461,8 @@ export class GameView {
       this.renderCell(e.flag.i);
       if (e.flag.on) {
         this.cells[e.flag.i].classList.add("pop");
+        const rect = this.cells[e.flag.i].getBoundingClientRect();
+        sparkle(rect.left + rect.width / 2, rect.top + rect.height / 2, 4);
         sfx.flag();
       } else sfx.unflag();
     }
@@ -447,6 +478,7 @@ export class GameView {
       rings.add(o.d);
     }
     [...rings].sort((a, b) => a - b).slice(0, 16).forEach((ring) => sfx.open(ring, (ring * RING_MS) / 1000));
+    if (e.opened.length >= 6) this.combo(e.opened);
     for (const i of e.booms) {
       this.state[i] = BOOM;
       this.renderCell(i);
@@ -458,6 +490,9 @@ export class GameView {
       this.el.classList.remove("shake");
       void this.el.offsetWidth;
       this.el.classList.add("shake");
+      const hurt = h("div", { class: "hurt" });
+      this.el.append(hurt);
+      setTimeout(() => hurt.remove(), 700);
       const rect = this.cells[e.booms[0]].getBoundingClientRect();
       burst(rect.left + rect.width / 2, rect.top + rect.height / 2, 26, ["#2f2b52", "#5b56a0", "#8f8ad0"], 240);
     }
@@ -471,6 +506,24 @@ export class GameView {
       this.timer = 0;
       this.timeEl.textContent = formatTime(e.elapsedMs);
       this.finish(e.mineAt, false);
+    }
+  }
+
+  /** 한 번에 많이 열렸을 때: 누른 자리에서 숫자가 솟고 판이 한 번 들썩인다 */
+  private combo(opened: Opened[]): void {
+    const origin = opened.reduce((a, b) => (b.d < a.d ? b : a));
+    const rect = this.cells[origin.i].getBoundingClientRect();
+    const host = this.el.getBoundingClientRect();
+    const size = opened.length;
+    const pop = h("div", { class: size >= 30 ? "combo huge" : size >= 15 ? "combo big" : "combo", style: `left:${rect.left - host.left + rect.width / 2}px;top:${rect.top - host.top}px` }, size >= 30 ? `대박! +${size}` : size >= 15 ? `시원하다! +${size}` : `+${size}`);
+    this.el.append(pop);
+    setTimeout(() => pop.remove(), 1100);
+    sparkle(rect.left + rect.width / 2, rect.top + rect.height / 2, Math.min(18, 6 + size / 3));
+    sfx.combo(size);
+    if (size >= 15) {
+      this.board.classList.remove("thump");
+      void this.board.offsetWidth;
+      this.board.classList.add("thump");
     }
   }
 
@@ -500,20 +553,45 @@ export class GameView {
     const afterMines = hiddenMines.length * step + (instant ? 0 : 350);
     if (!won) {
       if (!instant) sfx.lose();
-      setTimeout(() => this.showResult(outcome), afterMines + 300);
+      this.el.classList.add("lost");
+      this.board.append(h("i", { class: "ink splat" }));
+      setTimeout(() => this.showResult(outcome), afterMines + (instant ? 0 : 700));
       return;
     }
+    if (instant) {
+      this.board.classList.add("reveal");
+      this.showResult(outcome);
+      return;
+    }
+    const { w, h: rows } = this.stage;
+    // 1) 남은 기와와 숫자가 가운데에서부터 바깥으로 날아간다
+    setTimeout(() => {
+      this.cells.forEach((cell, i) => cell.style.setProperty("--fd", `${Math.round(Math.hypot((i % w) - w / 2, Math.floor(i / w) - rows * 0.42) * 26)}ms`));
+      this.board.classList.add("sweep");
+      sfx.whoosh();
+    }, afterMines);
+    // 2) 빛이 번지며 그림이 색을 되찾고, 액자가 솟구치고, 큰 글자가 떨어진다
+    const revealAt = afterMines + 520;
     setTimeout(() => {
       this.board.classList.add("reveal");
-      if (!instant) {
-        sfx.win();
-        vibrate([20, 40, 20, 40, 60]);
-        const rect = this.board.getBoundingClientRect();
-        burst(rect.left + rect.width / 2, rect.top + rect.height / 2, 90, ["#f2c14e", "#fff3c4", "#ff9f7a", "#8fe3d4"], 460);
-        petals(60);
+      this.wrap.classList.add("glory");
+      sfx.win();
+      sfx.slam();
+      vibrate([20, 40, 20, 40, 60]);
+      const rect = this.board.getBoundingClientRect();
+      burst(rect.left + rect.width / 2, rect.top + rect.height / 2, 110, ["#f2c14e", "#fff3c4", "#ff9f7a", "#8fe3d4"], 520);
+      petals(50);
+      confetti(70);
+      slamBanner(this.el, this.stage.item ? "찾았다!" : "성공!", this.stage.item ? figureById(this.stage.item).name : "");
+      // 3) 액자 둘레에서 불꽃이 이어 터진다
+      for (let k = 0; k < 6; k++) {
+        setTimeout(() => {
+          firework(rect.left + rect.width * (0.1 + Math.random() * 0.8), rect.top + rect.height * (0.08 + Math.random() * 0.5));
+          sfx.firework();
+        }, 380 + k * 300);
       }
-    }, afterMines);
-    setTimeout(() => this.showResult(outcome), afterMines + (instant ? 0 : 2600));
+    }, revealAt);
+    setTimeout(() => this.showResult(outcome), revealAt + 2700);
   }
 
   private showResult(outcome: Outcome): void {
@@ -525,29 +603,53 @@ export class GameView {
       for (let k = 0; k < 3; k++) {
         const star = h("span", { class: k < outcome.stars ? "star on" : "star", style: `--k:${k}` }, "★");
         stars.append(star);
-        if (k < outcome.stars) setTimeout(() => sfx.star(k), 350 + k * 260);
+        if (k < outcome.stars)
+          setTimeout(() => {
+            sfx.star(k);
+            const rect = star.getBoundingClientRect();
+            sparkle(rect.left + rect.width / 2, rect.top + rect.height / 2, 12);
+          }, 760 + k * 260);
       }
       const peek = h("button", { class: "peek" }, `${noun} 감상하기 ▾`);
       peek.addEventListener("click", () => {
         const folded = sheet.classList.toggle("folded");
         peek.textContent = folded ? "이야기 보기 ▴" : `${noun} 감상하기 ▾`;
       });
-      const meta = h("div", { class: "result-meta" }, `⏱ ${formatTime(outcome.ms)}`, this.usedGuide ? " · 🧭 길잡이 사용" : "");
+      const clock = h("span", {}, "⏱ 0:00");
+      const meta = h("div", { class: "result-meta" }, clock, this.usedGuide ? " · 🧭 길잡이 사용" : "");
+      // 걸린 시간이 0 에서부터 빠르게 올라간다
+      const from = performance.now() + 500;
+      const count = (now: number) => {
+        const t = Math.max(0, Math.min(1, (now - from) / 700));
+        clock.textContent = `⏱ ${formatTime(outcome.ms * t)}`;
+        if (t < 1 && clock.isConnected) requestAnimationFrame(count);
+      };
+      requestAnimationFrame(count);
       sheet.append(peek);
+      const note = this.opts.resultNote?.(outcome);
+      if (note) sheet.append(note);
       if (this.opts.resultBody) sheet.append(...this.opts.resultBody(outcome), stars, meta);
       else {
         const figure = figureById(stage.item);
         const count = seals(stage.item);
+        const total = roundsOf(stage.item);
         const fresh = this.freshSeal ? stage.round : -1;
-        if (fresh >= 0) setTimeout(() => (sfx.stamp(), vibrate(30)), 620);
+        if (fresh >= 0)
+          setTimeout(() => {
+            sfx.stamp();
+            vibrate(30);
+            sheet.classList.add("stamped");
+            const rect = sheet.querySelector(".seal.fresh")?.getBoundingClientRect();
+            if (rect) burst(rect.left + rect.width / 2, rect.top + rect.height / 2, 16, ["#e8402f", "#ff9f7a", "#fff3c4"], 200);
+          }, 720);
         sheet.append(
-          h("div", { class: "found" }, count >= ROUNDS ? `${noun} 완성!` : `${noun}을 되찾았어요!`),
+          h("div", { class: "found" }, total === 1 ? `새 ${noun}을 찾았어요!` : count >= total ? `${noun} 완성!` : `${noun}을 되찾았어요!`),
           h("h2", { class: "brush" }, figure.name, h("small", {}, figure.hanja)),
           h("div", { class: "years" }, `${figure.years} · ${figure.title}`),
-          sealRow(count, fresh),
+          sealRow(count, fresh, total),
           stars,
           meta,
-          ...storyBlock(figure, stage.chapter, count),
+          ...storyBlock(figure, count, total),
         );
       }
     } else {

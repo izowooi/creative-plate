@@ -95,7 +95,7 @@
     {
       "id": "geunchogo",
       "size": "1024x1536",
-      "scene": "King Geunchogo of Baekje, a vigorous confident Korean king in his forties with a trimmed beard, wearing a purple Baekje royal robe with a white sash and a black silk cap decorated with golden flower-shaped ornaments, holding a branched ceremonial sword with seven blades upright in one hand. Background: a bright harbor with ancient wooden trading ships and blue sea, sunny day."
+      "scene": "King Geunchogo of Baekje, a vigorous confident Korean king in his forties with a trimmed black beard, wearing a purple Baekje royal robe with a white sash and a black silk cap decorated with golden flame-shaped flower ornaments. He holds ONE ceremonial iron sword upright in front of him by its short handle: a single long straight double-edged blade like a tree trunk, with six short hooked side blades growing out of the edges of the main blade like branches, three on the left edge and three on the right edge, staggered alternately up its length and curving upward, so that together with the central tip there are seven points (the Seven-Branched Sword; it must NOT look like a rake, fan, comb, fork or trident, and the branches do NOT start from the handle). Background: a bright harbor with ancient wooden trading ships and blue sea, sunny day."
     },
     {
       "id": "jinheung",
@@ -150,7 +150,7 @@
     {
       "id": "gangamchan",
       "size": "1024x1536",
-      "scene": "Gang Gam-chan, a small sturdy elderly Goryeo commander in his seventies with a long white beard and bright sharp eyes, wearing Goryeo armor with a green cloak and a helmet, holding a commander's baton raised, cheerful determined face. Background: a bright river valley with a wide plain and a single big star faintly visible in the blue daytime sky above."
+      "scene": "Gang Gam-chan, a wise dignified Goryeo commander in his seventies, short and sturdy with a long white beard, calm confident eyes and a gentle composed smile, wearing fine Goryeo lamellar armor with a deep green cloak and a helmet with a red tassel, one hand resting on the hilt of his sheathed sword and the other holding a rolled battle plan, standing tall and steady. Background: a bright wide river plain with fortress walls far away and a single bright star faintly visible in the blue daytime sky."
     },
     {
       "id": "choeyeong",
@@ -363,6 +363,342 @@
       "scene": "Jeon Hyeong-pil (Kansong), a cultured gentle Korean art collector of the 1930s in his thirties with round glasses and neatly combed hair, wearing a white durumagi overcoat, carefully cradling a pale green celadon vase inlaid with cranes and clouds in both hands. Background: a bright museum storage room with wooden shelves of old books and ceramics, sunlight from a tall window."
     },
     {
+      "id": "sejong_s1",
+      "size": "1024x1536",
+      "kind": "moment",
+      "ref": "sejong",
+      "scene": "King Sejong the Great of Joseon. In his royal study at dawn after working all night, sitting at a low writing desk, joyfully lifting a large sheet of paper whose blank back faces the viewer in one hand and a brush in the other, stacks of bound books and a candle beside him, morning light pouring through a paper window."
+    },
+    {
+      "id": "sejong_s2",
+      "size": "1024x1536",
+      "kind": "moment",
+      "ref": "sejong",
+      "scene": "King Sejong the Great of Joseon. In a palace courtyard in a gentle spring shower with the sun breaking through, crouching beside a bronze cylindrical rain gauge standing on a square stone pedestal, dipping a slim measuring stick into it, delighted curious smile, raindrops sparkling."
+    },
+    {
+      "id": "sejong_s3",
+      "size": "1024x1536",
+      "kind": "moment",
+      "ref": "sejong",
+      "scene": "King Sejong the Great of Joseon. At dusk on a stone observatory terrace, one hand on a huge bronze armillary sphere taller than his waist, the other hand pointing up at the first stars in a bright violet-blue evening sky, full of wonder."
+    },
+    {
+      "id": "sejong_s4",
+      "size": "1024x1536",
+      "kind": "moment",
+      "ref": "sejong",
+      "scene": "King Sejong the Great of Joseon. Standing in a golden ripe rice field on a sunny autumn day, royal robe sleeves tied back, holding a heavy sheaf of rice in one arm and a thin hand-bound farming book in the other hand, proud happy smile, farmers' straw hats hanging on a fence."
+    },
+    {
+      "id": "sejong_s5",
+      "size": "1024x1536",
+      "kind": "moment",
+      "ref": "sejong",
+      "scene": "King Sejong the Great of Joseon. On a bright snowy winter day in a village of thatched houses, kneeling on one knee and gently offering a steaming bowl of rice with both hands toward the viewer, deeply caring warm expression, snow on his shoulders."
+    },
+    {
+      "id": "sejong_s6",
+      "size": "1024x1536",
+      "kind": "moment",
+      "ref": "sejong",
+      "scene": "King Sejong the Great of Joseon. Seated majestically on the red royal throne in full royal regalia, hands resting on his knees, warm benevolent smile, behind him a painted folding screen with a red sun, a white moon and five green mountain peaks."
+    },
+    {
+      "id": "yisunsin_s1",
+      "size": "1024x1536",
+      "kind": "moment",
+      "ref": "yisunsin",
+      "scene": "Admiral Yi Sun-sin of Joseon. On a shipyard dock on a sunny day, armor on but helmet off with his hair in a topknot, arms crossed and a proud smile, right behind him a newly built turtle ship with a dragon head at the bow and a spiked armored roof being launched into the sea."
+    },
+    {
+      "id": "yisunsin_s2",
+      "size": "1024x1536",
+      "kind": "moment",
+      "ref": "yisunsin",
+      "scene": "Admiral Yi Sun-sin of Joseon. On the command deck of his flagship in full armor and helmet, thrusting a commander's baton forward to order the attack, navy cape snapping in the wind, behind him many warships spread in a wide crane-wing arc on a bright blue sea."
+    },
+    {
+      "id": "yisunsin_s3",
+      "size": "1024x1536",
+      "kind": "moment",
+      "ref": "yisunsin",
+      "scene": "Admiral Yi Sun-sin of Joseon. Without armor, in a plain white robe with his hair in a topknot, sitting cross-legged at a low desk in a wooden ship cabin, writing in a bound diary with a brush by warm lamplight, the book seen from behind so no writing is visible, his sword resting beside him, calm thoughtful face."
+    },
+    {
+      "id": "yisunsin_s4",
+      "size": "1024x1536",
+      "kind": "moment",
+      "ref": "yisunsin",
+      "scene": "Admiral Yi Sun-sin of Joseon. Standing at the very bow of a single warship in a wild swirling tidal strait, sword drawn and raised high above his head, shouting a fearless command, spray and waves all around, dramatic bright sky with sun rays through storm clouds."
+    },
+    {
+      "id": "yisunsin_s5",
+      "size": "1024x1536",
+      "kind": "moment",
+      "ref": "yisunsin",
+      "scene": "Admiral Yi Sun-sin of Joseon. As a young man in his late twenties with no beard, wearing a blue military trainee's robe and a headband, at an archery ground drawing a large horn bow to full draw, eyes sharply focused, willow trees and a saddled horse behind, sunny spring day."
+    },
+    {
+      "id": "yisunsin_s6",
+      "size": "1024x1536",
+      "kind": "moment",
+      "ref": "yisunsin",
+      "scene": "Admiral Yi Sun-sin of Joseon. Sitting alone on a wooden seaside watch pavilion at bright moonrise twilight, helmet off, sheathed long sword laid across his lap, gazing over the calm sea and islands with a thoughtful worried face, a huge pale moon behind."
+    },
+    {
+      "id": "saimdang_s1",
+      "size": "1024x1536",
+      "kind": "moment",
+      "ref": "saimdang",
+      "scene": "Shin Saimdang, the Joseon woman painter. Kneeling in a flower garden beside a low table, painting on a sheet of paper a picture of a watermelon vine, flowers, butterflies and a grasshopper, real butterflies fluttering around her brush, soft sunny morning."
+    },
+    {
+      "id": "saimdang_s2",
+      "size": "1024x1536",
+      "kind": "moment",
+      "ref": "saimdang",
+      "scene": "Shin Saimdang, the Joseon woman painter. Standing under a grape arbor, holding up with both hands a hanging scroll painted in black ink with bunches of grapes and vine leaves, gentle proud smile, real grape clusters hanging above."
+    },
+    {
+      "id": "saimdang_s3",
+      "size": "1024x1536",
+      "kind": "moment",
+      "ref": "saimdang",
+      "scene": "Shin Saimdang, the Joseon woman painter. In travel clothes with a long cloak draped over her head and shoulders, standing on a high mountain pass road and looking back wistfully over layer after layer of green mountains toward a distant blue sea, wind in her cloak."
+    },
+    {
+      "id": "saimdang_s4",
+      "size": "1024x1536",
+      "kind": "moment",
+      "ref": "saimdang",
+      "scene": "Shin Saimdang, the Joseon woman painter. Sitting on the wooden veranda of a hanok, embroidering flowers and birds on silk stretched on a wooden embroidery frame, colorful thread spools beside her, peaceful concentrated smile, afternoon sun."
+    },
+    {
+      "id": "saimdang_s5",
+      "size": "1024x1536",
+      "kind": "moment",
+      "ref": "saimdang",
+      "scene": "Shin Saimdang, the Joseon woman painter. Standing in a garden grove of black bamboo, reading a hand-bound book held open in both hands, serene intelligent face, dappled sunlight through bamboo leaves."
+    },
+    {
+      "id": "saimdang_s6",
+      "size": "1024x1536",
+      "kind": "moment",
+      "ref": "saimdang",
+      "scene": "Shin Saimdang, the Joseon woman painter. As a seven-year-old girl with braided hair tied with a red ribbon, wearing a yellow jeogori and a red skirt, kneeling on the floor copying a landscape painting with a big brush, tongue slightly out in concentration, an ink smudge on her cheek, sunny room."
+    },
+    {
+      "id": "jangyeongsil_s1",
+      "size": "1024x1536",
+      "kind": "moment",
+      "ref": "jangyeongsil",
+      "scene": "Jang Yeong-sil, the Joseon inventor. Standing proudly beside a great automatic water clock taller than himself: stacked bronze water jars feeding tall cylinders, and a wooden cabinet on top where little wooden figures strike a bell, a drum and a gong; he adjusts a float rod with one hand, big grin."
+    },
+    {
+      "id": "jangyeongsil_s2",
+      "size": "1024x1536",
+      "kind": "moment",
+      "ref": "jangyeongsil",
+      "scene": "Jang Yeong-sil, the Joseon inventor. On a sunny street, crouching beside a hemispherical bronze sundial bowl standing on a stone pedestal, pointing excitedly at the shadow cast by its pointed gnomon, sunbeams and a clear sky."
+    },
+    {
+      "id": "jangyeongsil_s3",
+      "size": "1024x1536",
+      "kind": "moment",
+      "ref": "jangyeongsil",
+      "scene": "Jang Yeong-sil, the Joseon inventor. Climbing the last stone steps of a tall royal observatory platform at bright dusk, reaching to adjust the sighting tube of a large bronze astronomical instrument with rings and a pole-pointing axis, first stars appearing in a blue-violet sky."
+    },
+    {
+      "id": "jangyeongsil_s4",
+      "size": "1024x1536",
+      "kind": "moment",
+      "ref": "jangyeongsil",
+      "scene": "Jang Yeong-sil, the Joseon inventor. In a bronze foundry, sleeves rolled up, wearing a leather apron, carefully pouring glowing molten bronze from a long-handled crucible into a flat mold of many tiny square type blocks, sparks flying, sweat on his brow, excited grin."
+    },
+    {
+      "id": "jangyeongsil_s5",
+      "size": "1024x1536",
+      "kind": "moment",
+      "ref": "jangyeongsil",
+      "scene": "Jang Yeong-sil, the Joseon inventor. As a twelve-year-old boy in plain commoner's clothes with a cloth headband, sitting on the ground in a sunny yard repairing a small wooden water-wheel model with a little mallet, tools scattered around, bright clever eyes."
+    },
+    {
+      "id": "jangyeongsil_s6",
+      "size": "1024x1536",
+      "kind": "moment",
+      "ref": "jangyeongsil",
+      "scene": "Jang Yeong-sil, the Joseon inventor. Standing at the edge of a city stream after rain with his trouser legs rolled up, beside a tall stone pillar marked with plain horizontal notches for measuring water level, holding a measuring rod against it, a stone bridge behind, sunshine after rain."
+    },
+    {
+      "id": "heojun_s1",
+      "size": "1024x1536",
+      "kind": "moment",
+      "ref": "heojun",
+      "scene": "Heo Jun, the Joseon royal physician. Sitting at a low desk surrounded by towering stacks of hand-bound books, writing with a brush in a thick open volume seen from an angle so no writing is legible, a candle and bundles of dried herbs beside him, tired but determined gentle smile."
+    },
+    {
+      "id": "heojun_s2",
+      "size": "1024x1536",
+      "kind": "moment",
+      "ref": "heojun",
+      "scene": "Heo Jun, the Joseon royal physician. As a man in his forties with a black beard, hiking on a sunny misty mountain slope with a wicker basket of herbs on his back and a straw hat, kneeling to lift a freshly dug ginseng root with delight."
+    },
+    {
+      "id": "heojun_s3",
+      "size": "1024x1536",
+      "kind": "moment",
+      "ref": "heojun",
+      "scene": "Heo Jun, the Joseon royal physician. Holding a single fine acupuncture needle up between his fingers and inspecting it against the window light, an open wooden needle case and a small bronze human figure marked with dots on the table beside him, calm precise expression."
+    },
+    {
+      "id": "heojun_s4",
+      "size": "1024x1536",
+      "kind": "moment",
+      "ref": "heojun",
+      "scene": "Heo Jun, the Joseon royal physician. Crouching in a courtyard, fanning a clay medicine pot on a small charcoal brazier with a round paper fan, fragrant steam curling up, lifting the lid a little with a cloth to check, patient caring face."
+    },
+    {
+      "id": "heojun_s5",
+      "size": "1024x1536",
+      "kind": "moment",
+      "ref": "heojun",
+      "scene": "Heo Jun, the Joseon royal physician. Walking through pouring rain on a muddy mountain road, wearing a straw rain cape and a wide bamboo hat, carrying a heavy wooden medicine chest on his back with straps, leaning forward with steady determination, bright grey sky with light breaking through."
+    },
+    {
+      "id": "heojun_s6",
+      "size": "1024x1536",
+      "kind": "moment",
+      "ref": "heojun",
+      "scene": "Heo Jun, the Joseon royal physician. As a young man in his twenties with no beard, studying late at a small desk by an oil lamp, chin resting on his hand over an open medical book, herbs hanging from the rafters, eager curious eyes, a bright window showing dawn."
+    },
+    {
+      "id": "yugwansun_s1",
+      "size": "1024x1536",
+      "kind": "moment",
+      "ref": "yugwansun",
+      "scene": "Yu Gwan-sun, the eighteen-year-old Korean independence activist of 1919. Standing high on a wooden market platform, both arms raised holding a large Taegeukgi flag overhead, shouting with courage and joy, the flag and her braid streaming in the wind, thatched market stalls far below out of focus."
+    },
+    {
+      "id": "yugwansun_s2",
+      "size": "1024x1536",
+      "kind": "moment",
+      "ref": "yugwansun",
+      "scene": "Yu Gwan-sun, the eighteen-year-old Korean independence activist of 1919. In her school uniform of a white jeogori and a black skirt, hugging a few books to her chest and smiling brightly, standing in front of a western-style red brick school building with ivy and spring blossoms."
+    },
+    {
+      "id": "yugwansun_s3",
+      "size": "1024x1536",
+      "kind": "moment",
+      "ref": "yugwansun",
+      "scene": "Yu Gwan-sun, the eighteen-year-old Korean independence activist of 1919. Kneeling on a wooden floor at night beside a warm oil lamp, carefully painting a Taegeukgi on white cloth with a brush, a neat stack of finished flags next to her, focused determined face."
+    },
+    {
+      "id": "yugwansun_s4",
+      "size": "1024x1536",
+      "kind": "moment",
+      "ref": "yugwansun",
+      "scene": "Yu Gwan-sun, the eighteen-year-old Korean independence activist of 1919. On a hilltop at bright twilight, holding a burning torch high beside a blazing signal bonfire, looking out over a wide valley where small answering fires glow on distant hills, wind in her hair, resolute eyes."
+    },
+    {
+      "id": "yugwansun_s5",
+      "size": "1024x1536",
+      "kind": "moment",
+      "ref": "yugwansun",
+      "scene": "Yu Gwan-sun, the eighteen-year-old Korean independence activist of 1919. Walking along a country road in spring with a cloth bundle tied on her back and a walking stick, glancing back over her shoulder with a resolute little smile, green barley fields and a small steam train far away."
+    },
+    {
+      "id": "yugwansun_s6",
+      "size": "1024x1536",
+      "kind": "moment",
+      "ref": "yugwansun",
+      "scene": "Yu Gwan-sun, the eighteen-year-old Korean independence activist of 1919. Wearing plain grey prison clothes with her hair in a single braid, standing in a bare brick cell in a beam of sunlight from a small high barred window, one hand on her heart and her eyes lifted with unbroken hope, a little bird on the window sill."
+    },
+    {
+      "id": "anjunggeun_s1",
+      "size": "1024x1536",
+      "kind": "moment",
+      "ref": "anjunggeun",
+      "scene": "Ahn Jung-geun, the Korean independence activist. On a snowy railway station platform at dawn, wearing a dark overcoat and a flat cap, standing absolutely firm with one hand tucked inside his coat at the chest and steady resolute eyes, a steam locomotive and warm station lamps behind, snow falling."
+    },
+    {
+      "id": "anjunggeun_s2",
+      "size": "1024x1536",
+      "kind": "moment",
+      "ref": "anjunggeun",
+      "scene": "Ahn Jung-geun, the Korean independence activist. In a snowy birch forest beside a small log cabin, kneeling on one knee, his left hand wrapped in a white cloth bandage pressed against his chest, his right hand holding a Taegeukgi flag upright on a pole, solemn vow in his eyes."
+    },
+    {
+      "id": "anjunggeun_s3",
+      "size": "1024x1536",
+      "kind": "moment",
+      "ref": "anjunggeun",
+      "scene": "Ahn Jung-geun, the Korean independence activist. Wearing a neat white durumagi overcoat, standing in a small bright schoolroom beside a globe on a stand, one hand on the globe and the other raised as he explains passionately, a clean blank blackboard behind."
+    },
+    {
+      "id": "anjunggeun_s4",
+      "size": "1024x1536",
+      "kind": "moment",
+      "ref": "anjunggeun",
+      "scene": "Ahn Jung-geun, the Korean independence activist. On a snowy mountain ridge wearing a khaki field uniform, a wool cape and a fur hat, lowering a pair of binoculars and pointing ahead to guide his comrades, a plain banner on a pole beside him, bright cold sky."
+    },
+    {
+      "id": "anjunggeun_s5",
+      "size": "1024x1536",
+      "kind": "moment",
+      "ref": "anjunggeun",
+      "scene": "Ahn Jung-geun, the Korean independence activist. Wearing a white prison hanbok, kneeling upright at a low table and writing large calligraphy with a thick brush, the sheet of paper angled away from the viewer so nothing can be read, serene dignified face, soft light from a barred window."
+    },
+    {
+      "id": "anjunggeun_s6",
+      "size": "1024x1536",
+      "kind": "moment",
+      "ref": "anjunggeun",
+      "scene": "Ahn Jung-geun, the Korean independence activist. As an eighteen-year-old youth with a headband and no mustache, riding a galloping horse across an open autumn field, laughing with the wind, a hunting bow slung on his back, mountains behind."
+    },
+    {
+      "id": "kimgu_s1",
+      "size": "1024x1536",
+      "kind": "moment",
+      "ref": "kimgu",
+      "scene": "Kim Gu (Baekbeom), the Korean independence leader. Sitting at a wooden desk by lamplight, writing in a thick journal with a brush, round glasses low on his nose, the pages turned away from the viewer, a small photo frame with no visible picture and a cup of tea beside him, thoughtful loving expression."
+    },
+    {
+      "id": "kimgu_s2",
+      "size": "1024x1536",
+      "kind": "moment",
+      "ref": "kimgu",
+      "scene": "Kim Gu (Baekbeom), the Korean independence leader. In his fifties with dark greying hair, wearing a long dark Chinese-style gown, standing on the stone steps of an old grey-brick three-story lane house with his hands behind his back, calm and resolute, morning light in the alley."
+    },
+    {
+      "id": "kimgu_s3",
+      "size": "1024x1536",
+      "kind": "moment",
+      "ref": "kimgu",
+      "scene": "Kim Gu (Baekbeom), the Korean independence leader. Standing solemnly in front of a very large Taegeukgi flag hung flat on a wall, wearing a dark suit, right hand raised in a pledge, serious determined face, sunlight from a side window."
+    },
+    {
+      "id": "kimgu_s4",
+      "size": "1024x1536",
+      "kind": "moment",
+      "ref": "kimgu",
+      "scene": "Kim Gu (Baekbeom), the Korean independence leader. As a man in his early thirties with black hair and a mustache and no glasses, wearing white hanbok, standing at the door of a small village school cheerfully ringing a brass handbell, a piece of chalk in his other hand."
+    },
+    {
+      "id": "kimgu_s5",
+      "size": "1024x1536",
+      "kind": "moment",
+      "ref": "kimgu",
+      "scene": "Kim Gu (Baekbeom), the Korean independence leader. In 1945, wearing a dark overcoat, stepping down the boarding stairs of a propeller airplane and lifting his fedora hat high in greeting, eyes shining with tears of joy, wide bright sky."
+    },
+    {
+      "id": "kimgu_s6",
+      "size": "1024x1536",
+      "kind": "moment",
+      "ref": "kimgu",
+      "scene": "Kim Gu (Baekbeom), the Korean independence leader. Wearing a white durumagi, standing in a field of blooming pink mugunghwa hibiscus flowers at sunrise with his arms slightly open, a peaceful hopeful smile, soft golden light."
+    },
+    {
       "id": "cheomseongdae",
       "size": "1024x1536",
       "scene": "Cheomseongdae, the ancient Silla stone astronomical observatory in Gyeongju, Korea: a bottle-shaped cylindrical tower built of layered grey-beige granite blocks, wider at the bottom and gently narrowing upward, with one small square window in the middle and a square frame of long stone beams on top, standing on a square stone base on a green lawn with a few pink cosmos flowers. Background: softly blurred bright blue sky with fluffy clouds and distant green hills.",
@@ -474,5 +810,7 @@
   "style_scene": "Stylized 3D animated feature film environment art, like a background from a modern family animation studio movie: soft global illumination, simplified charming shapes, miniature diorama feeling, rich but gentle colors. Not photorealistic.",
   "common_scene": "Pure environment only: absolutely no people, no characters, no animals, no faces, no figures anywhere. No text, no letters, no hangul, no numbers, no logos, no watermark, no frame, no border. Vertical composition.",
   "style_object": "Stylized 3D animated feature film still, like a lovingly modelled prop or miniature set from a modern family animation studio movie: clearly 3D CGI with slightly simplified, chunky, charming shapes, soft global illumination, gentle subsurface and glazed material shading, warm sunny key light, shallow depth of field. Bright, cheerful, appealing, not photorealistic.",
-  "common_object": "No people, no characters, no faces of living persons anywhere. No text, no letters, no hangul, no hanja, no numbers, no signs with writing, no logos, no watermark, no frame, no border. Vertical portrait composition. Exactly one main subject, large and centered, entirely inside the frame with a little margin on every side, its outline clearly separated from a much simpler, soft, bright, blurred background. Bright daytime lighting. Respectful depiction of Korean cultural heritage."
+  "common_object": "No people, no characters, no faces of living persons anywhere. No text, no letters, no hangul, no hanja, no numbers, no signs with writing, no logos, no watermark, no frame, no border. Vertical portrait composition. Exactly one main subject, large and centered, entirely inside the frame with a little margin on every side, its outline clearly separated from a much simpler, soft, bright, blurred background. Bright daytime lighting. Respectful depiction of Korean cultural heritage.",
+  "style_moment": "Stylized 3D animated feature film still, like a modern family animation studio movie. Clearly a 3D CGI character with stylized proportions: larger head and big expressive eyes, smooth simplified facial features, sculpted clumps of hair, soft subsurface skin shading, simple readable cloth shapes, warm rim light, shallow depth of field. Charming, warm, dignified and appealing, not photorealistic.",
+  "common_moment": "The attached reference image shows this character: keep the same person (same face shape, eyes, beard and hair style, and the same 3D animation art style) unless the scene states a different age. Do NOT copy the reference image's pose, props, composition or background. No text, no letters, no hangul, no hanja, no numbers, no writing on paper or books, no signs with writing, no logos, no watermark, no frame, no border. Vertical portrait composition. Exactly one character, large and clearly the hero of the picture, the whole head inside the frame with a little space above, pose and props exactly as described, the character and the main prop clearly separated from a softer, slightly blurred, bright background. Respectful, heroic depiction of a Korean historical figure."
 }

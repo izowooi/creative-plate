@@ -1,6 +1,6 @@
 // 협동(최대 4인): 방을 만들거나 코드로 들어가 같은 판을 함께 푼다. 판의 진행은 서버가 정한다.
 import { MAX_PLAYERS, type ClientMsg, type PlayerInfo, type RoomSnap, type ServerMsg } from "../../engine/protocol";
-import { CHAPTER_ITEMS, ROUNDS, STAGES, stageById } from "../../engine/stages";
+import { CHAPTER_ITEMS, STAGES, roundsOf, stageById } from "../../engine/stages";
 import { sfx, syncMusic } from "./audio";
 import { CHAPTERS, figureById, randomName } from "./content";
 import { button, h, toast } from "./dom";
@@ -159,7 +159,7 @@ function startRound(snap: RoomSnap): void {
     onEmote: (e) => send({ t: "emote", e }),
     onExit: quit,
     onEnd: (outcome) => {
-      if (outcome.won && recordClear(stage.id, outcome.stars, outcome.ms) && stage.round === 0) toast(`도감에 ${figureById(stage.item).name} 추가!`);
+      if (outcome.won) recordClear(stage.id, outcome.stars, outcome.ms);
     },
     resultActions: () => {
       const players: PlayerInfo[] = room?.players ?? [];
@@ -190,18 +190,18 @@ function showLobby(snap: RoomSnap): void {
   const chosen = stageById(snap.stageId)!;
   CHAPTER_ITEMS.flat().forEach((item) => {
     // 방장이 혼자 하기에서 연 곳까지만 고를 수 있다(스포일러 방지). 그림마다 방장이 다음에 깰 판이 걸린다.
-    const round = item === chosen.item ? chosen.round : nextRound(item) >= 0 ? nextRound(item) : ROUNDS - 1;
+    const round = item === chosen.item ? chosen.round : nextRound(item) >= 0 ? nextRound(item) : roundsOf(item) - 1;
     const index = STAGES.findIndex((s) => s.item === item && s.round === round);
     const stage = STAGES[index];
     const open = isUnlocked(index);
-    // 그림이 여든여덟이라 고를 수 있는 것만 보여 준다. 방장이 아니면 지금 걸린 그림만 보인다
+    // 그림이 백 개가 넘어 고를 수 있는 것만 보여 준다. 방장이 아니면 지금 걸린 그림만 보인다
     if (item !== chosen.item && !(isHost && open)) return;
     const pick = h(
       "button",
       { class: `pick${item === chosen.item ? " sel" : ""}${isHost && !open ? " locked" : ""}` },
       h("img", { src: thumb(item), alt: "" }),
       h("span", {}, seals(item) ? figureById(item).name : `${CHAPTERS[stage.chapter].short} ${itemNo(item)}`),
-      h("small", {}, `${round + 1}판 · ${stage.w}×${stage.h}`),
+      h("small", {}, `${roundsOf(item) > 1 ? `${round + 1}판 · ` : ""}${stage.w}×${stage.h}`),
     );
     pick.addEventListener("click", () => {
       if (!isHost) return toast("판은 방장이 골라요");

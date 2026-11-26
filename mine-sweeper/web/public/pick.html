@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <title>위인 초상 고르기 · K-지뢰찾기</title>
+    <title>장면 고르기 · K-지뢰찾기</title>
     <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet" />
     <style>
       * { box-sizing: border-box; }
@@ -33,15 +33,15 @@
   </head>
   <body>
     <main>
-      <h1>위인 초상 고르기</h1>
-      <p>새로 들어온 위인 64명입니다. 위인마다 후보가 넷입니다. 마음에 드는 그림을 누르면 바로 저장됩니다. 1번이 지금 게임에 들어 있는 그림이에요. 넷 다 마음에 들지 않으면 <b>'넷 다 다시'</b>를 눌러 두세요. 언제든 다시 와서 바꿀 수 있습니다.</p>
+      <h1>장면 고르기</h1>
+      <p>위인 여덟 명의 장면 마흔여덟 개와, 다시 그린 초상 둘(근초고왕·강감찬)입니다. 그림마다 후보가 넷입니다. 마음에 드는 그림을 누르면 바로 저장됩니다. 1번이 지금 게임에 들어 있는 그림이에요. 넷 다 마음에 들지 않으면 <b>'넷 다 다시'</b>를 눌러 두세요. 언제든 다시 와서 바꿀 수 있습니다.</p>
       <div id="list"></div>
     </main>
     <div id="bar">불러오는 중…</div>
     <div id="zoom"><img alt="" /></div>
     <script>
-      // 장 이름과 그 장의 위인들. 처음 여덟 명(세종대왕 ~ 김구)은 이미 골라서 게임에 반영했다.
-      const GROUPS = [["나라를 연 사람들", [["dangun", "단군왕검"], ["jumong", "주몽"], ["onjo", "온조왕"], ["hyeokgeose", "박혁거세"], ["suro", "김수로왕"], ["daejoyeong", "대조영"], ["wanggeon", "왕건"], ["yiseonggye", "이성계"]]], ["나라를 키운 임금들", [["gwanggaeto", "광개토대왕"], ["jangsu", "장수왕"], ["geunchogo", "근초고왕"], ["jinheung", "진흥왕"], ["seondeok", "선덕여왕"], ["munmu", "문무왕"], ["yeongjo", "영조"], ["jeongjo", "정조"]]], ["나라를 지킨 장군들", [["euljimundeok", "을지문덕"], ["gyebaek", "계백"], ["kimyusin", "김유신"], ["jangbogo", "장보고"], ["seohui", "서희"], ["gangamchan", "강감찬"], ["choeyeong", "최영"], ["gwonyul", "권율"]]], ["깊이 생각한 사람들", [["wonhyo", "원효"], ["choechiwon", "최치원"], ["jeongmongju", "정몽주"], ["yihwang", "이황"], ["yii", "이이"], ["ryuseongryong", "류성룡"], ["jeongyakyong", "정약용"], ["bakjiwon", "박지원"]]], ["하늘과 땅을 살핀 사람들", [["choemuseon", "최무선"], ["munikjeom", "문익점"], ["hongdaeyong", "홍대용"], ["yijema", "이제마"], ["kimjeongho", "김정호"], ["jiseokyeong", "지석영"], ["ujangchun", "우장춘"], ["seokjumyeong", "석주명"]]], ["붓과 가락의 명인들", [["ureuk", "우륵"], ["bakyeon", "박연"], ["angyeon", "안견"], ["jeongseon", "정선"], ["kimhongdo", "김홍도"], ["sinyunbok", "신윤복"], ["kimjeonghui", "김정희"], ["heonanseolheon", "허난설헌"]]], ["독립을 꿈꾼 사람들", [["anchangho", "안창호"], ["yunbonggil", "윤봉길"], ["yibongchang", "이봉창"], ["kimjwajin", "김좌진"], ["hongbeomdo", "홍범도"], ["yihoeyeong", "이회영"], ["namjahyeon", "남자현"], ["yundongju", "윤동주"]]], ["새 길을 연 사람들", [["kimmandeok", "김만덕"], ["jeonbongjun", "전봉준"], ["jusigyeong", "주시경"], ["bangjeonghwan", "방정환"], ["bakeseuteo", "박에스더"], ["gwongiok", "권기옥"], ["sonkijeong", "손기정"], ["jeonhyeongpil", "전형필"]]]];
+      // 위인 여정의 장면 마흔여덟과, 넷 다 다시 그린 초상 둘. 앞서 고른 초상 일흔 장은 이미 게임에 반영했다.
+      const GROUPS = [["세종대왕 · 여섯 장면", [["sejong_s1", "1. 훈민정음을 만들다"], ["sejong_s2", "2. 빗물을 재다"], ["sejong_s3", "3. 하늘을 살피다"], ["sejong_s4", "4. 농사짓는 법을 모으다"], ["sejong_s5", "5. 백성을 먼저 생각하다"], ["sejong_s6", "6. 성군 세종"]]], ["이순신 · 여섯 장면", [["yisunsin_s1", "1. 거북선을 띄우다"], ["yisunsin_s2", "2. 한산도, 학의 날개를 펴다"], ["yisunsin_s3", "3. 난중일기를 쓰다"], ["yisunsin_s4", "4. 명량, 열세 척의 기적"], ["yisunsin_s5", "5. 늦깎이 무관"], ["yisunsin_s6", "6. 한산섬 달 밝은 밤에"]]], ["신사임당 · 여섯 장면", [["saimdang_s1", "1. 풀과 벌레를 그리다"], ["saimdang_s2", "2. 먹으로 포도를 그리다"], ["saimdang_s3", "3. 대관령을 넘으며"], ["saimdang_s4", "4. 바늘로 그린 그림"], ["saimdang_s5", "5. 오죽헌의 글 읽는 소리"], ["saimdang_s6", "6. 일곱 살의 화가"]]], ["장영실 · 여섯 장면", [["jangyeongsil_s1", "1. 스스로 울리는 물시계"], ["jangyeongsil_s2", "2. 해 그림자로 읽는 시계"], ["jangyeongsil_s3", "3. 간의대에 오르다"], ["jangyeongsil_s4", "4. 쇠를 녹여 활자를 만들다"], ["jangyeongsil_s5", "5. 동래의 손재주 좋은 아이"], ["jangyeongsil_s6", "6. 냇물의 높이를 재다"]]], ["허준 · 여섯 장면", [["heojun_s1", "1. 동의보감을 쓰다"], ["heojun_s2", "2. 우리 땅의 약초"], ["heojun_s3", "3. 침과 뜸"], ["heojun_s4", "4. 왕자의 병을 고치다"], ["heojun_s5", "5. 피란길의 어의"], ["heojun_s6", "6. 의원의 길에 들어서다"]]], ["유관순 · 여섯 장면", [["yugwansun_s1", "1. 아우내 장터의 만세"], ["yugwansun_s2", "2. 이화학당의 학생"], ["yugwansun_s3", "3. 밤새 그린 태극기"], ["yugwansun_s4", "4. 매봉산의 횃불"], ["yugwansun_s5", "5. 고향으로 가는 길"], ["yugwansun_s6", "6. 옥중에서도 만세"]]], ["안중근 · 여섯 장면", [["anjunggeun_s1", "1. 하얼빈의 총성"], ["anjunggeun_s2", "2. 손가락을 끊어 맹세하다"], ["anjunggeun_s3", "3. 학교를 세우다"], ["anjunggeun_s4", "4. 의병을 이끌다"], ["anjunggeun_s5", "5. 옥중의 붓글씨"], ["anjunggeun_s6", "6. 말 타고 활 쏘던 청년"]]], ["김구 · 여섯 장면", [["kimgu_s1", "1. 백범일지를 쓰다"], ["kimgu_s2", "2. 임시 정부를 지키다"], ["kimgu_s3", "3. 한인 애국단"], ["kimgu_s4", "4. 아이들을 가르치다"], ["kimgu_s5", "5. 스물일곱 해 만의 귀국"], ["kimgu_s6", "6. 나의 소원"]]], ["다시 그린 초상", [["geunchogo", "근초고왕 (칠지도)"], ["gangamchan", "강감찬"]]]];
       const PEOPLE = GROUPS.flatMap(([, people]) => people);
       const list = document.getElementById("list");
       const bar = document.getElementById("bar");
@@ -88,7 +88,7 @@
           return section;
         })]));
         const done = PEOPLE.filter(([id]) => picks[id] !== undefined).length;
-        bar.dataset.done = `${done} / ${PEOPLE.length}명 선택`;
+        bar.dataset.done = `${done} / ${PEOPLE.length}개 선택`;
       }
 
       async function choose(id, n) {
