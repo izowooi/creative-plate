@@ -37,8 +37,10 @@ WEB_PORT = int(_setting("web_port", "ARCA_WEB_PORT", "5120"))
 WEB_HOST = _setting("web_host", "ARCA_WEB_HOST", "127.0.0.1")
 # 알림에 넣을 카탈로그 공개 주소(Cloudflare Tunnel 호스트)
 PUBLIC_URL = _setting("public_url", "ARCA_PUBLIC_URL", "").rstrip("/")
-# Cloudflare Access를 통과한 요청 중 이 이메일만 허용한다(비우면 검사하지 않음)
-WEB_ALLOWED_EMAIL = _setting("web_allowed_email", "ARCA_WEB_ALLOWED_EMAIL", "").strip().lower()
+# Cloudflare Access를 통과한 요청 중 이 이메일들만 허용한다(쉼표 구분, 비우면 외부 요청은 전부 거부)
+WEB_ALLOWED_EMAILS = {e.strip().lower() for e in _setting("web_allowed_email", "ARCA_WEB_ALLOWED_EMAIL", "").split(",") if e.strip()}
+# Access의 Bypass 정책과 같은 공인 IP/CIDR(쉼표 구분). 여기서 온 터널 요청은 로그인 없이 받는다.
+WEB_BYPASS_IPS = [c.strip() for c in _setting("web_bypass_ips", "ARCA_WEB_BYPASS_IPS", "").split(",") if c.strip()]
 # 표준입력으로 프롬프트를 받고 표준출력으로 답하는 AI CLI
 AI_COMMAND = _setting("ai_command", "ARCA_AI_CMD", "claude -p")
 

@@ -74,7 +74,8 @@ uv run arca-crawler serve        # http://127.0.0.1:5120
 - 보관한 카드 전체를 날짜별로 보여주고, 상세에서 내장 에셋 전부와 arca 홍보글(본문·이미지)을 설치 없이 볼 수 있다.
 - 이번 주 추천, 즐겨찾기(☆), "Risu에 올리기"를 제공한다.
 - 기본은 `127.0.0.1`에만 붙는다. `settings.json`의 `web_host`를 `0.0.0.0`으로 두면 내부망에서도 열린다(.173은 `http://192.168.50.173:5120`). 터널을 거치지 않은 요청은 사설 IP에서 온 것만 받고 로그인은 없다. 외부 공개는 Cloudflare Tunnel + Access가 맡는다.
-- 터널을 거쳐 온 요청은 `settings.json`의 `web_allowed_email`과 Access가 붙인 이메일이 일치할 때만 받는다. 값이 비어 있으면 외부 요청은 전부 403이다.
+- 터널을 거쳐 온 요청은 Access가 붙인 이메일이 `settings.json`의 `web_allowed_email`(쉼표로 여러 개)에 있을 때만 받는다. 값이 비어 있으면 외부 요청은 전부 403이다.
+- `web_bypass_ips`(쉼표로 구분한 공인 IP/CIDR)에서 온 터널 요청은 로그인 없이 받는다. Access의 Bypass 정책과 같은 목록을 넣는다.
 
 ## RisuAI에 올리기
 
@@ -105,7 +106,7 @@ uv run arca-crawler notify-test
 | --- | --- |
 | 코드 | `/Volumes/sn850x/git/creative-plate/arca-crawler` |
 | 데이터 | `/Volumes/sn850x/arca-crawler-data` (Git 밖) |
-| 머신 설정 | 데이터 폴더의 `settings.json` (`ai_command`, `risu_url`, `public_url`, `web_allowed_email`) |
+| 머신 설정 | 데이터 폴더의 `settings.json` (`ai_command`, `risu_url`, `public_url`, `web_allowed_email`, `web_bypass_ips`) |
 | 카탈로그 | PM2 `arca-catalog`, 내부망 `http://192.168.50.173:5120`, 외부는 터널 호스트 |
 | 스케줄러 | PM2 `arca-scheduler`: 매일 07:30 수집, 월요일 08:30 추천(시각을 놓치면 켜진 뒤 따라잡는다) |
 | 로그 | `pm2 logs arca-scheduler`, `pm2 logs arca-catalog` |
@@ -139,7 +140,7 @@ pm2 startOrRestart deploy/ecosystem.config.cjs && pm2 save
 3. `cf dns records create --zone <도메인>` — `<tunnel-id>.cfargotunnel.com`을 가리키는 proxied CNAME.
 4. 데이터 폴더 `settings.json`의 `web_allowed_email`과 `public_url`을 채우고 `pm2 restart arca-catalog`.
 
-Home IP bypass 정책은 붙이지 않는다. bypass로 들어온 요청에는 Access 이메일 헤더가 없어 서버가 403으로 막는다.
+특정 공인 IP를 로그인 없이 통과시키려면 Access에 Bypass 정책(include: ip)을 추가하고 **같은 IP를 `web_bypass_ips`에도** 넣는다. Bypass로 들어온 요청에는 Access 이메일 헤더가 없어, 서버 쪽 목록에 없으면 403이다.
 
 ## 데이터와 커밋
 

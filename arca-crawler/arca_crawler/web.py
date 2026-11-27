@@ -20,7 +20,8 @@ from . import config, db
 STATIC_DIR = Path(__file__).parent / "static"
 UUID_RE = r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
 IMAGE_SUFFIXES = (".webp", ".png", ".jpg", ".jpeg", ".gif")
-ALLOWED_EMAIL = config.WEB_ALLOWED_EMAIL
+ALLOWED_EMAILS = config.WEB_ALLOWED_EMAILS
+BYPASS_NETWORKS = [ipaddress.ip_network(c, strict=False) for c in config.WEB_BYPASS_IPS]
 
 _asset_index: dict[str, tuple[float, list[str]]] = {}
 
@@ -31,6 +32,14 @@ def is_local_address(address: str) -> bool:
     except ValueError:
         return False
     return ip.is_loopback or ip.is_private
+
+
+def is_bypass_address(address: str) -> bool:
+    try:
+        ip = ipaddress.ip_address(address.strip())
+    except ValueError:
+        return False
+    return any(ip in net for net in BYPASS_NETWORKS)
 
 
 def card_file(row) -> Path | None:
@@ -185,11 +194,16 @@ class Handler(BaseHTTPRequestHandler):
         if "Cf-Ray" not in self.headers and "Cf-Connecting-Ip" not in self.headers:
             # 터널을 거치지 않은 요청은 이 머신이나 내부망(사설 IP)에서 온 것만 받는다.
             return is_local_address(self.client_address[0])
-        # 외부에서 온 요청은 허용 이메일이 설정돼 있고 Access가 붙여 준 이메일과 일치할 때만 받는다.
-        # Access 설정을 빠뜨린 채 터널에 연결해도 열리지 않게 하기 위한 두 번째 잠금이다.
-        if not ALLOWED_EMAIL:
+        # Cf 헤더는 이 머신의 cloudflared가 넘긴 요청에서만 믿는다. 다른 곳에서 직접 붙여 보낸 헤더는 받지 않는다.
+        if not is_local_address(self.client_address[0]):
             return False
-        return self.headers.get("Cf-Access-Authenticated-User-Email", "").strip().lower() == ALLOWED_EMAIL
+        # Access의 Bypass 정책으로 들어온 요청에는 이메일 헤더가 없으므로 같은 IP 목록으로 한 번 더 확인한다.
+        if is_bypass_address(self.headers.get("Cf-Connecting-Ip", "")):
+            return True
+        # 그 밖의 외부 요청은 Access가 붙여 준 이메일이 허용 목록에 있을 때만 받는다.
+        # Access 설정을 빠뜨린 채 터널에 연결해도 열리지 않게 하기 위한 두 번째 잠금이다.
+        email = self.headers.get("Cf-Access-Authenticated-User-Email", "").strip().lower()
+        return bool(email) and email in ALLOWED_EMAILS
 
     def _file(self, path: Path) -> None:
         if not path.is_file():

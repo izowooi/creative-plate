@@ -84,7 +84,7 @@ def test_web_email_gate(monkeypatch):
     from arca_crawler import web
 
     check = web.Handler._authorized
-    monkeypatch.setattr(web, "ALLOWED_EMAIL", "me@example.com")
+    monkeypatch.setattr(web, "ALLOWED_EMAILS", {"me@example.com", "you@example.com"})
     via_tunnel = {"Cf-Ray": "abc", "Cf-Access-Authenticated-User-Email": "Me@Example.com"}
     assert check(_FakeRequest(via_tunnel))
     assert not check(_FakeRequest({"Cf-Ray": "abc", "Cf-Access-Authenticated-User-Email": "other@example.com"}))
@@ -93,7 +93,7 @@ def test_web_email_gate(monkeypatch):
     # 같은 머신의 직접 요청(Risu 올리기)은 통과
     assert check(_FakeRequest({}))
     # 허용 이메일을 설정하지 않았으면 터널 요청은 전부 막는다
-    monkeypatch.setattr(web, "ALLOWED_EMAIL", "")
+    monkeypatch.setattr(web, "ALLOWED_EMAILS", set())
     assert not check(_FakeRequest(via_tunnel))
     assert check(_FakeRequest({}))
     # 내부망의 직접 접속은 받고, 터널을 거치지 않은 공인 IP는 막는다
@@ -145,3 +145,19 @@ def test_next_backfill_window_advances_and_stops():
     assert next_backfill_window("2026-11-23", "2026-11-23", 2) == ("2026-11-23", "2026-11-23", "2026-11-24")
     assert next_backfill_window("2026-11-24", "2026-11-23", 2) is None
     assert next_backfill_window(None, None, 2) is None
+
+
+def test_web_bypass_ips_and_multiple_emails(monkeypatch):
+    import ipaddress
+
+    from arca_crawler import web
+
+    check = web.Handler._authorized
+    monkeypatch.setattr(web, "ALLOWED_EMAILS", {"me@example.com", "you@example.com"})
+    monkeypatch.setattr(web, "BYPASS_NETWORKS", [ipaddress.ip_network("203.0.113.7/32")])
+    assert check(_FakeRequest({"Cf-Ray": "a", "Cf-Access-Authenticated-User-Email": "you@example.com", "Cf-Connecting-Ip": "198.51.100.1"}))
+    # 등록한 IP는 이메일 없이 통과, 다른 IP는 이메일이 있어야 한다
+    assert check(_FakeRequest({"Cf-Ray": "a", "Cf-Connecting-Ip": "203.0.113.7"}))
+    assert not check(_FakeRequest({"Cf-Ray": "a", "Cf-Connecting-Ip": "203.0.113.8"}))
+    # 터널이 아닌 곳에서 헤더를 직접 붙여 보낸 요청은 믿지 않는다
+    assert not check(_FakeRequest({"Cf-Ray": "a", "Cf-Connecting-Ip": "203.0.113.7"}, client="8.8.8.8"))
