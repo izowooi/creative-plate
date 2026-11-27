@@ -4,14 +4,74 @@ arca.live `AI 채팅 채널`의 **에셋·모듈봇** 글과 RisuRealm 카드를
 
 ## 구조
 
+### 전체 흐름
+
+```mermaid
+flowchart LR
+    subgraph SRC["바깥 사이트"]
+        ARCA["arca.live<br/>에셋·모듈봇 글"]
+        REALM["RisuRealm<br/>카드 파일"]
+    end
+
+    subgraph M173[".173 Mac (PM2)"]
+        SCHED["arca-scheduler<br/>매일 07:30 수집<br/>월요일 08:30 추천"]
+        CHROME["전용 Chrome 프로필<br/>(로그인 세션)"]
+        DATA[("외장하드 데이터<br/>SQLite · 카드 · 홍보글 이미지")]
+        AI["AI CLI<br/>주간 추천 3~5개"]
+        WEB["arca-catalog<br/>카탈로그 웹 :5120"]
+        RISU["RisuAI :6001"]
+    end
+
+    SLACK["Slack 알림"]
+    USER(["사용자"])
+
+    SCHED --> CHROME --> ARCA
+    ARCA -- "글 본문의 Realm 링크" --> SCHED
+    SCHED -- "카드 다운로드" --> REALM
+    SCHED --> DATA
+    DATA --> AI --> DATA
+    DATA --> WEB
+    WEB -- "Risu에 올리기 (#import=)" --> RISU
+    SCHED -- "로그인 만료 임박 · 수집 실패 · 추천 결과" --> SLACK
+    USER -- "내부망 / Cloudflare Tunnel" --> WEB
 ```
-arca 에셋·모듈봇 목록 ──▶ 글 본문 ──▶ Realm 링크 추출(없으면 같은 채널 글을 한 단계 따라감)
-                                            │
-Realm 최신 목록(메타데이터) ─────────────────┤
-                                            ▼
-                         카드 다운로드(charx/png/json) ──▶ 요약 추출 ──▶ HTML 리포트
-                                                                     └▶ 주간 AI 추천
+
+### 매일 수집 한 번
+
+```mermaid
+flowchart TD
+    A["07:30 collect 시작"] --> B["arca 목록에서 최근 2일 글 읽기"]
+    B --> C{"글에 Realm 링크가 있나"}
+    C -- "있음" --> E["카드 ID 매핑"]
+    C -- "없음" --> D["같은 채널 글을 한 단계 따라감"]
+    D -- "찾음" --> E
+    D -- "못 찾음" --> F["'링크 없는 글' 탭에 남김"]
+    E --> G["Realm에서 charx / png / json 다운로드"]
+    G --> H["요약 추출 · 홍보글 이미지 저장"]
+    H --> I["과거 보충: 계획의 다음 이틀 구간 수집"]
+    I --> J{"arca 로그인 2일 이내 만료?"}
+    J -- "예" --> K["Slack 알림"]
+    J -- "아니오" --> L["끝"]
+    K --> L
 ```
+
+### 카탈로그 접속 판정
+
+```mermaid
+flowchart TD
+    R["요청"] --> T{"Cloudflare Tunnel을<br/>거쳤나 (Cf 헤더)"}
+    T -- "아니오" --> P{"보낸 곳이 이 머신 또는<br/>내부망(사설 IP)인가"}
+    P -- "예" --> OK["허용"]
+    P -- "아니오" --> NO["403"]
+    T -- "예" --> B{"접속 IP가 통과 목록에 있나<br/>(Access Bypass + web_bypass_ips)"}
+    B -- "예" --> OK
+    B -- "아니오" --> G["Access: Google 로그인"]
+    G --> E{"이메일이 허용 목록에 있나<br/>(Access Allow + web_allowed_email)"}
+    E -- "예" --> OK
+    E -- "아니오" --> NO
+```
+
+통과 IP와 허용 이메일은 Cloudflare Access와 카탈로그 서버가 각각 한 번씩 확인한다.
 
 | 모듈 | 역할 |
 | --- | --- |
@@ -21,6 +81,10 @@ Realm 최신 목록(메타데이터) ──────────────�
 | `pipeline.py` | 일일 수집 흐름 |
 | `report.py` | `data/reports/index.html` 생성 |
 | `recommend.py` | 최근 카드 요약을 AI CLI에 넘겨 추천 순위 저장 |
+| `web.py` | 카탈로그 웹 서버와 접속 판정 |
+| `risu.py` | 고른 카드를 RisuAI에 올리기 |
+| `scheduler.py` | PM2 아래에서 일일 수집·주간 추천 실행 |
+| `notify.py` | Slack 알림 |
 
 ## 사이트 분석 결과 (2026-11-25 실측)
 
