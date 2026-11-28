@@ -8,12 +8,23 @@ from . import config, db, notify, pipeline, report
 LOGIN_WARN_DAYS = 2  # 매일 한 번 도는 기준으로, 만료 하루 전에는 반드시 한 번 알리게 되는 값
 
 
+def _record_login_expiry(ok: bool, expires: float | None) -> None:
+    # 카탈로그와 만료 알림은 저장된 값을 본다. 다음 수집을 기다리지 않고 갱신 직후에 반영한다.
+    if not (ok and expires):
+        return
+    conn = db.connect()
+    db.set_kv(conn, "arca_login_expires", str(int(expires)))
+    conn.close()
+    print(f"로그인 만료: {time.strftime('%m월 %d일 %H:%M', time.localtime(expires))} (약 {(expires - time.time()) / 86400:.1f}일 남음)")
+
+
 def cmd_login(args) -> int:
     from . import arca
 
     print("Chrome 창에서 arca.live에 직접 로그인하세요(2FA 포함). 로그인이 확인되면 창이 닫힙니다.")
-    ok = arca.interactive_login(timeout_sec=args.timeout)
+    ok, expires = arca.interactive_login(timeout_sec=args.timeout, fresh=args.fresh)
     print("로그인 확인됨" if ok else "시간 초과: 로그인을 확인하지 못했습니다.")
+    _record_login_expiry(ok, expires)
     return 0 if ok else 1
 
 
@@ -27,8 +38,9 @@ def cmd_session_export(args) -> int:
 def cmd_session_import(args) -> int:
     from . import arca
 
-    ok = arca.import_session(args.path)
+    ok, expires = arca.import_session(args.path)
     print("가져오기 완료: 로그인 확인됨" if ok else "가져왔지만 로그인이 확인되지 않습니다(토큰 만료 가능).")
+    _record_login_expiry(ok, expires)
     return 0 if ok else 1
 
 
@@ -183,6 +195,7 @@ def main() -> int:
 
     p = sub.add_parser("login", help="arca.live 로그인 창을 띄운다(최초 1회, 세션 만료 시)")
     p.add_argument("--timeout", type=int, default=900)
+    p.add_argument("--fresh", action="store_true", help="만료 전에 미리 갱신할 때: 이 프로필의 arca 쿠키를 지우고 다시 로그인한다")
     p.set_defaults(func=cmd_login)
 
     p = sub.add_parser("session-export", help="로그인 쿠키를 파일로 내보낸다(다른 머신으로 옮길 때)")

@@ -78,9 +78,14 @@ def is_logged_in(ctx: BrowserContext) -> bool:
         page.close()
 
 
-def interactive_login(timeout_sec: int = 900) -> bool:
-    """창을 띄우고 사용자가 직접 로그인(2FA 포함)할 때까지 기다린다. 비밀번호는 코드가 다루지 않는다."""
+def interactive_login(timeout_sec: int = 900, fresh: bool = False) -> tuple[bool, float | None]:
+    """창을 띄우고 사용자가 직접 로그인(2FA 포함)할 때까지 기다린다. 비밀번호는 코드가 다루지 않는다.
+
+    (로그인 여부, 토큰 만료 시각)을 돌려준다."""
     with browser(headless=False) as ctx:
+        if fresh:
+            # 아직 로그인된 프로필은 로그인 화면을 건너뛰어 토큰이 새로 발급되지 않는다. 이 프로필의 쿠키만 지운다.
+            ctx.clear_cookies(domain=re.compile(r"(^|\.)arca\.live$"))
         page = ctx.pages[0] if ctx.pages else ctx.new_page()
         page.goto(f"{config.ARCA_BASE}/u/login?goto=%2Fb%2F{config.ARCA_CHANNEL}", wait_until="domcontentloaded", timeout=60_000)
         deadline = time.time() + timeout_sec
@@ -88,11 +93,11 @@ def interactive_login(timeout_sec: int = 900) -> bool:
             page.wait_for_timeout(2000)
             try:
                 if "/u/login" not in page.url and _logged_in(page):
-                    return True
+                    return True, login_expiry(ctx)
             except Exception:
                 # 로그인 중 페이지 전환과 겹치면 다음 주기에 다시 확인한다.
                 continue
-        return False
+        return False, None
 
 
 LIST_ROWS_JS = """() => [...document.querySelectorAll('a.vrow.column')]
@@ -245,12 +250,12 @@ def export_session(path: str) -> int:
     return len(cookies)
 
 
-def import_session(path: str) -> bool:
-    """다른 머신에서 내보낸 쿠키를 이 머신의 프로필에 넣고 로그인 여부를 확인한다."""
+def import_session(path: str) -> tuple[bool, float | None]:
+    """다른 머신에서 내보낸 쿠키를 이 머신의 프로필에 넣는다. (로그인 여부, 토큰 만료 시각)을 돌려준다."""
     import json
 
     with open(path) as f:
         cookies = json.load(f)
     with browser() as ctx:
         ctx.add_cookies(cookies)
-        return is_logged_in(ctx)
+        return is_logged_in(ctx), login_expiry(ctx)

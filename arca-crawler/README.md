@@ -187,8 +187,9 @@ pm2 startOrRestart deploy/ecosystem.config.cjs && pm2 save
 - ssh 세션에서는 키체인을 읽지 못해 `git pull`(GitHub 자격)과 `claude` CLI가 동작하지 않는다. 화면의 터미널에서 pull하거나 다른 머신에서 `git bundle`로 넘긴다. 추천 AI는 그래서 `codex exec`를 쓴다.
 - .173은 공인 IP가 달라 arca 접속 때 Cloudflare 대기 화면이 몇 초 뜬다. 창을 띄운 Chrome이 자동으로 통과한다.
 - arca 로그인 갱신은 화면에서 `arca-crawler login`을 하거나, 다른 머신에서 쿠키를 옮긴다(프로필 폴더 자체는 키체인 암호화 때문에 복사해도 쓸 수 없다).
+- 만료 전에 미리 갱신할 때는 `login --fresh`를 쓴다. 아직 로그인된 프로필은 로그인 화면을 건너뛰어 토큰이 새로 발급되지 않기 때문에, 이 프로필의 arca 쿠키를 지우고 다시 로그인하게 한다. 평소 쓰는 브라우저에서 로그인하는 것은 수집기 프로필에 반영되지 않는다.
   ```bash
-  uv run arca-crawler session-export /tmp/arca-session.json            # 로그인된 머신
+  uv run arca-crawler login --fresh && uv run arca-crawler session-export /tmp/arca-session.json   # 로그인할 머신
   scp /tmp/arca-session.json izowooi@192.168.50.173:/tmp/ && rm /tmp/arca-session.json
   ssh izowooi@192.168.50.173 'cd /Volumes/sn850x/git/creative-plate/arca-crawler && ARCA_CRAWLER_DATA=/Volumes/sn850x/arca-crawler-data .venv/bin/python -m arca_crawler.cli session-import /tmp/arca-session.json; rm /tmp/arca-session.json'
   ```
