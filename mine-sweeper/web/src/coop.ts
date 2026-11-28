@@ -1,6 +1,6 @@
 // 협동(최대 4인): 방을 만들거나 코드로 들어가 같은 판을 함께 푼다. 판의 진행은 서버가 정한다.
 import { MAX_PLAYERS, type ClientMsg, type PlayerInfo, type RoomSnap, type ServerMsg } from "../../engine/protocol";
-import { CHAPTER_ITEMS, STAGES, roundsOf, stageById } from "../../engine/stages";
+import { ALL_ITEMS, STAGES, roundsOf, stageById } from "../../engine/stages";
 import { sfx, syncMusic } from "./audio";
 import { CHAPTERS, figureById, randomName } from "./content";
 import { button, h, toast } from "./dom";
@@ -188,7 +188,7 @@ function showLobby(snap: RoomSnap): void {
   });
   const stages = h("div", { class: "stage-pick" });
   const chosen = stageById(snap.stageId)!;
-  CHAPTER_ITEMS.flat().forEach((item) => {
+  ALL_ITEMS.forEach((item) => {
     // 방장이 혼자 하기에서 연 곳까지만 고를 수 있다(스포일러 방지). 그림마다 방장이 다음에 깰 판이 걸린다.
     const round = item === chosen.item ? chosen.round : nextRound(item) >= 0 ? nextRound(item) : roundsOf(item) - 1;
     const index = STAGES.findIndex((s) => s.item === item && s.round === round);

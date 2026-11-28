@@ -323,14 +323,12 @@ export interface Chapter {
   person?: string;
 }
 
-/** 지역 목록. engine 의 CHAPTER_ITEMS 와 순서가 같다: 위인 여정 여덟, 그 뒤로 모음 열 */
+/** 지역 목록. engine 의 CHAPTER_ITEMS 와 순서가 같다: 위인 여정 여덟, 그 뒤로 모음 여덟. 보물과 명소는 여정에 숨은 보너스 판이다 */
 export const CHAPTERS: Chapter[] = [
   ...JOURNEYS.map((person) => {
     const figure = FIGURES.find((f) => f.id === person)!;
     return { name: figure.name, short: figure.name, noun: "장면", icon: "⭐", lead: figure.title, person };
   }),
-  { name: "천 년을 건너온 보물", short: "국보·보물", noun: "보물", icon: "🏺", lead: "국보와 보물 여덟 점" },
-  { name: "꼭 가 보고 싶은 그곳", short: "명소", noun: "풍경", icon: "⛰️", lead: "우리나라의 이름난 곳 여덟" },
   { name: "나라를 연 사람들", short: "건국", noun: "초상", icon: "🌅", lead: "단군에서 이성계까지" },
   { name: "나라를 키운 임금들", short: "임금", noun: "초상", icon: "👑", lead: "광개토대왕에서 정조까지" },
   { name: "나라를 지킨 장군들", short: "장군", noun: "초상", icon: "🛡️", lead: "을지문덕에서 권율까지" },
@@ -352,6 +350,7 @@ export const TIPS = [
   "목숨을 잃지 않고 길잡이 없이 끝내면 금빛 액자를 받아요.",
   "위인 한 사람의 여섯 장면을 모두 찾으면 여정이 완성돼요.",
   "하던 여정을 두고 다른 위인에게 먼저 다녀와도 괜찮아요.",
+  "위인의 길마다 보물과 명소가 하나씩 숨어 있어요. 장면을 찾다 보면 열려요.",
   "실루엣과 수수께끼만 보고 맞히는 '그림 퀴즈'를 풀어 보세요.",
   "친구와 함께라면 '함께하기'에서 방을 만들어 보세요.",
 ];

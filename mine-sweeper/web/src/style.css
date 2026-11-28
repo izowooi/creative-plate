@@ -87,7 +87,7 @@ button:disabled { opacity: .5; }
 .node.current .medal { animation: pulse 1.6s ease-in-out infinite; }
 @keyframes pulse { 0%, 100% { box-shadow: 0 6px 0 rgba(60, 90, 70, .35), 0 0 0 0 rgba(255, 150, 60, .9); } 50% { box-shadow: 0 6px 0 rgba(60, 90, 70, .35), 0 0 0 14px rgba(255, 150, 60, 0); } }
 .node-name { font-family: var(--head); font-size: 15px; background: #fff; box-shadow: 0 2px 0 rgba(60, 90, 70, .25); padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
-.node-size { font-size: 11px; background: rgba(255, 255, 255, .85); padding: 1px 7px; border-radius: 999px; }
+.node-size { white-space: nowrap; font-size: 11px; background: rgba(255, 255, 255, .85); padding: 1px 7px; border-radius: 999px; }
 .node .stars { background: #fff; padding: 1px 7px; border-radius: 999px; }
 .here { position: absolute; right: -12px; top: -16px; font-family: var(--head); font-size: 13px; color: #fff; background: var(--red); padding: 3px 9px; border-radius: 999px 999px 999px 2px; animation: bob 1s ease-in-out infinite; pointer-events: none; box-shadow: 0 3px 0 #b93a2e; }
 .map-foot .seal { width: 16px; height: 16px; }
@@ -519,6 +519,18 @@ cite { display: block; font-size: 12px; opacity: .65; margin-top: 5px; font-styl
 }
 
 /* 가로 화면에서 연출용 부품이 놓이는 자리(위의 기본값보다 뒤에 와야 한다) */
+/* 숨은 보너스 판 */
+.node.bonus { width: 96px; }
+.node.bonus .medal { width: 62px; height: 62px; border-style: dashed; border-color: #ff9ecb; background: linear-gradient(#ffe3f1, #ffd0a8); }
+.node.bonus.locked .medal { filter: none; opacity: .85; }
+.node.bonus.done .medal { border-style: solid; border-color: var(--gold); }
+.node.bonus.open .medal { animation: pulse 1.6s ease-in-out infinite; box-shadow: 0 6px 0 rgba(200, 90, 140, .35), 0 0 18px rgba(255, 140, 190, .9); }
+.node.bonus .node-name { font-size: 13px; }
+.mystery { position: absolute; inset: 0; display: grid; place-items: center; font-style: normal; font-family: var(--head); font-size: 32px; color: #fff; text-shadow: 0 2px 0 #e0719f; animation: bob 1.8s ease-in-out infinite; }
+.here.gift { background: #ff5fa2; box-shadow: 0 3px 0 #c93b7c; }
+.region .gift { position: absolute; right: 8px; bottom: 8px; font-style: normal; font-size: 11.5px; background: #ffe3f1; border-radius: 999px; padding: 1px 7px; }
+.finale.gift { border-color: #ff9ecb; background: linear-gradient(#fff0f7, #ffd3e6); box-shadow: 0 4px 0 #e0719f, 0 0 20px rgba(255, 140, 190, .6); }
+.finale.gift > span { font-size: 40px; text-align: center; animation: bob 1s ease-in-out infinite; }
 @media (orientation: landscape) {
   .title-bg { inset: -4% 34% -4% -4%; background-position: center 64%; }
   .title::before { background: linear-gradient(90deg, rgba(255, 246, 220, 0) 34%, var(--cream) 63%); }

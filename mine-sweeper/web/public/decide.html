@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>정하기 · K-지뢰찾기</title>
+    <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet" />
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: "Gowun Dodum", system-ui, sans-serif; color: #3b2f3f; background: linear-gradient(#aee0ff, #dff4ff 30%, #fff6dc); min-height: 100vh; }
+      main { max-width: 720px; margin: 0 auto; padding: 20px 14px 96px; }
+      h1 { font-family: "Jua", sans-serif; font-weight: 400; font-size: 30px; margin: 6px 0; }
+      p { margin: 4px 0 14px; line-height: 1.6; }
+      h3 { font-family: "Jua", sans-serif; font-weight: 400; font-size: 23px; margin: 28px 4px 10px; }
+      section { background: rgba(255, 255, 255, .85); border-radius: 20px; padding: 14px; margin-bottom: 14px; box-shadow: 0 4px 0 rgba(120, 150, 170, .25); }
+      section.todo { outline: 3px dashed #ffb533; }
+      h2 { font-family: "Jua", sans-serif; font-weight: 400; font-size: 19px; margin: 0 0 4px; line-height: 1.35; }
+      .why { font-size: 14px; line-height: 1.55; opacity: .85; margin: 0 0 10px; white-space: pre-line; }
+      .opts { display: grid; gap: 8px; }
+      .opt { font: inherit; font-size: 15.5px; text-align: left; line-height: 1.45; border: 3px solid #e6dcc4; background: #fff; border-radius: 14px; padding: 10px 12px; cursor: pointer; color: inherit; }
+      .opt small { display: block; font-size: 13px; opacity: .7; }
+      .opt em { font-style: normal; font-size: 11.5px; background: #dff4ff; border-radius: 999px; padding: 1px 8px; margin-left: 6px; white-space: nowrap; }
+      .opt.on { border-color: #ffb533; background: #fff6dc; box-shadow: 0 0 0 2px #ffb533; }
+      .opt.on::before { content: "✓ "; color: #d98a1e; font-family: "Jua", sans-serif; }
+      textarea { font: inherit; font-size: 15px; width: 100%; margin-top: 8px; border: 2px solid #e6dcc4; border-radius: 12px; padding: 8px 10px; min-height: 44px; resize: vertical; background: #fffdf6; }
+      #bar { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; padding: 12px 16px; text-align: center; font-family: "Jua", sans-serif; box-shadow: 0 -4px 14px rgba(70, 110, 140, .25); }
+      a { color: #2a6fb0; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>정하기</h1>
+      <p>제가 임의로 정해 둔 것과, 여쭤보고 싶은 것을 모았습니다. 답을 누르면 바로 저장됩니다. <b>지금</b> 표시가 현재 게임 상태예요. 고르지 않은 질문은 지금대로 둡니다. 하고 싶은 말은 질문마다 있는 메모 칸에 적어 주세요. 그림 후보는 <a href="/pick">장면 고르기</a>에 있습니다.</p>
+      <div id="list"></div>
+    </main>
+    <div id="bar">불러오는 중…</div>
+    <script>
+      // [id, 질문, 설명, [[답 id, 답, 덧붙임], ...]]  첫 번째 답이 지금 상태다. 답이 없는 질문은 메모만 받는다.
+      const GROUPS = [
+        ["참고 게임의 구조 (제가 모르는 부분)", [
+          ["ref_puzzles", "참고 게임에서 섬 하나에 판이 몇 개인가요?", "제가 본 영상은 첫 지역 앞부분뿐이었습니다. 거기서는 랜드마크 하나에 판 셋, 깰 때마다 도장 하나, 셋을 모으면 스티커였어요. 말씀하신 '한 지역에 섬 6개'와 어떻게 맞물리는지 알려 주세요.", [["three", "섬 하나에 판 3개", "지역 하나 = 18판"], ["one", "섬 하나에 판 1개", "지역 하나 = 6판"], ["mixed", "섬마다 다르다", "메모에 적어 주세요"], ["unsure", "잘 모르겠다"]]],
+          ["ref_open", "참고 게임에서 지역은 어떻게 열리나요?", "", [["all", "처음부터 다 열려 있다"], ["chain", "앞 지역을 끝내야 다음 지역이 열린다"], ["partial", "앞 지역을 어느 정도 하면 다음이 열린다"], ["unsure", "잘 모르겠다"]]],
+          ["ref_more", "참고 게임에서 꼭 닮았으면 하는 구조가 더 있나요?", "예: 섬 사이 이동, 보너스 판이 나오는 방식, 지역을 끝냈을 때 받는 것, 지도 모양. 화면 캡처를 보고 설명해 주셔도 좋아요.", []],
+        ]],
+        ["여정의 구조", [
+          ["scene_rounds", "장면 하나에 판을 몇 개 둘까요?", "지금은 장면 하나에 판 하나라 한 위인이 6판입니다. 판을 셋으로 하면 장면마다 도장 셋을 모으고, 6×9 → 8×12 → 10×15 처럼 점점 커집니다.", [["one", "판 1개", "위인 하나 6판 · 모두 48판"], ["three", "판 3개, 도장 3개", "위인 하나 18판 · 모두 144판"], ["two", "판 2개", "위인 하나 12판 · 모두 96판"]]],
+          ["region_open", "여행지는 어떻게 열릴까요?", "", [["all", "여덟 곳 모두 처음부터 열림", "어디든 바로 갈 수 있음"], ["grow", "세 곳으로 시작, 장면을 찾을수록 더 열림", "모으는 재미. 옮겨 다니기는 열린 곳 안에서"], ["chain", "한 곳씩 차례로", "옮겨 다니기가 거의 없어짐"]]],
+          ["scene_order", "한 여정 안의 장면 순서", "", [["chain", "차례로 열림", "1번을 깨야 2번"], ["free", "여섯 장면 모두 열어 둠"]]],
+          ["difficulty", "여정의 난이도", "지금은 6×9(먹물 5)로 시작해 12×18(먹물 40)로 끝납니다. 뒤의 네 여정은 한 계단씩 더 어려워요.", [["now", "지금대로"], ["easier", "더 쉽게", "마지막 장면도 10×15 까지만"], ["harder", "더 어렵게", "마지막 장면은 14×21"]]],
+        ]],
+        ["숨은 보너스 판 (보물·명소)", [
+          ["bonus_rule", "보너스 판은 언제 열릴까요?", "이번에 보물 8점과 명소 8곳을 여정마다 둘씩 숨겼습니다. 지도에 '?'로 보이다가 조건을 채우면 열려요.", [["half", "장면 3개 → 보물, 6개 → 명소", "여정 중간과 끝에 하나씩"], ["finish", "여정을 완주하면 둘 다"], ["stars", "별 셋으로 깬 장면 수에 따라", "잘 깨야 열림"], ["region", "숨기지 않고 '보너스 여행지'로 따로", "예전처럼 한데 모아 둠"]]],
+          ["bonus_hint", "열리기 전에 얼마나 보여 줄까요?", "", [["mark", "'?' 자리와 조건을 보여 줌"], ["secret", "열릴 때까지 아예 안 보임", "진짜 히든"]]],
+          ["bonus_pair", "어느 위인에게 무엇을 숨길까요?", "세종대왕: 앙부일구 · 경복궁\n이순신: 성덕대왕신종 · 광안대교\n신사임당: 청자 매병 · 전주 한옥마을\n장영실: 첨성대 · 수원 화성\n허준: 백제 금동대향로 · 성산일출봉\n유관순: 반가사유상 · 남산서울타워\n안중근: 흥인지문 · 독도\n김구: 석굴암 · 불국사", [["now", "지금대로"], ["change", "바꾼다", "메모에 적어 주세요"], ["themed", "위인과 관련 있는 것으로 새로 그린다", "예: 이순신 → 현충사·판옥선. 그림 16장을 새로 만들어야 함"]]],
+          ["bonus_art", "보물·명소 그림도 후보 넷 가운데 고를까요?", "지금 그림은 한 장씩만 만들었습니다.", [["keep", "지금 그림 그대로"], ["four", "16개 모두 후보 4장씩", "그림 48장 새로 생성(유료 API)"]]],
+        ]],
+        ["위인 64명 (모음)", [
+          ["collections", "나머지 64명은 어떻게 할까요?", "지금은 8명씩 여덟 묶음이고, 초상 하나에 판 셋입니다.", [["keep", "지금대로 둔다"], ["convert", "차례로 여정으로 바꾼다", "한 명에 장면 6개 · 그림 24장씩 생성"], ["lock", "여정을 완주할수록 묶음이 열리게"], ["hide", "여정으로 바꿀 때까지 숨긴다"]]],
+          ["next8", "다음에 여정으로 만들 여덟 명", "한 번에 여덟 명씩 만들면 그림 192장입니다.", [["later", "아직 만들지 않는다"], ["kings", "광개토대왕 · 정조 · 김유신 · 강감찬 · 이황 · 이이 · 정약용 · 김홍도"], ["free", "안창호 · 윤봉길 · 김좌진 · 홍범도 · 윤동주 · 주시경 · 방정환 · 전형필"], ["mine", "직접 고른다", "메모에 적어 주세요"]]],
+          ["journey8", "지금 여정의 여덟 명", "세종대왕, 이순신, 신사임당, 장영실, 허준, 유관순, 안중근, 김구", [["keep", "그대로"], ["change", "바꾸고 싶은 사람이 있다", "메모에 적어 주세요"]]],
+          ["themes", "바꾸고 싶은 장면이나 그림이 있나요?", "예: '이순신 5번 장면은 노량해전으로'. 다시 그릴 그림도 여기에 적어 주세요.", []],
+        ]],
+        ["놀이 규칙", [
+          ["guide", "길잡이(안전한 칸 색칠)를 쓸 수 있는 판", "", [["small", "작은 판(8×12 이하)에서만"], ["all", "모든 판에서"], ["none", "자유 판에서만"]]],
+          ["mine", "먹물을 밟으면", "", [["hearts", "목숨 셋 가운데 하나를 잃고 계속"], ["once", "한 번 밟으면 바로 실패"], ["two", "목숨 둘"]]],
+          ["mine_theme", "지뢰의 모습", "", [["ink", "먹물", "다 찾으면 무궁화가 핀다"], ["cloud", "먹구름"], ["thorn", "가시덤불"], ["other", "다른 것", "메모에 적어 주세요"]]],
+          ["daily", "오늘의 판", "하루 하나, 10×15 · 먹물 24.", [["now", "지금대로", "길잡이 없음"], ["guide", "길잡이 허용"], ["bigger", "더 크게", "12×18"]]],
+          ["coop", "함께하기에서 고를 수 있는 판", "", [["host", "방장이 혼자 하기에서 연 곳까지만"], ["all", "전부 열어 둠"]]],
+          ["quiz", "그림 퀴즈에 나오는 문제", "", [["all", "아직 못 찾은 그림도 나온다"], ["found", "찾은 그림만"]]],
+        ]],
+        ["보이는 것과 들리는 것", [
+          ["effects", "지금 연출은 어떤가요?", "타이틀, 화면 전환, 판을 깼을 때, 지도.", [["good", "지금 정도가 좋다"], ["more", "더 화려하게"], ["less", "조금 줄인다", "너무 길거나 정신없다"]]],
+          ["effects_note", "연출에서 고치고 싶은 곳", "어느 화면의 어떤 순간인지 적어 주시면 그 부분을 손봅니다.", []],
+          ["shape", "모양이 다른 판", "참고 게임처럼 네모가 아닌 판. 그림 윤곽(탑, 종, 섬)을 따라 판을 깎는 방식이 어울립니다. 엔진과 협동 서버를 함께 고쳐야 하는 큰 작업이에요.", [["no", "넣지 않는다"], ["bonus", "보너스 판에만 넣는다"], ["all", "전체에 넣는다"]]],
+          ["tutorial", "처음 하는 사람을 위한 안내", "", [["popup", "안내 창 한 번"], ["guided", "따라 하며 배우는 첫 판"]]],
+          ["name", "게임 이름", "", [["now", "위인을 찾아라!"], ["ours", "우리 것을 찾아라!"], ["korea", "한국을 찾아라!"], ["other", "다른 이름", "메모에 적어 주세요"]]],
+        ]],
+        ["그 밖에", [
+          ["review", "역사 문구 감수", "위인 72명과 장면 48개의 설명·연도는 제가 아는 범위에서 썼고 외부 자료와 대조하지 않았습니다.", [["later", "나중에"], ["check", "지금 자료와 대조해 고친다", "시간이 꽤 걸림"]]],
+          ["anything", "그 밖에 하고 싶은 말", "", []],
+        ]],
+      ];
+      const QUESTIONS = GROUPS.flatMap(([, questions]) => questions);
+      const list = document.getElementById("list");
+      const bar = document.getElementById("bar");
+      let answers = {};
+      let notes = {};
+      let timer = 0;
+      const el = (tag, props = {}, ...children) => {
+        const node = Object.assign(document.createElement(tag), props);
+        node.append(...children.filter(Boolean));
+        return node;
+      };
+      const count = () => `${QUESTIONS.filter(([id]) => answers[id] || notes[id]).length} / ${QUESTIONS.length}개 답함`;
+
+      function render() {
+        list.replaceChildren(...GROUPS.flatMap(([group, questions]) => [el("h3", { textContent: group }), ...questions.map(([id, title, why, options]) => {
+          const note = el("textarea", { placeholder: options.length ? "메모 (선택)" : "여기에 적어 주세요", value: notes[id] ?? "", rows: options.length ? 1 : 3 });
+          note.oninput = () => {
+            if (note.value.trim()) notes[id] = note.value;
+            else delete notes[id];
+            clearTimeout(timer);
+            bar.textContent = "적는 중…";
+            timer = setTimeout(store, 900);
+          };
+          const opts = el("div", { className: "opts" }, ...options.map(([key, label, extra], k) => {
+            const opt = el("button", { className: answers[id] === key ? "opt on" : "opt" }, label, k === 0 && !id.startsWith("ref_") && el("em", { textContent: "지금" }), extra && el("small", { textContent: extra }));
+            opt.onclick = () => {
+              if (answers[id] === key) delete answers[id];
+              else answers[id] = key;
+              opts.querySelectorAll(".opt").forEach((other) => other.classList.toggle("on", other === opt && answers[id] === key));
+              store();
+            };
+            return opt;
+          }));
+          return el("section", { className: id.startsWith("ref_") ? "todo" : "" }, el("h2", { textContent: title }), why && el("p", { className: "why", textContent: why }), opts, note);
+        })]));
+      }
+
+      async function store() {
+        clearTimeout(timer);
+        bar.textContent = "저장하는 중…";
+        try {
+          const response = await fetch("/api/decisions", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ answers, notes }) });
+          if (!response.ok) throw new Error(response.status);
+          bar.textContent = `저장됨 ✓  ${count()}`;
+        } catch {
+          bar.textContent = "저장하지 못했어요. 잠시 뒤 다시 눌러 주세요.";
+        }
+      }
+
+      fetch("/api/decisions").then((r) => r.json()).then((saved) => {
+        answers = saved.answers ?? {};
+        notes = saved.notes ?? {};
+        render();
+        bar.textContent = `${count()}${saved.updated ? " · 마지막 저장 " + new Date(saved.updated).toLocaleString("ko-KR") : ""}`;
+      }).catch(() => {
+        render();
+        bar.textContent = "저장된 답을 불러오지 못했어요";
+      });
+    </script>
+  </body>
+</html>

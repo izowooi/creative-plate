@@ -36,6 +36,21 @@ export default {
       }
       return Response.json(await store.writePicks(picks));
     }
+    // 결정 사항 고르기(/decide). 질문마다 고른 답과 메모를 같은 객체에 적어 둔다.
+    if (url.pathname === "/api/decisions") {
+      const store = env.ROOM.get(env.ROOM.idFromName("art-picks"));
+      if (request.method === "GET") return Response.json(await store.readDecisions());
+      if (request.method !== "PUT") return new Response("method not allowed", { status: 405 });
+      const body = (await request.json().catch(() => null)) as { answers?: { [id: string]: unknown }; notes?: { [id: string]: unknown } } | null;
+      const clean = (source: { [id: string]: unknown } | undefined, max: number): { [id: string]: string } =>
+        Object.fromEntries(
+          Object.entries(source ?? {})
+            .filter(([id, value]) => /^[a-z0-9_]{1,24}$/.test(id) && typeof value === "string" && value.length > 0)
+            .slice(0, 80)
+            .map(([id, value]) => [id, (value as string).slice(0, max)]),
+        );
+      return Response.json(await store.writeDecisions({ answers: clean(body?.answers, 24), notes: clean(body?.notes, 600) }));
+    }
     const match = url.pathname.match(/^\/api\/rooms\/([A-Za-z0-9]+)\/ws$/);
     if (match) {
       const code = match[1].toUpperCase();
@@ -45,6 +60,12 @@ export default {
     return new Response("not found", { status: 404 });
   },
 };
+
+interface Decisions {
+  answers: { [id: string]: string };
+  notes: { [id: string]: string };
+  updated: string;
+}
 
 interface Player extends PlayerInfo {
   sockets: Set<WebSocket>;
@@ -71,6 +92,16 @@ export class Room extends DurableObject<Env> {
     const value = { picks, updated: new Date().toISOString() };
     await this.ctx.storage.put("picks", value);
     return value;
+  }
+
+  async readDecisions(): Promise<Decisions> {
+    return (await this.ctx.storage.get<Decisions>("decisions")) ?? { answers: {}, notes: {}, updated: "" };
+  }
+
+  async writeDecisions(value: Omit<Decisions, "updated">): Promise<Decisions> {
+    const saved = { ...value, updated: new Date().toISOString() };
+    await this.ctx.storage.put("decisions", saved);
+    return saved;
   }
 
   /** 새 방으로 연다. 이미 쓰는 중인 코드면 false */
