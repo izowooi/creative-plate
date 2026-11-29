@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { BOOM, FLAG, OPEN, chord, createGame, generateMines, mulberry32, reveal, solvableWithoutGuess, toView, toggleFlag } from "./board";
+import { BOOM, FLAG, OPEN, chord, createGame, generateMines, mulberry32, reveal, solvableWithoutGuess, sweepIfAllFlagged, toView, toggleFlag } from "./board";
 import { KNOWN_MINE, UNKNOWN, solve } from "./solver";
 import { STAGES } from "./stages";
 
@@ -109,5 +109,27 @@ describe("board", () => {
     expect(game.status).toBe("won");
     expect(game.heartsLeft).toBe(3);
     expect([...game.state].filter((s) => s === FLAG).length).toBe(5);
+  });
+
+  it("먹물 자리에만 깃발을 모두 꽂으면 남은 칸이 열리며 판이 끝난다", () => {
+    const game = createGame({ w: 6, h: 9, mines: 5, hearts: 3 });
+    reveal(game, 0, mulberry32(7));
+    expect(game.status).toBe("playing");
+    const mines = [...game.mine!].flatMap((m, i) => (m ? [i] : []));
+    const safe = game.state.findIndex((s, i) => s !== OPEN && !game.mine![i]);
+    // 틀린 자리에 깃발이 하나라도 있으면 끝나지 않는다
+    toggleFlag(game, safe);
+    for (const i of mines) {
+      toggleFlag(game, i);
+      expect(sweepIfAllFlagged(game, i).status).toBe("playing");
+    }
+    toggleFlag(game, safe);
+    toggleFlag(game, mines[0]);
+    toggleFlag(game, mines[0]);
+    const result = sweepIfAllFlagged(game, mines[0]);
+    expect(result.status).toBe("won");
+    expect(result.opened.length).toBeGreaterThan(0);
+    expect(game.safeLeft).toBe(0);
+    expect(mines.every((i) => game.state[i] === FLAG)).toBe(true);
   });
 });

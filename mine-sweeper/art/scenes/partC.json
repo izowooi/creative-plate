@@ -1,0 +1,410 @@
+[
+  {
+    "person": "gwonyul",
+    "scenes": [
+      {
+        "name": "마흔여섯의 급제",
+        "years": "1582년",
+        "riddle": "남들보다 한참 늦은 나이에 과거에 붙은 선비",
+        "summary": "권율은 젊은 날 벼슬에 뜻을 두지 않다가 뒤늦게 공부를 시작했습니다. 마흔여섯 살이 되어서야 문과에 급제했고, 그로부터 10년 뒤 전쟁이 일어나자 나라를 지키는 장군이 되었습니다.",
+        "fact": "권율은 무과가 아니라 글로 치르는 문과에 급제한 문신이었습니다. '오성과 한음' 이야기로 유명한 오성 이항복이 그의 사위입니다.",
+        "prompt": "Gwon Yul of Joseon, a late-blooming scholar. In his mid-forties with a black beard, wearing a plain white scholar's robe and a black horsehair gat instead of armor, sitting at a low wooden desk by an open paper window, brush raised over a blank sheet, a tall stack of blank bound books beside him, warm morning sunlight, determined gentle smile."
+      },
+      {
+        "name": "이치 고개를 지키다",
+        "years": "1592년 여름",
+        "riddle": "곡식 많은 전라도로 넘어오는 고갯길을 막아선 장군",
+        "summary": "임진왜란 첫해, 일본군은 곡식이 많은 전라도를 차지하려고 이치 고개로 몰려왔습니다. 권율은 고갯마루에 군사를 벌여 세우고 끝까지 버텨 적을 물리쳤습니다.",
+        "fact": "이치는 지금의 충청남도 금산과 전라북도 완주 사이에 있는 고개입니다. 이 싸움에는 용맹한 장수 황진도 함께했습니다.",
+        "prompt": "General Gwon Yul of Joseon. Standing firmly on a rocky mountain pass in bright summer, one arm stretched out pointing down the winding road below, the other hand resting on the hilt of his sheathed sword, wooden barricade stakes and green pines beside him, layered blue ridges behind, sunlit clouds, resolute commanding expression."
+      },
+      {
+        "name": "독산성, 쌀로 말을 씻기다",
+        "years": "1592년 겨울",
+        "riddle": "물이 넉넉한 척하려고 흰 쌀을 말에게 끼얹은 꾀",
+        "summary": "독산성은 물이 귀한 산성이었습니다. 적이 이를 눈치채자 권율은 산꼭대기에서 흰 쌀을 말에게 끼얹어, 멀리서 보면 물로 씻기는 것처럼 보이게 했다고 전합니다. 적은 물이 많은 줄 알고 물러갔다고 합니다.",
+        "fact": "경기도 오산 독산성 꼭대기에는 '말을 씻긴 곳'이라는 뜻의 세마대가 있습니다. 이 이야기에서 나온 이름입니다.",
+        "prompt": "General Gwon Yul of Joseon. On the top of a stone mountain fortress under a clear bright winter sky, cheerfully pouring a wooden scoop of white rice grains over the back of a brown horse standing beside him, the grains glittering like splashing water in the sunlight, a rice sack at his feet, low stone wall and wide plain far below, clever confident smile."
+      }
+    ],
+    "bg": {
+      "prompt": "Top-down slightly tilted storybook game-map view of a low riverside hill fortress of 16th-century Joseon in early spring: a winding pale path travelling from the bottom of the picture up to the top through a wide calm river bank with reeds, terraced vegetable fields, a wooden palisade wall with piles of stones, pine groves, and a small hilltop pavilion. Bright cheerful pastel colors, high-key lighting, low contrast, miniature diorama look, even lighting, no strong focal object.",
+      "fx": "mote",
+      "note": "한강 가의 낮은 언덕 산성(행주산성)과 강변 들판, 이른 봄"
+    }
+  },
+  {
+    "person": "wonhyo",
+    "scenes": [
+      {
+        "name": "한밤의 깨달음",
+        "years": "661년 무렵",
+        "riddle": "어두운 밤 달게 마신 물 한 모금에 길을 되돌린 스님",
+        "summary": "원효는 의상과 함께 당나라로 공부하러 가던 길에 큰 깨달음을 얻었다고 전합니다. 같은 물이 밤에는 달고 아침에는 역겨운 것을 보고, 모든 것이 마음먹기에 달렸음을 알았다는 것입니다.",
+        "fact": "함께 길을 떠났던 의상은 혼자 당나라로 건너가 공부하고 돌아와 영주 부석사를 세웠습니다.",
+        "prompt": "Wonhyo, a Buddhist monk of Silla. At sunrise at the mouth of a small earthen cave, kneeling with a rough pale bowl cupped in both hands, eyes wide with sudden joyful understanding, golden morning light pouring in, a travelling staff and bundle beside him, dewy grass and a misty hill road outside, serene bright mood."
+      },
+      {
+        "name": "붓을 든 스님",
+        "years": "7세기",
+        "riddle": "어려운 가르침을 쉽게 풀어 수많은 책으로 남긴 스님",
+        "summary": "원효는 평생 많은 책을 썼습니다. 《대승기신론소》와 《금강삼매경론》 같은 책은 뜻이 깊으면서도 풀이가 분명해서, 중국과 일본의 스님들도 구해 읽으며 공부했습니다.",
+        "fact": "원효가 소를 타고 가면서 두 뿔 사이에 벼루를 놓고 《금강삼매경론》을 썼다는 이야기가 전해집니다.",
+        "prompt": "Wonhyo, a Buddhist monk of Silla. Sitting cross-legged at a low wooden desk in a sunny open temple room, writing with a brush on a long blank paper scroll, an inkstone and piles of blank scrolls around him, deep happy concentration, wooden pillars and a bright garden with a small stone pagoda seen through the open doors."
+      },
+      {
+        "name": "춤추며 부르는 무애가",
+        "years": "7세기",
+        "riddle": "박을 두드리며 노래하고 춤추며 마을을 돈 사람",
+        "summary": "원효는 스님의 옷을 벗고 스스로를 '소성거사'라 부르며 백성 속으로 들어갔습니다. 박을 두드리고 노래하며 춤추는 그를 따라, 글을 모르는 사람들도 부처의 이름을 외게 되었다고 합니다.",
+        "fact": "원효의 아들 설총은 한자를 빌려 우리말을 적는 '이두'를 정리한 신라의 큰 학자입니다.",
+        "prompt": "Wonhyo of Silla, now living among the common people. Wearing plain white commoner's clothes instead of a monk's robe, dancing with one knee lifted high in a sunny village market lane, joyfully beating a round dried gourd like a drum above his head, sleeves flying, thatched roofs and blurred far-away villagers, dust glowing in warm light."
+      }
+    ],
+    "bg": {
+      "prompt": "Top-down slightly tilted storybook game-map view of a Silla countryside of the 7th century in golden late summer: a winding pale path travelling from the bottom of the picture up to the top through thatched village houses, ripening golden rice fields, a small stream with stepping stones, a three-story stone pagoda in a temple yard, and gentle rounded green hills. Bright cheerful pastel colors, high-key lighting, low contrast, miniature diorama look, even lighting, no strong focal object.",
+      "fx": "mote",
+      "note": "신라의 마을과 황금빛 들판, 석탑이 있는 절로 이어지는 길"
+    }
+  },
+  {
+    "person": "jeongmongju",
+    "scenes": [
+      {
+        "name": "으뜸으로 급제하다",
+        "years": "1360년",
+        "riddle": "과거 시험에서 연달아 첫째를 차지한 젊은 선비",
+        "summary": "정몽주는 스물네 살에 과거를 보았습니다. 세 번에 걸쳐 치르는 시험에서 잇달아 첫째를 차지하며 장원으로 급제해, 고려에서 손꼽히는 젊은 인재로 이름을 알렸습니다.",
+        "fact": "정몽주의 호는 '포은'입니다. 목은 이색, 야은 길재와 함께 고려 말의 '삼은'으로 불립니다.",
+        "prompt": "Jeong Mong-ju of Goryeo as a young scholar of twenty-four. Beardless youthful look, wearing a light blue scholar's robe and a black cloth cap, standing in a sunny examination courtyard holding a rolled blank paper high in one hand and a brush in the other, bright proud smile, tiled-roof hall and blossoming trees behind him."
+      },
+      {
+        "name": "성균관의 스승",
+        "years": "1367년 무렵",
+        "riddle": "막힘없는 풀이로 젊은 선비들을 가르친 학자",
+        "summary": "정몽주는 다시 세운 성균관에서 학생들을 가르쳤습니다. 책이 넉넉지 않던 때였지만 그의 풀이는 막힘이 없었고, 나중에 들어온 책과 맞추어 보니 꼭 들어맞아 모두가 놀랐다고 합니다.",
+        "fact": "성균관을 이끌던 대학자 이색은 정몽주를 두고 '동방 이학의 시조'라고 칭찬했습니다. 이학은 성리학을 가리킵니다.",
+        "prompt": "Jeong Mong-ju, scholar of Goryeo, in his early thirties. Wearing a dark blue teacher's robe and a black scholar's cap, sitting on a raised wooden lecture floor with a closed book in one hand, the other hand lifted in a warm explaining gesture, low reading desks with blank books in front, an old ginkgo tree and bright courtyard behind."
+      },
+      {
+        "name": "바다 건너 일본으로",
+        "years": "1377년",
+        "riddle": "모두가 꺼리던 뱃길에 올라 잡혀간 백성을 데려온 사신",
+        "summary": "왜구의 노략질이 심해지자 정몽주는 위험을 무릅쓰고 사신으로 일본 규슈에 건너갔습니다. 그곳 책임자를 만나 왜구를 막아 달라고 설득했고, 이듬해 잡혀갔던 백성 수백 명과 함께 돌아왔습니다.",
+        "fact": "앞서 간 사신이 갇혀 고생하고 돌아온 터라 모두 걱정했지만, 정몽주는 두려운 기색 없이 길을 떠났다고 《고려사》는 전합니다.",
+        "prompt": "Jeong Mong-ju, envoy of Goryeo. Standing at the bow of a wooden sailing ship on a bright blue sea, sleeves and beard blowing in the wind, one hand holding a sealed diplomatic scroll case, the other steadying himself on the rail, calm brave gaze toward a far green coastline, white sails and sunlit clouds."
+      }
+    ],
+    "bg": {
+      "prompt": "Top-down slightly tilted storybook game-map view of the old Goryeo capital Gaeseong in bright autumn: a winding pale path travelling from the bottom of the picture up to the top through a small stone bridge over a clear stream, a bamboo grove, tiled-roof scholar houses with courtyards, an academy yard with golden ginkgo trees, and soft pine-covered hills. Bright cheerful pastel colors, high-key lighting, low contrast, miniature diorama look, even lighting, no strong focal object.",
+      "fx": "leaf",
+      "note": "가을의 고려 도읍 개성, 돌다리와 대숲, 은행나무 선 학당"
+    }
+  },
+  {
+    "person": "ryuseongryong",
+    "scenes": [
+      {
+        "name": "퇴계를 찾아간 청년",
+        "years": "1562년",
+        "riddle": "큰 스승을 찾아가 배움을 청한 스물한 살 청년",
+        "summary": "류성룡은 스물한 살에 안동 도산으로 퇴계 이황을 찾아가 제자가 되었습니다. 스승에게 배운 학문과 몸가짐은 훗날 큰 전쟁 속에서 나라를 이끄는 밑바탕이 되었습니다.",
+        "fact": "이황은 젊은 류성룡을 보고 하늘이 낸 사람이라며 크게 칭찬했다고 전합니다.",
+        "prompt": "Ryu Seong-ryong of Joseon as a young scholar of twenty-one. Beardless youthful look, wearing a white scholar's robe and a black gat, bowing politely with a cloth-wrapped bundle of books held in both hands at the open wooden gate of a small hillside study hall, plum trees and a clear stream beside the path, soft morning sunlight, eager respectful smile."
+      },
+      {
+        "name": "장수를 알아보다",
+        "years": "1591년",
+        "riddle": "작은 고을 원님이던 사람을 바다를 지킬 장수로 추천한 재상",
+        "summary": "전쟁이 일어나기 한 해 전, 류성룡은 정읍 현감이던 이순신을 전라 좌수사로 추천했습니다. 벼슬이 한꺼번에 여러 단계를 뛰어오르는 일이라 반대가 많았지만 뜻을 굽히지 않았습니다.",
+        "fact": "류성룡과 이순신은 어린 시절 한양의 같은 동네에서 자라 서로를 잘 알았다고 전합니다.",
+        "prompt": "Ryu Seong-ryong, minister of Joseon. Standing in a bright palace hall with red pillars, holding out a rolled blank recommendation scroll with both hands in a respectful firm gesture, upright posture, sunlight streaming through latticed doors onto the wooden floor, earnest confident expression."
+      },
+      {
+        "name": "훈련도감을 세우다",
+        "years": "1593년",
+        "riddle": "전쟁 한가운데서 새 군대를 길러 낸 재상",
+        "summary": "전쟁을 겪으며 류성룡은 잘 훈련된 군대가 필요하다고 느꼈습니다. 그의 건의로 훈련도감이 세워졌고, 굶주린 백성을 모아 먹이면서 조총 쏘는 법과 새로운 전술을 가르쳤습니다.",
+        "fact": "훈련도감의 군사는 조총을 쏘는 포수, 활을 쏘는 사수, 창과 칼을 쓰는 살수로 나뉘었습니다. 이를 삼수병이라고 합니다.",
+        "prompt": "Ryu Seong-ryong, prime minister of Joseon. Standing on a wide sunny military training ground, carefully examining a long matchlock musket held level in both hands, racks of spears and bows and round straw targets behind him, fluttering plain colored flags, far blurred rows of trainees, thoughtful hopeful expression."
+      }
+    ],
+    "bg": {
+      "prompt": "Top-down slightly tilted storybook game-map view of a Joseon riverside clan village wrapped by a curving river on a soft luminous summer evening: a winding pale path travelling from the bottom of the picture up to the top through a white sandy river bank, a pine grove, tiled-roof and thatched houses with earthen walls, lotus ponds, and a low cliff with a small pavilion across the water. Bright cheerful pastel colors, high-key lighting, low contrast, miniature diorama look, even lighting, no strong focal object.",
+      "fx": "firefly",
+      "note": "강이 휘감아 도는 안동 하회마을의 밝은 여름 저녁"
+    }
+  },
+  {
+    "person": "kimhongdo",
+    "scenes": [
+      {
+        "name": "스승 댁의 꼬마 화가",
+        "years": "어린 시절",
+        "riddle": "이름난 선비 화가의 집을 드나들며 붓을 익힌 아이",
+        "summary": "김홍도는 어려서부터 이름난 선비 화가 강세황의 집을 드나들며 그림을 배웠습니다. 강세황은 이 제자의 재주를 아껴, 훗날에는 벗처럼 지내며 그의 그림에 칭찬의 글을 써 주었습니다.",
+        "fact": "강세황은 김홍도가 인물, 산수, 꽃과 새 등 무엇이든 잘 그린다며, 옛사람과 견주어도 맞설 이가 없다고 칭찬하는 글을 남겼습니다.",
+        "prompt": "Kim Hong-do (Danwon) as a boy of about ten. A cheerful round-faced child with a long braid, wearing a white jeogori and light grey trousers, kneeling on a wooden veranda floor painting bamboo leaves on a large sheet with a big brush, ink dish beside him, tongue peeking out in concentration, sunny courtyard with potted plants behind."
+      },
+      {
+        "name": "금강산을 그려 오다",
+        "years": "1788년",
+        "riddle": "임금의 명을 받고 일만 이천 봉우리를 그리러 떠난 화가",
+        "summary": "정조는 금강산을 직접 가 볼 수 없어 김홍도에게 그려 오게 했습니다. 김홍도는 선배 화원 김응환과 함께 금강산과 동해안의 고을을 두루 돌며 경치를 그려 임금에게 바쳤습니다.",
+        "fact": "이 여행길에 그린 것으로 전하는 그림들이 《금강사군첩》이라는 이름으로 전해집니다.",
+        "prompt": "Kim Hong-do (Danwon), court painter of Joseon. Sitting on a flat rock on a high mountain ledge in travel clothes with a straw hat pushed back, sketching on a small pad on his knee, looking up in wonder at countless sharp granite peaks and a waterfall across the valley, clear autumn air, bright blue sky."
+      },
+      {
+        "name": "임금의 얼굴을 그리다",
+        "years": "1781년",
+        "riddle": "나라에서 가장 어려운 그림, 임금의 초상을 맡은 화원",
+        "summary": "임금의 초상인 어진은 나라에서 가장 솜씨 좋은 화원만 그릴 수 있었습니다. 김홍도는 스물아홉 살에 영조의 어진을, 서른일곱 살에는 정조의 어진을 그리는 일에 참여했습니다.",
+        "fact": "김홍도는 그림 솜씨를 인정받아 벼슬에도 올랐고, 충청도 연풍 고을의 현감을 지내기도 했습니다.",
+        "prompt": "Kim Hong-do (Danwon), court painter of Joseon. Wearing a dark blue court official's robe and a black winged hat, kneeling in a bright palace studio before a tall silk painting frame seen from the back, a very fine brush poised in his hand, dishes of mineral colors on a low table, serious focused expression, soft light through paper doors."
+      }
+    ],
+    "bg": {
+      "prompt": "Top-down slightly tilted storybook game-map view of a lively Joseon countryside village in bright early summer: a winding pale path travelling from the bottom of the picture up to the top through a village yard with a round straw-mat ring, a thatched schoolhouse, green barley fields, a smithy and a ferry landing by a stream, and a tavern under a big zelkova tree. Bright cheerful pastel colors, high-key lighting, low contrast, miniature diorama look, even lighting, no strong focal object.",
+      "fx": "mote",
+      "note": "씨름판과 서당, 나루터가 있는 초여름의 조선 시골 마을"
+    }
+  },
+  {
+    "person": "sinyunbok",
+    "scenes": [
+      {
+        "name": "단옷날의 냇가",
+        "years": "18세기 말 무렵",
+        "riddle": "그네 뛰고 머리 감는 명절 풍경을 고운 색으로 담은 화가",
+        "summary": "〈단오풍정〉은 단옷날 냇가의 풍경을 담은 그림입니다. 신윤복은 그네 타는 여인의 붉은 치마와 노란 저고리처럼 눈에 띄는 색을 과감하게 써서 명절의 들뜬 기분을 살렸습니다.",
+        "fact": "단오는 음력 5월 5일입니다. 이날 여자들은 창포 삶은 물에 머리를 감고 그네를 뛰었습니다.",
+        "prompt": "Sin Yun-bok (Hyewon), painter of Joseon. Sitting on a mossy rock beside a clear mountain stream in early summer, sketching on a small pad on his knee with a slender brush, a rope swing hanging empty from a big tree nearby, purple iris flowers by the water, dappled sunlight through fresh green leaves, delighted observant smile."
+      },
+      {
+        "name": "달빛 아래의 그림",
+        "years": "18세기 말 무렵",
+        "riddle": "눈썹 같은 달이 뜬 밤 골목을 그림에 담은 화가",
+        "summary": "〈월하정인〉은 달빛 어린 밤, 담 모퉁이에서 만난 두 사람을 그린 그림입니다. 신윤복은 초롱불과 달, 조심스러운 발걸음으로 말없이 설레는 마음을 그려 냈습니다.",
+        "fact": "그림 속 달의 모양이 독특해서, 월식이 일어난 밤을 그린 것이라고 보는 연구도 있습니다.",
+        "prompt": "Sin Yun-bok (Hyewon), painter of Joseon. Standing in a quiet alley beside a tiled-roof earthen wall on a soft luminous blue evening, holding a small paper lantern in one hand and looking up at a thin crescent moon, a brush tucked behind his ear and a sketch pad under his arm, warm lantern glow, gentle dreamy mood."
+      },
+      {
+        "name": "비단에 그린 미인",
+        "years": "19세기 초 무렵",
+        "riddle": "가는 붓으로 머리카락 한 올까지 그린 화가",
+        "summary": "〈미인도〉는 비단에 그린 조선 여인의 그림입니다. 풍성하게 얹은 머리와 짧은 저고리, 부푼 쪽빛 치마를 가는 붓으로 섬세하게 그려 우리 옛 인물화의 걸작으로 꼽힙니다.",
+        "fact": "신윤복의 아버지 신한평도 나라의 그림 일을 맡은 도화서 화원이었습니다. 신윤복의 삶을 알려 주는 기록은 아주 적습니다.",
+        "prompt": "Sin Yun-bok (Hyewon), painter of Joseon. Kneeling in a bright tidy studio, leaning close to a tall hanging silk scroll seen from the side, painting with the finest brush in a steady hand, small porcelain dishes of indigo and red pigments on the floor, soft daylight through paper windows, a flowering branch in a vase, absorbed tender expression."
+      }
+    ],
+    "bg": {
+      "prompt": "Top-down slightly tilted storybook game-map view of an elegant quarter of old Hanyang in the Joseon era in soft spring: a winding pale path travelling from the bottom of the picture up to the top through tiled-roof houses with flowering courtyards, a lotus pond with a small pavilion, willow trees along a clear stream with stepping stones, low stone walls, and a hillside of azaleas. Bright cheerful pastel colors, high-key lighting, low contrast, miniature diorama look, even lighting, no strong focal object.",
+      "fx": "petal",
+      "note": "봄날의 한양, 기와집 골목과 연못 정자, 버드나무 늘어진 개울"
+    }
+  },
+  {
+    "person": "kimjeongho",
+    "scenes": [
+      {
+        "name": "옛 지도를 견주다",
+        "years": "1834년",
+        "riddle": "수많은 옛 지도와 책을 모아 하나하나 맞추어 본 사람",
+        "summary": "김정호는 전해 오는 여러 지도와 지리책을 모아 서로 견주며 틀린 곳을 바로잡았습니다. 이렇게 만든 첫 번째 큰 지도가 〈청구도〉이고, 그 뒤로도 30년 가까이 지도를 고치고 다듬었습니다.",
+        "fact": "〈청구도〉의 머리말은 김정호의 벗인 학자 최한기가 썼습니다. 김정호가 어려서부터 지도에 뜻을 두었다는 이야기가 거기에 적혀 있습니다.",
+        "prompt": "Kim Jeong-ho, mapmaker of Joseon. Sitting on the floor of a small sunny room in clean white clothes, surrounded by many unrolled old maps with only lines and mountain shapes, comparing two of them side by side, a ruler and compass-like dividers in his hands, stacks of blank bound books, bright window light, intent curious expression."
+      },
+      {
+        "name": "목판에 산줄기를 새기다",
+        "years": "1861년",
+        "riddle": "나무판에 온 나라의 산과 강을 새긴 사람",
+        "summary": "김정호는 〈대동여지도〉를 손으로 그리지 않고 나무판에 새겼습니다. 목판으로 찍으면 똑같은 지도를 여러 장 만들 수 있어, 더 많은 사람이 지도를 볼 수 있었기 때문입니다.",
+        "fact": "〈대동여지도〉를 찍은 목판 가운데 일부가 지금도 남아 국립중앙박물관에 있으며, 보물로 지정되어 있습니다.",
+        "prompt": "Kim Jeong-ho, mapmaker of Joseon. In a bright wooden workshop, bent over a large wooden printing block on a low table, carefully carving mountain ridge lines with a small chisel and mallet, curls of wood shavings around him, sleeves rolled up, finished blocks stacked against the wall, warm afternoon sunlight, patient proud smile."
+      },
+      {
+        "name": "접었다 펴는 큰 지도",
+        "years": "1861년",
+        "riddle": "병풍처럼 접히는 지도책을 마당 가득 펼친 사람",
+        "summary": "〈대동여지도〉는 우리 땅을 남북으로 스물두 층으로 나누어 층마다 접는 책 한 권으로 만든 지도입니다. 필요한 곳만 들고 다닐 수 있고, 모두 이어 펼치면 커다란 한 장의 지도가 됩니다.",
+        "fact": "지도의 길에는 십 리마다 점이 찍혀 있어 거리를 헤아릴 수 있습니다. 고을과 성, 역참 같은 곳은 약속된 기호로 나타냈습니다.",
+        "prompt": "Kim Jeong-ho, mapmaker of Joseon. Kneeling in a sunny earthen courtyard, happily unfolding long accordion-folded map booklets across straw mats so they join into one huge map of mountain ranges and rivers drawn only in lines without any writing, arms spread wide, more folded booklets stacked beside him, bright morning light."
+      }
+    ],
+    "bg": {
+      "prompt": "Top-down slightly tilted storybook game-map view of the Korean peninsula's rugged east coast in bright summer, like a living old map: a winding pale path travelling from the bottom of the picture up to the top through a sandy beach with pine trees, a small fishing village, rocky headlands with breaking white waves, a river mouth with a wooden bridge, and long green mountain ridges running beside the blue sea with small islands. Bright cheerful pastel colors, high-key lighting, low contrast, miniature diorama look, even lighting, no strong focal object.",
+      "fx": "spray",
+      "note": "산줄기가 바다를 따라 뻗은 동해안, 솔숲 해변과 작은 섬들"
+    }
+  },
+  {
+    "person": "anchangho",
+    "scenes": [
+      {
+        "name": "바다 위에 솟은 섬",
+        "years": "1902년",
+        "riddle": "태평양을 건너다 섬 하나를 보고 평생의 호를 지은 청년",
+        "summary": "스물네 살의 안창호는 더 넓은 세상에서 배우려고 미국으로 가는 배에 올랐습니다. 망망한 바다 위에 우뚝 솟은 하와이의 섬을 보고, '섬 산'이라는 뜻의 호 '도산'을 지었다고 전합니다.",
+        "fact": "미국에 도착한 안창호는 어린 학생들과 함께 초등학교 과정부터 다시 공부를 시작했습니다.",
+        "prompt": "Ahn Chang-ho (Dosan) as a young man of twenty-four. Clean-shaven youthful look, wearing a simple dark suit, standing at the railing of a steamship deck at sunrise, one hand shading his eyes as he gazes at a green mountain island rising from the wide blue ocean, sea breeze in his hair, hopeful determined expression."
+      },
+      {
+        "name": "오렌지 한 개의 정성",
+        "years": "1904년 무렵",
+        "riddle": "과일 하나를 정성껏 따는 것도 나라를 위한 일이라 가르친 사람",
+        "summary": "안창호는 미국 리버사이드의 오렌지 농장에서 동포들과 함께 일했습니다. 그는 오렌지 하나라도 정성껏 따는 것이 나라를 위하는 일이라고 가르쳤다고 전합니다. 성실해야 한국인이 믿음을 얻는다는 뜻이었습니다.",
+        "fact": "안창호는 동포들의 집을 찾아다니며 청소를 돕고 깨끗하게 사는 법을 알려 주었습니다. 이런 노력이 모여 1905년 공립협회가 만들어졌습니다.",
+        "prompt": "Ahn Chang-ho (Dosan) in his late twenties. Wearing a work shirt with rolled sleeves, suspenders and a straw hat, standing on a wooden ladder in a sunny California orange grove, carefully clipping one bright orange from a leafy branch with small shears, a canvas picking bag at his side, rows of orange trees and far hills, warm sincere smile."
+      },
+      {
+        "name": "임시 정부의 살림꾼",
+        "years": "1919년",
+        "riddle": "상하이에서 흩어진 뜻을 한데 모으려 밤낮없이 일한 지도자",
+        "summary": "3·1 운동 뒤 안창호는 중국 상하이로 건너가 대한민국 임시 정부의 내무총장이 되었습니다. 여러 곳에 흩어져 있던 독립운동가들의 뜻을 하나로 모으는 데 온 힘을 기울였습니다.",
+        "fact": "안창호는 미국의 동포들이 한 푼 두 푼 모아 준 돈을 가져와 임시 정부가 일할 건물을 마련하는 데 썼습니다.",
+        "prompt": "Ahn Chang-ho (Dosan), Korean independence leader. Sitting at a wooden desk in a modest bright office in 1919 Shanghai, sleeves rolled up and jacket on the chair back, sorting stacks of blank papers and envelopes, a Taegeukgi hanging on the wall behind him, tall window with brick lane houses outside, morning light, tireless focused expression."
+      }
+    ],
+    "bg": {
+      "prompt": "Top-down slightly tilted storybook game-map view of a bright ocean voyage coast around 1900: a winding pale path travelling from the bottom of the picture up to the top through a small harbor pier with a steamship, a green mountain island in a turquoise sea, a sunny shore of orange groves, a white wooden schoolhouse on a hill, and rolling golden hills. Bright cheerful pastel colors, high-key lighting, low contrast, miniature diorama look, even lighting, no strong focal object.",
+      "fx": "spray",
+      "note": "증기선이 닿는 항구와 바다 위의 섬, 오렌지 밭이 있는 밝은 해안"
+    }
+  },
+  {
+    "person": "yundongju",
+    "scenes": [
+      {
+        "name": "명동촌의 소년",
+        "years": "어린 시절",
+        "riddle": "북간도 마을에서 친구와 손수 잡지를 만든 소년",
+        "summary": "윤동주는 북간도 명동촌에서 태어나 명동소학교에 다녔습니다. 서울에서 나오는 어린이 잡지를 받아 읽었고, 고종사촌 송몽규와 함께 《새 명동》이라는 잡지를 손수 만들기도 했습니다.",
+        "fact": "윤동주는 동시도 여러 편 썼습니다. 〈오줌싸개 지도〉, 〈반딧불〉, 〈귀뚜라미와 나와〉 같은 작품이 남아 있습니다.",
+        "prompt": "Yun Dong-ju as a boy of about twelve. Wearing a white jeogori and dark padded vest, sitting under a big tree on a sunny hillside in a northern village, happily reading a thin children's magazine with a blank cover, a pencil behind his ear, a tiled-roof schoolhouse and wide fields far below, fresh spring light."
+      },
+      {
+        "name": "우물 속의 자화상",
+        "years": "1939년",
+        "riddle": "외딴 우물을 들여다보며 자기 자신을 돌아본 청년",
+        "summary": "시 〈자화상〉에서 윤동주는 산모퉁이 외딴 우물을 홀로 찾아가 들여다봅니다. 우물 속에는 달과 구름과 하늘, 그리고 한 사나이가 있습니다. 미웠다가 가엾어지고 그리워지는 자기 자신의 모습입니다.",
+        "fact": "〈자화상〉은 윤동주가 연희 전문학교 2학년이던 1939년 가을에 쓴 시입니다.",
+        "prompt": "Yun Dong-ju, Korean poet. Wearing a white shirt and dark trousers without his cap, leaning on the stone rim of an old well at the edge of an autumn field beside a hill, gazing quietly down at the bright blue sky and clouds reflected in the water, golden rice paddies and a soft breeze, clear afternoon light, gentle reflective mood."
+      },
+      {
+        "name": "손으로 묶은 시집",
+        "years": "1941년",
+        "riddle": "펴내지 못한 시집을 손으로 써서 세 권 만든 청년",
+        "summary": "졸업을 앞둔 윤동주는 시 열아홉 편을 골라 시집을 내려 했지만 뜻을 이루지 못했습니다. 그는 원고를 손으로 써서 세 권을 만들어 한 권은 자신이 갖고, 스승 이양하와 후배 정병욱에게 한 권씩 주었습니다.",
+        "fact": "정병욱의 어머니가 그 원고를 광양 집 마루 밑에 숨겨 지켜 냈습니다. 그 덕분에 시집 《하늘과 바람과 별과 시》가 세상에 나올 수 있었습니다.",
+        "prompt": "Yun Dong-ju, Korean poet. Sitting at a small wooden desk by a dormitory window on a soft luminous evening, carefully tying a handmade booklet of blank manuscript pages with string, two finished booklets stacked beside a glowing desk lamp and a fountain pen, first stars in the pale blue sky outside, quiet hopeful smile."
+      }
+    ],
+    "bg": {
+      "prompt": "Top-down slightly tilted storybook game-map view of a quiet hill of a 1940s campus village in a soft luminous starry twilight: a winding pale path travelling from the bottom of the picture up to the top through a small tiled-roof house with a stone well, a field of cosmos flowers, a pine grove, a brick dormitory with warm windows, and a grassy hilltop under a pale lavender sky with gentle stars. Bright cheerful pastel colors, high-key lighting, low contrast, miniature diorama look, even lighting, no strong focal object.",
+      "fx": "firefly",
+      "note": "별이 돋는 밝은 초저녁의 언덕길, 우물과 코스모스, 벽돌 기숙사"
+    }
+  },
+  {
+    "person": "kimjwajin",
+    "scenes": [
+      {
+        "name": "노비 문서를 태우다",
+        "years": "1905년 무렵",
+        "riddle": "집안의 종들을 모두 풀어 주고 땅을 나누어 준 소년",
+        "summary": "부유한 집안에서 태어난 김좌진은 열일곱 살 무렵 집안의 노비들을 불러 모았습니다. 그리고 노비 문서를 불태워 모두 자유롭게 풀어 주고, 먹고살 땅까지 나누어 주었다고 전합니다.",
+        "fact": "김좌진은 충청남도 홍성에서 태어났습니다. 어려서부터 몸집이 크고 힘이 세어 친구들과 전쟁놀이하기를 즐겼다고 합니다.",
+        "prompt": "Kim Jwa-jin as a tall sturdy youth of seventeen. Beardless, long hair tied in a topknot, wearing a white hanbok with a light blue vest, standing in the sunny courtyard of a large tiled-roof house, dropping a bundle of old blank papers into a small bronze brazier with a gentle flame, bright determined kind face."
+      },
+      {
+        "name": "호명학교를 세우다",
+        "years": "1907년",
+        "riddle": "고향 마을에 새 학교를 열어 젊은이들을 가르친 청년",
+        "summary": "나라가 기울어 가던 때, 열아홉 살의 김좌진은 고향 홍성에 호명학교를 세웠습니다. 새로운 학문을 배운 젊은이가 많아져야 나라를 지킬 수 있다고 믿었기 때문입니다.",
+        "fact": "김좌진은 학교를 위해 자기 집을 내놓았다고 전합니다. '호명'은 호서 지방, 곧 충청도를 밝힌다는 뜻입니다.",
+        "prompt": "Kim Jwa-jin as a young man of nineteen. Clean-shaven with short cropped hair, wearing a white durumagi overcoat, standing at the open wooden gate of a tiled-roof house turned into a school, ringing a brass hand bell high in one hand and holding books in the other, spring blossoms over the wall, bright welcoming smile."
+      },
+      {
+        "name": "청산리의 새벽",
+        "years": "1920년 10월",
+        "riddle": "깊은 골짜기에 숨어 큰 군대를 기다린 독립군 지휘관",
+        "summary": "김좌진이 이끈 북로 군정서는 청산리 백운평의 깊은 골짜기에 숨어 일본군을 기다렸습니다. 지형을 잘 살핀 덕분에 훨씬 많은 적을 물리쳤고, 이어진 여러 싸움에서도 승리를 거두었습니다.",
+        "fact": "북로 군정서는 사관 연성소라는 학교를 세워 독립군 간부를 길렀습니다. 이곳에서 훈련받은 젊은이들이 청산리에서 큰 힘이 되었습니다.",
+        "prompt": "General Kim Jwa-jin of the Korean independence army. Crouching on one knee behind a mossy boulder on a forested slope at bright dawn, one arm raised high in a hold-steady signal, the other hand on a sheathed sabre, golden larch and red maple leaves around him, morning mist glowing in the deep valley below, calm fearless focus."
+      }
+    ],
+    "bg": {
+      "prompt": "Top-down slightly tilted storybook game-map view of a deep forested valley in the mountains of Manchuria in bright October: a winding pale path travelling from the bottom of the picture up to the top through golden larch woods, red maple slopes, a clear rocky stream with a log bridge, a small clearing with log cabins, and layered soft blue ridges. Bright cheerful pastel colors, high-key lighting, low contrast, miniature diorama look, even lighting, no strong focal object.",
+      "fx": "leaf",
+      "note": "단풍 든 시월의 만주 청산리 골짜기, 낙엽송 숲과 맑은 개울"
+    }
+  },
+  {
+    "person": "hongbeomdo",
+    "scenes": [
+      {
+        "name": "백두 산자락의 포수",
+        "years": "젊은 시절",
+        "riddle": "깊은 산을 누비며 사냥으로 살아가던 이름난 명사수",
+        "summary": "평양에서 태어난 홍범도는 일찍 부모를 여의고 어렵게 자랐습니다. 여러 일을 하며 떠돌다가 함경도 산골에서 사냥으로 살아가는 포수가 되었고, 총 솜씨가 뛰어나 포수들의 믿음을 얻었습니다.",
+        "fact": "포수들은 함께 사냥하며 서로 돕는 모임을 이루고 있었습니다. 이들이 훗날 홍범도 의병 부대의 든든한 뿌리가 되었습니다.",
+        "prompt": "Hong Beom-do as a young mountain hunter in his late twenties. Short dark beard, wearing a hunter's hemp jacket, leggings and a cloth headband instead of a uniform, crouching on a rocky ledge in a bright green summer forest, an old matchlock gun resting across his knee, shading his eyes to scan far ridges, sunbeams through tall firs."
+      },
+      {
+        "name": "포수들이 일어서다",
+        "years": "1907년",
+        "riddle": "총을 내놓으라는 명령에 맞서 사냥꾼들을 모은 대장",
+        "summary": "1907년 일제는 사냥꾼들의 총까지 거두어 가려 했습니다. 홍범도는 포수들을 모아 의병을 일으켰고, 함경도 후치령 고개를 비롯한 험한 산속에서 일본군과 맞서 여러 차례 이겼습니다.",
+        "fact": "백성들은 산을 넘나드는 그를 '날으는 홍범도'라 부르며 노래를 지어 불렀다고 전합니다.",
+        "prompt": "Hong Beom-do, righteous army leader of 1907, in his late thirties. Wearing a thick white padded coat, fur cap and straw leggings, standing on a snowy mountain pass under a brilliant blue sky, one fist raised in a rallying call, a hunting rifle slung on his back, snow-laden pines and sparkling white ridges, bold warm expression."
+      },
+      {
+        "name": "봉오동 골짜기",
+        "years": "1920년 6월",
+        "riddle": "산으로 둘러싸인 골짜기로 적을 끌어들인 대장",
+        "summary": "홍범도는 여러 독립군 부대와 힘을 합쳐 일본군을 봉오동 골짜기 깊숙이 끌어들였습니다. 사방의 산등성이에서 기다리던 독립군은 큰 승리를 거두었습니다. 독립군이 일본 정규군과 싸워 이긴 첫 큰 승리입니다.",
+        "fact": "봉오동은 두만강에서 그리 멀지 않은 만주의 산골 마을입니다. 넉 달 뒤 홍범도는 청산리에서도 김좌진 부대와 함께 싸웠습니다.",
+        "prompt": "Commander Hong Beom-do of the Korean independence army. Lying low on a grassy ridge top in bright early summer, propped on one elbow, peering through small field glasses into a long green valley below while his other hand is raised flat in a wait signal, wildflowers and young oaks around him, clear sky, steady patient focus."
+      }
+    ],
+    "bg": {
+      "prompt": "Top-down slightly tilted storybook game-map view of the snowy northern highlands near Mount Baekdu in bright winter sunshine: a winding pale path travelling from the bottom of the picture up to the top through white birch woods, a frozen stream with a small log bridge, a hunter's log hut with a woodpile, snow-covered fir slopes, and a high mountain pass between soft white ridges. Bright cheerful pastel colors, high-key lighting, low contrast, miniature diorama look, even lighting, no strong focal object.",
+      "fx": "snow",
+      "note": "눈 덮인 북녘 고원, 자작나무 숲과 사냥꾼의 통나무집, 높은 고갯길"
+    }
+  },
+  {
+    "person": "bangjeonghwan",
+    "scenes": [
+      {
+        "name": "잡지 《어린이》를 펴내다",
+        "years": "1923년 3월",
+        "riddle": "아이들만을 위한 잡지를 만들려고 밤새 글을 쓴 사람",
+        "summary": "방정환은 어린이가 읽을 것이 거의 없던 시절에 잡지 《어린이》를 펴냈습니다. 동화와 동요, 재미있는 이야기를 가득 실었고, 〈반달〉이나 〈고향의 봄〉 같은 노래도 이 잡지를 통해 널리 알려졌습니다.",
+        "fact": "방정환은 그보다 한 해 앞선 1922년, 세계의 유명한 동화를 우리말로 옮겨 엮은 책 《사랑의 선물》을 냈습니다.",
+        "prompt": "Bang Jeong-hwan, Korean children's writer of the 1920s. In shirt sleeves and a vest with his jacket off, sitting at a cluttered editor's desk in a small sunny office, writing with a fountain pen, a tall stack of freshly printed thin magazines with blank covers beside him, a cup of tea, cheerful busy smile, window with spring trees."
+      },
+      {
+        "name": "첫 어린이날",
+        "years": "1923년 5월 1일",
+        "riddle": "어린이를 존중해 달라는 글을 거리에서 나누어 준 사람",
+        "summary": "1923년 5월 1일, 방정환과 색동회는 여러 소년 단체와 함께 어린이날 행사를 크게 열었습니다. 거리에서는 어른들에게 드리는 글을 나누어 주었습니다.",
+        "fact": "그 글에는 어린이를 내려다보지 말고 쳐다보아 달라는 것, 어린이에게도 존댓말을 쓰되 늘 부드럽게 해 달라는 부탁이 담겨 있었습니다.",
+        "prompt": "Bang Jeong-hwan, Korean children's writer of the 1920s. Walking happily down a sunny 1920s Seoul street in May, holding out a blank leaflet in one hand with a thick bundle of leaflets under the other arm, strings of plain colorful paper flags overhead, tiled-roof shops and far blurred crowds, fresh green trees, joyful proud expression."
+      },
+      {
+        "name": "이야기 선생님",
+        "years": "1920년대",
+        "riddle": "이야기 한 자락으로 온 강당을 웃기고 울린 사람",
+        "summary": "방정환은 전국을 다니며 어린이들에게 동화를 들려주었습니다. 목소리와 몸짓을 바꾸어 가며 실감 나게 이야기해서, 강당을 가득 메운 아이들이 함께 웃고 울었다고 합니다.",
+        "fact": "이야기가 어찌나 슬프고 재미있던지, 감시하러 온 일본 순사까지 눈물을 훔쳤다는 이야기가 전해집니다.",
+        "prompt": "Bang Jeong-hwan, Korean children's storyteller of the 1920s. Standing on a small wooden stage in a bright hall without his hat, both arms flung wide and eyebrows raised in a funny dramatic storytelling gesture, leaning forward as if whispering a secret, a small table with a water glass beside him, sunlight from tall windows, warm lively mood."
+      }
+    ],
+    "bg": {
+      "prompt": "Top-down slightly tilted storybook game-map view of a cheerful 1920s Korean town park in May: a winding pale path travelling from the bottom of the picture up to the top through blossoming cherry and azalea trees, a small playground with a wooden swing and seesaw, a bandstand decorated with plain colorful paper flags and pinwheels, a little pond with a footbridge, and a brick schoolhouse on a gentle hill. Bright cheerful pastel colors, high-key lighting, low contrast, miniature diorama look, even lighting, no strong focal object.",
+      "fx": "petal",
+      "note": "꽃 피는 오월의 공원, 바람개비와 색종이 깃발로 꾸민 놀이터"
+    }
+  }
+]

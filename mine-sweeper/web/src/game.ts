@@ -1,8 +1,8 @@
 // 판 화면. 혼자 하기와 협동이 같은 화면을 쓰고, 칸을 여는 주체(Driver)만 다르다.
-import { BOOM, FLAG, HIDDEN, OPEN, chord, createGame, mulberry32, reveal, toView, toggleFlag, type Opened, type Status } from "../../engine/board";
+import { BOOM, FLAG, HIDDEN, OPEN, chord, createGame, mulberry32, reveal, sweepIfAllFlagged, toView, toggleFlag, type Opened, type Status } from "../../engine/board";
 import { EMOTES, type PlayerInfo } from "../../engine/protocol";
 import { neighbors, solve } from "../../engine/solver";
-import { roundsOf, type Stage } from "../../engine/stages";
+import type { Stage } from "../../engine/stages";
 import { sfx, vibrate } from "./audio";
 import { CHAPTERS, figureById, type Figure } from "./content";
 import { button, h } from "./dom";
@@ -96,7 +96,7 @@ export function localDriver(stage: Stage, emit: (e: MoveEvent) => void, seed = (
     },
     flag(i) {
       const on = toggleFlag(game, i);
-      if (on !== null) send([], [], { i, on });
+      if (on !== null) send(on ? sweepIfAllFlagged(game, i).opened : [], [], { i, on });
     },
   };
 }
@@ -107,7 +107,7 @@ export function sealRow(count: number, fresh = -1, total = 3): HTMLElement {
 }
 
 /** 결과 창과 도감에 함께 쓰는 이야기 묶음. 도장을 모을수록 이야기가 이어진다. 남긴 말이 전하면 그 말로, 아니면 토막 지식으로 끝난다. */
-export function storyBlock(figure: Figure, count: number, total = roundsOf(figure.id)): HTMLElement[] {
+export function storyBlock(figure: Figure, count: number, total = 1): HTMLElement[] {
   const out = [h("p", { class: "summary" }, figure.summary)];
   if (figure.feats.length && (count >= 2 || count >= total)) out.push(h("ul", { class: "feats" }, ...figure.feats.map((f) => h("li", {}, f))));
   if (count >= total) out.push(figure.quoteNote !== "알고 있나요?" ? h("blockquote", {}, `“${figure.quote}”`, h("cite", {}, figure.quoteNote)) : h("blockquote", { class: "fact" }, h("b", {}, `💡 ${figure.quoteNote}`), figure.quote));
@@ -139,6 +139,7 @@ export function showHelp(): void {
         step("3", "숫자 읽기", "숫자는 둘레 여덟 칸에 숨은 먹물의 수예요."),
         step("🚩", "깃발 꽂기", "먹물이 있다고 생각한 칸은 길게 누르거나 아래 '깃발'로 바꿔 표시하세요."),
         step("✨", "한꺼번에 열기", "깃발 수가 맞아 반짝이는 숫자를 누르면 남은 이웃 칸이 한 번에 열려요."),
+        step("🏁", "깃발로 끝내기", "먹물 자리마다 깃발을 정확히 꽂으면 남은 칸이 한꺼번에 열리며 판이 끝나요."),
         step("♥", "목숨 셋", "먹물을 밟아도 목숨이 남으면 계속할 수 있어요."),
         step("🧭", "길잡이", "쉬운 판에서는 길잡이를 켜면 안전한 칸은 파랗게, 위험한 칸은 붉게 보여요."),
       ),
@@ -287,7 +288,7 @@ export class GameView {
       h(
         "div",
         { class: "game-title" },
-        h("small", {}, this.opts.label ?? `${CHAPTERS[stage.chapter].short} · ${this.opts.stageNo}번째 ${CHAPTERS[stage.chapter].noun}${roundsOf(stage.item) > 1 ? ` · ${stage.round + 1}/${roundsOf(stage.item)}판` : ""}`),
+        h("small", {}, this.opts.label ?? `${CHAPTERS[stage.chapter].short} · ${this.opts.stageNo}번째 ${CHAPTERS[stage.chapter].noun}`),
         h("b", { class: "riddle" }, stage.item ? (seals(stage.item) ? figureById(stage.item).name : figureById(stage.item).riddle) : `${stage.w}×${stage.h} · 먹물 ${stage.mines}`),
       ),
       button("?", "icon-btn small", () => (sfx.tap(), showHelp())),
@@ -632,7 +633,7 @@ export class GameView {
       else {
         const figure = figureById(stage.item);
         const count = seals(stage.item);
-        const total = roundsOf(stage.item);
+        const total = 1;
         const fresh = this.freshSeal ? stage.round : -1;
         if (fresh >= 0)
           setTimeout(() => {

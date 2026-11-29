@@ -1,13 +1,13 @@
 // 협동(최대 4인): 방을 만들거나 코드로 들어가 같은 판을 함께 푼다. 판의 진행은 서버가 정한다.
 import { MAX_PLAYERS, type ClientMsg, type PlayerInfo, type RoomSnap, type ServerMsg } from "../../engine/protocol";
-import { ALL_ITEMS, STAGES, roundsOf, stageById } from "../../engine/stages";
+import { ALL_ITEMS, STAGES, stageById } from "../../engine/stages";
 import { sfx, syncMusic } from "./audio";
 import { CHAPTERS, figureById, randomName } from "./content";
 import { button, h, toast } from "./dom";
 import { GameView, type Driver } from "./game";
 import { warn } from "./monitor";
 import { event } from "./track";
-import { itemNo, nextRound, show, showTitle, thumb } from "./main";
+import { itemNo, show, showTitle, thumb } from "./main";
 import { isUnlocked, persist, recordClear, save, seals } from "./store";
 
 let socket: WebSocket | null = null;
@@ -195,8 +195,7 @@ function showLobby(snap: RoomSnap): void {
   const chosen = stageById(snap.stageId)!;
   ALL_ITEMS.forEach((item) => {
     // 방장이 혼자 하기에서 연 곳까지만 고를 수 있다(스포일러 방지). 그림마다 방장이 다음에 깰 판이 걸린다.
-    const round = item === chosen.item ? chosen.round : nextRound(item) >= 0 ? nextRound(item) : roundsOf(item) - 1;
-    const index = STAGES.findIndex((s) => s.item === item && s.round === round);
+    const index = STAGES.findIndex((s) => s.item === item);
     const stage = STAGES[index];
     const open = isUnlocked(index);
     // 그림이 백 개가 넘어 고를 수 있는 것만 보여 준다. 방장이 아니면 지금 걸린 그림만 보인다
@@ -206,7 +205,7 @@ function showLobby(snap: RoomSnap): void {
       { class: `pick${item === chosen.item ? " sel" : ""}${isHost && !open ? " locked" : ""}` },
       h("img", { src: thumb(item), alt: "" }),
       h("span", {}, seals(item) ? figureById(item).name : `${CHAPTERS[stage.chapter].short} ${itemNo(item)}`),
-      h("small", {}, `${roundsOf(item) > 1 ? `${round + 1}판 · ` : ""}${stage.w}×${stage.h}`),
+      h("small", {}, `${stage.w}×${stage.h}`),
     );
     pick.addEventListener("click", () => {
       if (!isHost) return toast("판은 방장이 골라요");

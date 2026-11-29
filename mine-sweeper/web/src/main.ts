@@ -1,16 +1,19 @@
 import "./monitor";
 import "./style.css";
-import { ALL_ITEMS, BONUS, CHAPTER_ITEMS, JOURNEYS, STAGES, isBonus, isJourney, roundsOf, type Stage } from "../../engine/stages";
+import { ALL_ITEMS, BONUS, CHAPTER_ITEMS, STAGES, isBonus, type Stage } from "../../engine/stages";
 import { sfx, syncMusic } from "./audio";
 import { CHAPTERS, FIGURES, LEAD, TIPS, figureById } from "./content";
 import { openCoop } from "./coop";
 import { button, h, toast } from "./dom";
-import { ambient, confetti, firework, mountFx, sparkle } from "./fx";
-import { GameView, localDriver, sealRow, showHelp, slamBanner, storyBlock, type Outcome } from "./game";
+import { ambient, confetti, firework, mountFx, sparkle, type AmbientKind } from "./fx";
+import backdrops from "./data/backdrops.json";
+import { GameView, localDriver, showHelp, slamBanner, storyBlock, type Outcome } from "./game";
 import { crash, identify, screenTag, warn } from "./monitor";
 import { event, stageEnd, stageStart, startTracking } from "./track";
-import { chapterProgress, dailyDone, dailyStreak, formatTime, foundItems, isUnlocked, kstDate, persist, recordClear, recordDaily, save, seals, totalSeals, totalStars } from "./store";
+import { chapterProgress, dailyDone, dailyStreak, formatTime, foundItems, isUnlocked, kstDate, persist, recordClear, recordDaily, save, seals, totalSeals } from "./store";
 
+/** 위인마다의 지도 위에 흩날리는 것 */
+const BACKDROP_FX = backdrops as { [person: string]: AmbientKind };
 const app = document.getElementById("app")!;
 identify(save.uid);
 let leave: (() => void) | null = null;
@@ -20,11 +23,11 @@ const QUIZ_LENGTH = 10;
 /** 찾은 그림 수에 따라 붙는 칭호 */
 const RANKS: [number, string][] = [
   [0, "새내기 길손"],
-  [4, "꼬마 탐험가"],
-  [12, "그림 사냥꾼"],
-  [28, "역사 길잡이"],
-  [52, "문화 지킴이"],
-  [84, "겨레의 이야기꾼"],
+  [6, "꼬마 탐험가"],
+  [20, "그림 사냥꾼"],
+  [50, "역사 길잡이"],
+  [100, "문화 지킴이"],
+  [180, "겨레의 이야기꾼"],
   [ITEM_COUNT, "우리 문화 박사"],
 ];
 const rank = (): string => [...RANKS].reverse().find(([need]) => foundItems().length >= need)![1];
@@ -44,7 +47,7 @@ addEventListener(
 );
 
 /** 화면을 바꾼다. cleanup 은 이 화면을 떠날 때 한 번 불린다. */
-export function show(screen: HTMLElement, cleanup: (() => void) | null = null): void {
+export function show(screen: HTMLElement, cleanup: (() => void) | null = null, fx: AmbientKind = "petal"): void {
   leave?.();
   leave = cleanup;
   screenTag(screen.className.replace("screen ", ""));
@@ -63,7 +66,8 @@ export function show(screen: HTMLElement, cleanup: (() => void) | null = null): 
     }, 520);
   }
   app.append(screen);
-  ambient(!screen.classList.contains("game"));
+  ambient(screen.classList.contains("game") ? null : fx);
+  screen.dataset.fx = fx;
 }
 
 const tap = (fn: () => void) => () => {
@@ -78,18 +82,12 @@ const chapterOf = (item: string): number => STAGES.find((s) => s.item === item)?
 export const itemNo = (item: string): number => [...CHAPTER_ITEMS[chapterOf(item)], ...(BONUS[chapterOf(item)] ?? [])].indexOf(item) + 1;
 const BONUS_NOUN = ["보물", "명소"];
 /** 지표에 쓰는 지역 이름(영문) */
-const regionKey = (chapter: number): string => CHAPTERS[chapter].person ?? `group_${CHAPTER_ITEMS[chapter][0]}`;
+const regionKey = (chapter: number): string => CHAPTERS[chapter].person;
 /** 그 여정에서 찾은 숨은 보너스 수 */
-const bonusFound = (chapter: number): number => BONUS[chapter].filter((item) => seals(item)).length;
+const bonusFound = (chapter: number): number => (BONUS[chapter] ?? []).filter((item) => seals(item)).length;
 const stageIndex = (item: string, round: number): number => STAGES.findIndex((s) => s.item === item && s.round === round);
-/** 이 그림에서 다음에 할 판: 아직 안 깬 첫 판, 다 깼으면 -1 */
-export const nextRound = (item: string): number => Array.from({ length: roundsOf(item) }, (_, r) => r).find((r) => !save.records[`${item}-${r + 1}`]) ?? -1;
-/** 지역의 표지. 위인 여정은 장면을 하나라도 찾았으면 그 사람의 초상, 아니면 실루엣 */
-const cover = (chapter: number, size = "_t"): string => {
-  const person = CHAPTERS[chapter].person;
-  const item = person ?? CHAPTER_ITEMS[chapter].find((it) => seals(it)) ?? CHAPTER_ITEMS[chapter][0];
-  return `/art/${item}${chapterProgress(chapter)[0] ? "" : "_sil"}${size}.webp`;
-};
+/** 지역의 표지: 장면을 하나라도 찾았으면 그 사람의 초상, 아니면 실루엣 */
+const cover = (chapter: number, size = "_t"): string => `/art/${CHAPTERS[chapter].person}${chapterProgress(chapter)[0] ? "" : "_sil"}${size}.webp`;
 
 function soundToggles(): HTMLElement {
   const sound = button(save.sound ? "🔔" : "🔕", "icon-btn", () => {
@@ -116,7 +114,7 @@ const clouds = (cls = "clouds"): HTMLElement => h("div", { class: cls }, h("i", 
 export function showTitle(): void {
   // 부채처럼 펼친 석 장. 찾은 그림이 셋 넘으면 그 가운데에서, 아니면 여정 첫 장면들에서 돌아가며 보여 준다
   const found = foundItems();
-  const pool = (found.length >= 3 ? found : CHAPTER_ITEMS.slice(0, JOURNEYS.length).map((items) => items[0])).map(thumb);
+  const pool = (found.length >= 3 ? found : CHAPTER_ITEMS.slice(0, 8).map((items) => items[0])).map(thumb);
   const cards = [0, 1, 2].map((k) => h("img", { src: pool[k % pool.length], alt: "", style: `--k:${k}` }) as HTMLImageElement);
   let turn = 3;
   const flip = window.setInterval(() => {
@@ -138,13 +136,13 @@ export function showTitle(): void {
     h("div", { class: "rays" }),
     clouds(),
     soundToggles(),
-    h("div", { class: "logo" }, h("small", {}, "K-지뢰찾기"), h("h1", {}, ...bouncy("위인을"), h("br"), ...bouncy("찾아라!", 3)), h("p", {}, LEAD), h("span", { class: "rank" }, `🏅 ${rank()}`)),
+    h("div", { class: "logo" }, h("h1", {}, ...bouncy("위인을"), h("br"), ...bouncy("찾아라!", 3)), h("p", {}, LEAD), h("span", { class: "rank" }, `🏅 ${rank()}`)),
     h("div", { class: "fan" }, ...cards),
     h(
       "nav",
       { class: "menu" },
       button(going ? `이어서 하기 · ${CHAPTERS[save.lastChapter].short}` : "모험 시작", "btn primary glow", tap(() => (going ? showMap(save.lastChapter) : showWorld()))),
-      h("div", { class: "menu-row" }, button("🗺️ 여행지 고르기", "btn", tap(showWorld)), daily),
+      h("div", { class: "menu-row" }, button("🗺️ 위인 고르기", "btn", tap(showWorld)), daily),
       h("div", { class: "menu-row three" }, button("🎲 자유 판", "btn", tap(showFree)), button("❓ 퀴즈", "btn", tap(startQuiz)), button("👥 함께", "btn", tap(() => openCoop(null)))),
       button(`📖 도감 ${found.length}/${ITEM_COUNT}`, "btn slim", tap(showCollection)),
     ),
@@ -152,67 +150,58 @@ export function showTitle(): void {
   show(screen, () => clearInterval(flip));
 }
 
-/** 여행지 고르기: 위인 여정 여덟과 모음 여덟. 어느 곳이든 바로 갈 수 있고, 하다 말고 다른 곳으로 옮겨도 된다. */
+/** 위인 고르기: 널리 알려진 순서로 늘어선 위인의 길. 누구든 바로 만날 수 있고, 하다 말고 다른 위인에게 옮겨도 된다. */
 export function showWorld(): void {
-  const card = (chapter: number, k: number): HTMLElement => {
+  const card = (chapter: number): HTMLElement => {
     const info = CHAPTERS[chapter];
     const [done, total] = chapterProgress(chapter);
-    const journey = isJourney(chapter);
     const state = done >= total ? " done" : done ? " going" : "";
-    const pips = journey
-      ? h("span", { class: "pips" }, ...CHAPTER_ITEMS[chapter].map((item) => h("i", { class: seals(item) ? "on" : "" })))
-      : h("span", { class: "meter" }, h("i", { style: `width:${(done / total) * 100}%` }));
     const el = h(
       "button",
-      { class: `region${journey ? " journey" : ""}${state}${chapter === save.lastChapter && done < total && totalSeals() ? " here-now" : ""}`, style: `--k:${k}` },
+      { class: `region journey${state}${chapter === save.lastChapter && done < total && totalSeals() ? " here-now" : ""}`, style: `--k:${Math.min(chapter, 12)}` },
       h("span", { class: "region-art" }, h("img", { src: cover(chapter), alt: "", loading: "lazy" }), done >= total && h("em", { class: "crown" }, "완주")),
       h("b", {}, info.name),
       h("small", {}, info.lead),
-      pips,
+      h("span", { class: "pips" }, ...CHAPTER_ITEMS[chapter].map((item) => h("i", { class: seals(item) ? "on" : "" }))),
       h("span", { class: "region-count" }, `${done} / ${total}`),
-      journey && done >= 3 && h("em", { class: "gift" }, `🎁 ${bonusFound(chapter)}/${BONUS[chapter].length}`),
+      BONUS[chapter] && done >= 3 && h("em", { class: "gift" }, `🎁 ${bonusFound(chapter)}/${BONUS[chapter].length}`),
     );
     el.addEventListener("click", tap(() => showMap(chapter)));
     return el;
   };
-  const all = CHAPTERS.map((_, c) => c);
-  const journeys = all.filter(isJourney);
+  const complete = CHAPTERS.filter((_, c) => chapterProgress(c)[0] >= chapterProgress(c)[1]).length;
   const screen = h(
     "section",
     { class: "screen world" },
     clouds(),
-    h("header", { class: "bar" }, button("←", "icon-btn", tap(showTitle)), h("div", { class: "bar-title" }, h("small", {}, "어디로 떠날까요?"), h("b", {}, "여행지 고르기")), button(`📖 ${foundItems().length}/${ITEM_COUNT}`, "pill", tap(showCollection))),
-    h(
-      "div",
-      { class: "world-scroll" },
-      h("h3", { class: "section-title" }, "⭐ 위인의 길", h("small", {}, "한 사람, 여섯 장면 · 길마다 숨은 보너스 판이 둘")),
-      h("div", { class: "regions" }, ...journeys.map(card)),
-      h("h3", { class: "section-title" }, "📚 더 많은 이야기", h("small", {}, "그림 여덟에 판 셋씩")),
-      h("div", { class: "regions" }, ...all.filter((c) => !isJourney(c)).map((c, k) => card(c, k + journeys.length))),
-    ),
-    h("div", { class: "map-foot" }, h("i", { class: "seal on" }), ` ${totalSeals()} / ${STAGES.length}판  ·  ★ ${totalStars()}  ·  🏅 ${rank()}`),
+    h("header", { class: "bar" }, button("←", "icon-btn", tap(showTitle)), h("div", { class: "bar-title" }, h("small", {}, "누구를 만나러 갈까요?"), h("b", {}, "위인 고르기")), button(`📖 ${foundItems().length}/${ITEM_COUNT}`, "pill", tap(showCollection))),
+    h("div", { class: "world-scroll" }, h("h3", { class: "section-title" }, "⭐ 위인의 길", h("small", {}, `${CHAPTERS.length}명 · 하다가 다른 위인에게 옮겨도 돼요`)), h("div", { class: "regions" }, ...CHAPTERS.map((_, c) => card(c)))),
+    h("div", { class: "map-foot" }, h("i", { class: "seal on" }), ` ${totalSeals()} / ${STAGES.length}판  ·  ⭐ 완주 ${complete}명  ·  🏅 ${rank()}`),
   );
   show(screen);
+  // 하던 위인이 보이는 데서 시작한다
+  requestAnimationFrame(() => screen.querySelector(".here-now")?.scrollIntoView({ block: "center" }));
 }
 
 // 길 위에 놓이는 자리(화면 너비·높이에 대한 %). 아래에서 위로 올라간다
 const NODE_POS: { [count: number]: number[][] } = {
+  3: [
+    [32, 82],
+    [66, 52],
+    [38, 22],
+  ],
+  4: [
+    [30, 86],
+    [68, 64],
+    [32, 42],
+    [64, 18],
+  ],
   6: [
     [30, 89],
     [68, 75],
     [32, 60],
     [68, 45],
     [34, 30],
-    [62, 15],
-  ],
-  8: [
-    [28, 91],
-    [66, 81],
-    [34, 70],
-    [68, 59],
-    [32, 48],
-    [66, 37],
-    [36, 26],
     [62, 15],
   ],
 };
@@ -235,14 +224,14 @@ export function showMap(chapter: number = save.lastChapter): void {
   const info = CHAPTERS[chapter];
   const items = CHAPTER_ITEMS[chapter];
   const pos = NODE_POS[items.length];
-  const journey = isJourney(chapter);
-  const path = h("div", { class: "map-inner" });
+  const person = info.person;
+  const path = h("div", { class: "map-inner", style: `background-image:url(/art/bg_${person}.webp)` });
   const points = pos.map(([x, y]) => `${x},${y}`).join(" ");
   // 가로 화면에서는 길이 왼쪽에서 오른쪽으로 흐른다(세로 화면의 아래→위를 눕힌 것)
   const sideways = pos.map(([x, y]) => `${100 - y},${x}`).join(" ");
   path.innerHTML = `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline class="tall" points="${points}" /><polyline class="wide" points="${sideways}" /></svg>`;
   path.append(clouds("clouds low"));
-  const current = items.find((item) => isUnlocked(stageIndex(item, 0)) && nextRound(item) >= 0);
+  const current = items.find((item) => isUnlocked(stageIndex(item, 0)) && !seals(item));
   const fresh = justCleared;
   justCleared = "";
   let focus: HTMLElement | null = null;
@@ -252,24 +241,22 @@ export function showMap(chapter: number = save.lastChapter): void {
     [16, 16],
   ];
   const nodes: [string, number[], number][] = items.map((item, k) => [item, pos[k], k]);
-  if (journey) BONUS[chapter].forEach((item, k) => nodes.push([item, BONUS_POS[k], items.length + k]));
+  (BONUS[chapter] ?? []).forEach((item, k) => nodes.push([item, BONUS_POS[k], items.length + k]));
   const [sceneDone] = chapterProgress(chapter);
   nodes.forEach(([item, at, k]) => {
     const bonus = STAGES[stageIndex(item, 0)].bonusAt ?? 0;
     const count = seals(item);
-    const total = roundsOf(item);
     const open = isUnlocked(stageIndex(item, 0));
-    const round = nextRound(item);
-    const stage = STAGES[stageIndex(item, Math.max(round, 0))];
+    const stage = STAGES[stageIndex(item, 0)];
     // 방금 깬 장면으로 딱 조건을 채웠으면 보너스가 열리는 연출을 한다
     const unlocking = !!fresh && count === 0 && (bonus ? !isBonus(fresh) && sceneDone === bonus : item === current);
     const size = h("span", { class: "node-size" }, `${stage.w}×${stage.h}`);
     const node = h(
       "button",
-      { class: `node ${count >= total ? "done" : open ? "open" : "locked"}${bonus ? " bonus" : ""}${item === current ? " current" : ""}${item === fresh ? " fresh" : ""}${unlocking ? " unlocking" : ""}`, style: `--x:${at[0]};--y:${at[1]};--k:${k}` },
+      { class: `node ${count ? "done" : open ? "open" : "locked"}${bonus ? " bonus" : ""}${item === current ? " current" : ""}${item === fresh ? " fresh" : ""}${unlocking ? " unlocking" : ""}`, style: `--x:${at[0]};--y:${at[1]};--k:${k}` },
       h("span", { class: "medal" }, bonus && !open ? h("i", { class: "mystery" }, "?") : h("img", { src: thumb(item), alt: "" }), !open && !bonus && h("i", { class: "lock" }, "🔒")),
       h("span", { class: "node-name" }, count ? figureById(item).name : bonus ? (open ? `🎁 숨은 ${BONUS_NOUN[k - items.length]}` : "🎁 ???") : `${k + 1}. ???`),
-      bonus && !open ? h("span", { class: "node-size" }, `장면 ${bonus}개 찾기`) : !open ? size : total > 1 ? sealRow(count, -1, total) : count ? starRow(save.records[`${item}-1`].stars) : size,
+      bonus && !open ? h("span", { class: "node-size" }, `장면 ${bonus}개 찾기`) : !open ? size : count ? starRow(save.records[`${item}-1`].stars) : size,
     );
     if (bonus && open && !count) node.append(h("span", { class: "here gift" }, "보너스!"));
     if (bonus && unlocking)
@@ -282,10 +269,10 @@ export function showMap(chapter: number = save.lastChapter): void {
       }, 1500);
     node.addEventListener("click", () => {
       if (!open) return toast(bonus ? `이 길의 장면 ${bonus}개를 찾으면 열리는 숨은 판이에요 (${sceneDone}/${bonus})` : `앞의 ${info.noun}부터 찾아 주세요`);
-      tap(() => (round >= 0 ? startSolo(stageIndex(item, round)) : showDetail(item)))();
+      tap(() => (count ? showDetail(item) : startSolo(stageIndex(item, 0))))();
     });
     if (item === current) {
-      node.append(h("span", { class: "here" }, count ? `${count + 1}번째 판!` : "여기!"));
+      node.append(h("span", { class: "here" }, "여기!"));
       focus = node;
     }
     if (item === fresh)
@@ -310,32 +297,28 @@ export function showMap(chapter: number = save.lastChapter): void {
       { class: "bar" },
       button("←", "icon-btn", tap(showWorld)),
       badge,
-      h("div", { class: "bar-title" }, h("small", {}, journey ? `위인의 길 · ${info.lead}` : info.lead), h("b", {}, info.name)),
+      h("div", { class: "bar-title" }, h("small", {}, info.lead), h("b", {}, info.name)),
       h("div", { class: "hop" }, button("◀", "icon-btn", hop(-1)), button("▶", "icon-btn", hop(1))),
     ),
     h("div", { class: "map-scroll" }, path),
-    h("div", { class: "map-foot" }, journey ? h("span", { class: "pips" }, ...items.map((item) => h("i", { class: seals(item) ? "on" : "" }))) : h("i", { class: "seal on" }), ` ${journey ? "장면" : "판"} ${done} / ${total}${done >= total ? "  ·  🎉 완주!" : ""}${journey && done >= 3 ? `  ·  🎁 ${bonusFound(chapter)}/${BONUS[chapter].length}` : ""}`),
+    h("div", { class: "map-foot" }, h("span", { class: "pips" }, ...items.map((item) => h("i", { class: seals(item) ? "on" : "" }))), ` 장면 ${done} / ${total}${done >= total ? "  ·  🎉 완주!" : ""}${BONUS[chapter] && done >= 3 ? `  ·  🎁 ${bonusFound(chapter)}/${BONUS[chapter].length}` : ""}`),
   );
-  show(screen);
+  show(screen, null, BACKDROP_FX[person]);
   requestAnimationFrame(() => (focus ?? path.lastElementChild)?.scrollIntoView({ block: "center", inline: "center" }));
 }
 
-/** 지역 소개: 여정이면 그 위인의 이야기(장면을 찾을수록 이어지고, 완주하면 남긴 말까지), 모음이면 한 줄 소개 */
+/** 위인 소개: 장면을 찾을수록 이야기가 이어지고, 완주하면 남긴 말까지 열린다 */
 function showRegion(chapter: number): void {
   const info = CHAPTERS[chapter];
   const [done, total] = chapterProgress(chapter);
   const close = () => modal.remove();
-  const body: HTMLElement[] = [];
-  if (info.person) {
-    const figure = figureById(info.person);
-    body.push(h("h2", { class: "brush" }, figure.name, h("small", {}, figure.hanja)), h("div", { class: "years" }, `${figure.years} · ${figure.title}`));
-    body.push(h("p", { class: "summary" }, done ? figure.summary : `${figure.riddle}. 첫 장면을 찾으면 이야기가 열립니다.`));
-    if (done >= 3) body.push(h("ul", { class: "feats" }, ...figure.feats.map((f) => h("li", {}, f))));
-    if (done >= total) body.push(h("blockquote", {}, `“${figure.quote}”`, h("cite", {}, figure.quoteNote)));
-    else body.push(h("p", { class: "more" }, `🔒 ${done < 3 ? "세 장면을 찾으면 업적이, " : ""}여섯 장면을 모두 찾으면 남긴 말이 열려요 (${done}/${total})`));
-  } else {
-    body.push(h("h2", { class: "brush" }, info.name), h("div", { class: "years" }, info.lead), h("p", { class: "summary" }, `그림 여덟에 판이 셋씩, 모두 ${total}판입니다. 지금까지 ${done}판을 깼어요.`));
-  }
+  const figure = figureById(info.person);
+  const half = Math.ceil(total / 2);
+  const body: HTMLElement[] = [h("h2", { class: "brush" }, figure.name, h("small", {}, figure.hanja)), h("div", { class: "years" }, `${figure.years} · ${figure.title}`)];
+  body.push(h("p", { class: "summary" }, done ? figure.summary : `${figure.riddle}. 첫 장면을 찾으면 이야기가 열립니다.`));
+  if (done >= half) body.push(h("ul", { class: "feats" }, ...figure.feats.map((f) => h("li", {}, f))));
+  if (done >= total) body.push(h("blockquote", {}, `“${figure.quote}”`, h("cite", {}, figure.quoteNote)));
+  else body.push(h("p", { class: "more" }, `🔒 ${done < half ? `장면 ${half}개를 찾으면 업적이, ` : ""}장면을 모두 찾으면 ${figure.quoteNote === "알고 있나요?" ? "숨은 이야기가" : "남긴 말이"} 열려요 (${done}/${total})`));
   const modal = h(
     "div",
     { class: "modal" },
@@ -348,7 +331,6 @@ function showRegion(chapter: number): void {
 function startSolo(index: number): void {
   const stage: Stage = STAGES[index];
   const info = CHAPTERS[stage.chapter];
-  const journey = isJourney(stage.chapter);
   const bonus = !!stage.bonusAt;
   let finished = false;
   let opened = "";
@@ -364,7 +346,7 @@ function startSolo(index: number): void {
       const [done, total] = chapterProgress(stage.chapter);
       if (first) justCleared = stage.item;
       finished = first && !bonus && done >= total;
-      if (first && !bonus && journey) opened = BONUS_NOUN[[3, total].indexOf(done)] ?? "";
+      if (first && !bonus && BONUS[stage.chapter]) opened = BONUS_NOUN[[3, total].indexOf(done)] ?? "";
       if (finished) event(`region:complete:${regionKey(stage.chapter)}`);
       if (opened) event(`bonus:unlock:${regionKey(stage.chapter)}`, done);
     },
@@ -375,17 +357,17 @@ function startSolo(index: number): void {
         if (!view.el.isConnected) return;
         sfx.fanfare();
         confetti(140);
-        slamBanner(view.el, journey ? "여정 완주!" : "모두 찾았다!", info.name);
+        slamBanner(view.el, "여정 완주!", info.name);
         for (let k = 0; k < 9; k++) setTimeout(() => (firework(innerWidth * (0.12 + Math.random() * 0.76), innerHeight * (0.1 + Math.random() * 0.45)), sfx.firework()), 300 + k * 260);
       }, 900);
-      return h("div", { class: "finale" }, h("img", { src: cover(stage.chapter), alt: "" }), h("div", {}, h("b", {}, journey ? `${info.name}의 여정 완주!` : `${info.name} 완성!`), h("small", {}, journey ? "남긴 말과 숨은 명소 판이 열렸어요." : "여덟 그림의 도장을 모두 모았어요.")));
+      return h("div", { class: "finale" }, h("img", { src: cover(stage.chapter), alt: "" }), h("div", {}, h("b", {}, `${info.name}의 여정 완주!`), h("small", {}, opened ? "숨은 이야기와 숨은 명소 판이 열렸어요." : "이 위인의 이야기가 모두 열렸어요.")));
     },
     resultActions: (outcome) => {
       const next = !bonus && STAGES[index + 1]?.chapter === stage.chapter ? STAGES[index + 1] : null;
       const actions: HTMLElement[] = [];
-      if (outcome.won && next) actions.push(button(journey ? `다음 장면 (${itemNo(next.item)}/${CHAPTER_ITEMS[stage.chapter].length})` : next.item === stage.item ? `다음 판 (${next.round + 1}/${roundsOf(stage.item)})` : `다음 ${info.noun} 찾기`, "btn primary glow", tap(() => startSolo(index + 1))));
+      if (outcome.won && next) actions.push(button(`다음 장면 (${itemNo(next.item)}/${CHAPTER_ITEMS[stage.chapter].length})`, "btn primary glow", tap(() => startSolo(index + 1))));
       if (outcome.won && bonus) actions.push(button("이어서 여행하기", "btn primary glow", tap(() => showMap(stage.chapter))));
-      else if (outcome.won && !next) actions.push(opened ? button("지도에서 보너스 찾기", "btn primary glow", tap(() => showMap(stage.chapter))) : button("다른 여행지로", "btn primary glow", tap(showWorld)));
+      else if (outcome.won && !next) actions.push(opened ? button("지도에서 보너스 찾기", "btn primary glow", tap(() => showMap(stage.chapter))) : button("다른 위인 만나러 가기", "btn primary glow", tap(showWorld)));
       actions.push(button(outcome.won ? (outcome.stars < 3 ? "별 셋에 도전" : "한 번 더") : "다시 도전", outcome.won ? "btn" : "btn primary", tap(() => startSolo(index))));
       actions.push(button("지도로", "btn ghost", tap(() => showMap(stage.chapter))));
       return actions;
@@ -493,8 +475,10 @@ function startQuiz(): void {
     if (n === questions.length) return finish();
     const answer = questions[n];
     const chapter = chapterOf(answer.id);
-    // 같은 지역에서 고른 셋이 함께 나와야 헷갈린다
-    const choices = shuffle([answer.id, ...shuffle((isBonus(answer.id) ? BONUS.flat() : CHAPTER_ITEMS[chapter]).filter((item) => item !== answer.id)).slice(0, 3)]);
+    const portrait = answer.id === CHAPTERS[chapter].person;
+    // 비슷한 것끼리 나와야 헷갈린다: 초상은 다른 위인들과, 장면은 같은 위인의 다른 장면과, 보물·명소는 저희끼리
+    const pool = isBonus(answer.id) ? BONUS.flat() : portrait ? CHAPTERS.map((c) => c.person).filter((id) => CHAPTER_ITEMS.flat().includes(id)) : CHAPTER_ITEMS[chapter].filter((item) => item !== CHAPTERS[chapter].person);
+    const choices = shuffle([answer.id, ...shuffle(pool.filter((item) => item !== answer.id)).slice(0, 3)]);
     const picture = h("img", { src: `/art/${answer.id}_sil_t.webp`, alt: "" }) as HTMLImageElement;
     const note = h("p", { class: "quiz-note" }, "");
     const next = button(n + 1 === questions.length ? "결과 보기" : "다음 문제", "btn primary", tap(() => ask(n + 1)));
@@ -511,7 +495,7 @@ function startQuiz(): void {
         } else sfx.tap();
         options.forEach((o, k) => o.classList.add(choices[k] === answer.id ? "right" : o === option ? "wrong" : "dim"));
         picture.src = thumb(answer.id);
-        note.textContent = `${right ? "정답!" : "아쉬워요."} ${isJourney(chapter) && !isBonus(answer.id) ? `${CHAPTERS[chapter].name} · ` : ""}${answer.name}${seals(answer.id) ? "" : " (판을 깨면 그림이 보여요)"}`;
+        note.textContent = `${right ? "정답!" : "아쉬워요."} ${isBonus(answer.id) || answer.id === CHAPTERS[chapter].person ? "" : `${CHAPTERS[chapter].name} · `}${answer.name}${seals(answer.id) ? "" : " (판을 깨면 그림이 보여요)"}`;
         next.hidden = false;
       });
       return option;
@@ -520,7 +504,7 @@ function startQuiz(): void {
       h(
         "section",
         { class: "screen quiz" },
-        h("header", { class: "bar" }, button("←", "icon-btn", tap(showTitle)), h("div", { class: "bar-title" }, h("small", {}, `${CHAPTERS[chapter].icon} ${CHAPTERS[chapter].name}`), h("b", {}, `그림 퀴즈 ${n + 1} / ${questions.length}`)), h("span", { class: "pill" }, `⭕ ${score}`)),
+        h("header", { class: "bar" }, button("←", "icon-btn", tap(showTitle)), h("div", { class: "bar-title" }, h("small", {}, isBonus(answer.id) ? "🎁 숨은 보물과 명소" : portrait ? "⭐ 누구일까요?" : `⭐ ${CHAPTERS[chapter].name}의 어느 장면일까요?`), h("b", {}, `그림 퀴즈 ${n + 1} / ${questions.length}`)), h("span", { class: "pill" }, `⭕ ${score}`)),
         h("div", { class: "panel quiz-card" }, h("span", { class: "card-art" }, picture), h("p", { class: "quiz-riddle" }, answer.riddle), note),
         h("div", { class: "quiz-options" }, ...options),
         next,
@@ -551,19 +535,18 @@ function startQuiz(): void {
 export function showCollection(): void {
   event("ui:open:collection");
   const body = h("div", { class: "shelf" });
-  const shelves: [string, string[]][] = [...CHAPTERS.map((chapter, c): [string, string[]] => [`${chapter.icon} ${chapter.name}`, CHAPTER_ITEMS[c]]), ["🎁 숨은 보물과 명소", BONUS.flat()]];
+  const shelves: [string, string[]][] = [...CHAPTERS.map((chapter, c): [string, string[]] => [`⭐ ${chapter.name}`, CHAPTER_ITEMS[c]]), ["🎁 숨은 보물과 명소", BONUS.flat()]];
   shelves.forEach(([title, list]) => {
     const grid = h("div", { class: "cards" });
     list.forEach((item) => {
       const count = seals(item);
-      const total = roundsOf(item);
       const figure = figureById(item);
       const card = h(
         "button",
-        { class: count ? `card got s${count >= total ? 3 : count}` : "card" },
+        { class: count ? "card got s3" : "card" },
         h("span", { class: "card-art" }, h("img", { src: thumb(item), alt: "", loading: "lazy" })),
         h("b", {}, count ? figure.name : "???"),
-        count ? (total === 1 ? starRow(save.records[`${item}-1`].stars) : sealRow(count, -1, total)) : h("small", {}, figure.riddle),
+        count ? starRow(save.records[`${item}-1`].stars) : h("small", {}, figure.riddle),
       );
       card.addEventListener("click", () => {
         if (!count) return toast(isUnlocked(stageIndex(item, 0)) ? "지도에서 그림을 되찾아 주세요" : isBonus(item) ? "위인의 길 어딘가에 숨어 있어요" : "아직 만날 수 없어요. 앞의 그림부터 찾아 주세요");
@@ -577,9 +560,9 @@ export function showCollection(): void {
   const screen = h(
     "section",
     { class: "screen collection" },
-    h("header", { class: "bar" }, button("←", "icon-btn", tap(showTitle)), h("div", { class: "bar-title" }, h("small", {}, "우리 문화 도감"), h("b", {}, `${foundItems().length} / ${ITEM_COUNT}`)), button("여행지", "pill", tap(showWorld))),
+    h("header", { class: "bar" }, button("←", "icon-btn", tap(showTitle)), h("div", { class: "bar-title" }, h("small", {}, "우리 문화 도감"), h("b", {}, `${foundItems().length} / ${ITEM_COUNT}`)), button("위인", "pill", tap(showWorld))),
     h("div", { class: "progress" }, h("i", { style: `width:${(done / STAGES.length) * 100}%` })),
-    h("p", { class: "hint-line" }, `판을 깨면 그림과 이야기가 실립니다. 위인의 길은 장면마다 한 판(길마다 숨은 보너스 둘), 나머지는 그림마다 세 판이에요. (${done}/${STAGES.length}판)`),
+    h("p", { class: "hint-line" }, `판을 깨면 그림과 이야기가 실립니다. 장면마다 한 판이고, 몇몇 위인의 길에는 보물과 명소가 숨어 있어요. (${done}/${STAGES.length}판)`),
     body,
   );
   show(screen);
@@ -588,35 +571,33 @@ export function showCollection(): void {
 function showDetail(item: string): void {
   const figure = figureById(item);
   const count = seals(item);
-  const total = roundsOf(item);
   const close = () => modal.remove();
-  const rounds = Array.from({ length: total }, (_, round) => {
-    const index = stageIndex(item, round);
-    const stage = STAGES[index];
-    const record = save.records[stage.id];
-    return h(
+  const index = stageIndex(item, 0);
+  const stage = STAGES[index];
+  const record = save.records[stage.id];
+  const rounds = [
+    h(
       "div",
       { class: "round-row" },
-      h("b", {}, total === 1 ? "이 판" : `${round + 1}판`),
+      h("b", {}, "이 판"),
       h("small", {}, `${stage.w}×${stage.h} · 먹물 ${stage.mines}`),
       record ? h("span", {}, starRow(record.stars), formatTime(record.bestMs)) : h("span", {}, isUnlocked(index) ? "도전 가능" : "🔒"),
       isUnlocked(index) ? button(record ? "다시" : "도전", record ? "pill" : "pill go", tap(() => (close(), startSolo(index)))) : h("i", {}),
-    );
-  });
+    ),
+  ];
   const modal = h(
     "div",
     { class: "modal" },
     h(
       "div",
-      { class: `detail s${count >= total ? 3 : count}` },
+      { class: `detail s${count ? 3 : 0}` },
       h("img", { src: `/art/${item}.webp`, alt: figure.name }),
       h(
         "div",
         { class: "detail-body" },
         h("h2", { class: "brush" }, figure.name, h("small", {}, figure.hanja)),
         h("div", { class: "years" }, `${figure.years} · ${figure.title}`),
-        total > 1 && sealRow(count, -1, total),
-        ...storyBlock(figure, count, total),
+        ...storyBlock(figure, count),
         h("div", { class: "rounds" }, ...rounds),
         h("div", { class: "actions" }, button("닫기", "btn ghost", tap(close))),
       ),
@@ -633,7 +614,7 @@ async function boot(): Promise<void> {
   const tip = document.getElementById("load-tip")!;
   tip.textContent = TIPS[Math.floor(Math.random() * TIPS.length)];
   const tipTimer = setInterval(() => (tip.textContent = TIPS[Math.floor(Math.random() * TIPS.length)]), 2200);
-  const images = ["/art/title.webp", "/art/map.webp", ...CHAPTERS.map((_, c) => cover(c)), ...CHAPTER_ITEMS[save.lastChapter].map(thumb)];
+  const images = ["/art/title.webp", `/art/bg_${CHAPTERS[save.lastChapter].person}.webp`, ...CHAPTERS.slice(0, 12).map((_, c) => cover(c)), ...CHAPTER_ITEMS[save.lastChapter].map(thumb)];
   let done = 0;
   const total = images.length + 1;
   const step = () => (fill.style.width = `${Math.round((++done / total) * 100)}%`);

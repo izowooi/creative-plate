@@ -1,5 +1,5 @@
 // 진행 상황은 브라우저(localStorage)에만 둔다. 같은 브라우저면 같은 사람으로 본다.
-import { JOURNEYS, STAGES, roundsOf } from "../../engine/stages";
+import { JOURNEYS, STAGES } from "../../engine/stages";
 import { randomName } from "./content";
 
 export interface Record {
@@ -50,7 +50,7 @@ function load(): Save {
   // 여덟 위인이 판 셋짜리 그림이던 때의 기록(`sejong-2`)은 여정의 같은 번째 장면(`sejong_s2-1`) 기록으로 옮긴다
   for (const [id, record] of Object.entries(raw.records ?? {})) {
     const [item, round = "1"] = id.split("-");
-    records[JOURNEYS.includes(item) ? `${item}_s${round}-1` : `${item}-${round}`] = record;
+    records[JOURNEYS.indexOf(item) >= 0 && JOURNEYS.indexOf(item) < 8 ? `${item}_s${round}-1` : `${item}-${round}`] = record;
   }
   return {
     uid: raw.uid ?? crypto.randomUUID(),
@@ -59,9 +59,9 @@ function load(): Save {
     daily: raw.daily ?? { last: "", streak: 0, best: 0, total: 0 },
     free: raw.free ?? {},
     quizBest: raw.quizBest ?? 0,
-    // 보물·명소 지역(8, 9번째)이 숨은 보너스로 옮겨 가며 뒤 지역들의 번호가 둘씩 당겨졌다
-    lastChapter: raw.v === 2 ? (raw.lastChapter ?? 0) : (raw.lastChapter ?? 0) >= JOURNEYS.length + 2 ? raw.lastChapter! - 2 : (raw.lastChapter ?? 0) >= JOURNEYS.length ? 0 : (raw.lastChapter ?? 0),
-    v: 2,
+    // 위인 여덟 명씩의 묶음이 사람마다의 길로 풀리며 아홉 번째부터 지역 번호가 달라졌다
+    lastChapter: raw.v === 3 || (raw.lastChapter ?? 0) < 8 ? (raw.lastChapter ?? 0) : 0,
+    v: 3,
     sound: raw.sound ?? true,
     music: raw.music ?? true,
     guide: raw.guide ?? false,
@@ -98,8 +98,8 @@ export const isUnlocked = (index: number): boolean => {
   if (stage.bonusAt) return chapterProgress(stage.chapter)[0] >= stage.bonusAt;
   return index === 0 || STAGES[index - 1].chapter !== stage.chapter || !!save.records[STAGES[index - 1].id];
 };
-/** 그림 하나에 찍힌 도장 수 (판 수만큼까지). 하나라도 있으면 도감에 그림이 실린다. */
-export const seals = (item: string): number => Array.from({ length: roundsOf(item) }, (_, r) => save.records[`${item}-${r + 1}`]).filter(Boolean).length;
+/** 그 그림의 판을 깼으면 1, 아니면 0. 깼으면 도감에 그림이 실린다. */
+export const seals = (item: string): number => (save.records[`${item}-1`] ? 1 : 0);
 /** 그 지역에서 깬 판 수와 전체 판 수 (숨은 보너스 판은 세지 않는다) */
 export const chapterProgress = (chapter: number): [number, number] => {
   const stages = STAGES.filter((s) => s.chapter === chapter && !s.bonusAt);

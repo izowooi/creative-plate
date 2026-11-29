@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <title>장면 고르기 · K-지뢰찾기</title>
+    <title>그림 고르기 · 위인을 찾아라!</title>
     <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet" />
     <style>
       * { box-sizing: border-box; }
@@ -26,93 +26,105 @@
       .card.on::after { content: "✓ 이걸로"; position: absolute; left: 0; right: 0; bottom: 0; background: #ffb533; font-family: "Jua", sans-serif; padding: 6px; text-align: center; }
       .redo { font: inherit; font-size: 13px; border: 2px solid #d6c8a8; background: #fff; border-radius: 999px; padding: 5px 12px; cursor: pointer; margin-left: auto; }
       .redo.on { background: #ef5b4c; border-color: #ef5b4c; color: #fff; }
+      h3 small { font-family: "Gowun Dodum", sans-serif; font-size: 14px; opacity: .6; }
+      h3 { scroll-margin-top: 64px; }
+      #top { position: sticky; top: 0; z-index: 5; display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap; padding: 10px 12px; background: rgba(255, 255, 255, .94); box-shadow: 0 3px 10px rgba(70, 110, 140, .2); font-family: "Jua", sans-serif; }
+      #top label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+      #top input { width: 20px; height: 20px; }
+      #top select { font: inherit; font-size: 15px; padding: 6px 8px; border-radius: 10px; border: 2px solid #d6c8a8; background: #fff; max-width: 60vw; }
+      .empty { text-align: center; padding: 40px 10px; font-family: "Jua", sans-serif; font-size: 18px; }
       #bar { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; padding: 12px 16px; text-align: center; font-family: "Jua", sans-serif; box-shadow: 0 -4px 14px rgba(70, 110, 140, .25); }
       #zoom { position: fixed; inset: 0; background: rgba(40, 60, 90, .8); display: none; place-items: center; padding: 12px; cursor: zoom-out; }
       #zoom img { max-width: 100%; max-height: 100%; border-radius: 14px; }
     </style>
   </head>
   <body>
+    <div id="top">
+      <label><input type="checkbox" id="todo" checked /> 안 고른 것만 보기</label>
+      <select id="jump" aria-label="위인으로 바로 가기"></select>
+    </div>
     <main>
-      <h1>장면 고르기</h1>
-      <p>위인 여덟 명의 장면 마흔여덟 개와, 다시 그린 초상 둘(근초고왕·강감찬)입니다. 그림마다 후보가 넷입니다. 마음에 드는 그림을 누르면 바로 저장됩니다. 1번이 지금 게임에 들어 있는 그림이에요. 넷 다 마음에 들지 않으면 <b>'넷 다 다시'</b>를 눌러 두세요. 언제든 다시 와서 바꿀 수 있습니다.</p>
+      <h1>그림 고르기</h1>
+      <p>위인마다 <b>지도 배경</b>과 <b>장면</b>의 후보가 넷씩 있습니다. 마음에 드는 그림을 누르면 바로 저장됩니다. 1번이 지금 게임에 들어 있는 그림이에요. 넷 다 마음에 들지 않으면 <b>'넷 다 다시'</b>를 눌러 두세요. 고른 그림은 목록에서 사라지고, 위의 '안 고른 것만 보기'를 끄면 다시 보입니다.</p>
       <div id="list"></div>
     </main>
     <div id="bar">불러오는 중…</div>
     <div id="zoom"><img alt="" /></div>
     <script>
-      // 위인 여정의 장면 마흔여덟과, 넷 다 다시 그린 초상 둘. 앞서 고른 초상 일흔 장은 이미 게임에 반영했다.
-      const GROUPS = [["세종대왕 · 여섯 장면", [["sejong_s1", "1. 훈민정음을 만들다"], ["sejong_s2", "2. 빗물을 재다"], ["sejong_s3", "3. 하늘을 살피다"], ["sejong_s4", "4. 농사짓는 법을 모으다"], ["sejong_s5", "5. 백성을 먼저 생각하다"], ["sejong_s6", "6. 성군 세종"]]], ["이순신 · 여섯 장면", [["yisunsin_s1", "1. 거북선을 띄우다"], ["yisunsin_s2", "2. 한산도, 학의 날개를 펴다"], ["yisunsin_s3", "3. 난중일기를 쓰다"], ["yisunsin_s4", "4. 명량, 열세 척의 기적"], ["yisunsin_s5", "5. 늦깎이 무관"], ["yisunsin_s6", "6. 한산섬 달 밝은 밤에"]]], ["신사임당 · 여섯 장면", [["saimdang_s1", "1. 풀과 벌레를 그리다"], ["saimdang_s2", "2. 먹으로 포도를 그리다"], ["saimdang_s3", "3. 대관령을 넘으며"], ["saimdang_s4", "4. 바늘로 그린 그림"], ["saimdang_s5", "5. 오죽헌의 글 읽는 소리"], ["saimdang_s6", "6. 일곱 살의 화가"]]], ["장영실 · 여섯 장면", [["jangyeongsil_s1", "1. 스스로 울리는 물시계"], ["jangyeongsil_s2", "2. 해 그림자로 읽는 시계"], ["jangyeongsil_s3", "3. 간의대에 오르다"], ["jangyeongsil_s4", "4. 쇠를 녹여 활자를 만들다"], ["jangyeongsil_s5", "5. 동래의 손재주 좋은 아이"], ["jangyeongsil_s6", "6. 냇물의 높이를 재다"]]], ["허준 · 여섯 장면", [["heojun_s1", "1. 동의보감을 쓰다"], ["heojun_s2", "2. 우리 땅의 약초"], ["heojun_s3", "3. 침과 뜸"], ["heojun_s4", "4. 왕자의 병을 고치다"], ["heojun_s5", "5. 피란길의 어의"], ["heojun_s6", "6. 의원의 길에 들어서다"]]], ["유관순 · 여섯 장면", [["yugwansun_s1", "1. 아우내 장터의 만세"], ["yugwansun_s2", "2. 이화학당의 학생"], ["yugwansun_s3", "3. 밤새 그린 태극기"], ["yugwansun_s4", "4. 매봉산의 횃불"], ["yugwansun_s5", "5. 고향으로 가는 길"], ["yugwansun_s6", "6. 옥중에서도 만세"]]], ["안중근 · 여섯 장면", [["anjunggeun_s1", "1. 하얼빈의 총성"], ["anjunggeun_s2", "2. 손가락을 끊어 맹세하다"], ["anjunggeun_s3", "3. 학교를 세우다"], ["anjunggeun_s4", "4. 의병을 이끌다"], ["anjunggeun_s5", "5. 옥중의 붓글씨"], ["anjunggeun_s6", "6. 말 타고 활 쏘던 청년"]]], ["김구 · 여섯 장면", [["kimgu_s1", "1. 백범일지를 쓰다"], ["kimgu_s2", "2. 임시 정부를 지키다"], ["kimgu_s3", "3. 한인 애국단"], ["kimgu_s4", "4. 아이들을 가르치다"], ["kimgu_s5", "5. 스물일곱 해 만의 귀국"], ["kimgu_s6", "6. 나의 소원"]]], ["다시 그린 초상", [["geunchogo", "근초고왕 (칠지도)"], ["gangamchan", "강감찬"]]]];
-      const PEOPLE = GROUPS.flatMap(([, people]) => people);
       const list = document.getElementById("list");
       const bar = document.getElementById("bar");
       const zoom = document.getElementById("zoom");
+      const todo = document.getElementById("todo");
+      const jump = document.getElementById("jump");
+      let groups = [];
+      let waiting = 0;
       let picks = {};
+      // 방금 고른 것은 화면에서 바로 빼지 않는다(잘못 눌렀을 때 고칠 수 있게). 새로 그릴 때 빠진다
+      let justPicked = new Set();
       zoom.onclick = () => (zoom.style.display = "none");
+      todo.onchange = () => (justPicked.clear(), render());
+      jump.onchange = () => document.getElementById("g-" + jump.value)?.scrollIntoView({ block: "start" });
+      const el = (tag, props = {}, ...children) => {
+        const node = Object.assign(document.createElement(tag), props);
+        node.append(...children.filter(Boolean));
+        return node;
+      };
+      const all = () => groups.flatMap((g) => g.items);
+      const summary = () => `${all().filter(([id]) => picks[id] !== undefined).length} / ${all().length}개 선택${waiting ? ` · ${waiting}개는 아직 그리는 중` : ""}`;
+
+      function section([id, name, shape]) {
+        const state = el("small", { textContent: picks[id] === 0 ? "넷 다 다시 만들기" : picks[id] ? `${picks[id]}번 선택` : "아직 고르지 않음" });
+        const redo = el("button", { className: picks[id] === 0 ? "redo on" : "redo", textContent: "넷 다 다시" });
+        redo.onclick = () => choose(id, picks[id] === 0 ? undefined : 0);
+        const grid = el("div", { className: "grid" });
+        for (let n = 1; n <= 4; n++) {
+          const img = el("img", { src: `/art/pick/${id}_${n}.webp`, loading: "lazy", alt: `${name} 후보 ${n}` });
+          const big = el("a", { textContent: "🔍", href: img.src });
+          big.onclick = (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            zoom.firstElementChild.src = img.src;
+            zoom.style.display = "grid";
+          };
+          const card = el("button", { className: picks[id] === n ? "card on" : "card" }, img, el("span", { textContent: n === 1 ? "1 · 지금 그림" : String(n) }), big);
+          card.onclick = () => choose(id, n);
+          grid.append(card);
+        }
+        return el("section", { className: shape }, el("h2", {}, name, state, redo), grid);
+      }
 
       function render() {
-        list.replaceChildren(...GROUPS.flatMap(([group, people]) => [Object.assign(document.createElement("h3"), { textContent: group }), ...people.map(([id, name]) => {
-          const section = document.createElement("section");
-          const title = document.createElement("h2");
-          const state = document.createElement("small");
-          state.textContent = picks[id] === 0 ? "넷 다 다시 만들기" : picks[id] ? `${picks[id]}번 선택` : "아직 고르지 않음";
-          const redo = document.createElement("button");
-          redo.className = picks[id] === 0 ? "redo on" : "redo";
-          redo.textContent = "넷 다 다시";
-          redo.onclick = () => choose(id, picks[id] === 0 ? undefined : 0);
-          title.append(name, state, redo);
-          const grid = document.createElement("div");
-          grid.className = "grid";
-          for (let n = 1; n <= 4; n++) {
-            const card = document.createElement("button");
-            card.className = picks[id] === n ? "card on" : "card";
-            const img = document.createElement("img");
-            img.src = `/art/pick/${id}_${n}.webp`;
-            img.loading = "lazy";
-            img.alt = `${name} 후보 ${n}`;
-            const tag = document.createElement("span");
-            tag.textContent = n === 1 ? "1 · 지금 그림" : String(n);
-            const big = document.createElement("a");
-            big.textContent = "🔍";
-            big.href = img.src;
-            big.onclick = (e) => {
-              e.preventDefault();
-              e.stopPropagation();
-              zoom.firstElementChild.src = img.src;
-              zoom.style.display = "grid";
-            };
-            card.append(img, tag, big);
-            card.onclick = () => choose(id, n);
-            grid.append(card);
-          }
-          section.append(title, grid);
-          return section;
-        })]));
-        const done = PEOPLE.filter(([id]) => picks[id] !== undefined).length;
-        bar.dataset.done = `${done} / ${PEOPLE.length}개 선택`;
+        const shown = (id) => !todo.checked || picks[id] === undefined || justPicked.has(id);
+        const visible = groups.map((g) => ({ ...g, items: g.items.filter(([id]) => shown(id)) })).filter((g) => g.items.length);
+        list.replaceChildren(...visible.flatMap((g) => [el("h3", { id: "g-" + g.person, textContent: `${g.name}` }, el("small", { textContent: ` ${g.items.length}개` })), ...g.items.map(section)]));
+        if (!visible.length) list.append(el("p", { className: "empty", textContent: all().length ? "모두 골랐어요! 🎉 위의 '안 고른 것만 보기'를 끄면 고른 그림을 다시 볼 수 있습니다." : "아직 준비된 후보가 없어요. 그림을 그리는 중입니다." }));
+        jump.replaceChildren(el("option", { value: "", textContent: `위인으로 바로 가기 (${visible.length}명)` }), ...visible.map((g) => el("option", { value: g.person, textContent: `${g.name} · ${g.items.length}개` })));
       }
 
       async function choose(id, n) {
         if (n === undefined) delete picks[id];
         else picks[id] = n;
+        justPicked.add(id);
+        const y = scrollY;
         render();
+        scrollTo(0, y);
         bar.textContent = "저장하는 중…";
         try {
           const response = await fetch("/api/picks", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ picks }) });
           if (!response.ok) throw new Error(response.status);
-          bar.textContent = `저장됨 ✓  ${bar.dataset.done}`;
+          bar.textContent = `저장됨 ✓  ${summary()}`;
         } catch {
           bar.textContent = "저장하지 못했어요. 잠시 뒤 다시 눌러 주세요.";
         }
       }
 
-      fetch("/api/picks").then((r) => r.json()).then((saved) => {
+      Promise.all([fetch("/pick-data.json").then((r) => r.json()), fetch("/api/picks").then((r) => r.json())]).then(([data, saved]) => {
+        groups = data.groups;
+        waiting = data.waiting;
         picks = saved.picks ?? {};
         render();
-        bar.textContent = `${bar.dataset.done}${saved.updated ? " · 마지막 저장 " + new Date(saved.updated).toLocaleString("ko-KR") : ""}`;
-      }).catch(() => {
-        render();
-        bar.textContent = "저장된 선택을 불러오지 못했어요";
-      });
+        bar.textContent = `${summary()}${saved.updated ? " · 마지막 저장 " + new Date(saved.updated).toLocaleString("ko-KR") : ""}`;
+      }).catch(() => (bar.textContent = "목록을 불러오지 못했어요. 새로 고쳐 주세요."));
     </script>
   </body>
 </html>

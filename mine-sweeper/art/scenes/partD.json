@@ -1,0 +1,418 @@
+[
+  {
+    "person": "onjo",
+    "scenes": [
+      {
+        "name": "산에 올라 터를 살피다",
+        "years": "기원전 18년 무렵",
+        "riddle": "높은 산에 올라 새 나라가 설 땅을 내려다본 사람",
+        "summary": "남쪽으로 내려온 온조는 형 비류, 따르는 신하들과 함께 높은 산에 올라 살 만한 땅을 찾았다고 《삼국사기》는 전합니다. 북쪽에 큰 강이 흐르고 남쪽에 기름진 들이 펼쳐진 곳이 눈에 들어왔습니다.",
+        "fact": "신하들은 북쪽은 큰 강, 동쪽은 높은 산, 남쪽은 기름진 들, 서쪽은 바다로 둘러싸인 이곳이 도읍으로 알맞다고 권했다고 합니다.",
+        "prompt": "King Onjo, the founder of Baekje. As a young traveling prince before his coronation, wearing a plain travel cloak and no crown, standing on a rocky mountain summit at sunrise, one hand shading his eyes as he gazes down at a broad river winding through green plains far below, a wooden walking staff in the other hand, hopeful determined mood, warm golden morning light."
+      },
+      {
+        "name": "십제에서 백제로",
+        "years": "건국 무렵",
+        "riddle": "떠났던 형의 백성까지 따뜻하게 맞아들인 임금",
+        "summary": "바닷가 미추홀로 갔던 형 비류의 백성들이 위례성으로 돌아오자 온조는 이들을 기꺼이 맞아들였다고 합니다. 백성들이 즐겁게 따랐다 하여 나라 이름을 '백제'로 고쳤다고 《삼국사기》는 전합니다.",
+        "fact": "처음 이름 '십제'는 온조를 도운 열 명의 신하에서 따온 이름이라고 전해집니다.",
+        "prompt": "King Onjo, the founder of Baekje. Standing in the wide-open gate of a new wooden palisade fortress, both arms spread in a warm welcoming gesture, gentle smile, robe sleeves lifted by the breeze, a dusty road leading away with far-away blurred shapes of arriving travelers, baskets of grain beside the gate, soft golden late-afternoon light, generous hopeful mood."
+      }
+    ],
+    "bg": {
+      "prompt": "Top-down slightly tilted storybook game-map view of the early Baekje heartland on the Han River plain in spring: a winding pale path travelling from the bottom of the picture up to the top through blossoming peach orchards, small thatched villages, young green fields, a wooden palisade fortress on a low rise and the banks of a wide gentle river. Bright cheerful pastel colors, high-key lighting, low contrast, miniature diorama look, even lighting, no strong focal object. Environment only, no people, no animals, no text.",
+      "fx": "petal",
+      "note": "봄날의 한강 가 위례성 들판"
+    }
+  },
+  {
+    "person": "hyeokgeose",
+    "scenes": [
+      {
+        "name": "열세 살의 임금",
+        "years": "기원전 57년",
+        "riddle": "여섯 마을 어른들이 임금으로 모신 열세 살 소년",
+        "summary": "알에서 나온 아이는 여섯 마을 사람들의 보살핌 속에 슬기롭게 자랐다고 합니다. 열세 살이 되던 해 촌장들은 그를 임금으로 받들었고, 나라 이름을 '서라벌'이라 했다고 《삼국사기》는 전합니다.",
+        "fact": "서라벌의 여섯 마을은 뒷날 신라의 6부가 되었습니다. '서라벌'은 오늘날 '서울'이라는 말의 뿌리로 여겨집니다.",
+        "prompt": "Park Hyeokgeose, the founder of Silla. As a boy of about thirteen in a simple white ancient robe with a golden sash, kneeling upright on a low earthen platform in a sunny forest clearing, a small plain golden crown just set on his head, hands resting on his knees, shy proud smile, flower garlands laid on the ground around him, bright morning light through the trees."
+      },
+      {
+        "name": "들을 돌며 농사를 권하다",
+        "years": "기원전 41년 무렵",
+        "riddle": "마을을 두루 돌며 농사와 누에치기를 권한 임금",
+        "summary": "혁거세는 왕비 알영과 함께 여섯 마을을 두루 돌며 농사와 누에치기에 힘쓰도록 권했다고 《삼국사기》는 전합니다. 백성들은 두 사람을 '두 성인'이라 부르며 따랐다고 합니다.",
+        "fact": "왕비 알영은 '알영정'이라는 우물가에서 태어났다고 전해집니다. 임금도 왕비도 우물과 얽힌 이야기를 가진 셈입니다.",
+        "prompt": "Park Hyeokgeose, the founder of Silla. As a mature king in his thirties, walking along a narrow raised path between ripening golden grain fields, holding a sheaf of grain in one arm and a leafy mulberry branch in the other hand, kind encouraging smile, thatched village roofs and mulberry trees behind, clear warm summer sunlight, peaceful mood."
+      }
+    ],
+    "bg": {
+      "prompt": "Top-down slightly tilted storybook game-map view of the ancient Seorabeol basin of early Silla on a summer morning: a winding pale path travelling from the bottom of the picture up to the top through a sunlit pine forest with a small stone well, six tiny thatched hamlets, golden grain fields, a clear stream and low rounded green hills. Bright cheerful pastel colors, high-key lighting, low contrast, miniature diorama look, even lighting, no strong focal object. Environment only, no people, no animals, no text.",
+      "fx": "mote",
+      "note": "여름 아침의 서라벌, 나정 숲과 여섯 마을"
+    }
+  },
+  {
+    "person": "suro",
+    "scenes": [
+      {
+        "name": "붉은 돛의 배를 맞다",
+        "years": "48년 무렵",
+        "riddle": "바다 건너 붉은 돛을 달고 오는 배를 기다린 임금",
+        "summary": "어느 날 남쪽 바다에서 붉은 돛을 달고 붉은 깃발을 휘날리는 배가 다가왔다고 《삼국유사》는 전합니다. 수로왕은 바닷가에 장막을 치고 기다려, 먼 아유타국에서 온 허황옥을 왕비로 맞았다고 합니다.",
+        "fact": "김해에는 허황옥이 배에 싣고 왔다고 전해지는 돌탑 '파사석탑'이 지금도 남아 있습니다.",
+        "prompt": "King Suro, the founder of Geumgwan Gaya. Standing on a sandy seashore beside a silk welcome pavilion tent, one hand raised in greeting toward the sea, the other holding a lit lantern, eager joyful expression, a single wooden ship with a red sail and a plain red pennant approaching on sparkling water in the distance, bright sunset glow, gentle waves."
+      },
+      {
+        "name": "새 도읍의 터를 잡다",
+        "years": "43년 무렵",
+        "riddle": "좁은 땅에서 나라가 뻗어 갈 자리를 알아본 임금",
+        "summary": "임금이 된 이듬해 수로왕은 임시 궁궐 남쪽의 들판에 나가 사방의 산을 둘러보았다고 합니다. 땅은 좁아도 빼어난 곳이라며 이곳에 성과 궁궐을 짓게 했다고 《삼국유사》는 전합니다.",
+        "fact": "수로왕의 무덤으로 전해지는 수로왕릉은 지금 경상남도 김해 시내에 있습니다.",
+        "prompt": "King Suro, the founder of Geumgwan Gaya. Kneeling on one knee in an open grassy field, pressing a wooden marker stake into the earth with one hand and stretching a measuring cord with the other, looking up thoughtfully at the surrounding hills, a few freshly cut timber posts lying nearby, clear bright morning light, calm purposeful mood of planning a new capital."
+      }
+    ],
+    "bg": {
+      "prompt": "Top-down slightly tilted storybook game-map view of the Gaya coast around ancient Gimhae in early summer: a winding pale path travelling from the bottom of the picture up to the top through a turtle-shaped green hill, a sheltered bay with wooden piers, small iron-smelting kilns with pale smoke, reed-lined river mouths and rocky headlands on a turquoise sea. Bright cheerful pastel colors, high-key lighting, low contrast, miniature diorama look, even lighting, no strong focal object. Environment only, no people, no animals, no text.",
+      "fx": "spray",
+      "note": "초여름 가야 바닷가와 구지봉, 쇠 굽는 마을"
+    }
+  },
+  {
+    "person": "daejoyeong",
+    "scenes": [
+      {
+        "name": "동쪽으로 가는 먼 길",
+        "years": "696년 무렵",
+        "riddle": "나라 잃은 사람들을 이끌고 동쪽으로 길을 떠난 장수",
+        "summary": "고구려가 무너진 뒤 많은 유민이 당나라 땅 영주로 끌려가 살았습니다. 그곳에서 난리가 일어나자 대조영은 이를 틈타 고구려 유민과 말갈 사람들을 이끌고 동쪽으로 먼 길을 떠났습니다.",
+        "fact": "뒤쫓아 온 당나라 군대를 천문령에서 물리친 뒤에야, 이들은 마음 놓고 새 터전을 찾을 수 있었습니다.",
+        "prompt": "Dae Jo-yeong, the founder of Balhae. Wearing a heavy fur-lined travel cloak over plain clothes instead of armor, striding forward along a frosty river valley at dawn, holding a burning torch high in one hand and beckoning onward with the other, looking back over his shoulder with an encouraging smile, far-away blurred shapes of followers behind, pink and gold sunrise sky."
+      },
+      {
+        "name": "동모산에 나라를 세우다",
+        "years": "698년",
+        "riddle": "산 위에 성을 쌓고 새 나라의 깃발을 올린 사람",
+        "summary": "먼 길 끝에 대조영은 동모산 기슭에 성을 쌓고 나라를 세웠습니다. 처음 이름은 '진'이었고, 흩어져 있던 고구려 유민들이 소식을 듣고 모여들었습니다.",
+        "fact": "713년부터는 나라 이름을 '발해'라고 불렀습니다. 발해는 스스로 고구려를 이은 나라라고 여겼습니다.",
+        "prompt": "Dae Jo-yeong, the founder of Balhae. Wearing a fur-trimmed dark red royal robe instead of armor, standing on a mountain top beside a newly laid stone rampart, planting a tall pole with a plain blank banner firmly into the ground with both hands, head lifted proudly, wide forested plains and a river far below, brilliant sunrise, joyful triumphant mood."
+      }
+    ],
+    "bg": {
+      "prompt": "Top-down slightly tilted storybook game-map view of the snowy northern highlands of early Balhae around Dongmo Mountain in winter: a winding pale path travelling from the bottom of the picture up to the top through snow-covered pine forests, a frozen river with a log bridge, a stone hill fortress, white birch groves and broad snowy plains. Bright cheerful pastel colors, high-key lighting, low contrast, miniature diorama look, even lighting, no strong focal object. Environment only, no people, no animals, no text.",
+      "fx": "snow",
+      "note": "눈 덮인 동모산과 북쪽 벌판"
+    }
+  },
+  {
+    "person": "geunchogo",
+    "scenes": [
+      {
+        "name": "누런 깃발의 사열",
+        "years": "369년",
+        "riddle": "큰 강 남쪽에서 누런 깃발 아래 군사를 살핀 임금",
+        "summary": "근초고왕은 한강 남쪽에서 군사들을 한자리에 모아 크게 사열했습니다. 이때 깃발을 모두 누런빛으로 썼다고 《삼국사기》는 전합니다. 두 해 뒤 백제군은 고구려의 평양성까지 나아갔습니다.",
+        "fact": "옛 동아시아에서 누런빛은 한가운데를 뜻하는 빛깔로 여겨졌습니다. 그래서 이 깃발을 백제의 자신감을 보여 주는 것으로 풀이하기도 합니다.",
+        "prompt": "King Geunchogo of Baekje. Wearing gilded lamellar armor over his purple robe, standing on a high wooden review platform beside a wide river, one arm raised in a commanding salute with an open empty hand, the other hand on his belt, no sword, rows of plain yellow banners streaming in the wind behind him, far-away blurred ranks of troops, bright clear morning, confident mood."
+      },
+      {
+        "name": "역사책 《서기》를 쓰게 하다",
+        "years": "4세기 후반",
+        "riddle": "나라의 지난 일을 처음 책으로 남기게 한 임금",
+        "summary": "나라가 커지자 근초고왕은 백제가 걸어온 길을 글로 남기고자 했습니다. 박사 고흥에게 맡겨 역사책 《서기》를 쓰게 했는데, 백제가 처음으로 갖게 된 역사 기록이었다고 《삼국사기》는 전합니다.",
+        "fact": "아쉽게도 《서기》는 지금 전해지지 않습니다. 어떤 책이었는지는 다른 역사책에 남은 짧은 기록으로 짐작할 뿐입니다.",
+        "prompt": "King Geunchogo of Baekje. In a bright palace study with open wooden lattice windows, seated at a low table, holding up a bundle of blank bamboo writing slips tied with cord in both hands and regarding it with deep satisfaction, an inkstone and brushes on the table, no sword, warm sunlight falling across the floor, calm thoughtful mood."
+      }
+    ],
+    "bg": {
+      "prompt": "Top-down slightly tilted storybook game-map view of a Baekje harbor at a wide river estuary in the fourth century on a breezy summer day: a winding pale path travelling from the bottom of the picture up to the top through tidal flats with wooden jetties, moored ancient sailing ships, storehouses with tiled roofs, an earthen-walled fortress town and small green islands on a sparkling blue sea. Bright cheerful pastel colors, high-key lighting, low contrast, miniature diorama look, even lighting, no strong focal object. Environment only, no people, no animals, no text.",
+      "fx": "spray",
+      "note": "백제의 바닷길이 열리던 강어귀 항구"
+    }
+  },
+  {
+    "person": "jinheung",
+    "scenes": [
+      {
+        "name": "화랑을 세우다",
+        "years": "6세기 중반",
+        "riddle": "꽃처럼 빛나는 젊은이들을 뽑아 나라의 기둥으로 기른 임금",
+        "summary": "진흥왕은 몸과 마음을 함께 닦는 젊은이들의 모임을 나라의 제도로 다듬었습니다. 화랑과 그를 따르는 낭도들은 산과 강을 찾아다니며 수련했고, 뒷날 삼국 통일의 큰 힘이 되었습니다.",
+        "fact": "화랑에 앞서 여성 두 사람을 우두머리로 삼은 '원화'가 먼저 있었다고 《삼국사기》는 전합니다.",
+        "prompt": "King Jinheung of Silla. Standing in a sunlit pine grove on a hillside, holding out a wooden bow with a sprig of blossoms tied to it in both hands as if bestowing it, warm proud smile, far-away blurred shapes of young trainees on a distant ridge, mountain stream glinting below, fresh spring morning light, uplifting mood."
+      },
+      {
+        "name": "황룡사를 짓다",
+        "years": "553년",
+        "riddle": "새 궁궐 터에 누런 용이 나타나자 큰 절을 짓게 한 임금",
+        "summary": "진흥왕이 월성 동쪽에 새 궁궐을 지으려 할 때 그 자리에 누런 용이 나타났다고 합니다. 임금은 궁궐 대신 절을 짓게 하고 '황룡사'라 이름 붙였다고 《삼국사기》는 전합니다.",
+        "fact": "황룡사는 신라에서 가장 큰 절이었습니다. 뒷날 선덕여왕 때 이곳에 유명한 9층 목탑이 세워졌습니다.",
+        "prompt": "King Jinheung of Silla. Standing on a wide building site with large stone foundation blocks and timber frames, head tilted back in wonder, one hand raised toward the sky where a soft golden dragon-shaped cloud curls in the sunlight, the other hand over his heart, gentle golden glow over everything, awed joyful mood."
+      }
+    ],
+    "bg": {
+      "prompt": "Top-down slightly tilted storybook game-map view of the high granite ridges of central Korea that Silla claimed in the sixth century, in autumn: a winding pale path travelling from the bottom of the picture up to the top through red and gold maple forests, rocky granite peaks with small stone markers, a mountain pass, terraced fields and a broad river valley far below. Bright cheerful pastel colors, high-key lighting, low contrast, miniature diorama look, even lighting, no strong focal object. Environment only, no people, no animals, no text.",
+      "fx": "leaf",
+      "note": "단풍 든 산등성이와 순수비가 선 봉우리"
+    }
+  },
+  {
+    "person": "munmu",
+    "scenes": [
+      {
+        "name": "당나라 군대를 몰아내다",
+        "years": "675 ~ 676년",
+        "riddle": "함께 싸우던 큰 나라가 욕심을 내자 끝까지 맞서 땅을 지킨 임금",
+        "summary": "고구려가 무너진 뒤 당나라는 한반도 전체를 차지하려 했습니다. 문무왕은 물러서지 않고 맞서, 675년 매소성과 676년 기벌포 싸움에서 크게 이겨 당나라 군대를 몰아냈습니다.",
+        "fact": "기벌포는 금강이 바다와 만나는 어귀에 있던 곳으로 봅니다. 이 싸움을 끝으로 여러 해 이어진 신라와 당나라의 전쟁이 마무리되었습니다.",
+        "prompt": "King Munmu of Silla. Standing on the stone rampart of a hill fortress at sunrise, raising a rolled plain blank banner high above his head in one hand like a signal, sword sheathed, blue cloak streaming in the wind, relieved triumphant expression, a wide river estuary and calm sea far below, golden light breaking through the clouds."
+      },
+      {
+        "name": "궁궐에 연못을 파다",
+        "years": "674년",
+        "riddle": "궁궐 안에 못을 파고 꽃과 나무를 가꾼 임금",
+        "summary": "문무왕은 궁궐 안에 큰 연못을 파고 그 안에 작은 산을 만들어 꽃과 나무를 심었습니다. 진귀한 새와 짐승도 길렀다고 《삼국사기》는 전합니다. 지금 경주의 '동궁과 월지'가 바로 그곳입니다.",
+        "fact": "오랫동안 '안압지'로 불렸는데, 이는 조선 시대에 붙은 이름입니다. 연못 바닥에서는 신라 사람들이 놀이에 쓰던 나무 주사위 '주령구'도 나왔습니다.",
+        "prompt": "King Munmu of Silla. Wearing a light blue and white royal robe without armor or sword, kneeling at the stone edge of a newly made palace pond, gently planting a small flowering tree with both hands, peaceful contented smile, lotus leaves on the water, a small garden island and an elegant tiled pavilion behind, soft bright spring sunshine."
+      }
+    ],
+    "bg": {
+      "prompt": "Top-down slightly tilted storybook game-map view of the East Sea coast near Gyeongju in the Silla era on a clear breezy day: a winding pale path travelling from the bottom of the picture up to the top through pine-covered cliffs, a small temple with twin stone pagodas, a sandy cove, sea stacks and a rocky islet among gentle white waves. Bright cheerful pastel colors, high-key lighting, low contrast, miniature diorama look, even lighting, no strong focal object. Environment only, no people, no animals, no text.",
+      "fx": "spray",
+      "note": "동해 바닷가와 대왕암, 감은사 쌍탑"
+    }
+  },
+  {
+    "person": "choechiwon",
+    "scenes": [
+      {
+        "name": "열두 살, 바다를 건너다",
+        "years": "868년",
+        "riddle": "열두 살에 배를 타고 큰 나라로 공부하러 떠난 소년",
+        "summary": "열두 살 최치원은 배를 타고 당나라로 유학을 떠났습니다. 아버지는 십 년 안에 과거에 붙지 못하면 내 아들이 아니라고 했다고 전합니다. 소년은 남보다 몇 배로 공부해 여섯 해 만에 급제했습니다.",
+        "fact": "당나라의 '빈공과'는 외국인이 치르는 과거 시험이었습니다. 신라의 많은 젊은이가 이 시험을 보려고 바다를 건넜습니다.",
+        "prompt": "Choe Chi-won, scholar of late Silla. As a boy of about twelve in a simple pale blue robe with his hair in a child's topknot, standing at the wooden rail of a sailing ship, hugging a cloth-wrapped bundle of books to his chest, looking ahead across the open sea with brave shining eyes, sails full of wind, bright morning sun on the waves."
+      },
+      {
+        "name": "글로 세상을 놀라게 하다",
+        "years": "881년 무렵",
+        "riddle": "칼 대신 붓으로 쓴 글 한 편으로 이름을 떨친 젊은 관리",
+        "summary": "당나라에서 황소가 큰 난리를 일으키자, 최치원은 이를 꾸짖는 글 〈토황소격문〉을 지었습니다. 스물다섯 살 무렵에 쓴 이 글이 널리 읽히면서 그의 이름이 당나라에 크게 알려졌습니다.",
+        "fact": "황소가 이 글을 읽다가 놀라 앉은 자리에서 떨어졌다는 이야기가 전해질 만큼 힘 있는 글이었다고 합니다.",
+        "prompt": "Choe Chi-won, scholar of late Silla. As a young official in his mid-twenties wearing a crimson Tang-style official robe, standing inside a bright cloth command tent, holding a large brush poised in the air with a decisive flourish above a long sheet of paper seen from the back so no writing shows, intense inspired expression, sunlight pouring through the open tent flap."
+      }
+    ],
+    "bg": {
+      "prompt": "Top-down slightly tilted storybook game-map view of a secluded mountain stream valley in the Gaya Mountains at soft luminous twilight in early summer: a winding pale path travelling from the bottom of the picture up to the top through mossy flat rocks beside a clear stream, tall pines, a small wooden pavilion, a stone stairway and a quiet temple gate under pale glowing mist. Bright cheerful pastel colors, high-key lighting, low contrast, miniature diorama look, even lighting, no strong focal object. Environment only, no people, no animals, no text.",
+      "fx": "firefly",
+      "note": "은은한 초저녁의 가야산 계곡과 정자"
+    }
+  },
+  {
+    "person": "bakjiwon",
+    "scenes": [
+      {
+        "name": "수레와 벽돌을 살피다",
+        "years": "1780년",
+        "riddle": "남의 나라 수레바퀴와 벽돌을 꼼꼼히 들여다본 선비",
+        "summary": "청나라에 간 박지원은 화려한 궁궐보다 길 위의 수레와 벽돌집을 눈여겨보았습니다. 수레가 다녀야 물건이 고루 돌고 백성의 살림이 넉넉해진다고 여겨, 본 것을 꼼꼼히 적어 왔습니다.",
+        "fact": "박지원은 청나라 황제의 일흔 살 생일을 축하하는 사신 일행을 따라갔습니다. 황제가 여름 별궁이 있는 열하에 머물고 있어 그곳까지 가게 되었습니다.",
+        "prompt": "Bak Ji-won (Yeonam), Joseon writer and scholar. Crouching beside a large wooden cart wheel in a sunny brick-walled courtyard, measuring a spoke with the span of his hand, head tilted with keen delighted curiosity, a neat stack of grey bricks beside him, his travel bundle set on the ground, bright midday light, lively inquisitive mood."
+      },
+      {
+        "name": "물레방아를 돌리다",
+        "years": "1790년대",
+        "riddle": "고을 원님이 되어 물의 힘으로 방아를 돌려 본 사람",
+        "summary": "쉰이 넘어 경상도 안의 고을의 현감이 된 박지원은 배운 것을 직접 써 보았습니다. 청나라에서 본 것을 본떠 물레방아 같은 기구를 만들고 벽돌로 집을 지어, 백성의 수고를 덜고자 했습니다.",
+        "fact": "안의는 지금의 경상남도 함양에 있습니다. 함양에는 이 일을 기리는 '연암 물레방아 공원'이 있습니다.",
+        "prompt": "Bak Ji-won (Yeonam), Joseon writer and scholar. As a county magistrate in his late fifties with a greying beard, wearing a neat light-colored official's robe, standing beside a big wooden water wheel turning in a mountain stream, one hand on its frame, laughing with satisfaction as water splashes and sparkles, a thatched mill hut behind, bright summer sunshine."
+      }
+    ],
+    "bg": {
+      "prompt": "Top-down slightly tilted storybook game-map view of the road to Rehe across the wide Liaodong plain in the summer of 1780: a winding pale path travelling from the bottom of the picture up to the top through endless green millet fields, grey brick farmsteads and kilns, a stone arch bridge over a slow river, roadside willow trees and a distant walled town. Bright cheerful pastel colors, high-key lighting, low contrast, miniature diorama look, even lighting, no strong focal object. Environment only, no people, no animals, no text.",
+      "fx": "mote",
+      "note": "여름날 요동 벌판을 가로지르는 연행길"
+    }
+  },
+  {
+    "person": "choemuseon",
+    "scenes": [
+      {
+        "name": "화약의 비밀을 찾다",
+        "years": "1370년대",
+        "riddle": "화약 만드는 법을 알려 줄 사람을 찾아 항구를 드나든 사람",
+        "summary": "화약 만드는 법은 중국이 꼭꼭 숨기던 비밀이었습니다. 최무선은 중국 배가 드나드는 항구를 찾아다니다 화약을 아는 상인 이원을 만났고, 그를 정성껏 대접해 염초 만드는 법을 배웠다고 전합니다.",
+        "fact": "화약은 염초, 유황, 숯가루를 섞어 만듭니다. 유황과 숯은 구하기 쉬웠지만 염초 만드는 법이 가장 어려운 숙제였습니다.",
+        "prompt": "Choe Mu-seon, Goryeo inventor. In his forties, sleeves tied back, standing in a sunlit workshop beside a steaming iron cauldron on a clay stove, holding a shallow dish of white crystals up to the light from the window and beaming with the joy of discovery, clay jars and a pile of charcoal around him, warm bright light."
+      },
+      {
+        "name": "진포, 화포가 불을 뿜다",
+        "years": "1380년",
+        "riddle": "배에 화포를 싣고 나가 바다를 뒤덮은 적의 배와 맞선 사람",
+        "summary": "1380년 왜구의 배 500여 척이 금강 어귀 진포로 몰려왔습니다. 최무선은 부원수가 되어 직접 만든 화포를 실은 배를 이끌고 나가, 서로 묶여 있던 왜구의 배들을 불태워 큰 승리를 거두었습니다.",
+        "fact": "최무선은 화약 만드는 법을 책으로 적어 아들 최해산에게 물려주었습니다. 최해산은 조선에서 화약 무기를 더욱 발전시켰습니다.",
+        "prompt": "Choe Mu-seon, Goryeo inventor. Wearing a commander's armor coat and helmet, standing firmly at the bow of a wooden warship, one arm thrust forward giving the signal, a small bronze cannon on the deck beside him puffing white smoke, wind in his beard, far-away hazy shapes of ships on the river mouth, bright sky with sunbeams, resolute mood."
+      }
+    ],
+    "bg": {
+      "prompt": "Top-down slightly tilted storybook game-map view of the Geum River estuary at Jinpo in late Goryeo on a bright autumn day: a winding pale path travelling from the bottom of the picture up to the top through golden reed marshes, a small shipyard with wooden hulls on slipways, a workshop village with clay kilns, tidal channels and a low coastal fort overlooking calm water. Bright cheerful pastel colors, high-key lighting, low contrast, miniature diorama look, even lighting, no strong focal object. Environment only, no people, no animals, no text.",
+      "fx": "leaf",
+      "note": "가을 갈대밭이 펼쳐진 금강 어귀 진포"
+    }
+  },
+  {
+    "person": "munikjeom",
+    "scenes": [
+      {
+        "name": "목화씨를 주머니에 담다",
+        "years": "1364년 무렵",
+        "riddle": "돌아오는 길가의 흰 솜꽃을 보고 씨앗을 챙긴 사신",
+        "summary": "원나라에서 돌아오던 문익점은 길가 밭에 핀 목화를 눈여겨보았습니다. 백성에게 따뜻한 옷을 입힐 수 있겠다고 여겨 씨앗 열 개쯤을 따서 주머니에 넣어 왔다고 《태조실록》은 전합니다.",
+        "fact": "붓대 속에 씨앗을 몰래 숨겨 왔다는 이야기가 널리 알려져 있지만, 이는 뒷날 덧붙여진 이야기로 봅니다.",
+        "prompt": "Mun Ik-jeom, Goryeo scholar-official. Wearing a dusty travel cloak and a wide traveler's hat, kneeling at the edge of a foreign country road, carefully dropping a few small dark seeds from his palm into a little cloth pouch, thoughtful hopeful smile, a single cotton plant beside him, a long road and a far brick gate behind, clear bright afternoon."
+      },
+      {
+        "name": "한 포기가 살아남다",
+        "years": "1360년대",
+        "riddle": "딱 한 포기 살아남은 싹을 삼 년 동안 정성껏 불린 사람",
+        "summary": "고향에 돌아온 문익점은 장인 정천익과 씨앗을 나누어 심었습니다. 가꾸는 법을 몰라 거의 다 죽고 한 포기만 살아남았다고 전합니다. 그 한 포기에서 씨를 받아 늘려 삼 년 만에 온 마을에 퍼뜨렸습니다.",
+        "fact": "정천익은 원나라에서 온 스님에게 씨 빼는 기구와 실 잣는 기구 만드는 법을 배웠다고 전해집니다.",
+        "prompt": "Mun Ik-jeom, Goryeo scholar-official. In plain home clothes with sleeves rolled up and no cap, crouching in a small spring garden plot, cupping both hands protectively around one tiny green seedling, a wooden water dipper beside him, tender relieved expression, a low stone wall and thatched house behind, soft bright morning sunlight."
+      }
+    ],
+    "bg": {
+      "prompt": "Top-down slightly tilted storybook game-map view of a southern Korean farming village in late Goryeo on a bright winter day: a winding pale path travelling from the bottom of the picture up to the top through snow-dusted harvested cotton fields, cozy thatched farmhouses with smoking chimneys, low stone walls, a frozen brook with a small bridge and bare persimmon trees with orange fruit. Bright cheerful pastel colors, high-key lighting, low contrast, miniature diorama look, even lighting, no strong focal object. Environment only, no people, no animals, no text.",
+      "fx": "snow",
+      "note": "눈 내린 겨울의 목화 마을"
+    }
+  },
+  {
+    "person": "hongdaeyong",
+    "scenes": [
+      {
+        "name": "북경에서 만난 새 세상",
+        "years": "1765 ~ 1766년",
+        "riddle": "먼 나라 도시에서 서양 사람의 망원경을 들여다본 선비",
+        "summary": "서른다섯 살 홍대용은 사신 일행을 따라 북경에 갔습니다. 그곳 천주당에서 서양 선교사들을 만나 하늘에 대해 묻고, 망원경과 파이프 오르간 같은 신기한 물건들을 직접 살펴보았습니다.",
+        "fact": "홍대용은 이 여행을 한글로도 적었습니다. 《을병연행록》은 한글로 쓴 긴 여행기로 손꼽힙니다.",
+        "prompt": "Hong Dae-yong, Joseon scholar-astronomer. In his mid-thirties, wearing a padded winter travel coat over his robe, bending forward to peer through a long brass telescope on a wooden tripod in a bright stone courtyard with a Western-style arched building behind, one hand steadying the tube, mouth open in amazement, crisp clear winter sunlight."
+      },
+      {
+        "name": "거문고를 타는 과학자",
+        "years": "1770년대",
+        "riddle": "별을 헤아리던 손으로 거문고 줄을 고르던 선비",
+        "summary": "홍대용은 거문고를 잘 타기로도 이름이 높았습니다. 벗들과 모여 악기를 연주하며 학문을 이야기했고, 청나라에서 들여온 서양 악기 양금으로 우리 가락을 처음 연주해 냈다고 전합니다.",
+        "fact": "가까운 벗 박지원이 이 이야기를 글로 남겼습니다. 홍대용은 수학책 《주해수용》도 지었습니다.",
+        "prompt": "Hong Dae-yong, Joseon scholar-astronomer. Seated cross-legged on the wooden floor of an open pavilion, hat set aside, playing a long geomungo zither resting across his lap, striking the strings with a slim bamboo stick, eyes half closed in a peaceful smile, a pond with lotus leaves behind, soft luminous early-evening light with a pale rising moon."
+      }
+    ],
+    "bg": {
+      "prompt": "Top-down slightly tilted storybook game-map view of a Joseon scholar's country estate with a private observatory at soft luminous twilight in summer: a winding pale path travelling from the bottom of the picture up to the top through a lotus pond with a small pavilion on an islet, a low observatory hill, bamboo fences, quiet vegetable gardens and gentle wooded hills under a pale glowing sky. Bright cheerful pastel colors, high-key lighting, low contrast, miniature diorama look, even lighting, no strong focal object. Environment only, no people, no animals, no text.",
+      "fx": "firefly",
+      "note": "초저녁 별이 뜨는 농수각과 연못"
+    }
+  },
+  {
+    "person": "yijema",
+    "scenes": [
+      {
+        "name": "활을 든 의학자",
+        "years": "1870 ~ 1880년대",
+        "riddle": "무관의 옷을 입고 일하면서도 사람의 몸과 마음을 살핀 사람",
+        "summary": "이제마는 함경도 함흥에서 태어나 뒤늦게 무과에 급제한 무관이었습니다. 고을 수령으로 일하면서도 사람마다 타고난 몸과 마음이 다르다는 데 눈을 두고 의학을 깊이 공부했습니다.",
+        "fact": "'제마'는 제주의 말이라는 뜻입니다. 그가 태어날 무렵 할아버지가 제주에서 온 좋은 말을 얻는 꿈을 꾸었다는 이야기가 전합니다.",
+        "prompt": "Yi Je-ma, Joseon physician. In his forties, wearing a dark blue Joseon military officer's coat with a red sash and a round felt officer's hat, standing in a sunny magistrate's courtyard, holding an unstrung wooden bow at his side in one hand and lifting a sprig of medicinal herb to study it closely with the other, thoughtful curious look, bright morning light."
+      },
+      {
+        "name": "《동의수세보원》을 쓰다",
+        "years": "1894년",
+        "riddle": "사람을 넷으로 나누어 살피는 새 의학을 책으로 엮은 의원",
+        "summary": "오랜 공부와 치료 경험을 모아 이제마는 1894년 《동의수세보원》을 썼습니다. 사람의 체질을 넷으로 나누고, 체질마다 잘 걸리는 병과 맞는 약이 다르다는 생각을 차근차근 풀어 쓴 책입니다.",
+        "fact": "이 책은 그가 세상을 떠난 이듬해인 1901년, 제자들의 손으로 함흥에서 처음 펴내졌습니다.",
+        "prompt": "Yi Je-ma, Joseon physician. Seated at a low wooden desk in a small study, hat off, leaning over with a writing brush held upright in his hand, a tall stack of blank-covered bound books beside him and the page in front seen from a low side angle so no writing shows, deeply absorbed expression, warm morning sun through a paper window."
+      }
+    ],
+    "bg": {
+      "prompt": "Top-down slightly tilted storybook game-map view of a herb-growing mountain valley near Hamhung in northern Korea in late spring: a winding pale path travelling from the bottom of the picture up to the top through terraced medicinal herb gardens, flowering apricot trees, a tile-roofed clinic with drying racks, a clear rocky stream and soft green foothills. Bright cheerful pastel colors, high-key lighting, low contrast, miniature diorama look, even lighting, no strong focal object. Environment only, no people, no animals, no text.",
+      "fx": "petal",
+      "note": "살구꽃 핀 함흥의 약초 골짜기"
+    }
+  },
+  {
+    "person": "jiseokyeong",
+    "scenes": [
+      {
+        "name": "부산까지 먼 길을 가다",
+        "years": "1879년",
+        "riddle": "아이들을 살릴 방법을 배우려고 먼 항구까지 찾아간 젊은이",
+        "summary": "천연두로 많은 아이가 목숨을 잃는 것을 안타까워한 지석영은 종두법을 배우기로 마음먹었습니다. 1879년 서울에서 부산까지 먼 길을 찾아가, 일본 해군이 세운 병원 제생의원에서 종두법을 익혔습니다.",
+        "fact": "이듬해에는 사신 일행을 따라 일본에 가서, 접종에 쓰는 약인 두묘를 만드는 법까지 배워 왔습니다.",
+        "prompt": "Ji Seok-yeong, Korean doctor of the late Joseon era. As a young man in his mid-twenties, walking briskly along a country road over a hill, a cloth bundle on his back and a walking stick in hand, straw sandals dusty, looking ahead with eager determination toward a far-away harbor town and blue sea, bright autumn morning sunlight."
+      },
+      {
+        "name": "의학교 교장이 되다",
+        "years": "1899년",
+        "riddle": "나라가 세운 의학교에서 젊은 의사들을 길러 낸 선생님",
+        "summary": "지석영은 의사를 기르는 학교가 있어야 한다고 나라에 건의했습니다. 1899년 나라에서 의학교를 세우자 첫 교장이 되어, 서양 의학을 배운 젊은 의사들을 길러 냈습니다.",
+        "fact": "그는 한글 연구에도 힘써, 한자의 뜻과 소리를 한글로 풀이한 사전 《자전석요》를 펴냈습니다.",
+        "prompt": "Ji Seok-yeong, Korean doctor of the late Joseon era. In his mid-forties with a fuller mustache, standing at a wooden teacher's desk in a bright classroom, one hand resting on a brass microscope and the other raised in explanation, a clean empty blackboard behind him, rows of empty wooden desks, sunlight through tall windows, warm encouraging mood."
+      }
+    ],
+    "bg": {
+      "prompt": "Top-down slightly tilted storybook game-map view of a Korean town at the end of the nineteenth century in spring: a winding pale path travelling from the bottom of the picture up to the top through tiled-roof hanok lanes, a small brick schoolhouse and clinic, blossoming cherry and forsythia, a stone bridge over a stream and gentle hills with a city wall. Bright cheerful pastel colors, high-key lighting, low contrast, miniature diorama look, even lighting, no strong focal object. Environment only, no people, no animals, no text.",
+      "fx": "petal",
+      "note": "개나리 핀 개화기 한성의 골목과 의학교"
+    }
+  },
+  {
+    "person": "ujangchun",
+    "scenes": [
+      {
+        "name": "종의 합성을 밝히다",
+        "years": "1935년",
+        "riddle": "서로 다른 두 식물이 만나 새 식물이 된다는 것을 밝힌 과학자",
+        "summary": "우장춘은 배추와 양배추를 교배해, 이미 있던 식물인 유채와 같은 것을 만들어 냈습니다. 서로 다른 종이 합쳐져 새로운 종이 생길 수 있다는 것을 실험으로 보여 준 이 연구는 세계 학자들을 놀라게 했습니다.",
+        "fact": "배추 무리 여섯 식물의 관계를 세모꼴로 나타낸 그림은 그의 이름을 따 '우의 삼각형'이라 불리며, 지금도 교과서에 실립니다.",
+        "prompt": "Woo Jang-choon, Korean agricultural scientist. As a younger man in his late thirties with black hair, in a sunny 1930s glasshouse, holding up a clay pot of a tall plant covered in small yellow blossoms, gently touching a flower with fine tweezers, amazed happy expression, two other potted cabbage-family plants on the bench, bright diffuse light."
+      },
+      {
+        "name": "고국으로 돌아오다",
+        "years": "1950년",
+        "riddle": "가족을 두고 홀로 바다를 건너 아버지의 나라로 온 과학자",
+        "summary": "일본에서 나고 자란 우장춘은 1950년 가족을 일본에 두고 홀로 한국으로 왔습니다. 부산의 연구소에서 지내며, 우리 땅에 맞는 씨앗을 만드는 데 남은 삶을 모두 쏟았습니다.",
+        "fact": "그가 일하던 부산 동래에는 지금 우장춘 기념관이 있습니다.",
+        "prompt": "Woo Jang-choon, Korean agricultural scientist. Wearing a plain dark suit, overcoat and felt hat instead of a lab coat, standing on a harbor pier having just stepped off a ship, a worn leather suitcase in one hand and a small cloth bag of seeds held to his chest, looking up at green hills with quiet resolve, a steamship behind, bright spring morning."
+      }
+    ],
+    "bg": {
+      "prompt": "Top-down slightly tilted storybook game-map view of a 1950s vegetable research farm on the outskirts of Busan in bright spring: a winding pale path travelling from the bottom of the picture up to the top through rows of green cabbage and radish plots, yellow rapeseed flower fields, small glass greenhouses, a low wooden laboratory building and soft hills. Bright cheerful pastel colors, high-key lighting, low contrast, miniature diorama look, even lighting, no strong focal object. Environment only, no people, no animals, no text.",
+      "fx": "mote",
+      "note": "유채꽃 핀 부산 동래의 채소 시험장"
+    }
+  },
+  {
+    "person": "seokjumyeong",
+    "scenes": [
+      {
+        "name": "나비 날개를 재다",
+        "years": "1930년대",
+        "riddle": "밤늦도록 나비 날개의 길이를 하나하나 잰 선생님",
+        "summary": "개성 송도고등보통학교 교사였던 석주명은 수업이 끝나면 나비를 연구했습니다. 같은 종이라도 무늬와 크기가 조금씩 다르다는 것을 밝히려고, 배추흰나비만 16만 마리 넘게 날개 길이를 재었습니다.",
+        "fact": "그 결과 서로 다른 종이라며 따로 붙어 있던 이름 가운데 수백 개가 사실은 같은 나비였다는 것이 드러났습니다.",
+        "prompt": "Seok Ju-myeong, Korean butterfly scientist. In a white shirt and vest without his field jacket, seated at a wooden desk in a school laboratory, measuring the wing of a small white butterfly specimen with a slim ruler held in tweezers, intensely focused, glass specimen cases stacked high around him, a desk lamp and bright window light together, calm devoted mood."
+      },
+      {
+        "name": "제주를 사랑한 나비 박사",
+        "years": "1943 ~ 1945년",
+        "riddle": "섬에 머물며 나비뿐 아니라 섬사람들의 말까지 모은 학자",
+        "summary": "석주명은 1943년부터 두 해 동안 제주도에서 지냈습니다. 나비를 살피는 틈틈이 제주 사람들의 말과 풍습, 살림살이를 꼼꼼히 적어 모았고, 뒷날 《제주도 방언집》 같은 책으로 펴냈습니다.",
+        "fact": "그가 남긴 제주 기록은 지금도 제주의 옛 모습을 알려 주는 귀한 자료로 쓰입니다.",
+        "prompt": "Seok Ju-myeong, Korean butterfly scientist. Sitting on a low black volcanic stone wall on Jeju Island, writing with a pencil in a small notebook held so its pages face away, butterfly net leaning beside him, head lifted as if listening with a warm smile, yellow canola flowers, thatched stone houses and a broad gentle mountain behind, bright breezy day."
+      }
+    ],
+    "bg": {
+      "prompt": "Top-down slightly tilted storybook game-map view of a flowery Korean mountain meadow in early summer: a winding pale path travelling from the bottom of the picture up to the top through wildflower slopes of pink, yellow and violet, a small brook with stepping stones, scattered birch and oak groves, mossy boulders and a grassy ridge with far blue hills. Bright cheerful pastel colors, high-key lighting, low contrast, miniature diorama look, even lighting, no strong focal object. Environment only, no people, no animals, no text.",
+      "fx": "mote",
+      "note": "들꽃 가득한 초여름 산기슭 풀밭"
+    }
+  }
+]

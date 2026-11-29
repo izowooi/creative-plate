@@ -14,6 +14,11 @@ interface Particle {
   star?: boolean;
   /** 중력을 덜 받는 색종이 */
   light?: boolean;
+  /** 지도에 늘 떠다니는 입자: 중력 없이 제 빠르기로 흐르며 살랑거린다 */
+  float?: boolean;
+  /** 둥근 점(눈, 물보라). glow 면 은은하게 깜빡이며 빛난다(햇살 먼지, 반딧불) */
+  dot?: boolean;
+  glow?: boolean;
 }
 
 const canvas = document.createElement("canvas");
@@ -40,18 +45,31 @@ function loop(now: number): void {
   g.clearRect(0, 0, innerWidth, innerHeight);
   particles = particles.filter((p) => (p.life += dt) < p.max);
   for (const p of particles) {
-    p.vy += (p.petal ? 60 : p.light ? 110 : 260) * dt;
-    if (p.light) p.vx += Math.sin(p.life * 7 + p.spin) * 26 * dt;
-    p.vx *= 0.99;
+    if (p.float) p.vx += Math.sin(p.life * 2.2 + p.size) * 18 * dt;
+    else {
+      p.vy += (p.petal ? 60 : p.light ? 110 : 260) * dt;
+      if (p.light) p.vx += Math.sin(p.life * 7 + p.spin) * 26 * dt;
+      p.vx *= 0.99;
+    }
     p.x += p.vx * dt;
     p.y += p.vy * dt;
     const fade = 1 - p.life / p.max;
-    g.globalAlpha = Math.min(1, fade * 1.6);
+    // 떠다니는 입자는 스르르 나타났다 사라지고, 빛나는 것은 깜빡인다
+    g.globalAlpha = p.float ? Math.min(1, p.life * 2, fade * 2) * (p.glow ? 0.55 + 0.45 * Math.sin(p.life * 4 + p.size) : 0.9) : Math.min(1, fade * 1.6);
     g.fillStyle = p.color;
     g.save();
     g.translate(p.x, p.y);
     g.rotate(p.spin * p.life);
-    if (p.petal) {
+    if (p.dot) {
+      if (p.glow) {
+        g.shadowColor = p.color;
+        g.shadowBlur = p.size * 3;
+      }
+      g.beginPath();
+      g.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+      g.fill();
+      g.shadowBlur = 0;
+    } else if (p.petal) {
       g.beginPath();
       g.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
       g.fill();
@@ -157,10 +175,44 @@ export function firework(x: number, y: number, color = FESTIVE[Math.floor(Math.r
   start();
 }
 
+export type AmbientKind = "petal" | "leaf" | "snow" | "mote" | "spray" | "firefly";
+// [색, 내려오는 빠르기, 옆으로 흔들리는 폭, 크기, 수명(초), 모양, 뿌리는 간격(ms)]
+const AMBIENT: { [kind in AmbientKind]: { colors: string[]; fall: [number, number]; drift: number; size: [number, number]; life: [number, number]; shape: "petal" | "dot" | "glow"; every: number } } = {
+  petal: { colors: ["#ffc9d9", "#ffe3ec", "#ffd89a", "#fff4d6"], fall: [40, 120], drift: 70, size: [4, 9], life: [3.5, 6], shape: "petal", every: 420 },
+  leaf: { colors: ["#f08a3c", "#e2553a", "#f5c04a", "#c96a2b"], fall: [50, 130], drift: 110, size: [5, 10], life: [3.5, 6], shape: "petal", every: 460 },
+  snow: { colors: ["#ffffff", "#eef6ff", "#dcecff"], fall: [30, 90], drift: 40, size: [3, 7], life: [5, 8], shape: "dot", every: 240 },
+  mote: { colors: ["#fff3b0", "#ffe27a", "#fffbe0"], fall: [-22, 14], drift: 26, size: [2, 5], life: [3, 5.5], shape: "glow", every: 380 },
+  spray: { colors: ["#ffffff", "#d6f3ff", "#b9e6fb"], fall: [-70, -20], drift: 90, size: [2, 6], life: [1.8, 3.2], shape: "dot", every: 300 },
+  firefly: { colors: ["#fff59a", "#d8ff8a", "#ffe9a8"], fall: [-18, 18], drift: 34, size: [3, 6], life: [3.5, 6], shape: "glow", every: 520 },
+};
+
+function drift(kind: AmbientKind): void {
+  const a = AMBIENT[kind];
+  const between = ([lo, hi]: [number, number]) => lo + Math.random() * (hi - lo);
+  // 내려오는 것은 위에서, 떠오르거나 떠다니는 것은 화면 안 아무 데서나 나타난다
+  const falls = a.fall[0] > 0;
+  particles.push({
+    x: Math.random() * innerWidth,
+    y: falls ? -20 - Math.random() * 60 : kind === "spray" ? innerHeight * (0.35 + Math.random() * 0.65) : Math.random() * innerHeight,
+    vx: (Math.random() - 0.5) * a.drift,
+    vy: between(a.fall),
+    life: 0,
+    max: between(a.life),
+    size: between(a.size),
+    color: a.colors[Math.floor(Math.random() * a.colors.length)],
+    spin: a.shape === "petal" ? (Math.random() - 0.5) * 6 : 0,
+    petal: a.shape === "petal",
+    float: true,
+    dot: a.shape !== "petal",
+    glow: a.shape === "glow",
+  });
+  start();
+}
+
 let ambientTimer = 0;
-/** 타이틀·지도에 늘 흩날리는 꽃잎. 판 안에서는 끈다. */
-export function ambient(on: boolean): void {
+/** 타이틀·지도에 늘 흩날리는 것. 지도는 위인마다 다르다(꽃잎, 낙엽, 눈, 햇살 먼지, 물보라, 반딧불). 판 안에서는 끈다. */
+export function ambient(kind: AmbientKind | null): void {
   clearInterval(ambientTimer);
   ambientTimer = 0;
-  if (on && !reduced) ambientTimer = window.setInterval(() => !document.hidden && particles.length < 60 && petals(1), 420);
+  if (kind && !reduced) ambientTimer = window.setInterval(() => !document.hidden && particles.length < 70 && drift(kind), AMBIENT[kind].every);
 }

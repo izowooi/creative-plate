@@ -1,4 +1,5 @@
 import { JOURNEYS } from "../../engine/stages";
+import moreScenes from "./data/more-scenes.json";
 import { MORE_PEOPLE } from "./people";
 import { SCENE_FIGURES } from "./scenes";
 
@@ -310,35 +311,37 @@ export const FIGURES: Figure[] = [
   },
   ...SCENE_FIGURES,
   ...MORE_PEOPLE,
+  // 뒤에 합류한 위인들의 둘째 장면부터. 첫 장면은 그 사람의 초상이다
+  ...(moreScenes as { id: string; person: string; name: string; years: string; riddle: string; summary: string; fact: string }[]).map((scene) => ({
+    id: scene.id,
+    name: scene.name,
+    hanja: "",
+    years: scene.years,
+    title: MORE_PEOPLE.find((f) => f.id === scene.person)!.name,
+    riddle: scene.riddle,
+    summary: scene.summary,
+    feats: [],
+    quote: scene.fact,
+    quoteNote: "알고 있나요?",
+  })),
 ];
 
 export interface Chapter {
   name: string;
   short: string;
-  /** 그 지역의 그림을 부르는 말: 여정은 장면, 국보·보물은 보물, 명소는 풍경, 위인 모음은 초상 */
+  /** 그 지역의 그림을 부르는 말 */
   noun: string;
-  icon: string;
   lead: string;
-  /** 위인 여정이면 그 사람(표지 그림과 완주 보상에 쓴다) */
-  person?: string;
+  /** 이 길의 주인공. 표지 그림, 지도 배경, 완주 보상에 쓴다 */
+  person: string;
 }
 
-/** 지역 목록. engine 의 CHAPTER_ITEMS 와 순서가 같다: 위인 여정 여덟, 그 뒤로 모음 여덟. 보물과 명소는 여정에 숨은 보너스 판이다 */
-export const CHAPTERS: Chapter[] = [
-  ...JOURNEYS.map((person) => {
-    const figure = FIGURES.find((f) => f.id === person)!;
-    return { name: figure.name, short: figure.name, noun: "장면", icon: "⭐", lead: figure.title, person };
-  }),
-  { name: "나라를 연 사람들", short: "건국", noun: "초상", icon: "🌅", lead: "단군에서 이성계까지" },
-  { name: "나라를 키운 임금들", short: "임금", noun: "초상", icon: "👑", lead: "광개토대왕에서 정조까지" },
-  { name: "나라를 지킨 장군들", short: "장군", noun: "초상", icon: "🛡️", lead: "을지문덕에서 권율까지" },
-  { name: "깊이 생각한 사람들", short: "학자", noun: "초상", icon: "📜", lead: "원효에서 박지원까지" },
-  { name: "하늘과 땅을 살핀 사람들", short: "과학", noun: "초상", icon: "🔭", lead: "최무선에서 석주명까지" },
-  { name: "붓과 가락의 명인들", short: "예술", noun: "초상", icon: "🎨", lead: "우륵에서 허난설헌까지" },
-  { name: "독립을 꿈꾼 사람들", short: "독립", noun: "초상", icon: "🕊️", lead: "안창호에서 윤동주까지" },
-  { name: "새 길을 연 사람들", short: "개척", noun: "초상", icon: "🧭", lead: "김만덕에서 전형필까지" },
-];
-export const LEAD = "타일 아래 숨은 우리 위인·보물·명소를 찾아 주세요";
+/** 지역 목록. engine 의 CHAPTER_ITEMS 와 순서가 같다: 위인 한 사람이 지역 하나. 보물과 명소는 처음 여덟 길에 숨은 보너스 판이다 */
+export const CHAPTERS: Chapter[] = JOURNEYS.map((person) => {
+  const figure = FIGURES.find((f) => f.id === person)!;
+  return { name: figure.name, short: figure.name, noun: "장면", lead: figure.title, person };
+});
+export const LEAD = "타일 아래 숨은 위인을 찾아 주세요";
 
 export const figureById = (id: string): Figure => FIGURES.find((f) => f.id === id)!;
 
@@ -348,7 +351,8 @@ export const TIPS = [
   "깃발 수가 맞는 숫자를 누르면 남은 칸이 한꺼번에 열려요.",
   "쉬운 임무에서는 '길잡이'를 켜면 안전한 칸이 파랗게 보여요.",
   "목숨을 잃지 않고 길잡이 없이 끝내면 금빛 액자를 받아요.",
-  "위인 한 사람의 여섯 장면을 모두 찾으면 여정이 완성돼요.",
+  "위인 한 사람의 장면을 모두 찾으면 여정이 완성돼요.",
+  "먹물 자리마다 깃발을 정확히 꽂으면 남은 칸이 한꺼번에 열려요.",
   "하던 여정을 두고 다른 위인에게 먼저 다녀와도 괜찮아요.",
   "위인의 길마다 보물과 명소가 하나씩 숨어 있어요. 장면을 찾다 보면 열려요.",
   "실루엣과 수수께끼만 보고 맞히는 '그림 퀴즈'를 풀어 보세요.",

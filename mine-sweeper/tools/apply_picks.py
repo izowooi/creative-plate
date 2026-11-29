@@ -33,7 +33,7 @@ def main() -> None:
         if not os.path.exists(source):
             print(f"후보 그림 없음: {name} {number}")
             continue
-        if open(source, "rb").read() == open(target, "rb").read():
+        if os.path.exists(target) and open(source, "rb").read() == open(target, "rb").read():
             continue
         shutil.copy(source, target)
         mask = os.path.join(ROOT, "art", "mask", f"{name}.png")

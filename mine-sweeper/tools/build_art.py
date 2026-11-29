@@ -72,7 +72,7 @@ def candidates() -> None:
     target = os.path.join(OUT, "pick")
     os.makedirs(target, exist_ok=True)
     for name in sorted(os.listdir(source)) if os.path.isdir(source) else []:
-        if name.endswith(".png"):
+        if name.endswith(".png") and not os.path.exists(os.path.join(target, name[:-4] + ".webp")):
             Image.open(os.path.join(source, name)).convert("RGB").resize((600, 900), Image.LANCZOS).save(os.path.join(target, name[:-4] + ".webp"), "WEBP", quality=80, method=6)
 
 
@@ -83,9 +83,16 @@ def main() -> None:
     spec = json.load(open(os.path.join(ROOT, "art", "prompts.json"), encoding="utf-8"))
     for item in spec["items"]:
         name = item["id"]
+        if not os.path.exists(os.path.join(RAW, name + ".png")):
+            print("원본 없음(아직 그리는 중)", name, flush=True)
+            continue
+        # 이미 만든 그림은 원본이 바뀌었을 때만 다시 만든다
+        made = os.path.join(OUT, name + ".webp")
+        if os.path.exists(made) and os.path.getmtime(made) >= os.path.getmtime(os.path.join(RAW, name + ".png")):
+            continue
         image = Image.open(os.path.join(RAW, name + ".png")).convert("RGB")
-        if name in SCENES:
-            save(image.resize(SCENES[name], Image.LANCZOS), name, 80)
+        if name in SCENES or name.startswith("bg_"):
+            save(image.resize(SCENES.get(name, (900, 1350)), Image.LANCZOS), name, 80)
         else:
             sil = silhouette(image, mask_for(name))
             save(image.resize(FULL, Image.LANCZOS), name)

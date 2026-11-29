@@ -1,6 +1,6 @@
 // kmine.zowoo.uk 의 Worker. 정적 파일은 assets 가 내고, 여기서는 협동 방(/api/*)만 다룬다.
 import { DurableObject } from "cloudflare:workers";
-import { BOOM, OPEN, chord, createGame, mulberry32, reveal, toggleFlag, type Game, type MoveResult } from "../engine/board";
+import { BOOM, OPEN, chord, createGame, mulberry32, reveal, sweepIfAllFlagged, toggleFlag, type Game, type MoveResult } from "../engine/board";
 import { MAX_PLAYERS, PLAYER_COLORS, type ClientMsg, type GameSnap, type MoveMsg, type Phase, type PlayerInfo, type RoomSnap, type ServerMsg } from "../engine/protocol";
 import { PICKABLE, STAGES, stageById } from "../engine/stages";
 
@@ -218,6 +218,10 @@ export class Room extends DurableObject<Env> {
       const on = toggleFlag(game, i);
       if (on === null) return;
       flag = { i, on };
+      if (on) {
+        result = sweepIfAllFlagged(game, i);
+        player.opened += result.opened.length;
+      }
     } else {
       result = kind === "reveal" ? reveal(game, i, this.rng) : chord(game, i);
       if (!result.opened.length && !result.booms.length) return;

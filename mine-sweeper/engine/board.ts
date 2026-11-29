@@ -200,6 +200,33 @@ export function toggleFlag(game: Game, i: number): boolean | null {
   return null;
 }
 
+/**
+ * 먹물 자리를 모두, 그리고 먹물 자리에만 깃발로 짚었으면 남은 칸을 한꺼번에 열고 판을 끝낸다.
+ * 깃발을 꽂은 뒤에 부른다. from 은 방금 깃발을 꽂은 칸으로, 거기서부터 번져 나가는 순서를 정한다.
+ */
+export function sweepIfAllFlagged(game: Game, from: number): MoveResult {
+  const opened: Opened[] = [];
+  if (game.status === "playing" && game.mine) {
+    let exact = true;
+    for (let i = 0; i < game.state.length && exact; i++) {
+      // 밟아서 드러난 먹물은 이미 아는 자리로 친다
+      const marked = game.state[i] === FLAG || game.state[i] === BOOM;
+      if (marked !== !!game.mine[i]) exact = false;
+    }
+    if (exact) {
+      const fx = from % game.w;
+      const fy = Math.floor(from / game.w);
+      for (let i = 0; i < game.state.length; i++) {
+        if (game.state[i] !== HIDDEN) continue;
+        game.state[i] = OPEN;
+        game.safeLeft--;
+        opened.push({ i, n: game.nums[i], d: Math.max(Math.abs((i % game.w) - fx), Math.abs(Math.floor(i / game.w) - fy)) });
+      }
+    }
+  }
+  return finish(game, opened, []);
+}
+
 export function minesLeft(game: Pick<Game, "mines" | "state">): number {
   let left = game.mines;
   for (const s of game.state) if (s === FLAG || s === BOOM) left--;

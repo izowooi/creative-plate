@@ -73,7 +73,7 @@ button:disabled { opacity: .5; }
 .tab { flex: 1 0 auto; padding-inline: 11px !important; font-family: var(--head); font-size: 13.5px; padding: 9px 4px; border-radius: 13px; background: var(--glass); white-space: nowrap; box-shadow: 0 3px 0 rgba(120, 150, 170, .3); }
 .tab.on { background: linear-gradient(#ffdc6b, #ffb533); box-shadow: 0 3px 0 #d98a1e; }
 .map-scroll { flex: 1; overflow-y: auto; }
-.map-inner { position: relative; width: 100%; min-height: 100%; aspect-ratio: 2 / 3.3; background: url(/art/map.webp) center / cover; }
+.map-inner { position: relative; width: 100%; min-height: 100%; aspect-ratio: 2 / 3.3; background: #cfe9c8 center / cover; }
 .map-inner polyline.wide { display: none; }
 .map-inner svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .map-inner polyline { fill: none; stroke: #fff7e6; stroke-width: 1.3; stroke-dasharray: .4 2.6; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-width: 5px; stroke-dasharray: 2 13; filter: drop-shadow(0 2px 2px rgba(60, 80, 60, .5)); }
@@ -386,6 +386,15 @@ cite { display: block; font-size: 12px; opacity: .65; margin-top: 5px; font-styl
 .clouds i { position: absolute; left: -240px; top: 3%; opacity: .8; width: 150px; height: 44px; border-radius: 999px; background: rgba(255, 255, 255, .88); box-shadow: 38px -20px 0 6px rgba(255, 255, 255, .88), 88px -6px 0 -4px rgba(255, 255, 255, .88); animation: cloud 46s linear -8s infinite; }
 .clouds i:nth-child(2) { top: 19%; scale: .7; opacity: .8; animation-duration: 64s; animation-delay: -30s; }
 .clouds i:nth-child(3) { top: 31%; scale: .5; opacity: .65; animation-duration: 82s; animation-delay: -55s; }
+/* 지도 배경의 분위기에 따라 구름도 달라진다 */
+[data-fx="snow"] .clouds i { background: rgba(240, 246, 255, .92); box-shadow: 38px -20px 0 6px rgba(240, 246, 255, .92), 88px -6px 0 -4px rgba(240, 246, 255, .92); width: 210px; animation-duration: 70s; }
+[data-fx="leaf"] .clouds i { background: rgba(255, 240, 220, .85); box-shadow: 38px -20px 0 6px rgba(255, 240, 220, .85), 88px -6px 0 -4px rgba(255, 240, 220, .85); }
+[data-fx="firefly"] .clouds i { background: rgba(255, 224, 240, .8); box-shadow: 38px -20px 0 6px rgba(255, 224, 240, .8), 88px -6px 0 -4px rgba(226, 214, 255, .8); animation-duration: 90s; }
+[data-fx="mote"] .clouds i { height: 22px; width: 190px; opacity: .5; box-shadow: 60px -10px 0 -2px rgba(255, 250, 225, .8); background: rgba(255, 250, 225, .8); }
+/* 바닷가는 구름 대신 낮게 깔려 흐르는 물안개 */
+[data-fx="spray"] .clouds i { height: 30px; width: 280px; filter: blur(6px); opacity: .6; box-shadow: 120px 8px 0 -6px rgba(255, 255, 255, .7); animation-duration: 34s; }
+[data-fx="spray"] .clouds.low i:nth-child(2) { top: 58%; }
+[data-fx="spray"] .clouds.low i:nth-child(3) { top: 86%; }
 .clouds.low { z-index: 0; }
 .clouds.low i { opacity: .55; }
 .clouds.low i:nth-child(2) { top: 46%; }
@@ -424,17 +433,19 @@ cite { display: block; font-size: 12px; opacity: .65; margin-top: 5px; font-styl
 .world > .bar, .world > .map-foot { position: relative; z-index: 2; }
 .world-scroll { flex: 1; overflow-y: auto; position: relative; z-index: 2; padding-bottom: 12px; }
 .world .section-title small { display: block; margin: 2px 0 0; }
-.regions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; padding: 6px 16px 14px; }
+.regions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 6px 12px 14px; }
+.region .pips { gap: 3px; }
+.region .pips i { width: 10px; height: 10px; }
 @media (min-width: 480px) { .regions { grid-template-columns: repeat(3, 1fr); } }
 .region { position: relative; display: grid; justify-items: center; align-content: start; gap: 4px; padding: 8px 8px 10px; border-radius: 20px; background: rgba(255, 255, 255, .88); border: 3px solid #fff; box-shadow: 0 6px 0 rgba(120, 150, 170, .3), 0 12px 18px rgba(70, 110, 140, .18); animation: region-in .5s cubic-bezier(.3, 1.45, .5, 1) calc(var(--k) * 55ms + .1s) both; transition: scale .1s; }
 .region:active { scale: .95; }
 @keyframes region-in { from { opacity: 0; scale: .6; translate: 0 30px; } }
-.region-art { position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; border-radius: 14px; overflow: hidden; }
+.region-art { position: relative; display: block; width: 100%; aspect-ratio: 1 / 1; border-radius: 14px; overflow: hidden; }
 .region:not(.journey) .region-art { aspect-ratio: 16 / 11; }
 .region-art img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 14%; display: block; transition: scale .4s; }
 .region:hover .region-art img { scale: 1.06; }
-.region b { font-family: var(--head); font-weight: 400; font-size: 19px; line-height: 1.15; }
-.region small { font-size: 12px; opacity: .7; line-height: 1.3; word-break: keep-all; min-height: 16px; }
+.region b { font-family: var(--head); font-weight: 400; font-size: 16px; line-height: 1.15; word-break: keep-all; }
+.region small { font-size: 11px; opacity: .7; line-height: 1.25; word-break: keep-all; min-height: 28px; }
 .region-count { font-size: 11.5px; opacity: .6; }
 .pips { display: inline-flex; gap: 4px; align-items: center; }
 .pips i { width: 14px; height: 14px; border-radius: 50%; background: rgba(59, 47, 63, .15); }
@@ -528,7 +539,7 @@ cite { display: block; font-size: 12px; opacity: .65; margin-top: 5px; font-styl
 .node.bonus .node-name { font-size: 13px; }
 .mystery { position: absolute; inset: 0; display: grid; place-items: center; font-style: normal; font-family: var(--head); font-size: 32px; color: #fff; text-shadow: 0 2px 0 #e0719f; animation: bob 1.8s ease-in-out infinite; }
 .here.gift { background: #ff5fa2; box-shadow: 0 3px 0 #c93b7c; }
-.region .gift { position: absolute; right: 8px; bottom: 8px; font-style: normal; font-size: 11.5px; background: #ffe3f1; border-radius: 999px; padding: 1px 7px; }
+.region .gift { position: absolute; left: 12px; top: 12px; font-style: normal; font-size: 11.5px; background: #ffe3f1; border-radius: 999px; padding: 1px 7px; }
 .finale.gift { border-color: #ff9ecb; background: linear-gradient(#fff0f7, #ffd3e6); box-shadow: 0 4px 0 #e0719f, 0 0 20px rgba(255, 140, 190, .6); }
 .finale.gift > span { font-size: 40px; text-align: center; animation: bob 1s ease-in-out infinite; }
 @media (orientation: landscape) {

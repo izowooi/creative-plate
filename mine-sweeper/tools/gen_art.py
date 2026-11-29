@@ -47,13 +47,13 @@ def reference(name: str) -> str:
     return "data:image/jpeg;base64," + base64.b64encode(buffer.getvalue()).decode()
 
 
-def generate(key: str, prompt: str, size: str, ref: str = "") -> bytes:
+def generate(key: str, prompt: str, size: str, ref: str = "", quality: str = "high") -> bytes:
     text = "Generate one image. Pass the following description to the image tool verbatim, without rewriting or shortening it:\n\n" + prompt
     body = {
         "model": DRIVER_MODEL,
         "input": [{"role": "user", "content": [{"type": "input_text", "text": text}, {"type": "input_image", "image_url": reference(ref)}]}] if ref else text,
         "store": False,
-        "tools": [{"type": "image_generation", "model": IMAGE_MODEL, "size": size, "quality": "high"}],
+        "tools": [{"type": "image_generation", "model": IMAGE_MODEL, "size": size, "quality": quality}],
         "tool_choice": {"type": "image_generation"},
     }
     request = urllib.request.Request(
@@ -88,12 +88,14 @@ def main() -> None:
         out_dir = os.path.join(out_dir, "candidates")
         os.makedirs(out_dir, exist_ok=True)
         takes = ["", "", " Take two: a different natural pose and a slightly different camera angle.", " Take three: a three-quarter view with a lively, friendly expression.", " Take four: a calm frontal view, the most dignified and iconic version."]
-        people = [i for i in items if i.get("kind") in (None, "moment")]
+        # 지도 배경(bg_*)은 사람이 없어서 자세 대신 구도를 바꾼다
+        maps = ["", "", " Take two: a different layout, the path winding the other way with the scenery rearranged.", " Take three: a different season mood and color palette for the same place.", " Take four: a wider, calmer view with more open space and softer colors."]
+        people = [i for i in items if i.get("kind") in (None, "moment") or i["id"].startswith("bg_")]
         for item in people:
             first = os.path.join(out_dir, item["id"] + "_1.png")
             if not os.path.exists(first):
                 shutil.copy(os.path.join(ROOT, "art", "raw", item["id"] + ".png"), first)
-        items = [dict(item, id=f"{item['id']}_{n}", scene=item["scene"] + takes[min(n, 4)]) for item in people for n in range(2, args.candidates + 1)]
+        items = [dict(item, id=f"{item['id']}_{n}", scene=item["scene"] + (maps if item["id"].startswith("bg_") else takes)[min(n, 4)]) for item in people for n in range(2, args.candidates + 1)]
     jobs = [i for i in items if not os.path.exists(os.path.join(out_dir, i["id"] + ".png"))]
     print(f"생성할 이미지 {len(jobs)}장", flush=True)
 
@@ -102,7 +104,7 @@ def main() -> None:
         prompt = f"ART STYLE (most important, follow strictly): {spec['style' + suffix]}\n\nSCENE: {item['scene']}\n\n{spec['common' + suffix]}"
         for attempt in range(3):
             try:
-                data = generate(key, prompt, item["size"], item.get("ref", ""))
+                data = generate(key, prompt, item["size"], item.get("ref", ""), item.get("quality", "high"))
                 with open(os.path.join(out_dir, item["id"] + ".png"), "wb") as output:
                     output.write(data)
                 return f"완료 {item['id']}"

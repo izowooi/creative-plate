@@ -1,22 +1,19 @@
 import type { Config } from "./board";
 
 export interface Stage extends Config {
-  /** 판의 이름. `<그림>-<1|2|3>` */
+  /** 판의 이름. `<그림>-1` (그림마다 판이 하나다) */
   id: string;
   /** 이 판을 깨면 도장을 받는 그림(위인·보물·명소) */
   item: string;
-  /** 그 그림의 몇 번째 판인지 (0, 1, 2). 여정의 장면은 언제나 0 */
+  /** 언제나 0. 그림 하나에 판이 셋이던 때의 흔적으로, 협동 통신 규약에 남아 있다 */
   round: number;
-  /** CHAPTER_ITEMS 의 몇 번째 지역인지 */
+  /** CHAPTER_ITEMS 의 몇 번째 지역(위인)인지 */
   chapter: number;
   /** 길잡이(확률 색칠)를 켤 수 있는 쉬운 임무인지 */
   guide: boolean;
   /** 숨은 보너스 판이면, 그 여정에서 장면을 몇 개 찾아야 열리는지 */
   bonusAt?: number;
 }
-
-/** 그림 하나에 판 셋(위인 여정의 장면은 그림마다 판 하나) */
-export const ROUNDS = 3;
 
 // 그림이 2:3 세로라 판도 2:3 으로 맞춘다. 뒤로 갈수록 한 계단씩 어려워진다.
 const TIERS: [number, number, number][] = [
@@ -36,12 +33,21 @@ const TIERS: [number, number, number][] = [
 ];
 const GUIDE_MAX_TIER = 4;
 
-/** 위인 여정: 한 사람이 지역 하나이고, 그 사람의 서로 다른 장면 여섯이 판 여섯이 된다 */
-export const JOURNEYS = ["sejong", "yisunsin", "saimdang", "jangyeongsil", "heojun", "yugwansun", "anjunggeun", "kimgu"];
-export const SCENES = 6;
-// 여정 하나 안에서 6×9 로 시작해 12×18 로 끝난다
-const SCENE_TIERS = [0, 2, 3, 5, 6, 8];
-const sceneIds = (person: string): string[] => Array.from({ length: SCENES }, (_, k) => `${person}_s${k + 1}`);
+/**
+ * 위인의 길: 한 사람이 지역 하나이고, 그 사람의 서로 다른 장면이 판 하나씩이 된다.
+ * 널리 알려진 순서로 늘어놓았고, 뒤로 갈수록 장면 수가 줄어든다(6 → 4 → 3).
+ */
+const SIX = ["sejong", "yisunsin", "saimdang", "jangyeongsil", "heojun", "yugwansun", "anjunggeun", "kimgu", "gwanggaeto", "jeongjo", "kimyusin", "gangamchan", "jeongyakyong", "yihwang", "yii", "yunbonggil"];
+const FOUR = ["dangun", "jumong", "wanggeon", "yiseonggye", "jangsu", "seondeok", "yeongjo", "euljimundeok", "gyebaek", "jangbogo", "seohui", "choeyeong", "gwonyul", "wonhyo", "jeongmongju", "ryuseongryong", "kimhongdo", "sinyunbok", "kimjeongho", "anchangho", "yundongju", "kimjwajin", "hongbeomdo", "bangjeonghwan"];
+const THREE = ["onjo", "hyeokgeose", "suro", "daejoyeong", "geunchogo", "jinheung", "munmu", "choechiwon", "bakjiwon", "choemuseon", "munikjeom", "hongdaeyong", "yijema", "jiseokyeong", "ujangchun", "seokjumyeong", "ureuk", "bakyeon", "angyeon", "jeongseon", "kimjeonghui", "heonanseolheon", "yibongchang", "yihoeyeong", "namjahyeon", "kimmandeok", "jeonbongjun", "jusigyeong", "bakeseuteo", "gwongiok", "sonkijeong", "jeonhyeongpil"];
+export const JOURNEYS = [...SIX, ...FOUR, ...THREE];
+/** 처음부터 있던 여덟 명. 초상과 별개로 장면 여섯이 있고, 숨은 보너스 판을 둘씩 품는다 */
+const FIRST = 8;
+export const sceneCount = (person: string): number => (SIX.includes(person) ? 6 : FOUR.includes(person) ? 4 : 3);
+// 여정 하나 안에서 작은 판으로 시작해 점점 커진다
+const SCENE_TIERS: { [count: number]: number[] } = { 6: [0, 2, 3, 5, 6, 8], 4: [0, 2, 4, 6], 3: [1, 3, 5] };
+/** 그 사람의 장면 이름들. 처음 여덟 명은 `<사람>_s1..6`, 나머지는 초상(`<사람>`)이 첫 장면이고 `<사람>_s2..` 가 이어진다 */
+const sceneIds = (person: string): string[] => Array.from({ length: sceneCount(person) }, (_, k) => (JOURNEYS.indexOf(person) < FIRST ? `${person}_s${k + 1}` : k ? `${person}_s${k + 1}` : person));
 
 /** 여정마다 숨어 있는 보너스 판 둘: 장면 셋을 찾으면 보물이, 여섯을 다 찾으면 명소가 열린다 */
 export const BONUS: [string, string][] = [
@@ -54,46 +60,27 @@ export const BONUS: [string, string][] = [
   ["heunginjimun", "dokdo"],
   ["seokguram", "bulguksa"],
 ];
-export const BONUS_AT = [3, SCENES];
+export const BONUS_AT = [3, 6];
 const BONUS_TIERS = [4, 8];
 
-/** 지역(장)마다 들어 있는 그림. 앞의 여덟은 위인 여정, 그 뒤는 그림 여덟에 판 셋씩인 모음 */
-export const CHAPTER_ITEMS = [
-  ...JOURNEYS.map(sceneIds),
-  ["dangun", "jumong", "onjo", "hyeokgeose", "suro", "daejoyeong", "wanggeon", "yiseonggye"],
-  ["gwanggaeto", "jangsu", "geunchogo", "jinheung", "seondeok", "munmu", "yeongjo", "jeongjo"],
-  ["euljimundeok", "gyebaek", "kimyusin", "jangbogo", "seohui", "gangamchan", "choeyeong", "gwonyul"],
-  ["wonhyo", "choechiwon", "jeongmongju", "yihwang", "yii", "ryuseongryong", "jeongyakyong", "bakjiwon"],
-  ["choemuseon", "munikjeom", "hongdaeyong", "yijema", "kimjeongho", "jiseokyeong", "ujangchun", "seokjumyeong"],
-  ["ureuk", "bakyeon", "angyeon", "jeongseon", "kimhongdo", "sinyunbok", "kimjeonghui", "heonanseolheon"],
-  ["anchangho", "yunbonggil", "yibongchang", "kimjwajin", "hongbeomdo", "yihoeyeong", "namjahyeon", "yundongju"],
-  ["kimmandeok", "jeonbongjun", "jusigyeong", "bangjeonghwan", "bakeseuteo", "gwongiok", "sonkijeong", "jeonhyeongpil"],
-];
-export const isJourney = (chapter: number): boolean => chapter < JOURNEYS.length;
-// 모음은 뒤쪽일수록 첫 판부터 조금 더 어렵게 시작한다
-const COLLECTION_BASE = [0, 1, 1, 1, 2, 2, 3, 3];
-/** 후보 고르기(/pick)가 받는 이름: 여정의 장면 마흔여덟과 초상이 있는 위인 예순넷 */
-export const PICKABLE = [...CHAPTER_ITEMS.slice(0, JOURNEYS.length).flat(), ...CHAPTER_ITEMS.slice(JOURNEYS.length).flat()];
-
-const late = (chapter: number): number => (chapter >= JOURNEYS.length / 2 ? 1 : 0);
-const stage = (item: string, round: number, chapter: number, tier: number): Stage => {
+/** 지역(위인)마다 들어 있는 장면 */
+export const CHAPTER_ITEMS = JOURNEYS.map(sceneIds);
+// 뒤쪽 위인일수록 같은 번째 장면이 한 계단씩 어렵다
+const late = (chapter: number): number => (chapter < 4 ? 0 : chapter < 40 ? 1 : 2);
+const stage = (item: string, chapter: number, tier: number): Stage => {
   const [w, h, mines] = TIERS[tier];
-  return { id: `${item}-${round + 1}`, item, round, chapter, w, h, mines, hearts: 3, guide: tier <= GUIDE_MAX_TIER };
+  return { id: `${item}-1`, item, round: 0, chapter, w, h, mines, hearts: 3, guide: tier <= GUIDE_MAX_TIER };
 };
 
 // 보너스 판은 맨 뒤에 둔다. 앞쪽 판들의 순서(앞 판을 깨야 다음 판)가 그대로 남는다
 export const STAGES: Stage[] = [
-  ...CHAPTER_ITEMS.flatMap((items, chapter) =>
-    items.flatMap((item, k) =>
-      Array.from({ length: isJourney(chapter) ? 1 : ROUNDS }, (_, round) => stage(item, round, chapter, isJourney(chapter) ? SCENE_TIERS[k] + late(chapter) : COLLECTION_BASE[chapter - JOURNEYS.length] + k + round)),
-    ),
-  ),
-  ...BONUS.flatMap((pair, chapter) => pair.map((item, k) => ({ ...stage(item, 0, chapter, BONUS_TIERS[k] + late(chapter)), bonusAt: BONUS_AT[k] }))),
+  ...CHAPTER_ITEMS.flatMap((items, chapter) => items.map((item, k) => stage(item, chapter, SCENE_TIERS[items.length][k] + late(chapter)))),
+  ...BONUS.flatMap((pair, chapter) => pair.map((item, k) => ({ ...stage(item, chapter, BONUS_TIERS[k] + late(chapter)), bonusAt: BONUS_AT[k] }))),
 ];
 /** 도감에 실리는 모든 그림 */
 export const ALL_ITEMS = [...CHAPTER_ITEMS.flat(), ...BONUS.flat()];
 export const isBonus = (item: string): boolean => BONUS.some((pair) => pair.includes(item));
+/** 후보 고르기(/pick)가 받는 이름: 장면 전부와 위인마다의 지도 배경 */
+export const PICKABLE = [...CHAPTER_ITEMS.flat(), ...JOURNEYS.map((person) => `bg_${person}`)];
 
 export const stageById = (id: string): Stage | undefined => STAGES.find((s) => s.id === id);
-/** 그 그림에 판이 몇 개인지 */
-export const roundsOf = (item: string): number => (/_s\d$/.test(item) || isBonus(item) ? 1 : ROUNDS);
