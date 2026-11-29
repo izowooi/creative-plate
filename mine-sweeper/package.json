@@ -7,7 +7,8 @@
     "typecheck": "tsc --noEmit && tsc --noEmit -p worker",
     "dev": "vite",
     "build": "npm run typecheck && vite build",
-    "deploy": "npm run build && wrangler deploy"
+    "sourcemaps": "(sentry sourcemap upload web/dist/assets || echo 'Sentry 에 source map 을 올리지 못했습니다(sentry auth login 필요). 배포는 계속합니다.'); find web/dist -name '*.map' -delete",
+    "deploy": "npm run build && npm run sourcemaps && wrangler deploy"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261123.1",
@@ -15,5 +16,9 @@
     "vite": "^5.4.0",
     "vitest": "^2.1.0",
     "wrangler": "^4.0.0"
+  },
+  "dependencies": {
+    "@sentry/browser": "^11.20.0",
+    "gameanalytics": "^5.1.0"
   }
 }

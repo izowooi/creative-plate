@@ -1,3 +1,4 @@
+import "./monitor";
 import "./style.css";
 import { ALL_ITEMS, BONUS, CHAPTER_ITEMS, JOURNEYS, STAGES, isBonus, isJourney, roundsOf, type Stage } from "../../engine/stages";
 import { sfx, syncMusic } from "./audio";
@@ -6,9 +7,12 @@ import { openCoop } from "./coop";
 import { button, h, toast } from "./dom";
 import { ambient, confetti, firework, mountFx, sparkle } from "./fx";
 import { GameView, localDriver, sealRow, showHelp, slamBanner, storyBlock, type Outcome } from "./game";
+import { crash, identify, screenTag, warn } from "./monitor";
+import { event, stageEnd, stageStart, startTracking } from "./track";
 import { chapterProgress, dailyDone, dailyStreak, formatTime, foundItems, isUnlocked, kstDate, persist, recordClear, recordDaily, save, seals, totalSeals, totalStars } from "./store";
 
 const app = document.getElementById("app")!;
+identify(save.uid);
 let leave: (() => void) | null = null;
 const ITEM_COUNT = ALL_ITEMS.length;
 const DAILY_NEEDS = 3;
@@ -43,6 +47,7 @@ addEventListener(
 export function show(screen: HTMLElement, cleanup: (() => void) | null = null): void {
   leave?.();
   leave = cleanup;
+  screenTag(screen.className.replace("screen ", ""));
   const old = [...app.children] as HTMLElement[];
   const box = app.getBoundingClientRect();
   screen.style.setProperty("--tx", `${tapX - box.left}px`);
@@ -72,6 +77,8 @@ const chapterOf = (item: string): number => STAGES.find((s) => s.item === item)?
 /** 지역 안에서 몇 번째 그림인지(1부터). 숨은 보너스는 장면 뒤에 이어 센다 */
 export const itemNo = (item: string): number => [...CHAPTER_ITEMS[chapterOf(item)], ...(BONUS[chapterOf(item)] ?? [])].indexOf(item) + 1;
 const BONUS_NOUN = ["보물", "명소"];
+/** 지표에 쓰는 지역 이름(영문) */
+const regionKey = (chapter: number): string => CHAPTERS[chapter].person ?? `group_${CHAPTER_ITEMS[chapter][0]}`;
 /** 그 여정에서 찾은 숨은 보너스 수 */
 const bonusFound = (chapter: number): number => BONUS[chapter].filter((item) => seals(item)).length;
 const stageIndex = (item: string, round: number): number => STAGES.findIndex((s) => s.item === item && s.round === round);
@@ -219,6 +226,9 @@ let justCleared = "";
 
 export function showMap(chapter: number = save.lastChapter): void {
   if (save.lastChapter !== chapter) {
+    // 하던 곳을 끝내지 않고 옮겼는지도 본다
+    const [left, all] = chapterProgress(save.lastChapter);
+    event(`travel:${left > 0 && left < all ? "hop_unfinished" : "move"}:${regionKey(chapter)}`);
     save.lastChapter = chapter;
     persist();
   }
@@ -348,12 +358,15 @@ function startSolo(index: number): void {
     label: bonus ? `${info.short} · 🎁 숨은 ${BONUS_NOUN[BONUS[stage.chapter].indexOf(stage.item)]}` : undefined,
     onExit: () => showMap(stage.chapter),
     onEnd: (outcome: Outcome) => {
+      stageEnd(stage, regionKey(stage.chapter), outcome.won, outcome.stars, outcome.ms);
       if (!outcome.won) return;
       const first = recordClear(stage.id, outcome.stars, outcome.ms);
       const [done, total] = chapterProgress(stage.chapter);
       if (first) justCleared = stage.item;
       finished = first && !bonus && done >= total;
       if (first && !bonus && journey) opened = BONUS_NOUN[[3, total].indexOf(done)] ?? "";
+      if (finished) event(`region:complete:${regionKey(stage.chapter)}`);
+      if (opened) event(`bonus:unlock:${regionKey(stage.chapter)}`, done);
     },
     resultNote: () => {
       if (!finished) return opened ? h("div", { class: "finale gift" }, h("span", {}, "🎁"), h("div", {}, h("b", {}, `숨은 ${opened} 판이 열렸어요!`), h("small", {}, "지도에서 반짝이는 자리를 찾아보세요."))) : null;
@@ -379,6 +392,7 @@ function startSolo(index: number): void {
     },
   });
   view.driver = localDriver(stage, (e) => view.apply(e));
+  stageStart(stage, regionKey(stage.chapter));
   show(view.el, () => view.destroy());
 }
 
@@ -403,7 +417,12 @@ function startDaily(): void {
     stageNo: 0,
     label: `오늘의 판 · ${Number(date.slice(5, 7))}월 ${Number(date.slice(8))}일${already ? " (다시 하기)" : ""}`,
     onExit: showTitle,
-    onEnd: (outcome) => outcome.won && recordDaily(),
+    onEnd: (outcome) => {
+      stageEnd(stage, "daily", outcome.won, outcome.stars, outcome.ms);
+      if (!outcome.won) return;
+      recordDaily();
+      event("daily:clear", dailyStreak());
+    },
     resultBody: () => [
       h("div", { class: "found" }, already ? "오늘의 판을 또 깼어요!" : "오늘의 판 성공!"),
       h("h2", { class: "streak" }, `🔥 ${dailyStreak()}일 연속`),
@@ -412,6 +431,7 @@ function startDaily(): void {
     resultActions: (outcome) => [...(outcome.won ? [] : [button("다시 도전", "btn primary", tap(startDaily))]), button("처음으로", outcome.won ? "btn primary" : "btn ghost", tap(showTitle))],
   });
   view.driver = localDriver(stage, (e) => view.apply(e), seed);
+  stageStart(stage, "daily");
   show(view.el, () => view.destroy());
 }
 
@@ -450,6 +470,7 @@ function startFree(preset: (typeof FREE)[number]): void {
     label: `자유 판 · ${preset.name}`,
     onExit: showFree,
     onEnd: (outcome) => {
+      stageEnd(stage, `free_${preset.key}`, outcome.won, outcome.stars, outcome.ms);
       if (!outcome.won) return;
       best = !save.free[preset.key] || outcome.ms < save.free[preset.key];
       if (best) save.free[preset.key] = outcome.ms;
@@ -459,6 +480,7 @@ function startFree(preset: (typeof FREE)[number]): void {
     resultActions: () => [button("한 판 더", "btn primary", tap(() => startFree(preset))), button("난이도 고르기", "btn ghost", tap(showFree))],
   });
   view.driver = localDriver(stage, (e) => view.apply(e));
+  stageStart(stage, `free_${preset.key}`);
   show(view.el, () => view.destroy());
 }
 
@@ -511,6 +533,7 @@ function startQuiz(): void {
       save.quizBest = score;
       persist();
     }
+    event("quiz:finish", score);
     if (score >= 7) confetti(80);
     show(
       h(
@@ -526,6 +549,7 @@ function startQuiz(): void {
 }
 
 export function showCollection(): void {
+  event("ui:open:collection");
   const body = h("div", { class: "shelf" });
   const shelves: [string, string[]][] = [...CHAPTERS.map((chapter, c): [string, string[]] => [`${chapter.icon} ${chapter.name}`, CHAPTER_ITEMS[c]]), ["🎁 숨은 보물과 명소", BONUS.flat()]];
   shelves.forEach(([title, list]) => {
@@ -617,10 +641,15 @@ async function boot(): Promise<void> {
     new Promise<void>((resolve) => {
       const img = new Image();
       img.onload = img.onerror = () => (step(), resolve());
+      // 20초 넘게 걸리는 그림은 기다리지 않는다
+      setTimeout(resolve, 20000);
       img.src = src;
     });
+  // 로딩 화면에서 넘어가지 못하면 게임을 아예 못 한 것이다
+  const stuck = setTimeout(() => crash("boot-timeout", `${done}/${total} loaded, online=${navigator.onLine}`), 20000);
   const fonts = Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 4000))]).then(step);
   await Promise.all([...images.map(loadImage), fonts, new Promise((r) => setTimeout(r, 700))]);
+  clearTimeout(stuck);
   clearInterval(tipTimer);
   const room = new URLSearchParams(location.search).get("room");
   if (room) openCoop(room.toUpperCase());
@@ -630,4 +659,13 @@ async function boot(): Promise<void> {
   setTimeout(() => loading.remove(), 600);
 }
 
-void boot();
+const bootAt = performance.now();
+boot().then(
+  () => {
+    const seconds = (performance.now() - bootAt) / 1000;
+    event("boot:seconds", Math.round(seconds));
+    if (seconds > 10) warn("boot-slow", { seconds: Math.round(seconds) });
+    void startTracking();
+  },
+  (error) => crash("boot-failed", String(error)),
+);

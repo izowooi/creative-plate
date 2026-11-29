@@ -107,6 +107,8 @@
 | Runway (Lyria) | 배경 음악 1곡 (8 크레딧) |
 | WebAudio 합성 | 효과음 전부(5음 음계, 번질수록 음이 올라감). 파일 없음 |
 | Cloudflare Workers + Durable Objects | 배포, 협동 방 |
+| Sentry (`@sentry/browser`) | 안정성 집계. 처리 안 된 오류, 크래시 프리 세션·유저 비율, 배포별 비교. 프로젝트 `izowooi/kmine`. 직접 보내는 것: 부팅 실패·20초 넘는 로딩(crash), 그림 로드 실패·느린 부팅·협동 연결 끊김(warning). IP·쿠키·요청 본문은 보내지 않고 브라우저마다 만든 무작위 ID 만 보낸다. 화면 녹화 없음 (`web/src/monitor.ts`) |
+| GameAnalytics (`gameanalytics`) | 행동 지표. 판 시작·클리어·실패(지역 : 그림 : 판), 여행지 이동, 보너스 열림, 여정 완주, 오늘의 판, 퀴즈, 함께하기, 도감 열기. 첫 화면이 뜬 뒤에 불러온다. 키는 `.env.local` 의 `VITE_GA_GAME_KEY`, `VITE_GA_SECRET_KEY` (`web/src/track.ts`) |
 | Higgsfield | 이번에는 쓰지 않음. 초상을 움직이는 영상으로 만드는 연출을 넣는다면 후보 |
 
 ## 참고 게임에서 가져온 것 / 가져오지 않은 것
@@ -132,7 +134,8 @@ npm install
 npm test                      # 엔진(판 생성·확률 계산) 테스트
 npm run dev                   # 화면만 (협동은 npx wrangler dev 가 따로 떠 있어야 함)
 npm run build && npx wrangler dev   # Worker 까지 로컬 실행: http://localhost:8787
-npm run deploy                # kmine.zowoo.uk 배포
+npm run deploy                # kmine.zowoo.uk 배포 (source map 을 Sentry 에 올리고 지운 뒤 배포. `sentry auth login` 이 되어 있어야 올라간다)
+sentry issue list izowooi/kmine --period 24h   # 쌓인 오류 보기
 python3 tools/gen_art.py      # 그림 생성 (.env.local 의 OPEN_AI_KEY)
 python3 tools/gen_art.py --candidates 4   # 위인마다 고를 후보 만들기
 python3 tools/build_art.py    # 게임용 webp·실루엣, 고르기 화면용 후보 만들기

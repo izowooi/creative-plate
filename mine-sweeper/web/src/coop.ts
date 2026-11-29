@@ -5,6 +5,8 @@ import { sfx, syncMusic } from "./audio";
 import { CHAPTERS, figureById, randomName } from "./content";
 import { button, h, toast } from "./dom";
 import { GameView, type Driver } from "./game";
+import { warn } from "./monitor";
+import { event } from "./track";
 import { itemNo, nextRound, show, showTitle, thumb } from "./main";
 import { isUnlocked, persist, recordClear, save, seals } from "./store";
 
@@ -97,6 +99,7 @@ function connect(code: string): void {
       return;
     }
     if (room) toast("연결이 끊겼어요");
+    if (room) warn("coop-disconnected", { retries, online: Number(navigator.onLine) });
     quit();
   });
 }
@@ -113,6 +116,7 @@ function onMessage(msg: ServerMsg): void {
   }
   if (msg.t === "snap") {
     const before = room?.players.length ?? 0;
+    if (!room) event(msg.room.host === msg.room.you ? "coop:create" : "coop:join");
     room = msg.room;
     retries = 0;
     history.replaceState(null, "", `?room=${room.code}`);
@@ -159,6 +163,7 @@ function startRound(snap: RoomSnap): void {
     onEmote: (e) => send({ t: "emote", e }),
     onExit: quit,
     onEnd: (outcome) => {
+      event(`coop:${outcome.won ? "clear" : "fail"}:${snap.players.length}p`, Math.round(outcome.ms / 1000));
       if (outcome.won) recordClear(stage.id, outcome.stars, outcome.ms);
     },
     resultActions: () => {
