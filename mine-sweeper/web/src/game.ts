@@ -141,7 +141,7 @@ export function showHelp(): void {
         step("✨", "한꺼번에 열기", "깃발 수가 맞아 반짝이는 숫자를 누르면 남은 이웃 칸이 한 번에 열려요."),
         step("🏁", "깃발로 끝내기", "먹물 자리마다 깃발을 정확히 꽂으면 남은 칸이 한꺼번에 열리며 판이 끝나요."),
         step("♥", "목숨 셋", "먹물을 밟아도 목숨이 남으면 계속할 수 있어요."),
-        step("🧭", "길잡이", "쉬운 판에서는 길잡이를 켜면 안전한 칸은 파랗게, 위험한 칸은 붉게 보여요."),
+        step("🧭", "길잡이", "길잡이를 켜면 안전한 칸은 파랗게, 위험한 칸은 붉게 보여요. 길잡이 없이 깨면 별을 더 받아요."),
       ),
       button("알겠어요", "btn primary", close),
     ),
@@ -190,7 +190,7 @@ export class GameView {
     this.nums = Uint8Array.from(opts.initial?.nums ?? new Uint8Array(size));
     this.heartsLeft = opts.initial?.heartsLeft ?? stage.hearts;
     this.status = opts.initial?.status ?? "ready";
-    this.guideOn = stage.guide && save.guide;
+    this.guideOn = save.guide;
     this.usedGuide = this.guideOn;
     this.el = this.build();
     this.baseMs = opts.initial?.elapsedMs ?? 0;
@@ -252,20 +252,16 @@ export class GameView {
     });
     this.legend = h("div", { class: "legend" }, h("i", { class: "lg-safe" }), "안전", h("i", { class: "lg-low" }), h("i", { class: "lg-mid" }), h("i", { class: "lg-high" }), "위험도", h("i", { class: "lg-best" }), "추천", h("i", { class: "lg-mine" }), "먹물");
     const footer = h("footer", { class: "game-foot" }, this.modeBtn);
-    if (stage.guide) {
-      this.guideBtn = h("button", { class: "pill guide-btn" }, "🧭 길잡이") as HTMLButtonElement;
-      this.guideBtn.addEventListener("click", () => {
-        this.guideOn = !this.guideOn;
-        save.guide = this.guideOn;
-        persist();
-        if (this.guideOn) this.usedGuide = true;
-        sfx.tap();
-        this.renderGuide();
-      });
-      footer.append(this.guideBtn);
-    } else {
-      footer.append(h("div", { class: "pill off", title: "쉬운 임무에서만 쓸 수 있어요" }, "🧭 길잡이 없음"));
-    }
+    this.guideBtn = h("button", { class: "pill guide-btn" }, "🧭 길잡이") as HTMLButtonElement;
+    this.guideBtn.addEventListener("click", () => {
+      this.guideOn = !this.guideOn;
+      save.guide = this.guideOn;
+      persist();
+      if (this.guideOn) this.usedGuide = true;
+      sfx.tap();
+      this.renderGuide();
+    });
+    footer.append(this.guideBtn);
     if (this.opts.onEmote) {
       const emotes = h("div", { class: "emotes" });
       EMOTES.forEach((emoji, k) => {

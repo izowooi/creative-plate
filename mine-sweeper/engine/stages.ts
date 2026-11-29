@@ -9,8 +9,6 @@ export interface Stage extends Config {
   round: number;
   /** CHAPTER_ITEMS 의 몇 번째 지역(위인)인지 */
   chapter: number;
-  /** 길잡이(확률 색칠)를 켤 수 있는 쉬운 임무인지 */
-  guide: boolean;
   /** 숨은 보너스 판이면, 그 여정에서 장면을 몇 개 찾아야 열리는지 */
   bonusAt?: number;
 }
@@ -31,7 +29,6 @@ const TIERS: [number, number, number][] = [
   [14, 21, 60],
   [14, 21, 64],
 ];
-const GUIDE_MAX_TIER = 4;
 
 /**
  * 위인의 길: 한 사람이 지역 하나이고, 그 사람의 서로 다른 장면이 판 하나씩이 된다.
@@ -69,7 +66,7 @@ export const CHAPTER_ITEMS = JOURNEYS.map(sceneIds);
 const late = (chapter: number): number => (chapter < 4 ? 0 : chapter < 40 ? 1 : 2);
 const stage = (item: string, chapter: number, tier: number): Stage => {
   const [w, h, mines] = TIERS[tier];
-  return { id: `${item}-1`, item, round: 0, chapter, w, h, mines, hearts: 3, guide: tier <= GUIDE_MAX_TIER };
+  return { id: `${item}-1`, item, round: 0, chapter, w, h, mines, hearts: 3 };
 };
 
 // 보너스 판은 맨 뒤에 둔다. 앞쪽 판들의 순서(앞 판을 깨야 다음 판)가 그대로 남는다

@@ -392,7 +392,7 @@ function startDaily(): void {
   const seed = seedOf(date);
   const found = foundItems();
   const item = found[Math.abs(seed) % found.length];
-  const stage: Stage = { id: "daily", item, round: 0, chapter: chapterOf(item), w: 10, h: 15, mines: 24, hearts: 3, guide: false };
+  const stage: Stage = { id: "daily", item, round: 0, chapter: chapterOf(item), w: 10, h: 15, mines: 24, hearts: 3 };
   const already = dailyDone();
   const view = new GameView({
     stage,
@@ -423,7 +423,7 @@ const FREE = [
   { key: "hard", name: "고급", w: 16, h: 24, mines: 85 },
 ];
 
-/** 자유 판: 그림 모으기와 상관없이 난이도만 골라 마음껏 연습한다. 길잡이를 언제나 쓸 수 있다. */
+/** 자유 판: 그림 모으기와 상관없이 난이도만 골라 마음껏 연습한다. */
 function showFree(): void {
   const list = h(
     "div",
@@ -436,7 +436,7 @@ function showFree(): void {
         button("시작", "btn primary", tap(() => startFree(preset))),
       ),
     ),
-    h("p", { class: "hint-line" }, "찍기 없이 풀리는 판만 나오고, 길잡이를 언제든 켤 수 있어요. 배경은 지금까지 찾은 그림 가운데 하나가 나옵니다."),
+    h("p", { class: "hint-line" }, "찍기 없이 풀리는 판만 나와요. 배경은 지금까지 찾은 그림 가운데 하나가 나옵니다."),
   );
   show(h("section", { class: "screen coop-entry" }, h("header", { class: "bar" }, button("←", "icon-btn", tap(showTitle)), h("div", { class: "bar-title" }, h("small", {}, "자유 판"), h("b", {}, "마음껏 연습하기")), button("?", "icon-btn", tap(showHelp))), list));
 }
@@ -444,7 +444,7 @@ function showFree(): void {
 function startFree(preset: (typeof FREE)[number]): void {
   const found = foundItems();
   const item = found.length ? found[Math.floor(Math.random() * found.length)] : "";
-  const stage: Stage = { id: `free-${preset.key}`, item, round: 0, chapter: item ? chapterOf(item) : 0, w: preset.w, h: preset.h, mines: preset.mines, hearts: 3, guide: true };
+  const stage: Stage = { id: `free-${preset.key}`, item, round: 0, chapter: item ? chapterOf(item) : 0, w: preset.w, h: preset.h, mines: preset.mines, hearts: 3 };
   let best = false;
   const view = new GameView({
     stage,
