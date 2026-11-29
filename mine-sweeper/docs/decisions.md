@@ -109,6 +109,7 @@
 | Cloudflare Workers + Durable Objects | 배포, 협동 방 |
 | Sentry (`@sentry/browser`) | 안정성 집계. 처리 안 된 오류, 크래시 프리 세션·유저 비율, 배포별 비교. 프로젝트 `izowooi/kmine`. 직접 보내는 것: 부팅 실패·20초 넘는 로딩(crash), 그림 로드 실패·느린 부팅·협동 연결 끊김(warning). IP·쿠키·요청 본문은 보내지 않고 브라우저마다 만든 무작위 ID 만 보낸다. 화면 녹화 없음 (`web/src/monitor.ts`) |
 | GameAnalytics (`gameanalytics`) | 행동 지표. 판 시작·클리어·실패(지역 : 그림 : 판), 여행지 이동, 보너스 열림, 여정 완주, 오늘의 판, 퀴즈, 함께하기, 도감 열기. 첫 화면이 뜬 뒤에 불러온다. 키는 `.env.local` 의 `VITE_GA_GAME_KEY`, `VITE_GA_SECRET_KEY` (`web/src/track.ts`) |
+| Cloudflare Web Analytics | 로딩 시간과 Core Web Vitals(LCP·INP·CLS), 방문 수. `web/index.html` 의 beacon 스니펫. 대시보드 Observability → Analytics → Web analytics |
 | Higgsfield | 이번에는 쓰지 않음. 초상을 움직이는 영상으로 만드는 연출을 넣는다면 후보 |
 
 ## 참고 게임에서 가져온 것 / 가져오지 않은 것
