@@ -32,7 +32,7 @@ export default {
       const picks: { [id: string]: number } = {};
       for (const id of PICKABLE) {
         const n = body?.picks?.[id];
-        if (typeof n === "number" && Number.isInteger(n) && n >= 0 && n <= 4) picks[id] = n;
+        if (typeof n === "number" && Number.isInteger(n) && n >= -1 && n <= 4) picks[id] = n;
       }
       return Response.json(await store.writePicks(picks));
     }

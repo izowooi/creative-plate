@@ -223,7 +223,8 @@ export function showMap(chapter: number = save.lastChapter): void {
   }
   const info = CHAPTERS[chapter];
   const items = CHAPTER_ITEMS[chapter];
-  const pos = NODE_POS[items.length];
+  // 장면을 빼서 표에 없는 수가 되면 아래에서 위로 갈지자로 고르게 놓는다
+  const pos = NODE_POS[items.length] ?? items.map((_, k) => [k % 2 ? 68 : 30, items.length > 1 ? 86 - (68 * k) / (items.length - 1) : 50]);
   const person = info.person;
   const path = h("div", { class: "map-inner", style: `background-image:url(/art/bg_${person}.webp)` });
   const points = pos.map(([x, y]) => `${x},${y}`).join(" ");

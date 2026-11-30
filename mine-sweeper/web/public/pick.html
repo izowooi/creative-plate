@@ -45,7 +45,7 @@
     </div>
     <main>
       <h1>그림 고르기</h1>
-      <p><b>장면</b>과 <b>지도 배경</b>마다 후보가 넷씩 있습니다. 위인의 장면이 먼저 나오고, 지도 배경은 맨 아래에 모아 두었어요. 마음에 드는 그림을 누르면 바로 저장됩니다. 1번이 지금 게임에 들어 있는 그림이에요. 넷 다 마음에 들지 않으면 <b>'넷 다 다시'</b>를 눌러 두세요. 고른 그림은 목록에서 사라지고, 위의 '안 고른 것만 보기'를 끄면 다시 보입니다.</p>
+      <p><b>장면</b>과 <b>지도 배경</b>마다 후보가 넷씩 있습니다. 위인의 장면이 먼저 나오고, 지도 배경은 맨 아래에 모아 두었어요. 마음에 드는 그림을 누르면 바로 저장됩니다. 1번이 지금 게임에 들어 있는 그림이에요. 넷 다 마음에 들지 않으면 <b>'넷 다 다시'</b>를, 장면 자체가 어울리지 않으면 <b>'이 장면 빼기'</b>를 눌러 두세요. 뺀 장면은 게임에서 사라지고 그 위인의 장면 수가 하나 줄어듭니다. 고른 그림은 목록에서 사라지고, 위의 '안 고른 것만 보기'를 끄면 다시 보입니다.</p>
       <div id="list"></div>
     </main>
     <div id="bar">불러오는 중…</div>
@@ -73,9 +73,15 @@
       const summary = () => `${all().filter(([id]) => picks[id] !== undefined).length} / ${all().length}개 선택${waiting ? ` · ${waiting}개는 아직 그리는 중` : ""}`;
 
       function section([id, name, shape]) {
-        const state = el("small", { textContent: picks[id] === 0 ? "넷 다 다시 만들기" : picks[id] ? `${picks[id]}번 선택` : "아직 고르지 않음" });
+        const state = el("small", { textContent: picks[id] === -1 ? "이 장면은 뺌" : picks[id] === 0 ? "넷 다 다시 만들기" : picks[id] ? `${picks[id]}번 선택` : "아직 고르지 않음" });
         const redo = el("button", { className: picks[id] === 0 ? "redo on" : "redo", textContent: "넷 다 다시" });
         redo.onclick = () => choose(id, picks[id] === 0 ? undefined : 0);
+        // 초상과 지도 배경은 뺄 수 없다
+        const drop = /_s\d+$/.test(id) && el("button", { className: picks[id] === -1 ? "redo on" : "redo", textContent: picks[id] === -1 ? "뺀 장면 되돌리기" : "이 장면 빼기" });
+        if (drop) {
+          drop.style.marginLeft = "0";
+          drop.onclick = () => choose(id, picks[id] === -1 ? undefined : -1);
+        }
         const grid = el("div", { className: "grid" });
         for (let n = 1; n <= 4; n++) {
           const img = el("img", { src: `/art/pick/${id}_${n}.webp`, loading: "lazy", alt: `${name} 후보 ${n}` });
@@ -90,7 +96,7 @@
           card.onclick = () => choose(id, n);
           grid.append(card);
         }
-        return el("section", { className: shape }, el("h2", {}, name, state, redo), grid);
+        return el("section", { className: shape }, el("h2", {}, name, state, redo, drop), grid);
       }
 
       function render() {
