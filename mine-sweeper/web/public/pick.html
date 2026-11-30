@@ -45,7 +45,7 @@
     </div>
     <main>
       <h1>그림 고르기</h1>
-      <p>위인마다 <b>지도 배경</b>과 <b>장면</b>의 후보가 넷씩 있습니다. 마음에 드는 그림을 누르면 바로 저장됩니다. 1번이 지금 게임에 들어 있는 그림이에요. 넷 다 마음에 들지 않으면 <b>'넷 다 다시'</b>를 눌러 두세요. 고른 그림은 목록에서 사라지고, 위의 '안 고른 것만 보기'를 끄면 다시 보입니다.</p>
+      <p><b>장면</b>과 <b>지도 배경</b>마다 후보가 넷씩 있습니다. 위인의 장면이 먼저 나오고, 지도 배경은 맨 아래에 모아 두었어요. 마음에 드는 그림을 누르면 바로 저장됩니다. 1번이 지금 게임에 들어 있는 그림이에요. 넷 다 마음에 들지 않으면 <b>'넷 다 다시'</b>를 눌러 두세요. 고른 그림은 목록에서 사라지고, 위의 '안 고른 것만 보기'를 끄면 다시 보입니다.</p>
       <div id="list"></div>
     </main>
     <div id="bar">불러오는 중…</div>
@@ -98,7 +98,7 @@
         const visible = groups.map((g) => ({ ...g, items: g.items.filter(([id]) => shown(id)) })).filter((g) => g.items.length);
         list.replaceChildren(...visible.flatMap((g) => [el("h3", { id: "g-" + g.person, textContent: `${g.name}` }, el("small", { textContent: ` ${g.items.length}개` })), ...g.items.map(section)]));
         if (!visible.length) list.append(el("p", { className: "empty", textContent: all().length ? "모두 골랐어요! 🎉 위의 '안 고른 것만 보기'를 끄면 고른 그림을 다시 볼 수 있습니다." : "아직 준비된 후보가 없어요. 그림을 그리는 중입니다." }));
-        jump.replaceChildren(el("option", { value: "", textContent: `위인으로 바로 가기 (${visible.length}명)` }), ...visible.map((g) => el("option", { value: g.person, textContent: `${g.name} · ${g.items.length}개` })));
+        jump.replaceChildren(el("option", { value: "", textContent: `바로 가기 (${visible.length}묶음)` }), ...visible.map((g) => el("option", { value: g.person, textContent: `${g.name} · ${g.items.length}개` })));
       }
 
       async function choose(id, n) {
@@ -119,7 +119,11 @@
       }
 
       Promise.all([fetch("/pick-data.json").then((r) => r.json()), fetch("/api/picks").then((r) => r.json())]).then(([data, saved]) => {
-        groups = data.groups;
+        // 장면을 다 고른 뒤에 배경을 고를 수 있게, 지도 배경은 맨 뒤에 따로 모은다
+        const isBg = ([id]) => id.startsWith("bg_");
+        const backdrops = data.groups.flatMap((g) => g.items.filter(isBg).map(([id, , shape]) => [id, g.name, shape]));
+        groups = data.groups.map((g) => ({ ...g, items: g.items.filter((item) => !isBg(item)) })).filter((g) => g.items.length);
+        if (backdrops.length) groups.push({ person: "backdrops", name: "🗺️ 지도 배경", items: backdrops });
         waiting = data.waiting;
         picks = saved.picks ?? {};
         render();
