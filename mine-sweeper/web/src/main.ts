@@ -641,6 +641,15 @@ async function boot(): Promise<void> {
   setTimeout(() => loading.remove(), 600);
 }
 
+// Android 의 뒤로 버튼(앱에서만 온다). 떠 있는 창을 닫고, 없으면 화면의 ← 를 누르고, 타이틀에서는 앱을 내려놓는다
+document.addEventListener("backbutton", () => {
+  const modal = [...document.querySelectorAll<HTMLElement>(".modal")].pop();
+  const back = [...document.querySelectorAll<HTMLElement>("#app .icon-btn")].find((b) => b.textContent === "←");
+  if (modal) modal.click();
+  else if (back) back.click();
+  else (window as { Capacitor?: { Plugins?: { App?: { minimizeApp(): void } } } }).Capacitor?.Plugins?.App?.minimizeApp();
+});
+
 const bootAt = performance.now();
 boot().then(
   () => {

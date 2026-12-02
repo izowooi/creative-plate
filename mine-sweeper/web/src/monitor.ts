@@ -10,7 +10,7 @@ if (on)
   Sentry.init({
     dsn: DSN,
     release: __RELEASE__,
-    environment: location.hostname === "kmine.zowoo.uk" ? "production" : "preview",
+    environment: __RELEASE__.startsWith("kmine-app") ? "app" : location.hostname === "kmine.zowoo.uk" ? "production" : "preview",
     // SDK 11 은 따로 끄지 않으면 IP·쿠키·요청 본문까지 모은다. 무작위 ID 말고는 사람을 가리키는 값을 보내지 않는다
     dataCollection: { userInfo: false, cookies: false, httpBodies: [] },
   });

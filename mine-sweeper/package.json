@@ -8,7 +8,8 @@
     "dev": "vite",
     "build": "npm run typecheck && vite build",
     "sourcemaps": "(sentry sourcemap upload web/dist/assets || echo 'Sentry 에 source map 을 올리지 못했습니다(sentry auth login 필요). 배포는 계속합니다.'); find web/dist -name '*.map' -delete",
-    "deploy": "npm run build && npm run sourcemaps && wrangler deploy"
+    "deploy": "npm run build && npm run sourcemaps && wrangler deploy",
+    "app": "npm run typecheck && vite build --mode app && npm --prefix mobile run sync"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261123.1",

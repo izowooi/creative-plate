@@ -10,6 +10,10 @@ import { event } from "./track";
 import { itemNo, show, showTitle, thumb } from "./main";
 import { isUnlocked, persist, recordClear, save, seals } from "./store";
 
+declare const __SERVER__: string;
+/** 협동 방 서버. 웹은 지금 주소, 앱은 kmine.zowoo.uk */
+const SERVER = __SERVER__ || location.origin;
+
 let socket: WebSocket | null = null;
 let room: RoomSnap | null = null;
 let view: GameView | null = null;
@@ -52,7 +56,7 @@ export function openCoop(code: string | null): void {
     keepName();
     create.disabled = true;
     try {
-      const response = await fetch("/api/rooms", { method: "POST" });
+      const response = await fetch(`${SERVER}/api/rooms`, { method: "POST" });
       if (!response.ok) throw new Error(String(response.status));
       connect(((await response.json()) as { code: string }).code);
     } catch {
@@ -87,8 +91,7 @@ export function openCoop(code: string | null): void {
 }
 
 function connect(code: string): void {
-  const scheme = location.protocol === "https:" ? "wss" : "ws";
-  const ws = new WebSocket(`${scheme}://${location.host}/api/rooms/${code}/ws?uid=${encodeURIComponent(save.uid)}&name=${encodeURIComponent(save.name)}`);
+  const ws = new WebSocket(`${SERVER.replace(/^http/, "ws")}/api/rooms/${code}/ws?uid=${encodeURIComponent(save.uid)}&name=${encodeURIComponent(save.name)}`);
   socket = ws;
   ws.addEventListener("message", (event) => onMessage(JSON.parse(String(event.data)) as ServerMsg));
   ws.addEventListener("close", () => {
@@ -215,7 +218,7 @@ function showLobby(snap: RoomSnap): void {
     });
     stages.append(pick);
   });
-  const link = `${location.origin}/?room=${snap.code}`;
+  const link = `${SERVER}/?room=${snap.code}`;
   const copy = button("초대 링크 복사", "pill", async () => {
     try {
       if (navigator.share) await navigator.share({ title: "위인을 찾아라!", text: "같이 그림을 찾자!", url: link });

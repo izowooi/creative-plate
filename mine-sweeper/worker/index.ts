@@ -12,6 +12,9 @@ interface Env {
 const CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 const CODE_PATTERN = /^[A-Z2-9]{5}$/;
 
+// 앱은 다른 주소(capacitor://localhost, https://localhost)에서 방을 만든다. 방 만들기는 누구에게나 열려 있다
+const OPEN_TO_APP = { "Access-Control-Allow-Origin": "*" };
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
@@ -19,7 +22,7 @@ export default {
       for (let attempt = 0; attempt < 5; attempt++) {
         const bytes = crypto.getRandomValues(new Uint8Array(5));
         const code = [...bytes].map((b) => CODE_CHARS[b % CODE_CHARS.length]).join("");
-        if (await env.ROOM.get(env.ROOM.idFromName(code)).open(code)) return Response.json({ code });
+        if (await env.ROOM.get(env.ROOM.idFromName(code)).open(code)) return Response.json({ code }, { headers: OPEN_TO_APP });
       }
       return Response.json({ error: "busy" }, { status: 503 });
     }
