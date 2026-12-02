@@ -6,7 +6,8 @@ import { CHAPTERS, figureById, randomName } from "./content";
 import { button, h, toast } from "./dom";
 import { GameView, type Driver } from "./game";
 import { warn } from "./monitor";
-import { event } from "./track";
+import { progressed } from "./games";
+import { event, stageQuit } from "./track";
 import { itemNo, show, showTitle, thumb } from "./main";
 import { isUnlocked, persist, recordClear, save, seals } from "./store";
 
@@ -54,6 +55,7 @@ export function openCoop(code: string | null): void {
     sfx.tap();
     syncMusic();
     keepName();
+    event("coop:create_tap");
     create.disabled = true;
     try {
       const response = await fetch(`${SERVER}/api/rooms`, { method: "POST" });
@@ -61,6 +63,7 @@ export function openCoop(code: string | null): void {
       connect(((await response.json()) as { code: string }).code);
     } catch {
       create.disabled = false;
+      event("coop:create_fail");
       toast("방을 만들지 못했어요. 잠시 뒤 다시 해 주세요.");
     }
   });
@@ -69,7 +72,8 @@ export function openCoop(code: string | null): void {
     syncMusic();
     keepName();
     const value = codeInput.value.trim().toUpperCase();
-    if (value.length !== 5) return toast("방 코드 다섯 글자를 넣어 주세요");
+    if (value.length !== 5) return (event("coop:join_bad_code"), toast("방 코드 다섯 글자를 넣어 주세요"));
+    event("coop:join_tap");
     connect(value);
   });
   show(
@@ -102,6 +106,7 @@ function connect(code: string): void {
       return;
     }
     if (room) toast("연결이 끊겼어요");
+    event(`coop:disconnect:${room ? room.phase : "before_join"}`, retries);
     if (room) warn("coop-disconnected", { retries, online: Number(navigator.onLine) });
     quit();
   });
@@ -110,6 +115,7 @@ function connect(code: string): void {
 function onMessage(msg: ServerMsg): void {
   if (msg.t === "error") {
     closing = true;
+    event(`coop:join_error:${msg.code}`);
     toast(msg.code === "full" ? "방이 가득 찼어요 (최대 4명)" : "없는 방이에요. 코드를 확인해 주세요.");
     socket = null;
     room = null;
@@ -158,6 +164,7 @@ function startRound(snap: RoomSnap): void {
   const stage = stageById(snap.stageId)!;
   const game = snap.game!;
   viewRound = snap.round;
+  event(`coop:round_start:${snap.players.length}p`, snap.round);
   view = new GameView({
     stage,
     stageNo: itemNo(stage.item),
@@ -165,9 +172,15 @@ function startRound(snap: RoomSnap): void {
     players: snap.players,
     onEmote: (e) => send({ t: "emote", e }),
     onExit: quit,
+    onQuit: (progress, moves) => stageQuit(stage, "coop", progress, moves),
     onEnd: (outcome) => {
       event(`coop:${outcome.won ? "clear" : "fail"}:${snap.players.length}p`, Math.round(outcome.ms / 1000));
-      if (outcome.won) recordClear(stage.id, outcome.stars, outcome.ms);
+      event(`coop:${outcome.won ? "clear" : "fail"}_progress:${stage.w}x${stage.h}`, outcome.progress);
+      if (!outcome.won) return;
+      recordClear(stage.id, outcome.stars, outcome.ms);
+      save.coopClears++;
+      persist();
+      progressed();
     },
     resultActions: () => {
       const players: PlayerInfo[] = room?.players ?? [];
@@ -178,7 +191,7 @@ function startRound(snap: RoomSnap): void {
         ...players.map((p) => h("div", { class: "contrib-row", style: `--pc:${p.color};--w:${(p.opened / top) * 100}%` }, h("span", {}, p.name), h("i", {}), h("b", {}, `${p.opened}칸${p.booms ? ` · 먹물 ${p.booms}` : ""}`))),
       );
       if (room?.host !== room?.you) return [board, h("p", { class: "hint-line" }, "방장이 다음 판을 고르고 있어요…"), button("나가기", "btn ghost", quit)];
-      return [board, button("같은 판 다시", "btn primary", () => send({ t: "start" })), button("대기실로", "btn", () => send({ t: "lobby" })), button("나가기", "btn ghost", quit)];
+      return [board, button("같은 판 다시", "btn primary", () => (event("coop:again"), send({ t: "start" }))), button("대기실로", "btn", () => send({ t: "lobby" })), button("나가기", "btn ghost", quit)];
     },
   });
   view.driver = driver;
@@ -220,6 +233,7 @@ function showLobby(snap: RoomSnap): void {
   });
   const link = `${SERVER}/?room=${snap.code}`;
   const copy = button("초대 링크 복사", "pill", async () => {
+    event("coop:invite");
     try {
       if (navigator.share) await navigator.share({ title: "위인을 찾아라!", text: "같이 그림을 찾자!", url: link });
       else {

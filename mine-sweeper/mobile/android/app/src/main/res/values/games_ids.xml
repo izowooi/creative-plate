@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Play Games Services 의 ID. Play Console > Play 게임즈 서비스 > 설정에서 만든 값을 넣는다. 비어 있으면 그 항목은 건너뛴다(docs/games.md) -->
+<resources>
+    <string name="game_services_project_id" translatable="false"></string>
+    <string name="leaderboard_scenes" translatable="false"></string>
+    <string name="leaderboard_stars" translatable="false"></string>
+    <string name="leaderboard_daily_streak" translatable="false"></string>
+    <string name="leaderboard_free_normal_time" translatable="false"></string>
+    <string name="leaderboard_free_hard_time" translatable="false"></string>
+    <string name="achievement_first_scene" translatable="false"></string>
+    <string name="achievement_scenes_10" translatable="false"></string>
+    <string name="achievement_scenes_50" translatable="false"></string>
+    <string name="achievement_scenes_100" translatable="false"></string>
+    <string name="achievement_scenes_200" translatable="false"></string>
+    <string name="achievement_scenes_all" translatable="false"></string>
+    <string name="achievement_figure_1" translatable="false"></string>
+    <string name="achievement_figure_3" translatable="false"></string>
+    <string name="achievement_figure_12" translatable="false"></string>
+    <string name="achievement_figure_36" translatable="false"></string>
+    <string name="achievement_figure_all" translatable="false"></string>
+    <string name="achievement_perfect_1" translatable="false"></string>
+    <string name="achievement_stars_100" translatable="false"></string>
+    <string name="achievement_stars_300" translatable="false"></string>
+    <string name="achievement_bonus_1" translatable="false"></string>
+    <string name="achievement_bonus_all" translatable="false"></string>
+    <string name="achievement_daily_1" translatable="false"></string>
+    <string name="achievement_daily_7" translatable="false"></string>
+    <string name="achievement_quiz_perfect" translatable="false"></string>
+    <string name="achievement_coop_clear" translatable="false"></string>
+    <string name="achievement_free_hard" translatable="false"></string>
+</resources>

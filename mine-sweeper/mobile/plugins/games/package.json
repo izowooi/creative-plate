@@ -1,0 +1,11 @@
+{
+  "name": "kmine-games",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Game Center(iOS)와 Play Games Services(Android) 연동",
+  "capacitor": {
+    "ios": { "src": "ios" },
+    "android": { "src": "android" }
+  },
+  "peerDependencies": { "@capacitor/core": ">=9.0.0" }
+}

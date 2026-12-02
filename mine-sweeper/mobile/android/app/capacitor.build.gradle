@@ -9,6 +9,7 @@ android {
 
 dependencies {
     implementation project(':capacitor-app')
+    implementation project(':kmine-games')
 
 }
 

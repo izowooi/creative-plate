@@ -13,6 +13,8 @@
 - `npm run app`: 같은 코드를 앱용으로 묶어 `mobile/www` 에 두고 iOS·Android 프로젝트에 넣는다.
 - 앱용 묶음에서 빠지는 것: 고르기 화면(`/pick`, `/decide`)과 후보 그림, Cloudflare 방문 집계. `vite.config.ts` 의 `appOnly`.
 - 웹과 앱이 다른 곳은 `vite.config.ts` 의 `__SERVER__`(협동 방 서버 주소)와 `__RELEASE__`(판 이름) 둘뿐이다.
+- 게임 서비스(Game Center, Play Games)만 네이티브 코드다. `mobile/plugins/games` 에 있고 화면 쪽은 `web/src/games.ts` 가 부른다. 스토어 설정은 `docs/games.md`.
+- 지표는 웹과 같은 이벤트가 나가고 맞춤 구분 01 로 `web`/`ios`/`android` 를 가른다. `docs/analytics.md`.
 - Android 뒤로 버튼은 `web/src/main.ts` 의 `backbutton` 에서 받는다. 화면의 ← 와 같은 일을 한다.
 
 ## 빌드

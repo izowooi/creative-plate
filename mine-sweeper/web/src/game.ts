@@ -8,6 +8,7 @@ import { CHAPTERS, figureById, type Figure } from "./content";
 import { button, h } from "./dom";
 import { burst, confetti, firework, petals, sparkle } from "./fx";
 import { formatTime, save, seals, persist } from "./store";
+import { event, funnel } from "./track";
 
 export interface MoveEvent {
   by: PlayerInfo | null;
@@ -41,6 +42,14 @@ export interface Outcome {
   won: boolean;
   stars: number;
   ms: number;
+  /** 잃은 목숨 */
+  lost: number;
+  /** 길잡이를 켠 적이 있는지 */
+  guide: boolean;
+  /** 밝혀낸 넓이(%) */
+  progress: number;
+  /** 칸을 누른 횟수 */
+  moves: number;
 }
 
 export interface GameOptions {
@@ -51,6 +60,8 @@ export interface GameOptions {
   players?: PlayerInfo[];
   onEmote?: (e: number) => void;
   onExit: () => void;
+  /** 판이 끝나기 전에 나갈 때. 밝혀낸 넓이(%)와 칸을 누른 횟수 */
+  onQuit?: (progress: number, moves: number) => void;
   /** 화면 위 작은 제목. 없으면 "위인 · 세종대왕 2/3" 꼴 */
   label?: string;
   /** 이겼을 때 결과 창 본문. 없으면 도장과 그림 이야기를 보여 준다(여정). */
@@ -123,6 +134,7 @@ export function slamBanner(host: HTMLElement, text: string, sub = ""): void {
 }
 
 export function showHelp(): void {
+  event("ui:open:help");
   const close = () => modal.remove();
   const step = (icon: string, title: string, text: string) => h("li", {}, h("i", {}, icon), h("div", {}, h("b", {}, title), h("span", {}, text)));
   const modal = h(
@@ -175,6 +187,7 @@ export class GameView {
   private flagMode = false;
   private guideOn: boolean;
   private usedGuide = false;
+  private moves = 0;
   private baseMs = 0;
   private tickFrom = 0;
   private timer = 0;
@@ -258,6 +271,7 @@ export class GameView {
       save.guide = this.guideOn;
       persist();
       if (this.guideOn) this.usedGuide = true;
+      event(`setting:guide:${this.guideOn ? "on" : "off"}:in_game`);
       sfx.tap();
       this.renderGuide();
     });
@@ -275,6 +289,7 @@ export class GameView {
     const back = h("button", { class: "icon-btn", "aria-label": "나가기" }, "←");
     back.addEventListener("click", () => {
       sfx.tap();
+      if (!this.ended && this.status === "playing") this.opts.onQuit?.(this.progress(), this.moves);
       this.opts.onExit();
     });
     const head = h(
@@ -323,6 +338,7 @@ export class GameView {
       if (i < 0 || this.ended) return;
       if (e.button === 2) {
         handled = true;
+        this.moves++;
         this.driver.flag(i);
         return;
       }
@@ -335,6 +351,7 @@ export class GameView {
         if (pressed !== i || this.state[i] === OPEN) return;
         handled = true;
         vibrate(12);
+        this.moves++;
         this.driver.flag(i);
         this.cells[i].classList.remove("press");
       }, LONG_PRESS_MS);
@@ -347,6 +364,7 @@ export class GameView {
       const ok = i === pressed && !handled && e.button !== 2;
       release();
       if (!ok || this.ended) return;
+      this.moves++;
       if (this.state[i] === OPEN) this.driver.chord(i);
       else if (this.flagMode) this.driver.flag(i);
       else if (this.state[i] === HIDDEN) this.driver.reveal(i);
@@ -386,14 +404,18 @@ export class GameView {
     this.renderGuide();
   }
 
+  private progress(): number {
+    let open = 0;
+    for (const s of this.state) if (s === OPEN) open++;
+    return Math.floor((open / (this.state.length - this.stage.mines)) * 100);
+  }
+
   private renderHud(): void {
     this.heartsEl.replaceChildren(...Array.from({ length: this.stage.hearts }, (_, k) => h("span", { class: k < this.heartsLeft ? "heart" : "heart gone" }, "♥")));
     let left = this.stage.mines;
     for (const s of this.state) if (s === FLAG || s === BOOM) left--;
     this.minesEl.textContent = String(left);
-    let open = 0;
-    for (const s of this.state) if (s === OPEN) open++;
-    const percent = Math.floor((open / (this.state.length - this.stage.mines)) * 100);
+    const percent = this.progress();
     if (this.progressEl.textContent !== `${percent}%`) {
       this.progressEl.textContent = `${percent}%`;
       this.progressEl.parentElement!.classList.remove("tick");
@@ -463,6 +485,7 @@ export class GameView {
         sfx.flag();
       } else sfx.unflag();
     }
+    if (e.opened.length) funnel("first_open");
     const rings = new Set<number>();
     for (const o of e.opened) {
       this.state[o.i] = OPEN;
@@ -532,7 +555,7 @@ export class GameView {
 
   private finish(mineAt: number[], instant: boolean): void {
     const won = this.status === "won";
-    const outcome: Outcome = { won, stars: won ? this.stars() : 0, ms: this.baseMs };
+    const outcome: Outcome = { won, stars: won ? this.stars() : 0, ms: this.baseMs, lost: this.stage.hearts - this.heartsLeft, guide: this.usedGuide, progress: this.progress(), moves: this.moves };
     this.el.classList.add("ended");
     requestAnimationFrame(() => this.fit());
     for (const cell of this.cells) delete cell.dataset.g;

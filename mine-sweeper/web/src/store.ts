@@ -34,6 +34,12 @@ interface Save {
   music: boolean;
   guide: boolean;
   seenHelp: boolean;
+  /** 이미 보낸 첫 방문 퍼널 단계(track.ts 의 FUNNEL). 한 사람이 단계마다 한 번만 보낸다 */
+  funnel: string[];
+  /** 이미 이룬 업적(games.ts 의 ACHIEVEMENTS) */
+  achieved: string[];
+  /** 협동으로 깬 판 수 */
+  coopClears: number;
 }
 
 const KEY = "kmine.v1";
@@ -66,6 +72,10 @@ function load(): Save {
     music: raw.music ?? true,
     guide: raw.guide ?? false,
     seenHelp: raw.seenHelp ?? false,
+    // 퍼널을 심기 전부터 하던 사람은 처음 켠 사람이 아니므로 퍼널에서 뺀다
+    funnel: raw.funnel ?? (Object.keys(records).length ? ["*"] : []),
+    achieved: raw.achieved ?? [],
+    coopClears: raw.coopClears ?? 0,
   };
 }
 
