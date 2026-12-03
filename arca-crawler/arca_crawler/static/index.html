@@ -156,7 +156,7 @@ function tile(c) {
     el("div", { class: "picwrap" },
       el("img", { class: "pic", loading: "lazy", src: `/media/thumb/${c.id}`, alt: "" }),
       c.reco_rank && el("span", { class: "badge" }, `추천 ${c.reco_rank}`),
-      c.nai_found > 0 && el("span", { class: "nai", title: `NovelAI 생성 정보 있음 (표본 ${c.nai_checked}장 중 ${c.nai_found}장)`, "aria-label": "NovelAI 생성 정보 있음" }, "N"),
+      c.nai_found > 0 && el("span", { class: "nai", title: "NovelAI 생성 정보 있음 (임의로 뽑은 이미지에서 확인)", "aria-label": "NovelAI 생성 정보 있음" }, "N"),
       risuLabel && el("span", { class: "badge done" }, risuLabel),
       favButton(c)),
     el("div", { class: "body" },
