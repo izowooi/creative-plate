@@ -161,3 +161,35 @@ def test_web_bypass_ips_and_multiple_emails(monkeypatch):
     assert not check(_FakeRequest({"Cf-Ray": "a", "Cf-Connecting-Ip": "203.0.113.8"}))
     # 터널이 아닌 곳에서 헤더를 직접 붙여 보낸 요청은 믿지 않는다
     assert not check(_FakeRequest({"Cf-Ray": "a", "Cf-Connecting-Ip": "203.0.113.7"}, client="8.8.8.8"))
+
+
+def _stealth_image(magic: bytes, mode="RGBA"):
+    import io
+
+    from PIL import Image
+
+    img = Image.new(mode, (64, 160), (10, 20, 30, 255) if mode == "RGBA" else (10, 20, 30))
+    if mode == "RGBA":
+        bits = [int(b) for byte in magic for b in f"{byte:08b}"]
+        for i, bit in enumerate(bits):
+            x, y = i // img.height, i % img.height
+            img.putpixel((x, y), (10, 20, 30, 254 | bit))
+    buf = io.BytesIO()
+    img.save(buf, "WEBP", lossless=True, exact=True)
+    return buf.getvalue()
+
+
+def test_nai_metadata_detection(tmp_path):
+    import zipfile
+
+    assert card.has_nai_metadata(_stealth_image(b"stealth_pngcomp"))
+    assert not card.has_nai_metadata(_stealth_image(b"something_else!"))
+    assert not card.has_nai_metadata(_stealth_image(b"", mode="RGB"))
+    assert not card.has_nai_metadata(b"not an image")
+    path = tmp_path / "c.charx"
+    with zipfile.ZipFile(path, "w") as z:
+        z.writestr("card.json", "{}")
+        z.writestr("assets/icon/main.webp", _stealth_image(b"stealth_pngcomp"))
+        z.writestr("assets/other/a.png", _stealth_image(b"stealth_pngcomp"))
+        z.writestr("assets/other/b.webp", _stealth_image(b"", mode="RGB"))
+    assert card.nai_metadata_stats(path) == (1, 2)

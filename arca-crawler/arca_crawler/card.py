@@ -8,6 +8,9 @@ from collections import Counter
 from pathlib import Path
 
 EXCERPT_CHARS = 600
+IMAGE_SUFFIXES = (".webp", ".png", ".jpg", ".jpeg", ".gif")
+NAI_SAMPLE = 12
+STEALTH_MAGICS = (b"stealth_pngcomp", b"stealth_pnginfo")
 
 
 def _read_png_card(path: Path) -> dict:
@@ -108,3 +111,45 @@ def extract_asset_samples(path: Path, dest_dir: Path, limit: int = 4) -> list[Pa
             dest.write_bytes(z.read(n))
             out.append(dest)
     return out
+
+
+def has_nai_metadata(data: bytes) -> bool:
+    """NovelAI가 생성 정보를 숨겨 둔 이미지인지 본다(NovelAI Inspector로 읽히는지).
+
+    NovelAI는 알파 채널의 최하위 비트에 열 방향으로 데이터를 심고, 맨 앞 15바이트가 표식이다.
+    픽셀에 들어 있어 무손실 WebP로 바뀌어도 남는다. 표식만 읽으므로 본문은 풀지 않는다.
+    """
+    import io
+
+    from PIL import Image
+
+    try:
+        img = Image.open(io.BytesIO(data))
+        if "novelai" in f"{img.info.get('Software', '')} {img.info.get('Source', '')}".lower():
+            return True
+        if img.mode != "RGBA":
+            return False
+        need = len(STEALTH_MAGICS[0]) * 8
+        columns = -(-need // img.height)
+        if columns > img.width:
+            return False
+        alpha = img.crop((0, 0, columns, img.height)).getchannel("A")
+        bits = [alpha.getpixel((i // img.height, i % img.height)) & 1 for i in range(need)]
+    except Exception:
+        return False
+    magic = bytes(int("".join(map(str, bits[i : i + 8])), 2) for i in range(0, need, 8))
+    return magic in STEALTH_MAGICS
+
+
+def nai_metadata_stats(path: Path, sample: int = NAI_SAMPLE) -> tuple[int, int]:
+    """카드의 이미지를 고르게 몇 장 뽑아 (NovelAI 정보가 있는 장수, 본 장수)를 돌려준다."""
+    suffix = path.suffix.lower()
+    if suffix == ".png":
+        return int(has_nai_metadata(path.read_bytes())), 1
+    if suffix != ".charx":
+        return 0, 0
+    with zipfile.ZipFile(path) as z:
+        images = [n for n in z.namelist() if n.startswith("assets/") and not n.startswith("assets/icon/") and n.lower().endswith(IMAGE_SUFFIXES)]
+        step = max(1, len(images) // sample)
+        picked = images[::step][:sample]
+        return sum(has_nai_metadata(z.read(n)) for n in picked), len(picked)

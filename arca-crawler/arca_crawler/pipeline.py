@@ -121,11 +121,12 @@ def download_pending(conn: sqlite3.Connection, only_arca_linked: bool, log=print
                 time.sleep(realm.REQUEST_DELAY_SEC)
             got = realm.download(r["id"], realm_type, card_dir)
             summary = cardlib.summarize(got["path"])
+            nai_found, nai_checked = cardlib.nai_metadata_stats(got["path"])
             cardlib.extract_asset_samples(got["path"], card_dir)
             realm.download_thumbnail(r["image_hash"], card_dir / "thumb")
             conn.execute(
-                """UPDATE realm_cards SET realm_type = ?, file_path = ?, file_format = ?, file_sha256 = ?, file_size = ?, summary = ?
-                   WHERE id = ?""",
+                """UPDATE realm_cards SET realm_type = ?, file_path = ?, file_format = ?, file_sha256 = ?, file_size = ?, summary = ?,
+                   nai_found = ?, nai_checked = ? WHERE id = ?""",
                 (
                     realm_type,
                     str(got["path"].relative_to(config.DATA_DIR)),
@@ -133,6 +134,8 @@ def download_pending(conn: sqlite3.Connection, only_arca_linked: bool, log=print
                     got["sha256"],
                     got["size"],
                     json.dumps(summary, ensure_ascii=False),
+                    nai_found,
+                    nai_checked,
                     r["id"],
                 ),
             )
@@ -167,3 +170,20 @@ def backfill_step(conn: sqlite3.Connection, log=print) -> tuple[str, str] | None
     resolve_arca_cards(conn, log=log)
     db.set_kv(conn, "backfill_next", following)
     return start, end
+
+
+def scan_nai_metadata(conn: sqlite3.Connection, log=print, rescan: bool = False) -> int:
+    """이미 받은 카드 중 아직 검사하지 않은 것의 NovelAI 생성 정보 유무를 채운다."""
+    where = "file_path IS NOT NULL" + ("" if rescan else " AND nai_checked IS NULL")
+    rows = conn.execute(f"SELECT id, name, file_path FROM realm_cards WHERE {where}").fetchall()
+    for r in rows:
+        try:
+            found, checked = cardlib.nai_metadata_stats(config.DATA_DIR / r["file_path"])
+        except Exception as e:
+            log(f"[nai] {r['name']} 실패: {e}")
+            continue
+        conn.execute("UPDATE realm_cards SET nai_found = ?, nai_checked = ? WHERE id = ?", (found, checked, r["id"]))
+        conn.commit()
+    with_nai = conn.execute("SELECT COUNT(*) FROM realm_cards WHERE nai_found > 0").fetchone()[0]
+    log(f"[nai] {len(rows)}개 검사, NovelAI 정보가 있는 카드는 전체 {with_nai}개")
+    return len(rows)

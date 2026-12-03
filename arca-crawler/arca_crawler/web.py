@@ -105,6 +105,8 @@ def list_cards(conn) -> list[dict]:
                 "reco_rank": reco["rank"] if reco else None,
                 "reco_reason": reco["reason"] if reco else None,
                 "risu_status": upload["status"] if upload else None,
+                "nai_found": r["nai_found"] or 0,
+                "nai_checked": r["nai_checked"] or 0,
             }
         )
     out.sort(key=lambda c: c["sort_at"] or "", reverse=True)

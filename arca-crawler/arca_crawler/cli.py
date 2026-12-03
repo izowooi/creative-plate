@@ -110,6 +110,12 @@ def cmd_schedule(args) -> int:
     return 0
 
 
+def cmd_nai_scan(args) -> int:
+    conn = db.connect()
+    pipeline.scan_nai_metadata(conn, rescan=args.rescan)
+    return 0
+
+
 def cmd_backfill_plan(args) -> int:
     conn = db.connect()
     pipeline.kst_day_range(args.from_date, args.to_date)  # 날짜 형식과 순서 검증
@@ -230,6 +236,10 @@ def main() -> int:
     p.add_argument("--to-date", required=True, help="보충할 마지막 날짜(KST, 포함)")
     p.add_argument("--step", type=int, default=2, help="하루에 따라잡을 일수")
     p.set_defaults(func=cmd_backfill_plan)
+
+    p = sub.add_parser("nai-scan", help="받은 카드의 이미지에 NovelAI 생성 정보가 남아 있는지 검사한다(새 카드는 수집 때 자동)")
+    p.add_argument("--rescan", action="store_true", help="이미 검사한 카드도 다시 본다")
+    p.set_defaults(func=cmd_nai_scan)
 
     p = sub.add_parser("status", help="수집 현황")
     p.set_defaults(func=cmd_status)

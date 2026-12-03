@@ -88,6 +88,11 @@ def connect() -> sqlite3.Connection:
     if "images_saved" not in columns:
         # 홍보글 이미지는 서명 URL이 만료되므로 수집 시점에 파일로 저장한다. NULL은 아직 저장을 시도하지 않은 글이다.
         conn.execute("ALTER TABLE arca_posts ADD COLUMN images_saved INTEGER")
+    columns = {r["name"] for r in conn.execute("PRAGMA table_info(realm_cards)")}
+    if "nai_checked" not in columns:
+        # 표본 이미지 중 NovelAI 생성 정보가 남은 장수. nai_checked가 NULL이면 아직 검사하지 않은 카드다.
+        conn.execute("ALTER TABLE realm_cards ADD COLUMN nai_found INTEGER")
+        conn.execute("ALTER TABLE realm_cards ADD COLUMN nai_checked INTEGER")
     conn.execute("PRAGMA busy_timeout = 10000")
     return conn
 
