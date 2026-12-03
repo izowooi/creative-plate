@@ -33,6 +33,7 @@ h2:first-child { margin-top:0; }
 .tile .sub { color:var(--muted); font-size:12.5px; margin-top:3px; }
 .badge { position:absolute; left:8px; top:8px; background:var(--accent); color:var(--accent-ink); font-size:12px; font-weight:700; padding:2px 8px; border-radius:999px; }
 .nai { position:absolute; left:8px; top:8px; width:24px; height:24px; border-radius:50%; background:#18a058; color:#fff; font-size:14px; font-weight:800; display:grid; place-items:center; box-shadow:0 0 0 2px rgba(255,255,255,.85); }
+.nai.some { background:#fff; color:#18a058; box-shadow:0 0 0 2px #18a058; }
 .badge + .nai { top:36px; }
 .badge.done { left:auto; right:8px; top:auto; bottom:8px; position:absolute; background:var(--good); }
 .picwrap { position:relative; }
@@ -156,7 +157,7 @@ function tile(c) {
     el("div", { class: "picwrap" },
       el("img", { class: "pic", loading: "lazy", src: `/media/thumb/${c.id}`, alt: "" }),
       c.reco_rank && el("span", { class: "badge" }, `추천 ${c.reco_rank}`),
-      c.nai_found > 0 && el("span", { class: "nai", title: "NovelAI 생성 정보 있음 (임의로 뽑은 이미지에서 확인)", "aria-label": "NovelAI 생성 정보 있음" }, "N"),
+      c.nai_found > 0 && el("span", { class: c.nai_found * 2 >= c.nai_checked ? "nai" : "nai some", title: `NovelAI 생성 정보: 이미지 ${c.nai_checked.toLocaleString()}장 중 ${c.nai_found.toLocaleString()}장`, "aria-label": "NovelAI 생성 정보 있음" }, "N"),
       risuLabel && el("span", { class: "badge done" }, risuLabel),
       favButton(c)),
     el("div", { class: "body" },

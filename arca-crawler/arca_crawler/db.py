@@ -90,7 +90,7 @@ def connect() -> sqlite3.Connection:
         conn.execute("ALTER TABLE arca_posts ADD COLUMN images_saved INTEGER")
     columns = {r["name"] for r in conn.execute("PRAGMA table_info(realm_cards)")}
     if "nai_checked" not in columns:
-        # 표본 이미지 중 NovelAI 생성 정보가 남은 장수. nai_checked가 NULL이면 아직 검사하지 않은 카드다.
+        # 전체 이미지(nai_checked) 중 NovelAI 생성 정보가 남은 장수(nai_found). nai_checked가 NULL이면 아직 검사하지 않은 카드다.
         conn.execute("ALTER TABLE realm_cards ADD COLUMN nai_found INTEGER")
         conn.execute("ALTER TABLE realm_cards ADD COLUMN nai_checked INTEGER")
     conn.execute("PRAGMA busy_timeout = 10000")

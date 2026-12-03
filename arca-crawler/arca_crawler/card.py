@@ -2,7 +2,6 @@
 
 import base64
 import json
-import random
 import struct
 import zipfile
 from collections import Counter
@@ -10,7 +9,6 @@ from pathlib import Path
 
 EXCERPT_CHARS = 600
 IMAGE_SUFFIXES = (".webp", ".png", ".jpg", ".jpeg", ".gif")
-NAI_SAMPLE = 10
 STEALTH_MAGICS = (b"stealth_pngcomp", b"stealth_pnginfo")
 
 
@@ -142,10 +140,10 @@ def has_nai_metadata(data: bytes) -> bool:
     return magic in STEALTH_MAGICS
 
 
-def nai_metadata_stats(path: Path, sample: int = NAI_SAMPLE) -> tuple[int, int]:
-    """카드의 이미지를 임의로 몇 장 뽑아 NovelAI 정보가 있는지 본다. (찾았으면 1 아니면 0, 본 장수)를 돌려준다.
+def nai_metadata_stats(path: Path) -> tuple[int, int]:
+    """카드의 이미지를 전부 보고 (NovelAI 정보가 있는 장수, 전체 장수)를 돌려준다.
 
-    한 장이라도 있으면 그 카드는 표시 대상이므로 거기서 멈춘다."""
+    표식만 읽어 장당 수 ms라 수천 장도 몇 초면 끝난다. 표본 검사는 섞인 카드를 놓쳐서 쓰지 않는다."""
     suffix = path.suffix.lower()
     if suffix == ".png":
         return int(has_nai_metadata(path.read_bytes())), 1
@@ -153,8 +151,4 @@ def nai_metadata_stats(path: Path, sample: int = NAI_SAMPLE) -> tuple[int, int]:
         return 0, 0
     with zipfile.ZipFile(path) as z:
         images = [n for n in z.namelist() if n.startswith("assets/") and not n.startswith("assets/icon/") and n.lower().endswith(IMAGE_SUFFIXES)]
-        picked = random.sample(images, min(sample, len(images)))
-        for checked, name in enumerate(picked, start=1):
-            if has_nai_metadata(z.read(name)):
-                return 1, checked
-        return 0, len(picked)
+        return sum(has_nai_metadata(z.read(n)) for n in images), len(images)

@@ -192,9 +192,4 @@ def test_nai_metadata_detection(tmp_path):
         z.writestr("assets/icon/main.webp", _stealth_image(b"stealth_pngcomp"))
         z.writestr("assets/other/a.png", _stealth_image(b"stealth_pngcomp"))
         z.writestr("assets/other/b.webp", _stealth_image(b"", mode="RGB"))
-    found, checked = card.nai_metadata_stats(path)
-    assert found == 1 and checked in (1, 2)  # 찾으면 거기서 멈추고, 아이콘은 표본에서 뺀다
-    with zipfile.ZipFile(tmp_path / "none.charx", "w") as z:
-        for i in range(15):
-            z.writestr(f"assets/other/{i}.webp", _stealth_image(b"", mode="RGB"))
-    assert card.nai_metadata_stats(tmp_path / "none.charx") == (0, 10)
+    assert card.nai_metadata_stats(path) == (1, 2)  # 아이콘은 세지 않는다

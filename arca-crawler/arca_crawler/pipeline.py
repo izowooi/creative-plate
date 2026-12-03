@@ -175,11 +175,8 @@ def backfill_step(conn: sqlite3.Connection, log=print) -> tuple[str, str] | None
 def scan_nai_metadata(conn: sqlite3.Connection, log=print, rescan: bool = False) -> int:
     """이미 받은 카드 중 아직 검사하지 않은 것의 NovelAI 생성 정보 유무를 채운다."""
     where = "file_path IS NOT NULL" + ("" if rescan else " AND nai_checked IS NULL")
-    rows = conn.execute(f"SELECT id, name, file_path, nai_found FROM realm_cards WHERE {where}").fetchall()
+    rows = conn.execute(f"SELECT id, name, file_path FROM realm_cards WHERE {where}").fetchall()
     for r in rows:
-        if r["nai_found"]:
-            # 임의 표본이라 다시 보면 못 찾을 수 있다. 한 번 확인된 카드는 그대로 둔다.
-            continue
         try:
             found, checked = cardlib.nai_metadata_stats(config.DATA_DIR / r["file_path"])
         except Exception as e:
