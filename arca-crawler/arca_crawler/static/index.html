@@ -43,6 +43,8 @@ h2:first-child { margin-top:0; }
 .recoitem { display:grid; grid-template-columns:88px 1fr; gap:12px; background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:10px; padding:10px; text-align:left; }
 .recoitem img { width:88px; aspect-ratio:3/4; object-fit:cover; border-radius:6px; background:var(--line); }
 .recoitem .why { font-size:13.5px; color:var(--muted); margin-top:4px; display:-webkit-box; -webkit-line-clamp:6; -webkit-box-orient:vertical; overflow:hidden; }
+.recoitem img { display:block; }
+.recoitem .nai { left:4px; top:4px; width:20px; height:20px; font-size:12px; }
 .recoitem.off { border-left-color:var(--line); }
 .recoitem .ph { width:88px; aspect-ratio:3/4; border-radius:6px; background:var(--line); }
 .linkbtn { border:0; background:none; padding:0 0 0 8px; color:var(--accent); font-size:12.5px; font-weight:500; text-decoration:underline; }
@@ -164,13 +166,17 @@ function favButton(c) {
   return b;
 }
 
+function naiMark(c) {
+  return c.nai_found > 0 && el("span", { class: c.nai_found * 2 >= c.nai_checked ? "nai" : "nai some", title: `NovelAI 생성 정보: 이미지 ${c.nai_checked.toLocaleString()}장 중 ${c.nai_found.toLocaleString()}장`, "aria-label": "NovelAI 생성 정보 있음" }, "N");
+}
+
 function tile(c) {
   const risuLabel = { done: "Risu에 있음", queued: "올리는 중", failed: "올리기 실패" }[c.risu_status];
   return el("div", { class: "tile", role: "button", tabindex: "0", onclick: () => openDetail(c), onkeydown: (e) => { if (e.key === "Enter") openDetail(c); } },
     el("div", { class: "picwrap" },
       el("img", { class: "pic", loading: "lazy", src: `/media/thumb/${c.id}`, alt: "" }),
       c.reco_rank && el("span", { class: "badge" }, `추천 ${c.reco_rank}`),
-      c.nai_found > 0 && el("span", { class: c.nai_found * 2 >= c.nai_checked ? "nai" : "nai some", title: `NovelAI 생성 정보: 이미지 ${c.nai_checked.toLocaleString()}장 중 ${c.nai_found.toLocaleString()}장`, "aria-label": "NovelAI 생성 정보 있음" }, "N"),
+      naiMark(c),
       risuLabel && el("span", { class: "badge done" }, risuLabel),
       favButton(c)),
     el("div", { class: "body" },
@@ -182,7 +188,7 @@ function recoItem(it, c) {
   const text = el("div", {}, el("b", {}, `${it.rank}. ${it.name || "이름 미상"}`), el("div", { class: "why" }, it.reason));
   if (!c) return el("div", { class: "recoitem off", title: "카탈로그에 카드 파일이 없습니다" }, el("div", { class: "ph" }), text);
   return el("div", { class: "recoitem", role: "button", tabindex: "0", onclick: () => openDetail(c), onkeydown: (e) => { if (e.key === "Enter") openDetail(c); } },
-    el("img", { loading: "lazy", src: `/media/thumb/${c.id}`, alt: "" }), text);
+    el("div", { class: "picwrap" }, el("img", { loading: "lazy", src: `/media/thumb/${c.id}`, alt: "" }), naiMark(c)), text);
 }
 
 function renderReco(main) {
@@ -218,7 +224,7 @@ function render() {
     if (recos.length) {
       main.append(el("h2", {}, `이번 주 추천 (${statusInfo.reco_week} 주)`, el("button", { class: "linkbtn", onclick: () => { showTab("reco"); scrollTo(0, 0); } }, "지난 추천 보기")));
       main.append(el("div", { class: "reco" }, recos.map(c => el("div", { class: "recoitem", role: "button", tabindex: "0", onclick: () => openDetail(c) },
-        el("img", { loading: "lazy", src: `/media/thumb/${c.id}`, alt: "" }),
+        el("div", { class: "picwrap" }, el("img", { loading: "lazy", src: `/media/thumb/${c.id}`, alt: "" }), naiMark(c)),
         el("div", {}, el("b", {}, `${c.reco_rank}. ${c.name}`), el("div", { class: "why" }, c.reco_reason))))));
     }
   }
