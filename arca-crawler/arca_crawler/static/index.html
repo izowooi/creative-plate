@@ -43,6 +43,9 @@ h2:first-child { margin-top:0; }
 .recoitem { display:grid; grid-template-columns:88px 1fr; gap:12px; background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:10px; padding:10px; text-align:left; }
 .recoitem img { width:88px; aspect-ratio:3/4; object-fit:cover; border-radius:6px; background:var(--line); }
 .recoitem .why { font-size:13.5px; color:var(--muted); margin-top:4px; display:-webkit-box; -webkit-line-clamp:6; -webkit-box-orient:vertical; overflow:hidden; }
+.recoitem.off { border-left-color:var(--line); }
+.recoitem .ph { width:88px; aspect-ratio:3/4; border-radius:6px; background:var(--line); }
+.linkbtn { border:0; background:none; padding:0 0 0 8px; color:var(--accent); font-size:12.5px; font-weight:500; text-decoration:underline; }
 .empty { color:var(--muted); padding:40px 0; text-align:center; }
 .actions { display:flex; gap:8px; flex-wrap:wrap; margin:0 0 14px; }
 .btn { border:1px solid var(--line); background:var(--panel); border-radius:8px; padding:8px 14px; }
@@ -75,7 +78,14 @@ pre { white-space:pre-wrap; word-break:break-word; margin:0; font-family:inherit
   .detail { grid-template-columns:1fr; display:block; overflow-y:auto; }
   .gallery, .info { overflow:visible; }
   .gallery { border-right:0; border-bottom:1px solid var(--line); }
+  header { transition:transform .2s ease; }
+  header.hide { transform:translateY(-100%); }
+  .tabs { flex:1 1 160px; min-width:0; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; }
+  .tabs::-webkit-scrollbar { display:none; }
+  .tab { flex:none; white-space:nowrap; }
+  .status { font-size:11.5px; gap:8px; flex-wrap:nowrap; white-space:nowrap; overflow:hidden; }
 }
+@media (prefers-reduced-motion: reduce) { header { transition:none; } }
 </style>
 </head>
 <body>
@@ -91,7 +101,8 @@ pre { white-space:pre-wrap; word-break:break-word; margin:0; font-family:inherit
 <script>
 const TABS = [["all", "전체"], ["reco", "추천"], ["fav", "즐겨찾기"], ["risu", "Risu에 올림"], ["unmapped", "링크 없는 글"]];
 const ASSET_PAGE = 60;
-let cards = [], statusInfo = {}, tab = "all", query = "";
+const RECO_WEEK_PAGE = 8;
+let cards = [], statusInfo = {}, recoWeeks = [], recoShown = RECO_WEEK_PAGE, tab = "all", query = "";
 
 const $ = (sel) => document.querySelector(sel);
 function el(tag, props = {}, ...children) {
@@ -106,6 +117,7 @@ function el(tag, props = {}, ...children) {
 }
 const kstDay = (iso) => iso ? new Date(iso).toLocaleDateString("ko-KR", { timeZone: "Asia/Seoul", month: "long", day: "numeric", weekday: "short" }) : "날짜 미상";
 const num = (n) => (n || 0).toLocaleString("ko-KR");
+const weekLabel = (w) => { const [, m, d] = w.split("-").map(Number); return `${m}월 ${d}일 주`; };
 
 async function api(path, body) {
   const opts = body ? { method: "POST", headers: { "Content-Type": "application/json", "X-Requested-With": "arca-catalog" }, body: JSON.stringify(body) } : {};
@@ -115,7 +127,7 @@ async function api(path, body) {
 }
 
 async function load() {
-  [cards, statusInfo] = await Promise.all([api("/api/cards"), api("/api/status")]);
+  [cards, statusInfo, recoWeeks] = await Promise.all([api("/api/cards"), api("/api/status"), api("/api/recommendations")]);
   renderStatus(); renderTabs(); render();
 }
 
@@ -129,13 +141,14 @@ function renderStatus() {
   }
 }
 
+function showTab(id) { tab = id; renderTabs(); render(); }
+
 function renderTabs() {
   const counts = { all: cards.length, reco: cards.filter(c => c.reco_rank).length, fav: cards.filter(c => c.favorite).length, risu: cards.filter(c => c.risu_status).length, unmapped: (statusInfo.unmapped_posts || []).length };
-  $("#tabs").replaceChildren(...TABS.map(([id, label]) => el("button", { class: "tab", "aria-pressed": String(tab === id), onclick: () => { tab = id; renderTabs(); render(); } }, `${label} ${counts[id]}`)));
+  $("#tabs").replaceChildren(...TABS.map(([id, label]) => el("button", { class: "tab", "aria-pressed": String(tab === id), onclick: () => showTab(id) }, `${label} ${counts[id]}`)));
 }
 
 function matches(c) {
-  if (tab === "reco" && !c.reco_rank) return false;
   if (tab === "fav" && !c.favorite) return false;
   if (tab === "risu" && !c.risu_status) return false;
   if (!query) return true;
@@ -165,6 +178,25 @@ function tile(c) {
       el("div", { class: "sub" }, `${c.author || "작가 미상"} · 에셋 ${num(c.asset_count)}`)));
 }
 
+function recoItem(it, c) {
+  const text = el("div", {}, el("b", {}, `${it.rank}. ${it.name || "이름 미상"}`), el("div", { class: "why" }, it.reason));
+  if (!c) return el("div", { class: "recoitem off", title: "카탈로그에 카드 파일이 없습니다" }, el("div", { class: "ph" }), text);
+  return el("div", { class: "recoitem", role: "button", tabindex: "0", onclick: () => openDetail(c), onkeydown: (e) => { if (e.key === "Enter") openDetail(c); } },
+    el("img", { loading: "lazy", src: `/media/thumb/${c.id}`, alt: "" }), text);
+}
+
+function renderReco(main) {
+  const byId = new Map(cards.map(c => [c.id, c]));
+  const hit = (it) => !query || [it.name, it.reason].join(" ").toLowerCase().includes(query);
+  const weeks = recoWeeks.map(w => ({ week: w.week, items: w.items.filter(hit) })).filter(w => w.items.length);
+  if (!weeks.length) { main.append(el("div", { class: "empty" }, query ? "해당하는 추천이 없습니다." : "아직 추천이 없습니다.")); return; }
+  for (const w of weeks.slice(0, recoShown)) {
+    main.append(el("h2", {}, weekLabel(w.week) + (w.week === statusInfo.reco_week ? " · 이번 주" : "")));
+    main.append(el("div", { class: "reco" }, w.items.map(it => recoItem(it, byId.get(it.card_id)))));
+  }
+  if (weeks.length > recoShown) main.append(el("p", {}, el("button", { class: "btn", onclick: () => { recoShown += RECO_WEEK_PAGE; render(); } }, `이전 주 더 보기 (${recoShown}/${weeks.length}주)`)));
+}
+
 function render() {
   const main = $("#main");
   main.replaceChildren();
@@ -175,6 +207,7 @@ function render() {
     for (const p of posts) main.append(el("p", {}, el("a", { href: p.url, target: "_blank", rel: "noopener noreferrer" }, p.title), el("span", { class: "note" }, ` · ${p.author} · ${kstDay(p.posted_at)}`)));
     return;
   }
+  if (tab === "reco") return renderReco(main);
   const list = cards.filter(matches);
   if (tab === "fav" && list.length) {
     const pending = list.filter(c => c.risu_status !== "done");
@@ -183,7 +216,7 @@ function render() {
   if (tab === "all" && !query) {
     const recos = cards.filter(c => c.reco_rank).sort((a, b) => a.reco_rank - b.reco_rank);
     if (recos.length) {
-      main.append(el("h2", {}, `이번 주 추천 (${statusInfo.reco_week} 주)`));
+      main.append(el("h2", {}, `이번 주 추천 (${statusInfo.reco_week} 주)`, el("button", { class: "linkbtn", onclick: () => { showTab("reco"); scrollTo(0, 0); } }, "지난 추천 보기")));
       main.append(el("div", { class: "reco" }, recos.map(c => el("div", { class: "recoitem", role: "button", tabindex: "0", onclick: () => openDetail(c) },
         el("img", { loading: "lazy", src: `/media/thumb/${c.id}`, alt: "" }),
         el("div", {}, el("b", {}, `${c.reco_rank}. ${c.name}`), el("div", { class: "why" }, c.reco_reason))))));
@@ -214,6 +247,7 @@ async function openDetail(c) {
   dlg.replaceChildren(el("div", { class: "empty" }, "불러오는 중…"));
   dlg.showModal();
   const d = await api(`/api/cards/${c.id}`);
+  const recoHistory = recoWeeks.flatMap(w => w.items.filter(it => it.card_id === c.id).map(it => ({ ...it, week: w.week })));
   const s = d.summary || {};
   let shown = 0;
   const assets = el("div", { class: "assets" });
@@ -238,7 +272,7 @@ async function openDetail(c) {
         el("div", { class: "note" }, `${d.author || "작가 미상"} · `, el("a", { href: d.realm_url, target: "_blank", rel: "noopener noreferrer" }, "Realm"), d.license ? ` · ${d.license}` : ""),
         el("div", { class: "actions", style: "margin-top:12px" }, favBtn, risuBtn),
         d.risu && d.risu.status === "failed" && el("p", { class: "note" }, `Risu 올리기 실패: ${d.risu.detail}`),
-        c.reco_reason && el("div", { class: "why" }, el("b", {}, `추천 ${c.reco_rank}위 `), c.reco_reason),
+        recoHistory.map(h => el("div", { class: "why" }, el("b", {}, `${weekLabel(h.week)} 추천 ${h.rank}위 — `), h.reason)),
         el("div", { class: "chips" },
           el("span", { class: "chip strong" }, `에셋 ${num(s.asset_count)}`),
           el("span", { class: "chip" }, `로어북 ${num(s.lorebook_entries)}개 · ${num(s.lorebook_chars)}자`),
@@ -260,6 +294,22 @@ async function openDetail(c) {
 
 $("#q").addEventListener("input", (e) => { query = e.target.value.trim().toLowerCase(); render(); });
 $("#dlg").addEventListener("click", (e) => { if (e.target === $("#dlg")) $("#dlg").close(); });
+// 모바일에서는 아래로 스크롤하는 동안 헤더를 밀어 올려 화면을 비워 두고, 위로 올리면 바로 되돌린다.
+const header = $("header"), mobile = matchMedia("(max-width:760px)");
+let lastY = 0, headerTick = false;
+function updateHeader() {
+  headerTick = false;
+  // iOS 고무줄 스크롤은 0보다 작거나 바닥을 넘는 값을 주므로 실제 스크롤 범위로 잘라 방향이 뒤집히지 않게 한다.
+  const y = Math.min(Math.max(scrollY, 0), Math.max(document.documentElement.scrollHeight - innerHeight, 0));
+  if (!mobile.matches || y < header.offsetHeight) { header.classList.remove("hide"); lastY = y; return; }
+  if ($("#dlg").open) { lastY = y; return; }
+  if (Math.abs(y - lastY) < 8) return;
+  header.classList.toggle("hide", y > lastY && document.activeElement !== $("#q"));
+  lastY = y;
+}
+addEventListener("scroll", () => { if (!headerTick) { headerTick = true; requestAnimationFrame(updateHeader); } }, { passive: true });
+mobile.addEventListener("change", updateHeader);
+$("#q").addEventListener("focus", () => header.classList.remove("hide"));
 load().catch(err => { $("#main").replaceChildren(el("div", { class: "empty" }, `불러오지 못했습니다: ${err.message}`)); });
 </script>
 </body>

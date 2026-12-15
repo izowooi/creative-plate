@@ -101,6 +101,26 @@ def test_web_email_gate(monkeypatch):
     assert not check(_FakeRequest({}, client="8.8.8.8"))
 
 
+def test_recommendation_weeks_groups_newest_first_and_keeps_missing_cards():
+    import sqlite3
+
+    from arca_crawler import db, web
+
+    conn = sqlite3.connect(":memory:")
+    conn.row_factory = sqlite3.Row
+    conn.executescript(db.SCHEMA)
+    conn.executemany("INSERT INTO realm_cards (id, name) VALUES (?, ?)", [("a", "카드A"), ("b", "카드B")])
+    conn.executemany(
+        "INSERT INTO recommendations (week, card_id, rank, reason) VALUES (?, ?, ?, ?)",
+        [("2026-12-07", "a", 2, "a2"), ("2026-12-14", "b", 2, "b2"), ("2026-12-07", "gone", 1, "사라진 카드"), ("2026-12-14", "a", 1, "a1")],
+    )
+    weeks = web.recommendation_weeks(conn)
+    assert [w["week"] for w in weeks] == ["2026-12-14", "2026-12-07"]
+    assert [(i["card_id"], i["rank"], i["name"]) for i in weeks[0]["items"]] == [("a", 1, "카드A"), ("b", 2, "카드B")]
+    # 카드 행이 없어도 추천 항목은 남기고 이름만 비운다
+    assert weeks[1]["items"][0] == {"card_id": "gone", "rank": 1, "reason": "사라진 카드", "name": None}
+
+
 def test_login_expiry_message_thresholds():
     from arca_crawler.cli import login_expiry_message
 

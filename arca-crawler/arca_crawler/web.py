@@ -113,6 +113,17 @@ def list_cards(conn) -> list[dict]:
     return out
 
 
+def recommendation_weeks(conn) -> list[dict]:
+    weeks: dict[str, list] = {}
+    for r in conn.execute(
+        """SELECT r.week, r.card_id, r.rank, r.reason, c.name
+           FROM recommendations r LEFT JOIN realm_cards c ON c.id = r.card_id
+           ORDER BY r.week DESC, r.rank"""
+    ):
+        weeks.setdefault(r["week"], []).append({"card_id": r["card_id"], "rank": r["rank"], "reason": r["reason"], "name": r["name"]})
+    return [{"week": w, "items": items} for w, items in weeks.items()]
+
+
 def card_detail(conn, card_id: str) -> dict | None:
     r = conn.execute("SELECT * FROM realm_cards WHERE id = ?", (card_id,)).fetchone()
     if r is None:
@@ -227,6 +238,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json(list_cards(conn))
             if path == "/api/status":
                 return self._json(status(conn))
+            if path == "/api/recommendations":
+                return self._json(recommendation_weeks(conn))
             if m := re.fullmatch(rf"/api/cards/({UUID_RE})", path):
                 detail = card_detail(conn, m.group(1))
                 return self._json(detail) if detail else self._error(404)
